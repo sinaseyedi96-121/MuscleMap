@@ -1,0 +1,168 @@
+{
+  "barbell-bench-press": [
+    { "id": "elbows-flared", "title": "Flaring the elbows out to 90°", "joint": "shoulder", "view": "front", "wrong": "Seen from above (label it). Upper arms straight out to the sides, about 90° from the torso, bar over the upper chest/neck.", "right": "Same view. Upper arms about 45–60° from the torso, elbows angled toward the hips, bar over the lower chest." },
+    { "id": "wrists-bent-back", "title": "Letting the wrists bend back", "joint": "wrist", "view": "side", "wrong": "Bar at the chest, wrists bent far back so the bar sits behind the forearms.", "right": "Wrists nearly straight, bar stacked over the forearms." },
+    { "id": "hips-off-bench", "title": "Lifting the hips off the bench", "joint": "back", "view": "side", "wrong": "Bar pressing up, hips lifted off the bench in a bridge, big arch from shoulders to knees.", "right": "Hips on the bench, moderate natural arch, feet flat on the floor." }
+  ],
+  "incline-dumbbell-press": [
+    { "id": "elbows-flared", "title": "Flaring the elbows out to 90°", "joint": "shoulder", "view": "front", "wrong": "Lifter on the incline bench facing you, bottom position: upper arms straight out to the sides, about 90° from the torso.", "right": "Bottom position: upper arms about 45–60° from the torso, elbows slightly in front of the body." },
+    { "id": "arching-off-bench", "title": "Arching the back off the bench", "joint": "back", "view": "side", "wrong": "Pressing up with hips and lower back lifted off the bench in a bridge.", "right": "Hips on the seat, back against the pad with its natural curve." }
+  ],
+  "push-up": [
+    { "id": "sagging-hips", "title": "Letting the hips sag", "joint": "back", "view": "side", "wrong": "Arms straight, hips dropped below the line from shoulders to heels, lower back arched.", "right": "Straight line from head to heels, abs and glutes tight." },
+    { "id": "elbows-flared", "title": "Flaring the elbows out to 90°", "joint": "shoulder", "view": "front", "wrong": "Seen from above (label it), bottom position: upper arms straight out to the sides (a T shape).", "right": "Same view: upper arms about 45° from the torso (an arrow shape)." },
+    { "id": "head-dropping", "title": "Dropping the head", "joint": "neck", "view": "side", "wrong": "Head hanging toward the floor, neck bent, chin near the chest.", "right": "Head in line with the spine, eyes on the floor just ahead of the hands." }
+  ],
+  "cable-crossover": [
+    { "id": "elbows-locked", "title": "Locking the elbows straight", "joint": "elbow", "view": "front", "wrong": "Arms out wide at the start, elbows fully straight and locked.", "right": "Arms out wide, elbows slightly bent and kept at that angle." },
+    { "id": "shoulders-rolling-forward", "title": "Rolling the shoulders forward", "joint": "shoulder", "view": "side", "wrong": "Hands together in front, upper back hunched, shoulders rolled forward, chest caved in.", "right": "Hands together in front, chest up, shoulders down and back." }
+  ],
+  "parallel-bar-dip": [
+    { "id": "too-deep", "title": "Sinking too deep", "joint": "shoulder", "view": "side", "wrong": "Bottom: shoulders far below the elbows, upper arms pointing steeply up behind the body, shoulders rolled forward.", "right": "Bottom: upper arms about parallel to the floor, chest up, shoulders back." },
+    { "id": "shoulders-shrugged", "title": "Shrugging the shoulders up to the ears", "joint": "shoulder", "view": "front", "wrong": "Supported on the bars, shoulders hiked up next to the ears, neck looks short.", "right": "Shoulders pressed down away from the ears, long neck." }
+  ],
+  "pull-up": [
+    { "id": "swinging", "title": "Swinging and kicking the legs", "joint": "back", "view": "side", "wrong": "Halfway up, legs kicked forward and lower back arched, body swinging.", "right": "Halfway up, body still and slightly hollow, legs together under the hips." },
+    { "id": "neck-craning", "title": "Craning the chin over the bar", "joint": "neck", "view": "side", "wrong": "Top: head pushed forward and up, chin jutting over the bar, chest far from the bar.", "right": "Top: neck long, chest pulled up toward the bar." }
+  ],
+  "lat-pulldown": [
+    { "id": "behind-the-neck", "title": "Pulling the bar behind the neck", "joint": "shoulder", "view": "side", "wrong": "Bar pulled down behind the head, head pushed forward, elbows pulled back behind the body.", "right": "Bar pulled to the upper chest, torso leaning back slightly." },
+    { "id": "leaning-far-back", "title": "Leaning far back to row the weight down", "joint": "back", "view": "side", "wrong": "Torso leaning back about 45°, lower back arched, bar at the stomach.", "right": "Small lean back (about 10–20°), torso still, bar at the upper chest." }
+  ],
+  "seated-cable-row": [
+    { "id": "rounded-back", "title": "Rounding the lower back", "joint": "back", "view": "side", "wrong": "Start: reaching forward with the lower back rounded and the head down.", "right": "Start: leaning forward slightly from the hips with a neutral spine, arms straight." },
+    { "id": "rocking-back", "title": "Rocking far back to finish the pull", "joint": "back", "view": "side", "wrong": "End: torso leaning far back past vertical, using body weight.", "right": "End: torso about upright, handle pulled to the lower ribs." }
+  ],
+  "barbell-bent-over-row": [
+    { "id": "rounded-back", "title": "Rounding the lower back", "joint": "back", "view": "side", "wrong": "Bent over with the lower back rounded, bar hanging forward of the feet.", "right": "Flat back, hinged at the hips (torso about 45° or lower), bar under the shoulders." },
+    { "id": "standing-up", "title": "Standing up to heave the bar", "joint": "back", "view": "side", "wrong": "Bar at the stomach, torso swung up almost to vertical.", "right": "Bar at the stomach, torso still at the same angle as the start." }
+  ],
+  "one-arm-dumbbell-row": [
+    { "id": "rounded-back", "title": "Rounding the back", "joint": "back", "view": "side", "wrong": "Hand and knee on the bench, back rounded, head down.", "right": "Back flat, about parallel to the floor, head in line with the spine." },
+    { "id": "twisting", "title": "Twisting the torso open", "joint": "back", "view": "side", "wrong": "Top of the row: torso twisted so the working (near) shoulder rises well above the other one.", "right": "Top of the row: shoulders level, torso square to the bench." }
+  ],
+  "conventional-deadlift": [
+    { "id": "rounded-back", "title": "Rounding the lower back", "joint": "back", "view": "side", "wrong": "Start position with the lower back rounded, bar on the floor.", "right": "Start: neutral spine, chest up, bar over mid-foot, shoulders just in front of the bar." },
+    { "id": "bar-away", "title": "Letting the bar drift away from the legs", "joint": "back", "view": "side", "wrong": "Bar at knee height, a hand's width in front of the legs.", "right": "Bar at knee height, touching the legs, over mid-foot." },
+    { "id": "leaning-back-at-top", "title": "Leaning back at the top", "joint": "back", "view": "side", "wrong": "Lockout with hips pushed forward and the upper body leaning back, lower back arched.", "right": "Lockout standing tall: hips and knees straight, ribs down." }
+  ],
+  "back-extension-45": [
+    { "id": "overextending", "title": "Swinging up past a straight line", "joint": "back", "view": "side", "wrong": "Top: torso raised above the line of the legs, lower back arched.", "right": "Top: body in one straight line from head to heels." },
+    { "id": "neck-cranked", "title": "Cranking the head up", "joint": "neck", "view": "side", "wrong": "Head tipped back to look forward or up.", "right": "Head in line with the spine, eyes toward the floor." }
+  ],
+  "face-pull": [
+    { "id": "leaning-back", "title": "Leaning back to move the weight", "joint": "back", "view": "side", "wrong": "End: torso leaning far back, using body weight.", "right": "End: standing tall (staggered stance is fine), torso still." },
+    { "id": "elbows-low", "title": "Dropping the elbows", "joint": "shoulder", "view": "side", "wrong": "End: elbows below the hands, rope pulled to the chest, shoulders rolled forward.", "right": "End: elbows at about shoulder height, hands beside the ears." }
+  ],
+  "barbell-overhead-press": [
+    { "id": "leaning-back", "title": "Leaning back with an arched lower back", "joint": "back", "view": "side", "wrong": "Pressing with hips pushed forward and the torso leaning back, big lower-back arch.", "right": "Glutes and abs tight, ribs down, torso nearly upright." },
+    { "id": "bar-out-front", "title": "Pressing the bar out in front", "joint": "shoulder", "view": "side", "wrong": "Top: bar well in front of the head, arms angled forward.", "right": "Top: bar over the middle of the foot, head slightly forward through the arms." },
+    { "id": "wrists-bent-back", "title": "Letting the wrists bend back", "joint": "wrist", "view": "side", "wrong": "Start: wrists bent far back, bar in the fingers.", "right": "Start: bar low in the palms, wrists stacked over the forearms." }
+  ],
+  "seated-dumbbell-shoulder-press": [
+    { "id": "arching-back", "title": "Arching the back off the backrest", "joint": "back", "view": "side", "wrong": "Pressing with the lower back arched off the backrest, hips sliding forward.", "right": "Back against the pad, ribs down, feet planted." },
+    { "id": "elbows-behind", "title": "Pulling the elbows back behind the body", "joint": "shoulder", "view": "side", "wrong": "Bottom: elbows pulled behind the line of the torso.", "right": "Bottom: elbows slightly in front of the body (about 30°)." }
+  ],
+  "dumbbell-lateral-raise": [
+    { "id": "swinging", "title": "Swinging the weights up", "joint": "back", "view": "side", "wrong": "Torso leaning back with knees bent, heaving the dumbbells up.", "right": "Torso still with a slight forward lean, soft knees." },
+    { "id": "thumbs-down", "title": "Turning the thumbs down", "joint": "shoulder", "view": "front", "wrong": "Top: arms raised with the shoulder turned in, thumbs pointing down (label the hands).", "right": "Top: thumbs level or slightly up, arms a little in front of the body (label the hands)." }
+  ],
+  "reverse-pec-deck": [
+    { "id": "chest-off-pad", "title": "Pulling the chest off the pad", "joint": "back", "view": "side", "wrong": "Torso leaning back away from the pad, lower back arched.", "right": "Chest against the pad, torso still." },
+    { "id": "shrugging", "title": "Shrugging the shoulders", "joint": "neck", "view": "front", "wrong": "Arms out, shoulders raised toward the ears.", "right": "Arms out, shoulders down, long neck." }
+  ],
+  "barbell-curl": [
+    { "id": "leaning-back", "title": "Leaning back to swing the bar up", "joint": "back", "view": "side", "wrong": "Top reached by throwing the hips forward and leaning back.", "right": "Standing tall, elbows by the sides." },
+    { "id": "wrists-bent-back", "title": "Letting the wrists bend back", "joint": "wrist", "view": "side", "wrong": "Wrists bent back under the bar.", "right": "Wrists straight, in line with the forearms." }
+  ],
+  "incline-dumbbell-curl": [
+    { "id": "shoulders-off-bench", "title": "Rolling the shoulders off the bench", "joint": "shoulder", "view": "side", "wrong": "Shoulders lifted off the pad, elbows swung forward.", "right": "Back and shoulders on the pad, upper arms hanging straight down." },
+    { "id": "bench-too-low", "title": "Setting the bench too low", "joint": "shoulder", "view": "side", "wrong": "Bench nearly flat, arms hanging far behind the body, front of the shoulder pulled into a deep stretch.", "right": "Bench at about 45–60°, arms hanging comfortably below the shoulders." }
+  ],
+  "hammer-curl": [
+    { "id": "swinging", "title": "Swinging the weights up", "joint": "back", "view": "side", "wrong": "Hips pushed forward and torso leaning back to swing the dumbbells.", "right": "Standing tall, torso still." },
+    { "id": "elbows-forward", "title": "Letting the elbows drift forward", "joint": "shoulder", "view": "side", "wrong": "Top: elbows moved well in front of the body.", "right": "Top: elbows stay by the sides." }
+  ],
+  "preacher-curl": [
+    { "id": "dropping-to-lockout", "title": "Dropping into a locked elbow", "joint": "elbow", "view": "side", "wrong": "Bottom: arm fully locked straight (slightly bent backward) on the pad.", "right": "Bottom: arm almost straight, lowered under control." },
+    { "id": "wrists-bent-back", "title": "Letting the wrists bend back", "joint": "wrist", "view": "side", "wrong": "Wrists bent back under the bar.", "right": "Wrists straight, in line with the forearms." }
+  ],
+  "cable-triceps-pushdown": [
+    { "id": "elbows-drifting", "title": "Letting the elbows drift forward", "joint": "shoulder", "view": "side", "wrong": "Top: elbows moved forward and up, away from the body.", "right": "Top: elbows pinned at the sides." },
+    { "id": "hunched-over", "title": "Hunching over the bar", "joint": "back", "view": "side", "wrong": "Torso bent far forward with a rounded upper back, leaning onto the bar.", "right": "Chest up, slight forward lean from the hips." }
+  ],
+  "overhead-cable-triceps-extension": [
+    { "id": "arching-back", "title": "Over-arching the lower back", "joint": "back", "view": "side", "wrong": "Ribs flared, lower back arched, hips pushed forward.", "right": "Staggered stance, ribs down, abs braced." },
+    { "id": "elbows-flaring", "title": "Letting the elbows flare out", "joint": "elbow", "view": "front", "wrong": "Elbows pointing out to the sides, wide apart.", "right": "Elbows pointing forward, about shoulder-width apart." }
+  ],
+  "lying-triceps-extension": [
+    { "id": "elbows-flaring", "title": "Letting the elbows flare out", "joint": "elbow", "view": "front", "wrong": "Seen from above (label it): elbows flared wide apart.", "right": "Same view: elbows about shoulder-width apart, pointing up." },
+    { "id": "back-arching", "title": "Arching the back off the bench", "joint": "back", "view": "side", "wrong": "Hips lifted, lower back arched off the bench.", "right": "Hips and back on the bench, feet flat." }
+  ],
+  "barbell-back-squat": [
+    { "id": "knees-caving", "title": "Letting the knees cave in", "joint": "knee", "view": "front", "wrong": "Coming up from the bottom, knees collapsing inward past the feet.", "right": "Knees tracking in line with the toes." },
+    { "id": "rounded-back", "title": "Rounding the lower back at the bottom", "joint": "back", "view": "side", "wrong": "Bottom: lower back clearly rounded, chest dropping.", "right": "Bottom: neutral spine, chest up, at a depth you can control." },
+    { "id": "heels-lifting", "title": "Letting the heels lift", "joint": "knee", "view": "side", "wrong": "Bottom: heels off the floor, weight on the toes.", "right": "Bottom: whole foot flat, weight over mid-foot (knees may travel past the toes)." }
+  ],
+  "goblet-squat": [
+    { "id": "knees-caving", "title": "Letting the knees cave in", "joint": "knee", "view": "front", "wrong": "Knees collapsing inward past the feet.", "right": "Knees tracking in line with the toes." },
+    { "id": "chest-dropping", "title": "Letting the chest drop", "joint": "back", "view": "side", "wrong": "Bottom: chest dropped toward the thighs, back rounded.", "right": "Bottom: chest up, neutral spine, weight held against the chest." }
+  ],
+  "leg-press": [
+    { "id": "hips-curling", "title": "Letting the hips curl off the seat", "joint": "back", "view": "side", "wrong": "Bottom: knees near the chest, hips rolled up off the pad, lower back rounded.", "right": "Bottom: lowered only as far as the hips and lower back stay on the pad." },
+    { "id": "locking-knees", "title": "Locking the knees hard", "joint": "knee", "view": "side", "wrong": "Top: knees snapped fully straight, bent slightly backward.", "right": "Top: legs almost straight, knees soft." },
+    { "id": "knees-caving", "title": "Letting the knees cave in", "joint": "knee", "view": "front", "wrong": "Seen from the platform side, knees collapsing toward each other.", "right": "Knees in line with the toes." }
+  ],
+  "romanian-deadlift": [
+    { "id": "rounded-back", "title": "Rounding the lower back", "joint": "back", "view": "side", "wrong": "Bottom: back rounded to reach the bar lower.", "right": "Bottom: back flat, hips pushed back, bar just below the knees." },
+    { "id": "bar-away", "title": "Letting the bar drift away from the legs", "joint": "back", "view": "side", "wrong": "Bar hanging well in front of the legs.", "right": "Bar sliding down close to the thighs." }
+  ],
+  "bulgarian-split-squat": [
+    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
+    { "id": "front-heel-lifting", "title": "Letting the front heel lift", "joint": "knee", "view": "side", "wrong": "Bottom: front heel off the floor, weight on the ball of the foot (front leg is the near, right leg).", "right": "Bottom: whole front foot flat, weight through mid-foot and heel." }
+  ],
+  "walking-lunge": [
+    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
+    { "id": "back-knee-slamming", "title": "Dropping the back knee onto the floor", "joint": "knee", "view": "side", "focus": ["kneeL"], "wrong": "Bottom: back knee (far, left leg) hitting the floor hard.", "right": "Bottom: back knee lowered under control to just above the floor." }
+  ],
+  "leg-extension": [
+    { "id": "knee-off-pivot", "title": "Not lining the knee up with the pivot", "joint": "knee", "view": "side", "wrong": "Knee joint well in front of the machine's pivot (mark the pivot).", "right": "Knee joint level with the pivot, pad on the lower shin above the ankle." },
+    { "id": "hips-lifting", "title": "Lifting the hips off the seat", "joint": "back", "view": "side", "wrong": "Top: hips rising off the seat, torso leaning back.", "right": "Top: hips down on the seat, hands on the handles." }
+  ],
+  "leg-curl": [
+    { "id": "hips-lifting", "title": "Lifting the hips off the pad", "joint": "back", "view": "side", "wrong": "Lying leg curl, top: hips raised off the bench, lower back arched.", "right": "Top: hips pressed into the pad." },
+    { "id": "knee-off-pivot", "title": "Not lining the knee up with the pivot", "joint": "knee", "view": "side", "wrong": "Knee joint well away from the machine's pivot (mark the pivot).", "right": "Knee joint level with the pivot, pad just above the heels." }
+  ],
+  "barbell-hip-thrust": [
+    { "id": "overarching", "title": "Over-arching the lower back at the top", "joint": "back", "view": "side", "wrong": "Top: ribs flared, lower back arched, hips pushed past straight.", "right": "Top: ribs down, chin tucked, hips straight in line with the torso." },
+    { "id": "neck-cranked", "title": "Throwing the head back", "joint": "neck", "view": "side", "wrong": "Top: head tipped back over the bench, looking behind.", "right": "Top: chin tucked, eyes forward." }
+  ],
+  "standing-calf-raise": [
+    { "id": "knees-locked-back", "title": "Pushing the knees back into a hard lock", "joint": "knee", "view": "side", "wrong": "Knees bent slightly backward.", "right": "Knees straight but soft." },
+    { "id": "slumped-back", "title": "Slumping under the shoulder pads", "joint": "back", "view": "side", "wrong": "Upper back rounded, head forward, hips bent.", "right": "Standing tall, braced, body in a straight line." }
+  ],
+  "seated-calf-raise": [
+    { "id": "pad-on-kneecaps", "title": "Resting the pad on the kneecaps", "joint": "knee", "view": "side", "wrong": "Pad sitting on top of the kneecaps.", "right": "Pad on the lower thighs, just above the knees." },
+    { "id": "rocking-torso", "title": "Rocking the torso to lift the weight", "joint": "back", "view": "side", "wrong": "Torso leaning far back, heaving the pad up.", "right": "Sitting tall, only the ankles move." }
+  ],
+  "hip-abduction-machine": [
+    { "id": "rocking", "title": "Throwing the torso back", "joint": "back", "view": "side", "wrong": "Torso thrown back with a big lower-back arch while the legs push out.", "right": "Back supported against the pad, torso still; only the legs move." },
+    { "id": "slumped", "title": "Slumping in the seat", "joint": "back", "view": "side", "wrong": "Pelvis tucked under, lower back rounded.", "right": "Sitting tall with a natural curve in the lower back." }
+  ],
+  "plank": [
+    { "id": "sagging-hips", "title": "Letting the hips sag", "joint": "back", "view": "side", "wrong": "Forearm plank with hips dropped below the line, lower back arched.", "right": "Straight line from head to heels, abs and glutes tight." },
+    { "id": "head-dropping", "title": "Dropping the head", "joint": "neck", "view": "side", "wrong": "Head hanging toward the floor.", "right": "Head in line with the spine, eyes on the floor." }
+  ],
+  "hanging-leg-raise": [
+    { "id": "swinging", "title": "Swinging to lift the legs", "joint": "back", "view": "side", "wrong": "Body swinging, legs thrown forward, lower back arched.", "right": "Still hang, legs lifted under control." },
+    { "id": "arching-back", "title": "Arching the back as the legs come down", "joint": "back", "view": "side", "wrong": "Legs dropped behind the line of the body, lower back arched.", "right": "Legs lowered under control to just in front of the body, ribs down." }
+  ],
+  "cable-crunch": [
+    { "id": "neck-yanking", "title": "Pulling with the arms and neck", "joint": "neck", "view": "side", "wrong": "Hands pulled down away from the head, chin jammed into the chest.", "right": "Hands fixed beside the head, ribs curled toward the pelvis." },
+    { "id": "hips-hinging", "title": "Hinging at the hips instead of curling", "joint": "back", "view": "side", "wrong": "Spine straight, torso tipping forward from the hips, hips sitting back.", "right": "Hips still, spine curling down." }
+  ],
+  "pallof-press": [
+    { "id": "leaning-away", "title": "Leaning away from the cable", "joint": "back", "view": "front", "wrong": "Arms pressed out, torso tilted sideways away from the anchor.", "right": "Torso upright, hips and shoulders level." },
+    { "id": "ribs-flaring", "title": "Arching the lower back as you press", "joint": "back", "view": "side", "wrong": "Ribs flared, lower back arched, hips pushed forward.", "right": "Ribs down, glutes tight, neutral spine." }
+  ]
+}

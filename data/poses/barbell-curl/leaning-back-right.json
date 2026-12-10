@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "joints": {
+    "head": [1, 166], "neck": [0, 148], "thorax": [1, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [1, 143], "elbowR": [4, 110], "wristR": [18.5, 131], "handR": [22.8, 137.2],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [{ "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }]
+}

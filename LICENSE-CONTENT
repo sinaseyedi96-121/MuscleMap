@@ -1,0 +1,18 @@
+MuscleMap content license
+
+The original illustrations (data/anatomy/*.svg), pose figures (data/poses/), exercise and
+muscle text and data (data/exercises/, data/muscles.json) and documentation in this
+repository are © 2026 MuscleMap contributors and licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt them for any purpose, including commercially, as long as you give
+appropriate credit ("MuscleMap contributors" with a link to the repository), link to the
+license, and indicate if changes were made.
+
+License summary: https://creativecommons.org/licenses/by/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Not covered: third-party photos in data/photos/. Each keeps its own license, listed in
+CREDITS.md and in the exercise file that uses it.
+
+The source code is licensed separately under the MIT License (see LICENSE).

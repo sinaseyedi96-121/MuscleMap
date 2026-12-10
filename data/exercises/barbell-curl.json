@@ -1,0 +1,90 @@
+{
+  "id": "barbell-curl",
+  "name": "Barbell curl",
+  "aliases": ["standing barbell curl", "biceps curl", "bicep curl", "straight-bar curl", "EZ-bar curl"],
+  "equipment": ["barbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "The classic biceps exercise: curl a barbell from your thighs up toward your shoulders while your elbows stay close to your sides.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet about hip-width apart.",
+      "Hold the bar with your palms facing forward and your hands about shoulder-width apart. Let it hang against your thighs with your arms straight.",
+      "Keep your elbows close to your sides and curl the bar up toward your upper chest.",
+      "Pause briefly at the top without letting your elbows swing forward.",
+      "Lower the bar slowly, over about two to three seconds, until your arms are straight again.",
+      "Breathe out as you lift and in as you lower. End the set when you can no longer lift without swinging."
+    ],
+    "advanced": [
+      "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palms up, the biceps works at its best leverage; turning the palms down wraps its tendon around the radius and shifts work to the brachialis and brachioradialis.",
+      "The load feels heaviest when your forearms are level with the floor, because that is where the bar is farthest from your elbow. At the very top and bottom the bar sits almost under the elbow and the effort drops.",
+      "A little forward elbow travel at the top keeps tension on the biceps. A lot of it turns the curl into a front-raise for the front delts.",
+      "Slowing the lowering phase is an easy way to make a light bar harder without adding weight."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae"]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palms up (straight bar)",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "Palms facing up gives the biceps its best leverage, so it does the biggest share of the work.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips."
+    },
+    {
+      "id": "ez-bar",
+      "label": "EZ bar (palms angled)",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "The angled grip is often more comfortable for the wrists and elbows; the biceps still does most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Differences in muscle emphasis between a straight bar and an EZ bar appear small; the comfort benefit is mainly reported by lifters."
+    },
+    {
+      "id": "palms-down",
+      "label": "Palms down (reverse curl)",
+      "group": "Grip",
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head", "wrist-extensors"] },
+      "explanation": "With the palms down the biceps loses leverage, so the brachialis and brachioradialis take over and you will lift noticeably less.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back to swing the bar up",
+      "joint": "back",
+      "whyRisky": "Throwing the hips forward and leaning back moves much of the effort to the lower back and hips, often with a sudden arch at the top. Repeated, uncontrolled arching under load is a common source of lower-back discomfort, and the biceps get less of the work.",
+      "fix": "Pick a weight you can curl with your torso still. Squeeze your glutes and brace your abs; if you start to swing, end the set or lower the weight.",
+      "figureWrong": "barbell-curl/leaning-back-wrong",
+      "figureRight": "barbell-curl/leaning-back-right"
+    },
+    {
+      "id": "wrists-bent-back",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "When the hands tip back under the bar, the wrist and the tendons on the palm side of the forearm take strain that should be handled by the elbow flexors.",
+      "fix": "Keep your wrists straight, knuckles in line with your forearms. If a straight bar bothers your wrists, try an EZ bar or dumbbells.",
+      "figureWrong": "barbell-curl/wrists-bent-back-wrong",
+      "figureRight": "barbell-curl/wrists-bent-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall with your ribs down and your abs braced; your torso should stay still."],
+    "shoulders": ["Keep your shoulders down and relaxed; do not shrug the bar up."],
+    "knees": [],
+    "other": ["Elbows stay close to your sides.", "Wrists straight, knuckles in line with your forearms.", "Lower the bar under control."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end" }
+  },
+  "detailRegion": "upper-arm"
+}

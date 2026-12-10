@@ -1,0 +1,159 @@
+import { z } from 'zod';
+import {
+  DETAIL_REGIONS,
+  EQUIPMENT,
+  EVIDENCE_LEVELS,
+  EXERCISE_REGIONS,
+  JOINTS_AT_RISK,
+  PHOTO_LICENSES,
+  PHOTO_SRC_PATTERN,
+  POSE_JOINTS,
+  POSE_REF_PATTERN,
+} from './constants';
+import { SlugSchema } from './muscle';
+
+const MuscleIdList = z.array(SlugSchema);
+const Text = z.string().trim().min(1);
+const PoseRef = z.string().regex(POSE_REF_PATTERN, 'must look like "<folder>/<name>", e.g. "barbell-curl/start"');
+
+export const SourceSchema = z.strictObject({
+  /** Full citation that was actually checked: authors, year, title, journal. */
+  citation: z.string().min(20),
+  url: z.url().optional(),
+});
+
+export const VariationSchema = z.strictObject({
+  id: SlugSchema,
+  /** Short label shown under the figure, e.g. "Close grip". */
+  label: Text,
+  /** Optional row heading when an exercise has several kinds of variation, e.g. "Stance width". */
+  group: Text.optional(),
+  /** Muscles emphasized by this variation (recolored in its side-by-side figure). */
+  emphasis: z.strictObject({
+    primary: MuscleIdList.min(1),
+    secondary: MuscleIdList,
+  }),
+  /** One line, plain language: what changes and why. */
+  explanation: z.string().min(10),
+  evidence: z.enum(EVIDENCE_LEVELS),
+  /** Why this evidence level, e.g. "EMG studies only; no long-term growth data." Shown in Advanced mode. */
+  evidenceNote: z.string().min(10),
+  /** Only sources that were actually verified. Leave out otherwise. */
+  sources: z.array(SourceSchema).min(1).optional(),
+  /** Optional pose figure illustrating the grip or stance. */
+  pose: PoseRef.optional(),
+});
+export type Variation = z.infer<typeof VariationSchema>;
+
+export const MistakeSchema = z.strictObject({
+  id: SlugSchema,
+  /** Short name of the mistake, e.g. "Rounding the lower back". */
+  title: Text,
+  joint: z.enum(JOINTS_AT_RISK),
+  /** Why it is risky: mechanism in plain words, no fear language, no medical claims. */
+  whyRisky: z.string().min(10),
+  /** How to fix it: an actionable cue. */
+  fix: z.string().min(10),
+  /** Pose files (data/poses/<ref>.json). Convention: "<exercise-id>/<mistake-id>-wrong" / "-right". */
+  figureWrong: PoseRef,
+  figureRight: PoseRef,
+  /** Skeleton points to circle in both figures. Defaults from `joint` (see src/lib/pose/skeleton.ts). */
+  focus: z.array(z.enum(POSE_JOINTS)).min(1).optional(),
+});
+export type Mistake = z.infer<typeof MistakeSchema>;
+
+export const PhotoSchema = z.strictObject({
+  /** Path relative to data/photos, e.g. "barbell-curl/start.webp". */
+  src: z.string().regex(PHOTO_SRC_PATTERN, 'must be "<exercise-id>/<file>.webp"'),
+  alt: z.string().min(5),
+  /** Which moment of the movement the photo shows. */
+  phase: z.enum(['start', 'end', 'other']),
+  /** Author / creator exactly as the license requires it to be credited. */
+  credit: Text,
+  license: z.enum(PHOTO_LICENSES),
+  licenseUrl: z.url(),
+  /** Page where the original file and its license can be checked (not a hotlink target). */
+  sourceUrl: z.url(),
+  /** What was changed, e.g. "Cropped, resized and converted to WebP". */
+  changes: Text.optional(),
+});
+export type Photo = z.infer<typeof PhotoSchema>;
+
+export const ExerciseSchema = z
+  .strictObject({
+    id: SlugSchema,
+    name: Text,
+    /** Other names people search for, e.g. "skull crusher". */
+    aliases: z.array(Text),
+    equipment: z.array(z.enum(EQUIPMENT)).min(1),
+    region: z.enum(EXERCISE_REGIONS),
+    difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    /** 1 to 2 sentences. */
+    summary: z.string().min(20).max(320),
+    steps: z.strictObject({
+      /** Plain-language steps, always shown. */
+      beginner: z.array(Text).min(3).max(10),
+      /** Extra biomechanics points shown after the steps in Advanced mode (not a rewrite of the steps). */
+      advanced: z.array(Text).min(2).max(8),
+    }),
+    muscles: z.strictObject({
+      primary: MuscleIdList.min(1),
+      secondary: MuscleIdList,
+      stabilizers: MuscleIdList,
+    }),
+    variations: z.array(VariationSchema),
+    /** Required when there are fewer than 2 variations: says honestly why. */
+    variationNote: z.string().min(10).optional(),
+    mistakes: z.array(MistakeSchema).min(2).max(4),
+    cues: z.strictObject({
+      back: z.array(Text),
+      shoulders: z.array(Text),
+      knees: z.array(Text),
+      other: z.array(Text),
+    }),
+    media: z.strictObject({
+      photos: z.array(PhotoSchema),
+      /**
+       * Looping animation between pose files. Convention: "<exercise-id>/start" and "<exercise-id>/end".
+       * Add a `mid` keyframe when a bone turns more than ~150° (interpolation takes the shortest turn).
+       */
+      animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional() }).optional(),
+    }),
+    /** Which detailed illustration opens as Image 2. */
+    detailRegion: z.enum(DETAIL_REGIONS),
+  })
+  .superRefine((ex, ctx) => {
+    const roles = [...ex.muscles.primary, ...ex.muscles.secondary, ...ex.muscles.stabilizers];
+    const dup = roles.filter((id, i) => roles.indexOf(id) !== i);
+    for (const id of new Set(dup)) {
+      ctx.addIssue({ code: 'custom', path: ['muscles'], message: `muscle "${id}" is listed in more than one role` });
+    }
+    if (ex.variations.length < 2 && !ex.variationNote) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['variationNote'],
+        message: 'fewer than 2 variations: add variationNote explaining why (e.g. "No meaningful variation...")',
+      });
+    }
+    ex.variations.forEach((v, i) => {
+      const both = v.emphasis.primary.filter((id) => v.emphasis.secondary.includes(id));
+      if (both.length) {
+        ctx.addIssue({ code: 'custom', path: ['variations', i, 'emphasis'], message: `in both primary and secondary: ${both.join(', ')}` });
+      }
+    });
+    const uniq = (ids: string[], path: string) => {
+      const seen = new Set<string>();
+      ids.forEach((id, i) => {
+        if (seen.has(id)) ctx.addIssue({ code: 'custom', path: [path, i, 'id'], message: `duplicate id "${id}"` });
+        seen.add(id);
+      });
+    };
+    uniq(ex.variations.map((v) => v.id), 'variations');
+    uniq(ex.mistakes.map((m) => m.id), 'mistakes');
+    const cueCount = ex.cues.back.length + ex.cues.shoulders.length + ex.cues.knees.length + ex.cues.other.length;
+    if (cueCount < 2) ctx.addIssue({ code: 'custom', path: ['cues'], message: 'give at least 2 form cues' });
+    if (ex.media.photos.length === 0 && !ex.media.animation) {
+      ctx.addIssue({ code: 'custom', path: ['media'], message: 'needs photos or an animation (or both)' });
+    }
+  });
+export type Exercise = z.infer<typeof ExerciseSchema>;

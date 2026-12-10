@@ -1,0 +1,39 @@
+{
+  "name": "musclemap",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MuscleMap: which muscles each gym exercise works, how grip and stance shift the work, and how to train without hurting your back, shoulders or knees.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "tsx scripts/validate.ts",
+    "validate:partial": "tsx scripts/validate.ts --partial",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "figures:preview": "tsx scripts/preview-figures.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fast-xml-parser": "^5.12.1",
+    "jsdom": "^31.1.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

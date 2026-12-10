@@ -1,0 +1,10 @@
+{
+  "view": "side",
+  "note": "Top of the curl reached by throwing the hips forward and leaning back.",
+  "joints": {
+    "head": [-15, 162], "neck": [-10, 145], "thorax": [-3, 124], "lumbar": [3, 108], "pelvis": [6, 93],
+    "shoulderR": [-9.5, 139.5], "elbowR": [-7, 106.6], "wristR": [9, 127.1], "handR": [13.6, 133],
+    "hipR": [6, 93], "kneeR": [7, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [{ "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }]
+}

@@ -1,0 +1,44 @@
+/*
+ * Design tokens (shared contract, see CONTRIBUTING.md § Colors).
+ *
+ * Role colors were checked with a color-vision simulation (Machado et al. 2009, severity 1.0)
+ * on the dark background: every pair of primary / secondary / stabilizer / inactive differs by
+ * CIEDE2000 >= 24 for protanopia, deuteranopia and tritanopia. Color is never the only cue:
+ *   primary    = solid fill + thick light outline
+ *   secondary  = diagonal hatching
+ *   stabilizer = dots + dashed outline
+ * and every figure has a legend. Do not reuse these colors for anything except muscle roles.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-2: #1f232c;
+  --border: #2a303b;
+  --text: #e9edf3;
+  --text-muted: #a9b3c1;
+
+  /* Muscle roles */
+  --role-primary: #e8442e;
+  --role-primary-outline: #ffffff;
+  --role-secondary: #ffe066;
+  --role-stabilizer: #3e9bff;
+
+  /* Anatomy base */
+  --muscle-inactive: #2c323c;
+  --muscle-stroke: #0b0d11;
+  --silhouette: #1b1f27;
+  --silhouette-stroke: #3a414d;
+  --anatomy-detail-line: rgba(11, 13, 17, 0.55);
+
+  /* Mistake figures (also in src/lib/pose/style.ts) */
+  --wrong: #ff6b5e;
+  --right: #46d39a;
+
+  /* Shape */
+  --radius: 12px;
+  --tap: 44px;
+  --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px #0f1115;
+}
