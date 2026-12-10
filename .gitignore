@@ -9,3 +9,6 @@ blob-report/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Build-time working files (not part of the app)
+docs/build/*.md
