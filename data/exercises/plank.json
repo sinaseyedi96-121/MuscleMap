@@ -23,8 +23,8 @@
     ]
   },
   "muscles": {
-    "primary": ["rectus-abdominis", "transversus-abdominis"],
-    "secondary": ["external-oblique", "internal-oblique"],
+    "primary": ["rectus-abdominis", "external-oblique"],
+    "secondary": ["internal-oblique", "transversus-abdominis"],
     "stabilizers": ["serratus-anterior", "deltoid-anterior", "gluteus-maximus", "rectus-femoris", "iliopsoas"]
   },
   "variations": [
@@ -32,7 +32,7 @@
       "id": "front-plank",
       "label": "Front plank",
       "group": "Plank type",
-      "emphasis": { "primary": ["rectus-abdominis", "transversus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis"] },
       "explanation": "Face down on forearms and toes: the abs stop your hips from sagging toward the floor.",
       "evidence": "moderate",
       "evidenceNote": "EMG studies show the abs working at moderate levels in the front plank, which suits endurance and trunk control more than maximal strength.",

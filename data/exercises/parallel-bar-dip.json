@@ -18,7 +18,7 @@
     "advanced": [
       "The dip combines straightening the elbows (triceps) with bringing the upper arms from behind the body back down beside it, driven by the lower (sternocostal) chest and the front delts. Your whole body weight is the load.",
       "The shoulder blades must stay pressed down (depressed). The lower traps, lats and pec minor hold them there; when they shrug up, more of the strain moves onto the shoulder joint.",
-      "Depth: going below upper arms parallel to the floor greatly increases the stretch on the front of the shoulder (shoulder extension) without adding much work for the chest or triceps.",
+      "Depth: going below upper arms parallel to the floor adds a lot of stretch on the front of the shoulder (shoulder extension); go only as deep as your shoulders stay comfortable.",
       "Torso angle sets the split: a forward lean lines the press up with the lower chest fibers, while an upright torso with the elbows in makes it more of a triceps exercise.",
       "Add weight with a dip belt only once you can do clean sets of bodyweight dips through a comfortable range."
     ]
@@ -33,7 +33,7 @@
       "id": "forward-lean",
       "label": "Forward lean",
       "group": "Torso angle",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-anterior"] },
       "explanation": "Leaning your torso forward, with the elbows drifting slightly out, shifts more of the work to the chest.",
       "evidence": "limited",
       "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly."

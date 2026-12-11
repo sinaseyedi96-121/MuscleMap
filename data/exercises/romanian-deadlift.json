@@ -1,7 +1,7 @@
 {
   "id": "romanian-deadlift",
   "name": "Romanian deadlift",
-  "aliases": ["RDL", "Romanian deadlifts", "barbell RDL", "stiff-leg deadlift", "single-leg RDL"],
+  "aliases": ["RDL", "Romanian deadlifts", "barbell RDL", "single-leg RDL"],
   "equipment": ["barbell"],
   "region": "legs",
   "difficulty": 2,

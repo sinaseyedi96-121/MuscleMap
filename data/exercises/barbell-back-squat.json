@@ -12,7 +12,7 @@
       "Step under the bar and rest it on the muscle at the top of your shoulders, not on your neck. Grip it just outside your shoulders.",
       "Stand up to lift the bar out, take two or three steps back and set your feet about shoulder-width apart, toes turned out slightly.",
       "Take a big breath, brace your abs and keep your chest up.",
-      "Sit down between your hips, letting your knees travel forward in line with your toes, until your thighs are at least parallel to the floor or as deep as you can go with a neutral spine.",
+      "Sit down between your heels, letting your knees travel forward in line with your toes, until your thighs are at least parallel to the floor or as deep as you can go with a neutral spine.",
       "Drive up through your whole foot, keeping your knees in line with your toes and your chest up. Breathe out near the top."
     ],
     "advanced": [
@@ -82,10 +82,10 @@
       "id": "wide-stance",
       "label": "Wide stance",
       "group": "Stance width",
-      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-longus"], "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "A wide stance with the toes turned out asks more of the glutes and probably the inner thighs; the quads work about as hard as in a normal stance.",
       "evidence": "moderate",
-      "evidenceNote": "Two small EMG studies agree that quad activity stays about the same and that glute activity rises with a wide stance. For the inner thigh they differ: one found stance width changed adductor activity, the other found no difference.",
+      "evidenceNote": "Two small EMG studies found that quad activity stays about the same with a wide stance. One found more glute activity at the widest stance and no change in the adductor magnus; the other found that stance width changed the activity of the adductor longus and the glutes.",
       "sources": [
         {
           "citation": "Paoli A, Marcolin G, Petrone N (2009). The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads. J Strength Cond Res 23(1):246-250.",
@@ -116,7 +116,7 @@
       "id": "full-squat",
       "label": "Full depth",
       "group": "Depth",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "adductor-magnus"], "secondary": ["rectus-femoris"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "adductor-magnus"], "secondary": [] },
       "explanation": "Squatting until the thighs are below parallel trains the glutes and adductors through a longer range; in a 10-week study they grew more than twice as much as with half squats.",
       "evidence": "moderate",
       "evidenceNote": "One 10-week MRI study in 17 men: full squats grew the glutes and adductors more than half squats, quad growth was similar, and the rectus femoris and hamstrings did not grow in either group.",

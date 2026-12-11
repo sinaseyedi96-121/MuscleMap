@@ -19,7 +19,7 @@
     "advanced": [
       "The deadlift is a hip hinge: the glutes, hamstrings and the hamstring-like part of the adductor magnus straighten the hips, the quads straighten the knees off the floor, and the spinal erectors hold the back neutral (isometric work).",
       "Start position: bar over mid-foot with the shoulders just in front of the bar. This lines the bar up with your balance point so it can travel in a straight vertical line.",
-      "Keeping the bar close keeps the lever arm on the hips and lower back short. A bar a few centimeters forward greatly raises the load on them.",
+      "Keeping the bar close keeps the lever arm on the hips and lower back short. A bar a few centimeters forward noticeably raises the load on them.",
       "Bracing: a deep breath held against tight abs raises intra-abdominal pressure (the pressure inside the belly), which stiffens the trunk. A lifting belt gives the abs something to push against.",
       "The lats and upper back keep the bar close and stop the shoulders from rounding forward. Grip (the finger flexors) often fails first, which is why lifters use a mixed grip, hook grip or straps for heavy sets."
     ]
@@ -35,9 +35,9 @@
       "label": "Conventional",
       "group": "Style",
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
-      "explanation": "Feet about hip-width, hands outside the legs: the torso leans further forward, so the hips, hamstrings and lower back do a large share of the work.",
+      "explanation": "Feet about hip-width, hands outside the legs: the torso leans further forward and the bar travels further than in the sumo style. The hips, hamstrings and lower back do most of the work in both styles.",
       "evidence": "moderate",
-      "evidenceNote": "Biomechanics and EMG studies comparing it with the sumo style found a more forward-leaning torso, a longer bar path and more calf activity, but similar hip demands. Short-term measures, small samples.",
+      "evidenceNote": "Biomechanics and EMG studies comparing it with the sumo style found a more forward-leaning torso, a longer bar path and more calf activity, but similar hip demands and similar hamstring, glute and back-muscle activity. Short-term measures, small samples.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Fleisig GS, Barrentine SW, Welch CM, Kayes AV, Speer KP, Andrews JR (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275.",
@@ -53,10 +53,10 @@
       "id": "sumo",
       "label": "Sumo",
       "group": "Style",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "adductor-magnus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
       "explanation": "A wide stance with the toes turned out and the hands inside the legs keeps the torso more upright and the bar path shorter, and the quads work harder.",
       "evidence": "moderate",
-      "evidenceNote": "An EMG study found more quad activity in the sumo style but similar back-muscle activity; a study of competition lifters found a torso 5 to 10 degrees more upright and a shorter bar path. A more upright torso shortens the lever on the lower back, though hip demands were similar.",
+      "evidenceNote": "An EMG study found more quad activity in the sumo style but similar hamstring, glute and back-muscle activity; a study of competition lifters found a torso 5 to 10 degrees more upright, a shorter bar path and similar hip demands. In theory a more upright torso shortens the lever on the lower back, but that was not measured.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
@@ -98,7 +98,7 @@
       "id": "bar-away",
       "title": "Letting the bar drift away from the legs",
       "joint": "back",
-      "whyRisky": "Every centimeter the bar drifts forward lengthens the lever on your lower back and hips, so the same weight puts a much larger load on them and tends to pull you forward.",
+      "whyRisky": "The farther the bar drifts forward, the longer the lever on your lower back and hips, so the same weight puts a larger load on them and tends to pull you forward.",
       "fix": "Keep the bar touching your legs all the way up, over the middle of your feet. Tighten your lats, as if squeezing something under your armpits, to hold it close.",
       "figureWrong": "conventional-deadlift/bar-away-wrong",
       "figureRight": "conventional-deadlift/bar-away-right"

@@ -34,7 +34,7 @@
       "label": "Seat upright",
       "group": "Seat back angle",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["rectus-femoris"] },
-      "explanation": "With the seat upright the hip is bent, so the rectus femoris is slack at the hip and the three vasti do most of the work.",
+      "explanation": "With the seat upright the hip is bent, so the rectus femoris works at a shorter length and the vasti take a larger share.",
       "evidence": "limited",
       "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research."
     },

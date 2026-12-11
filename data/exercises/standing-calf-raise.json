@@ -19,7 +19,7 @@
       "The calf muscles point the foot (plantarflexion). The gastrocnemius crosses both the knee and the ankle, so with straight knees it is stretched and contributes fully; the soleus works in every knee position.",
       "Use the full range: a deep stretch at the bottom and a full rise at the top. A short pause at the bottom takes the bounce out of the Achilles tendon, so the muscles do more of the work.",
       "In a 12-week study, standing calf raises grew the gastrocnemius far more than seated raises, while the soleus grew about the same with both.",
-      "Toe direction changes the share between the inner and outer calf heads only slightly; pointing the toes straight ahead is a good default."
+      "Toe direction changes the share between the inner and outer calf heads somewhat; pointing the toes straight ahead is a good default."
     ]
   },
   "muscles": {
@@ -63,7 +63,7 @@
       "label": "Toes turned out",
       "group": "Toe direction",
       "emphasis": { "primary": ["gastrocnemius-medial"], "secondary": ["gastrocnemius-lateral", "soleus"] },
-      "explanation": "Turning the toes out may shift a little more work to the inner calf head. The effect is small.",
+      "explanation": "Turning the toes out may shift more of the work to the inner calf head.",
       "evidence": "limited",
       "evidenceNote": "One EMG study and one small 9-week study in young men point the same way, but the differences were small and have not been widely repeated.",
       "sources": [
@@ -82,7 +82,7 @@
       "label": "Toes turned in",
       "group": "Toe direction",
       "emphasis": { "primary": ["gastrocnemius-lateral"], "secondary": ["gastrocnemius-medial", "soleus"] },
-      "explanation": "Turning the toes in may shift a little more work to the outer calf head. The effect is small.",
+      "explanation": "Turning the toes in may shift more of the work to the outer calf head.",
       "evidence": "limited",
       "evidenceNote": "One EMG study and one small 9-week study in young men point the same way, but the differences were small and have not been widely repeated.",
       "sources": [

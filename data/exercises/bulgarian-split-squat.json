@@ -1,7 +1,7 @@
 {
   "id": "bulgarian-split-squat",
   "name": "Bulgarian split squat",
-  "aliases": ["Bulgarian squat", "rear-foot-elevated split squat", "RFESS", "split squat", "dumbbell Bulgarian split squat"],
+  "aliases": ["Bulgarian squat", "rear-foot-elevated split squat", "RFESS", "dumbbell Bulgarian split squat"],
   "equipment": ["dumbbell"],
   "region": "legs",
   "difficulty": 2,

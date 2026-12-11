@@ -19,7 +19,7 @@
       "The side delt lifts the arm out to the side (abduction). The supraspinatus helps, especially early in the lift, and keeps the ball of the shoulder centered in its socket.",
       "Raising the arms about 30 degrees in front of straight out (the scapular plane) follows the shoulder's natural line of movement and is comfortable for most people.",
       "The dumbbell is hardest to hold when the arm is level with the floor, where it is farthest from the shoulder. Near the bottom the load is small, so slow, controlled reps matter.",
-      "Above shoulder height the shoulder blade must rotate upward, so the upper traps and serratus anterior join in. Going higher is fine if it feels comfortable, but it shifts work away from the side delts.",
+      "Above shoulder height the shoulder blade has to rotate further upward, so the upper traps and serratus anterior work harder. Going higher is fine if it feels comfortable, but it shifts work away from the side delts.",
       "Keep a slight, fixed bend in the elbows. Bending them more as you lift shortens the lever and makes the exercise easier."
     ]
   },
@@ -53,17 +53,17 @@
       "group": "Height",
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior"] },
       "explanation": "Stopping when the arms are level with the shoulders keeps the work on the side delts.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from basic shoulder mechanics: below about shoulder height the arm moves mainly at the shoulder joint, where the delts do the lifting."
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from shoulder mechanics: below about shoulder height most of the movement happens at the shoulder joint, where the delts do the lifting. The two heights have not been compared directly."
     },
     {
       "id": "above-shoulder-height",
       "label": "Above shoulder height",
       "group": "Height",
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["serratus-anterior", "supraspinatus"] },
-      "explanation": "Raising the arms higher brings in the upper traps and serratus, which rotate the shoulder blades upward to let the arms rise.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from how the shoulder blade moves when the arm rises overhead (it rotates upward, driven by the upper traps and serratus). Whether this builds more trap muscle has not been tested."
+      "explanation": "Above shoulder height the shoulder blades have to rotate further upward, so the upper traps and serratus anterior work harder.",
+      "evidence": "strong",
+      "evidenceNote": "Basic shoulder mechanics: as the arm rises overhead, the shoulder blade rotates further upward, driven by the upper traps and serratus anterior. Whether lifting higher builds more trap muscle has not been tested."
     }
   ],
   "mistakes": [

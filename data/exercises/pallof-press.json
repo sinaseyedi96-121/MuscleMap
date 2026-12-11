@@ -17,7 +17,7 @@
       "Finish your reps, then turn around and do the same number facing the other way."
     ],
     "advanced": [
-      "The Pallof press is an anti-rotation exercise: the cable pulls your hands, and with them your torso, toward the anchor, and the obliques and transversus abdominis stop the turn.",
+      "The Pallof press is an anti-rotation exercise: the cable pulls your hands, and with them your torso, toward the anchor, and the obliques stop the turn, helped by the deep transversus abdominis.",
       "The twisting pull is greatest with your arms straight, because the handle is then farthest from your body, so the hold at full reach is the hardest part.",
       "Make it harder by adding weight, holding longer at full reach or narrowing your stance, not by leaning.",
       "Half-kneeling or tall-kneeling takes the legs out of the balance job and changes how the exercise feels, but the same trunk muscles do the work.",
@@ -25,8 +25,8 @@
     ]
   },
   "muscles": {
-    "primary": ["external-oblique", "internal-oblique", "transversus-abdominis"],
-    "secondary": ["rectus-abdominis"],
+    "primary": ["external-oblique", "internal-oblique"],
+    "secondary": ["transversus-abdominis", "rectus-abdominis"],
     "stabilizers": ["quadratus-lumborum", "multifidus", "gluteus-medius", "gluteus-maximus", "deltoid-anterior"]
   },
   "variations": [],

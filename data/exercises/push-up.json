@@ -63,7 +63,7 @@
       "id": "narrow-hands",
       "label": "Hands narrow",
       "group": "Hand width",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular", "deltoid-anterior"] },
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
       "explanation": "Hands close together under the chest bend the elbows more, so the triceps work harder. In one study the chest also worked harder than with hands wide.",
       "evidence": "moderate",
       "evidenceNote": "One EMG study of 40 people found more triceps and more chest activity with a narrow hand position than a wide one, which fits the greater elbow bend. Short-term measures, not long-term growth data.",
