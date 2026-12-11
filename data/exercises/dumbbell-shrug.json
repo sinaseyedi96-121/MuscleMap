@@ -21,7 +21,7 @@
       "With dumbbells at your sides the weight hangs in line with the shoulders, so nothing pushes the shoulders forward as a barbell in front of the thighs can.",
       "Straight up and down is enough; rolling the shoulders in circles adds no useful work.",
       "Grip is usually the limit with heavy dumbbells. Straps help if your hands give out before your traps.",
-      "Holding the arms slightly out to the sides tilts the shoulder blades upward; in one EMG study this brought in more of the upper and lower traps."
+      "Holding the arms slightly out to the sides turns the shoulder blades slightly upward (upward rotation); in one EMG study this brought in more of the upper and lower traps."
     ]
   },
   "muscles": {
@@ -44,7 +44,7 @@
       "label": "Arms angled about 30° out to the sides",
       "group": "Arm position",
       "emphasis": { "primary": ["trapezius-upper", "trapezius-lower"], "secondary": ["trapezius-middle", "serratus-anterior"] },
-      "explanation": "Holding the dumbbells a little away from your body tilts the shoulder blades upward, which brings in more of the lower traps along with the upper traps.",
+      "explanation": "Holding the dumbbells a little away from your body turns the shoulder blades slightly upward (upward rotation), which brings in more of the lower traps along with the upper traps.",
       "evidence": "moderate",
       "evidenceNote": "One EMG study (23 healthy adults and 14 people with unstable shoulders) found more upper- and lower-trap activity with the arms about 30 degrees out to the sides than in a standard shrug. One short-term study; no growth data.",
       "sources": [

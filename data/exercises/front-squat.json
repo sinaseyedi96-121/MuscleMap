@@ -90,7 +90,8 @@
       "whyRisky": "When the elbows sink, the bar rolls forward on the shoulders and pulls the upper back into a rounded position under load, often in the hardest part of the lift.",
       "fix": "Keep your elbows high and pointing forward from the first rep to the last; lead the way up with your elbows and chest. Lower the weight if they keep dropping.",
       "figureWrong": "front-squat/elbows-dropping-wrong",
-      "figureRight": "front-squat/elbows-dropping-right"
+      "figureRight": "front-squat/elbows-dropping-right",
+      "focus": ["thorax"]
     },
     {
       "id": "knees-caving",

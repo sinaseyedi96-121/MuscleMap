@@ -64,7 +64,8 @@ The schema is `src/schema/exercise.ts`. Field by field:
 |---|---|
 | `id` | kebab-case, the same as the file name. |
 | `name`, `aliases` | Common gym name; aliases are other names people search for ("skull crusher"). |
-| `equipment` | One or more of barbell, dumbbell, cable, machine, bodyweight. |
+| `family` | Movement family (kebab-case) shared with the exercises that do the same movement with other equipment or another setup, e.g. `lateral-raise`. Each page links the rest of its family. |
+| `equipment` | One or more of barbell, dumbbell, cable, machine, kettlebell, bodyweight, other (trap bar, ab wheel). |
 | `region` | chest, back, shoulders, arms, legs or core (used by the filter). |
 | `difficulty` | 1 = beginner-friendly, 2 = intermediate, 3 = technical or strength-demanding. |
 | `summary` | 1 to 2 sentences, at most 320 characters. |
@@ -76,6 +77,8 @@ The schema is `src/schema/exercise.ts`. Field by field:
 | `cues` | Short form cues grouped by `back`, `shoulders`, `knees`, `other`. At least 2 in total. |
 | `media` | `photos` (see [Photos](#photos)) and/or `animation` `{ start, end, mid? }`. At least one of them. |
 | `detailRegion` | Which detail illustration opens as Image 2. It must show at least one primary muscle. |
+
+**One exercise or a variation?** Other equipment (dumbbell, cable, machine, barbell…) is a separate exercise, and so is a classic lift that people log under its own name and that changes the whole setup (incline vs flat press, front vs back squat). Posture (standing, seated), arm path angle, cable or pulley height, lean, grip, stance and range of motion are variations inside one exercise. A card may compare the exercise with a sibling exercise ("Bar (compared with the back squat)") when that comparison is useful; say so in the group or label, and keep the family link as the main way to reach the sibling.
 
 ### Accuracy rules (this is a public app)
 

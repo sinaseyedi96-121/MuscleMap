@@ -62,7 +62,7 @@
       "id": "vertical-handles",
       "label": "Vertical handles (palms facing in)",
       "group": "Grip",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Palms facing each other keep the elbows closer to your sides; many people find this more comfortable for the shoulders, and the triceps may help a little more.",
       "evidence": "anecdotal",
       "evidenceNote": "Based on coaching experience and on comparison with close-grip pressing; not compared directly on machines.",

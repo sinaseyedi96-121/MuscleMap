@@ -79,7 +79,8 @@
       "whyRisky": "When the hips drop, the lower back hangs into an arch and the trunk stops working as one piece, which loads the lower back and shortens the pull.",
       "fix": "Squeeze your glutes and brace your abs so your body stays straight from head to heels. Bend your knees if you cannot hold the line.",
       "figureWrong": "inverted-row/sagging-hips-wrong",
-      "figureRight": "inverted-row/sagging-hips-right"
+      "figureRight": "inverted-row/sagging-hips-right",
+      "focus": ["pelvis"]
     },
     {
       "id": "neck-craning",

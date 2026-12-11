@@ -86,7 +86,8 @@
       "whyRisky": "Turning the pelvis and lower back to swing the leg up and out twists the lower back under load and moves the work away from the glute.",
       "fix": "Keep both hips facing the machine and move only the working leg straight back.",
       "figureWrong": "cable-glute-kickback/hip-rotating-wrong",
-      "figureRight": "cable-glute-kickback/hip-rotating-right"
+      "figureRight": "cable-glute-kickback/hip-rotating-right",
+      "focus": ["pelvis"]
     }
   ],
   "cues": {

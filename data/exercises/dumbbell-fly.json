@@ -65,7 +65,7 @@
       "id": "elbows-locked",
       "title": "Locking the elbows straight",
       "joint": "elbow",
-      "whyRisky": "With straight elbows the dumbbells sit on the longest possible lever, which puts a strain on the inside of the elbow and the front of the shoulder at the bottom of the arc.",
+      "whyRisky": "With straight elbows the dumbbells sit on the longest possible lever, which puts a strain on the front of the elbow and the front of the shoulder at the bottom of the arc.",
       "fix": "Keep a slight, fixed bend in your elbows from top to bottom, as if hugging a large tree.",
       "figureWrong": "dumbbell-fly/elbows-locked-wrong",
       "figureRight": "dumbbell-fly/elbows-locked-right"

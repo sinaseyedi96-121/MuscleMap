@@ -34,7 +34,7 @@
       "id": "feet-closer",
       "label": "Feet closer to the glutes",
       "group": "Foot position",
-      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer bend the knees more, so the quads help a little and the hamstrings less.",
       "evidence": "limited",
       "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."

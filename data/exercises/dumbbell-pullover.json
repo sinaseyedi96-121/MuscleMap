@@ -26,7 +26,7 @@
   },
   "muscles": {
     "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"],
-    "secondary": ["teres-major", "triceps-long-head", "pectoralis-major-clavicular", "serratus-anterior"],
+    "secondary": ["teres-major", "triceps-long-head", "pectoralis-major-clavicular"],
     "stabilizers": ["rectus-abdominis", "triceps-lateral-head", "triceps-medial-head", "wrist-flexors"]
   },
   "variations": [

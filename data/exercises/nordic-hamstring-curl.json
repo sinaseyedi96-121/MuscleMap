@@ -21,7 +21,7 @@
       "Keeping the hips straight is the key: the hamstrings then have to hold the hips and bend against the knees at the same time. Bending at the hips shortens the lever and makes the exercise easier.",
       "The load rises the further you lean, so most people can only control the first part of the range at first. A band attached high behind you, or a partial range, lets you build up.",
       "The calves (gastrocnemius) also help bend the knee, and the glutes hold the hips straight.",
-      "Because the exercise causes a lot of soreness when new, start with one or two easy sets and build up over several weeks."
+      "The hamstrings do their work while they lengthen under a heavy load, close to their longest position near the bottom of the lowering."
     ]
   },
   "muscles": {
@@ -59,7 +59,8 @@
       "whyRisky": "Folding at the hips as you lower lets the body jackknife instead of lowering as one piece: the hamstrings work less, and the lower back often rounds as the torso drops toward the floor.",
       "fix": "Squeeze your glutes and keep a straight line from knees to head. Lower only as far as you can keep that line, then catch yourself.",
       "figureWrong": "nordic-hamstring-curl/hips-piking-wrong",
-      "figureRight": "nordic-hamstring-curl/hips-piking-right"
+      "figureRight": "nordic-hamstring-curl/hips-piking-right",
+      "focus": ["pelvis"]
     },
     {
       "id": "uncontrolled-drop",

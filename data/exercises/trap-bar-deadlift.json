@@ -98,7 +98,8 @@
       "whyRisky": "If the hips rise before the bar moves, the knees straighten early and the torso tips forward, so the lower back has to lift the load from a long lever.",
       "fix": "Push the floor away so your hips and shoulders rise together. Think of standing up, not of lifting your hips.",
       "figureWrong": "trap-bar-deadlift/hips-shooting-up-wrong",
-      "figureRight": "trap-bar-deadlift/hips-shooting-up-right"
+      "figureRight": "trap-bar-deadlift/hips-shooting-up-right",
+      "focus": ["pelvis"]
     },
     {
       "id": "knees-caving",

@@ -1,7 +1,7 @@
 {
   "id": "conventional-deadlift",
   "name": "Conventional deadlift",
-  "aliases": ["deadlift", "barbell deadlift", "DL", "sumo deadlift"],
+  "aliases": ["deadlift", "barbell deadlift", "DL", "sumo deadlift", "trap bar deadlift", "hex bar deadlift"],
   "family": "hip-hinge",
   "equipment": ["barbell"],
   "region": "back",
@@ -69,6 +69,22 @@
         }
       ],
       "pose": "conventional-deadlift/var-sumo"
+    },
+    {
+      "id": "trap-bar",
+      "label": "Trap bar (its own exercise)",
+      "group": "Style",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
+      "explanation": "Standing inside a hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
+      "evidence": "moderate",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar, and a heavier one-rep max. One study; no long-term comparison.",
+      "sources": [
+        {
+          "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        }
+      ],
+      "pose": "trap-bar-deadlift/start"
     }
   ],
   "mistakes": [

@@ -1,7 +1,7 @@
 {
   "id": "kettlebell-swing",
   "name": "Kettlebell swing",
-  "aliases": ["KB swing", "Russian kettlebell swing", "two-hand kettlebell swing", "hip-hinge swing", "American kettlebell swing"],
+  "aliases": ["KB swing", "Russian kettlebell swing", "two-hand kettlebell swing", "hip-hinge swing"],
   "family": "hip-hinge",
   "equipment": ["kettlebell"],
   "region": "legs",
@@ -27,7 +27,7 @@
   },
   "muscles": {
     "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"],
-    "secondary": ["adductor-magnus", "erector-spinae", "vastus-lateralis", "vastus-medialis"],
+    "secondary": ["adductor-magnus", "erector-spinae", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"],
     "stabilizers": ["rectus-abdominis", "transversus-abdominis", "external-oblique", "internal-oblique", "latissimus-dorsi", "deltoid-anterior", "trapezius-upper", "wrist-flexors"]
   },
   "variations": [
@@ -50,7 +50,7 @@
       "id": "squat-swing",
       "label": "Squat style (more knee bend)",
       "group": "Swing style",
-      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
       "explanation": "Bending the knees more at the bottom makes the swing more like a squat: the quads help more and the hamstrings less.",
       "evidence": "moderate",
       "evidenceNote": "The same EMG study found less hamstring activity in the squat-style swing; it did not measure the quads, so their larger role is reasoning from the knee angle.",

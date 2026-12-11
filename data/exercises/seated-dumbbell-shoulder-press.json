@@ -1,7 +1,7 @@
 {
   "id": "seated-dumbbell-shoulder-press",
-  "name": "Seated dumbbell shoulder press",
-  "aliases": ["dumbbell shoulder press", "seated dumbbell press", "DB shoulder press", "dumbbell overhead press", "seated shoulder press"],
+  "name": "Dumbbell shoulder press",
+  "aliases": ["seated dumbbell shoulder press", "seated dumbbell press", "DB shoulder press", "dumbbell overhead press", "seated shoulder press"],
   "family": "shoulder-press",
   "equipment": ["dumbbell"],
   "region": "shoulders",
@@ -50,7 +50,7 @@
     },
     {
       "id": "seated",
-      "label": "Seated with back support (this exercise)",
+      "label": "Seated with back support",
       "group": "Posture",
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "The back pad makes the press more stable, so most people lift more weight seated. In one study the side and rear delts were less active seated than standing.",

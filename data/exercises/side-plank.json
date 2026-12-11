@@ -84,7 +84,8 @@
       "whyRisky": "When the hips drop toward the floor, the trunk bends sideways and hangs on the joints and ligaments of the lower back instead of being held by the obliques and QL.",
       "fix": "Lift your hips until your body forms a straight line from head to feet. End the hold, or bend your knees, when you can no longer keep the line.",
       "figureWrong": "side-plank/hips-sagging-wrong",
-      "figureRight": "side-plank/hips-sagging-right"
+      "figureRight": "side-plank/hips-sagging-right",
+      "focus": ["pelvis"]
     },
     {
       "id": "shoulder-sinking",

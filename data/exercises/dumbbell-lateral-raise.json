@@ -89,10 +89,10 @@
     },
     {
       "id": "leaning-away",
-      "label": "Standing, leaning away (holding a post)",
+      "label": "Leaning away from a post (body tilted toward the working arm)",
       "group": "Posture",
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "external-oblique", "internal-oblique"] },
-      "explanation": "Holding a post with one hand and leaning your body away from the working arm means the side delt already has to work when the arm is beside your body, and the arm starts from slightly across the body. The obliques hold the lean.",
+      "explanation": "Hold a post with your free hand and let your body hang away from it, so your torso tilts toward the working arm. The dumbbell is then hardest to hold a little above shoulder height (measured from your body) and lighter at the bottom, so the side delt works through a higher range. The obliques hold the lean.",
       "evidence": "limited",
       "evidenceNote": "The change in where the dumbbell is hardest to hold follows from simple mechanics. Whether it builds more side delt than the upright version has not been tested.",
       "pose": "dumbbell-lateral-raise/var-leaning-away"

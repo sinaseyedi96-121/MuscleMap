@@ -20,7 +20,7 @@
       "The bird dog is a stability exercise: the back extensors (erector spinae and multifidus) and the glutes hold the raised leg and the spine, while the obliques and the other abs stop the trunk from rotating and arching.",
       "Lifting one hand and the opposite knee leaves the body balanced on two diagonal points, so the trunk has to resist twisting toward the unsupported side.",
       "The leg only needs to reach hip height. Lifting it higher arches the lower back and moves the work from the glutes to the spine.",
-      "In EMG studies the back muscles work at fairly low levels, which suits endurance and control rather than strength. Long, steady holds are the usual way to progress."
+      "In EMG studies the back muscles work at fairly low levels, which suits endurance and control rather than strength. Progress with more repetitions of short holds (up to about 10 seconds), or by drawing small squares with the hand and foot, rather than with long holds."
     ]
   },
   "muscles": {
@@ -64,7 +64,7 @@
       "id": "back-arching",
       "title": "Lifting the leg too high",
       "joint": "back",
-      "whyRisky": "Raising the leg above hip height can only happen by arching the lower back, which moves the work from the glutes to the spine.",
+      "whyRisky": "Raising the leg well above hip height mostly comes from arching the lower back, which moves the work from the glutes to the spine.",
       "fix": "Reach the leg straight back and stop at hip height, keeping your back flat like a tabletop.",
       "figureWrong": "bird-dog/back-arching-wrong",
       "figureRight": "bird-dog/back-arching-right"
@@ -76,7 +76,8 @@
       "whyRisky": "When the hip of the raised leg rotates up and out, the lower back twists, and the trunk muscles stop doing their main job of holding it still.",
       "fix": "Keep both hips level, as if balancing a glass of water on your lower back. Reach the leg straight back, not out to the side.",
       "figureWrong": "bird-dog/hips-rotating-wrong",
-      "figureRight": "bird-dog/hips-rotating-right"
+      "figureRight": "bird-dog/hips-rotating-right",
+      "focus": ["pelvis"]
     }
   ],
   "cues": {

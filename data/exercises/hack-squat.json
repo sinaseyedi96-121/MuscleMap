@@ -78,7 +78,8 @@
       "whyRisky": "Going so deep that the hips roll forward off the back pad rounds the lower back while the legs hold a heavy load, so the spine takes part of that load in a flexed position.",
       "fix": "Lower only as far as your hips and lower back stay flat on the pad. Placing your feet a little higher often helps.",
       "figureWrong": "hack-squat/hips-curling-wrong",
-      "figureRight": "hack-squat/hips-curling-right"
+      "figureRight": "hack-squat/hips-curling-right",
+      "focus": ["pelvis"]
     },
     {
       "id": "knees-caving",

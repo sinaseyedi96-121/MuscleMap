@@ -44,7 +44,7 @@
       "id": "neutral-grip",
       "label": "Palms facing each other",
       "group": "Grip",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders, and the triceps may do a little more of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "The comfort benefit and the shift toward the triceps come from coaching experience and from comparison with close-grip pressing; this grip has not been compared directly with dumbbells.",
