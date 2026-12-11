@@ -5,7 +5,8 @@ import type { Exercise, Photo } from '../schema/exercise';
 import type { Muscle } from '../schema/muscle';
 import { getMuscle } from '../data/muscles';
 import { muscleName } from '../lib/names';
-import { exerciseHref } from '../lib/router';
+import { getExercise } from '../data/exercises';
+import { exerciseHref, goBack, href, parseHash, previousPath } from '../lib/router';
 
 export type SwatchKind = Role | 'off' | 'hl';
 
@@ -163,5 +164,42 @@ export function Section({ id, title, intro, children, className }: { id: string;
       {intro && <p className="section-intro">{intro}</p>}
       {children}
     </section>
+  );
+}
+
+/** Name of an in-app page, for the back link ("Back to …"). */
+function pageName(path: string): string {
+  const r = parseHash(path);
+  const [section, id] = r.segments;
+  if (!section) return en.nav.home;
+  if (section === 'exercises') return [...r.query.keys()].length ? en.nav.searchResults : en.nav.exercises;
+  if (section === 'exercise' && id) return getExercise(id)?.name ?? en.nav.exercises;
+  if (section === 'muscle' && id) {
+    const m = getMuscle(id);
+    return m ? muscleName(m).common : en.nav.home;
+  }
+  if (section === 'about') return en.nav.about;
+  return en.nav.home;
+}
+
+/**
+ * Back link: returns to the page the user came from (with its filters, selection and scroll position),
+ * or opens `fallback` when the page was opened directly.
+ */
+export function BackLink({ fallback }: { fallback: string }) {
+  const prev = previousPath();
+  const target = prev ?? fallback;
+  return (
+    <a
+      className="back-link"
+      href={href(target)}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        goBack(fallback);
+      }}
+    >
+      <span aria-hidden="true">←</span> {en.nav.backTo(pageName(target))}
+    </a>
   );
 }

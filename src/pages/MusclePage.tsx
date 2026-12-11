@@ -7,7 +7,7 @@ import { useMode } from '../lib/mode';
 import { fullName, muscleName } from '../lib/names';
 import { MuscleLocator } from '../components/BodyMaps';
 import { NotFoundPage } from '../components/Shell';
-import { ExerciseCard, RoleSwatch } from '../components/ui';
+import { BackLink, ExerciseCard, RoleSwatch } from '../components/ui';
 
 export function MusclePage({ id }: { id: string }) {
   const muscle = getMuscle(id);
@@ -21,9 +21,7 @@ export function MusclePage({ id }: { id: string }) {
 
   return (
     <article className="page muscle-page">
-      <a className="back-link" href="#/">
-        <span aria-hidden="true">←</span> {en.muscle.backToMap}
-      </a>
+      <BackLink fallback="/" />
       <header className="page-head">
         <h1 tabIndex={-1}>
           {n.common}

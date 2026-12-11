@@ -37,7 +37,7 @@ export type MuscleRegion = (typeof MUSCLE_REGIONS)[number];
 export const EXERCISE_REGIONS = ['chest', 'back', 'shoulders', 'arms', 'legs', 'core'] as const;
 export type ExerciseRegion = (typeof EXERCISE_REGIONS)[number];
 
-export const EQUIPMENT = ['barbell', 'dumbbell', 'cable', 'machine', 'bodyweight'] as const;
+export const EQUIPMENT = ['barbell', 'dumbbell', 'cable', 'machine', 'kettlebell', 'bodyweight', 'other'] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
 export const LAYERS = ['superficial', 'deep'] as const;

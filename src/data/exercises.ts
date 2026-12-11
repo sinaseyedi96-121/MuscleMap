@@ -51,6 +51,7 @@ function clean(raw: unknown): Exercise | null {
   return {
     ...(raw as unknown as Exercise),
     aliases: strArr(raw.aliases),
+    family: isStr(raw.family) ? raw.family : undefined,
     equipment: strArr(raw.equipment) as Exercise['equipment'],
     region,
     difficulty,
@@ -84,6 +85,9 @@ export const EXERCISES: readonly Exercise[] = Object.entries(modules)
 
 const byId = new Map(EXERCISES.map((e) => [e.id, e]));
 export const getExercise = (id: string): Exercise | undefined => byId.get(id);
+
+/** Other exercises of the same movement family (same movement, other equipment or setup). */
+export const familyOf = (ex: Exercise): Exercise[] => (ex.family ? EXERCISES.filter((e) => e.family === ex.family && e.id !== ex.id) : []);
 
 /** Muscle id → role in this exercise. */
 export function roleMap(ex: Exercise): Record<string, Role> {

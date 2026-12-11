@@ -4,7 +4,7 @@ import { EXERCISE_REGIONS } from '../schema/constants';
 import { EXERCISES } from '../data/exercises';
 import { countByRegion, usageCount } from '../data/indexes';
 import { musclesByRegion } from '../data/muscles';
-import { useDocumentTitle } from '../lib/hooks';
+import { useDocumentTitle, useSessionState } from '../lib/hooks';
 import { muscleHref, navigate } from '../lib/router';
 import { BodyMapExplorer } from '../components/BodyMaps';
 import { MuscleNameView } from '../components/ui';
@@ -39,6 +39,7 @@ export function SearchForm({ initial = '', autoFocus = false }: { initial?: stri
 }
 
 function MuscleDirectory() {
+  const [open, setOpen] = useSessionState<string[]>('home.directory', []);
   return (
     <section className="directory" aria-labelledby="directory-title">
       <h2 id="directory-title" className="section-title">
@@ -46,7 +47,15 @@ function MuscleDirectory() {
       </h2>
       <p className="section-intro">{en.home.allMusclesHint}</p>
       {musclesByRegion().map(({ region, muscles }) => (
-        <details key={region} className="dir-group">
+        <details
+          key={region}
+          className="dir-group"
+          open={open.includes(region)}
+          onToggle={(e) => {
+            const isOpen = e.currentTarget.open;
+            if (isOpen !== open.includes(region)) setOpen(isOpen ? [...open, region] : open.filter((r) => r !== region));
+          }}
+        >
           <summary>
             <span>{en.muscleRegions[region]}</span>
             <span className="count">{muscles.length}</span>

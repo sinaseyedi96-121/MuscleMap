@@ -6,6 +6,7 @@ import type { Muscle } from '../schema/muscle';
 import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { musclesWithRole, roleMap } from '../data/exercises';
 import { getMuscle, viewsOf } from '../data/muscles';
+import { useSessionState } from '../lib/hooks';
 import { fullName } from '../lib/names';
 import { muscleHref, navigate } from '../lib/router';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, type Box, type MuscleInfo } from '../lib/svg';
@@ -23,8 +24,8 @@ function FigurePlaceholder({ missing }: { missing: boolean }) {
 
 export function BodyMapExplorer() {
   const raws = anatomy.use([bodyFile('front'), bodyFile('back')]);
-  const [view, setView] = useState<BodyView>('front');
-  const [deep, setDeep] = useState(false);
+  const [view, setView] = useSessionState<BodyView>('home.view', 'front');
+  const [deep, setDeep] = useSessionState('home.deep', false);
   const [hover, setHover] = useState<string | null>(null);
 
   const htmls = useMemo(

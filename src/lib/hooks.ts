@@ -50,3 +50,27 @@ export function useDocumentTitle(title: string | null): void {
     document.title = title ? `${title} · ${en.appName}` : en.appName;
   }, [title]);
 }
+
+/**
+ * useState that survives leaving the page and coming back in the same tab (sessionStorage), so the body
+ * map view, toggles and open sections are as the user left them after pressing Back.
+ */
+export function useSessionState<T>(key: string, initial: T): [T, (v: T) => void] {
+  const storageKey = `musclemap.ui.${key}`;
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const raw = window.sessionStorage.getItem(storageKey);
+      return raw === null ? initial : (JSON.parse(raw) as T);
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(storageKey, JSON.stringify(value));
+    } catch {
+      /* storage unavailable: the value just is not remembered */
+    }
+  }, [storageKey, value]);
+  return [value, setValue];
+}

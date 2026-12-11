@@ -39,7 +39,9 @@ export const en = {
     dumbbell: 'Dumbbell',
     cable: 'Cable',
     machine: 'Machine',
+    kettlebell: 'Kettlebell',
     bodyweight: 'Bodyweight',
+    other: 'Other (trap bar, ab wheel)',
   } satisfies Record<Equipment, string>,
   exerciseRegions: {
     chest: 'Chest',
@@ -166,6 +168,9 @@ export const en = {
     home: 'Body map',
     exercises: 'Exercises',
     about: 'About',
+    /** Back link: "Back to Biceps". */
+    backTo: (page: string) => `Back to ${page}`,
+    searchResults: 'exercise list',
   },
   common: {
     loading: 'Loading…',
@@ -237,6 +242,8 @@ export const en = {
     notFoundTitle: 'Exercise not found',
     notFoundText: 'There is no exercise with that name in MuscleMap.',
     backToList: 'Exercises',
+    /** Heading of the links to exercises of the same family. */
+    familyTitle: 'Same movement, other equipment or setup',
     alsoCalled: 'Also called',
     equipment: 'Equipment',
     difficulty: 'Difficulty',

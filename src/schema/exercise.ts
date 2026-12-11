@@ -89,6 +89,11 @@ export const ExerciseSchema = z
     name: Text,
     /** Other names people search for, e.g. "skull crusher". */
     aliases: z.array(Text),
+    /**
+     * Movement family shared by exercises that do the same movement with other equipment or another setup,
+     * e.g. "lateral-raise" for the dumbbell, cable and machine lateral raise. The page links its siblings.
+     */
+    family: SlugSchema.optional(),
     equipment: z.array(z.enum(EQUIPMENT)).min(1),
     region: z.enum(EXERCISE_REGIONS),
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),

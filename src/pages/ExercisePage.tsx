@@ -1,18 +1,18 @@
 import { useCallback } from 'react';
 import { en } from '../i18n/en';
 import type { Exercise } from '../schema/exercise';
-import { getExercise } from '../data/exercises';
+import { familyOf, getExercise } from '../data/exercises';
 import { getMuscle } from '../data/muscles';
 import { photosFor, type ShownPhoto } from '../data/photos';
 import { useDocumentTitle, useReducedMotion } from '../lib/hooks';
 import { useMode } from '../lib/mode';
-import { navigate } from '../lib/router';
+import { exerciseHref, navigate } from '../lib/router';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
 import { MistakeList, PoseAnimation } from '../components/Poses';
 import { NotFoundPage } from '../components/Shell';
 import { Variations } from '../components/Variations';
-import { DifficultyMeter, PhotoCredit, Section } from '../components/ui';
+import { BackLink, DifficultyMeter, PhotoCredit, Section } from '../components/ui';
 
 const CUE_KEYS = ['back', 'shoulders', 'knees', 'other'] as const;
 
@@ -67,6 +67,28 @@ function SectionNav() {
   );
 }
 
+function FamilyLinks({ exercise }: { exercise: Exercise }) {
+  const siblings = familyOf(exercise);
+  if (!siblings.length) return null;
+  return (
+    <nav className="family" aria-labelledby="family-title">
+      <h2 id="family-title" className="family-title">
+        {en.exercise.familyTitle}
+      </h2>
+      <ul className="chip-row">
+        {siblings.map((s) => (
+          <li key={s.id}>
+            <a className="chip chip-link" href={exerciseHref(s.id)}>
+              {s.name}
+              <span className="family-equip">{s.equipment.map((e) => en.equipment[e]).join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string | null }) {
   const { advanced } = useMode();
   const photos = photosFor(exercise);
@@ -86,9 +108,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
 
   return (
     <article className="page exercise-page">
-      <a className="back-link" href="#/exercises">
-        <span aria-hidden="true">←</span> {en.exercise.backToList}
-      </a>
+      <BackLink fallback="/exercises" />
       <header className="page-head ex-head">
         <h1 tabIndex={-1}>{exercise.name}</h1>
         {exercise.aliases.length > 0 && (
@@ -113,6 +133,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
           </div>
         </dl>
         <p className="lead summary">{exercise.summary}</p>
+        <FamilyLinks exercise={exercise} />
       </header>
 
       <SectionNav />

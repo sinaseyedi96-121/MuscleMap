@@ -2,7 +2,7 @@ import { useEffect, useRef, type MouseEvent } from 'react';
 import { en } from './i18n/en';
 import { preloadBodyMaps } from './data/anatomy';
 import { ModeProvider } from './lib/mode';
-import { useRoute, type Route } from './lib/router';
+import { takeRestoreScroll, useRoute, type Route } from './lib/router';
 import { ErrorBoundary, Footer, Header, NotFoundPage } from './components/Shell';
 import { SvgPatterns } from './components/SvgPatterns';
 import { AboutPage } from './pages/AboutPage';
@@ -31,13 +31,26 @@ export function App() {
   }, []);
 
   // New page: start at the top and move focus to its heading (not on the first load).
+  // Back / forward: return to where the user was on that page. Figures load lazily, so keep trying
+  // for a moment until the page is tall enough.
   useEffect(() => {
+    const restore = takeRestoreScroll();
     if (first.current) {
       first.current = false;
-      return;
+      if (restore === null) return;
+    }
+    let id = 0;
+    if (restore !== null) {
+      const until = performance.now() + 1500;
+      const step = () => {
+        window.scrollTo(0, restore);
+        if (Math.abs(window.scrollY - restore) > 2 && performance.now() < until) id = requestAnimationFrame(step);
+      };
+      id = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(id);
     }
     window.scrollTo(0, 0);
-    const id = requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }));
+    id = requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(id);
   }, [route.path]);
 

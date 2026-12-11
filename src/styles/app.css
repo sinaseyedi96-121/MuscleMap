@@ -2040,3 +2040,22 @@ dialog.detail::backdrop {
 .anat :is([data-layer='silhouette'], [data-layer='details'], [data-layer='deep-details']) {
   pointer-events: none;
 }
+
+/* Same movement, other equipment or setup (exercise header) */
+.family {
+  margin-top: 14px;
+}
+.family-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.family-equip {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.85em;
+}

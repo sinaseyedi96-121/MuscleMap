@@ -17,7 +17,7 @@ import { getMuscle } from '../data/muscles';
 import { LABEL_GAP, layoutLabels, leaderEnd, type LabelPlacement, type Side } from '../lib/labelLayout';
 import { useMode } from '../lib/mode';
 import { fullName, muscleName } from '../lib/names';
-import { exerciseHref, muscleHref } from '../lib/router';
+import { exerciseHref, muscleHref, navigate } from '../lib/router';
 import { measureSvg, prepareSvg, svgAnchors, svgPanels, svgViewBox, type Box, type MuscleInfo } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
 import { MuscleNameView, RoleSwatch, Switch } from './ui';
@@ -120,6 +120,12 @@ function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; 
   const roles = useMemo(() => roleMap(exercise), [exercise]);
   const [deep, setDeep] = useState(() => advanced || getMuscle(initialMuscle ?? '')?.layer === 'deep');
   const [selected, setSelected] = useState<string | null>(initialMuscle && getMuscle(initialMuscle) ? initialMuscle : null);
+  // Keep the selected muscle in the address, so Back from a muscle page reopens it.
+  useEffect(() => {
+    const path = `/exercise/${exercise.id}`;
+    if (!window.location.hash.startsWith(`#${path}?zoom=`)) return;
+    navigate(`${path}?zoom=${selected ? encodeURIComponent(selected) : '1'}`, { replace: true });
+  }, [selected, exercise.id]);
 
   const anchors = useMemo(() => (raw ? svgAnchors(raw) : { muscles: [], parts: [] }), [raw]);
   const panelNames = useMemo(() => (raw ? svgPanels(raw) : []), [raw]);
