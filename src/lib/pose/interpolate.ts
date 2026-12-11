@@ -1,7 +1,8 @@
 import { POSE_JOINTS, type PoseJoint } from '../../schema/constants';
-import { angleDelta, dist, lerp, lerpVec, smoothstep } from './geometry';
-import { poseBounds, unionBounds, type Bounds, type NormalizedPose } from './normalize';
-import { BONES, type Vec } from './skeleton';
+import { lerp, smoothstep } from './geometry';
+import type { NormalizedPose } from './normalize';
+import { BONES } from './skeleton';
+import { dist3, len3, lerp3, madd3, mul3, slerp3, sub3, type V3 } from './vec3';
 
 const NEIGHBOURS: Record<PoseJoint, PoseJoint[]> = Object.fromEntries(POSE_JOINTS.map((j) => [j, [] as PoseJoint[]])) as Record<
   PoseJoint,
@@ -19,7 +20,7 @@ export function chooseRoot(a: NormalizedPose, b: NormalizedPose): PoseJoint {
   let best: PoseJoint = 'pelvis';
   let bestD = Infinity;
   for (const j of [...ROOT_PREFERENCE, ...POSE_JOINTS]) {
-    const d = dist(a.joints[j], b.joints[j]);
+    const d = dist3(a.joints[j], b.joints[j]);
     if (d < bestD - 0.5) {
       best = j;
       bestD = d;
@@ -41,13 +42,15 @@ function lerpDeep<T>(a: T, b: T, t: number): T {
 }
 
 /**
- * Interpolates two poses by rotating every bone (angle + length) outward from a fixed root,
- * so limbs swing naturally instead of shrinking through the middle of a straight-line blend.
- * Each bone takes the shortest rotation: if a bone turns more than ~150°, add a `mid` keyframe.
+ * Interpolates two poses in 3D by turning every bone (direction slerp, length lerp) outward from a fixed root,
+ * so limbs swing naturally and keep their length instead of shrinking through the middle of a straight blend.
+ * Each bone takes the shortest turn: if a bone turns more than ~150°, add a `mid` keyframe.
  */
 export function interpolatePose(a: NormalizedPose, b: NormalizedPose, t: number, root = chooseRoot(a, b)): NormalizedPose {
-  const joints = {} as Record<PoseJoint, Vec>;
-  joints[root] = lerpVec(a.joints[root], b.joints[root], t);
+  if (t <= 0) return a;
+  if (t >= 1) return b;
+  const joints = {} as Record<PoseJoint, V3>;
+  joints[root] = lerp3(a.joints[root], b.joints[root], t);
   const queue: PoseJoint[] = [root];
   const seen = new Set<PoseJoint>([root]);
   while (queue.length) {
@@ -55,13 +58,13 @@ export function interpolatePose(a: NormalizedPose, b: NormalizedPose, t: number,
     for (const c of NEIGHBOURS[p]) {
       if (seen.has(c)) continue;
       seen.add(c);
-      const va: Vec = [a.joints[c][0] - a.joints[p][0], a.joints[c][1] - a.joints[p][1]];
-      const vb: Vec = [b.joints[c][0] - b.joints[p][0], b.joints[c][1] - b.joints[p][1]];
-      const angA = Math.atan2(va[1], va[0]);
-      const angB = Math.atan2(vb[1], vb[0]);
-      const ang = angA + angleDelta(angA, angB) * t;
-      const l = lerp(Math.hypot(va[0], va[1]), Math.hypot(vb[0], vb[1]), t);
-      joints[c] = [joints[p][0] + l * Math.cos(ang), joints[p][1] + l * Math.sin(ang)];
+      const va = sub3(a.joints[c], a.joints[p]);
+      const vb = sub3(b.joints[c], b.joints[p]);
+      const la = len3(va);
+      const lb = len3(vb);
+      const l = lerp(la, lb, t);
+      const dir = la < 1e-6 || lb < 1e-6 ? lerp3(va, vb, t) : slerp3(mul3(va, 1 / la), mul3(vb, 1 / lb), t);
+      joints[c] = la < 1e-6 || lb < 1e-6 ? madd3(joints[p], dir, 1) : madd3(joints[p], dir, l);
       queue.push(c);
     }
   }
@@ -69,7 +72,7 @@ export function interpolatePose(a: NormalizedPose, b: NormalizedPose, t: number,
   return {
     normalized: true,
     view: a.view,
-    facing: a.facing,
+    camera: a.camera,
     floor: a.floor,
     joints,
     props: sameProps ? a.props.map((p, i) => lerpDeep(p, b.props[i], t)) : a.props,
@@ -107,9 +110,9 @@ export function poseAtProgress(k: Keyframes, t: number): NormalizedPose {
   return t < 0.5 ? interpolatePose(k.start, k.mid, t * 2) : interpolatePose(k.mid, k.end, (t - 0.5) * 2);
 }
 
-/** Bounds that contain every frame of the animation, so the figure never jumps or gets clipped. */
-export function animationBounds(k: Keyframes): Bounds {
-  const frames: Bounds[] = [];
-  for (let i = 0; i <= 20; i++) frames.push(poseBounds(poseAtProgress(k, i / 20)));
-  return unionBounds(...frames);
+/** Frames sampled along the animation, for framing (bounds) that never clips any frame. */
+export function sampleFrames(k: Keyframes, n = 8): NormalizedPose[] {
+  const out: NormalizedPose[] = [];
+  for (let i = 0; i <= n; i++) out.push(poseAtProgress(k, i / n));
+  return out;
 }

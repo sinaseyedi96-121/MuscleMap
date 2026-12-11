@@ -1,12 +1,14 @@
 {
   "view": "side",
-  "note": "Pressing with the hips pushed forward and the torso leaning back.",
+  "note": "auto-converted | Pressing with the hips pushed forward and the torso leaning back.",
   "joints": {
-    "head": [-20.2, 158.8], "neck": [-14.1, 141.9], "thorax": [-2.6, 122], "lumbar": [4.9, 106.7], "pelvis": [8, 92],
-    "shoulderR": [-12.1, 138.4], "elbowR": [17.3, 141.9], "wristR": [3.9, 162.4], "handR": [0.1, 168.3],
-    "hipR": [8, 92], "kneeR": [12.3, 48.2], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 158.8, -20.2], "neck": [0, 141.9, -14.1], "thorax": [0, 121.9, -2.6], "lumbar": [0, 106.7, 4.9], "pelvis": [0, 92, 8],
+    "shoulderR": [-19.1, 138.4, -12.1], "elbowR": [-33.7, 141.9, 17.3], "wristR": [-42.4, 162.4, 3.9], "handR": [-45, 168.3, 0.1],
+    "hipR": [-9, 92, 8], "kneeR": [-9, 48.2, 12.3], "ankleR": [-8.5, 7, 0], "toeR": [-10.3, 3, 19],
+    "shoulderL": [19.1, 138.4, -12.1], "elbowL": [33.7, 141.9, 17.3], "wristL": [42.4, 162.4, 3.9], "handL": [45, 168.3, 0.1],
+    "hipL": [9, 92, 8], "kneeL": [9, 48.2, 12.3], "ankleL": [9.5, 7, 0], "toeL": [11.3, 3, 19]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small" }
   ]
 }

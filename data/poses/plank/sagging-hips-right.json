@@ -1,9 +1,11 @@
 {
   "view": "side",
-  "note": "Straight line from head to heels, abs and glutes tight.",
+  "note": "auto-converted | Straight line from head to heels, abs and glutes tight.",
   "joints": {
-    "head": [157, 43.9], "neck": [139.3, 40.4], "thorax": [116.8, 36], "lumbar": [100.1, 32.7], "pelvis": [85.4, 29.8],
-    "shoulderR": [134.7, 38], "elbowR": [134.7, 5], "wristR": [160.7, 4.5], "handR": [168.7, 3.5],
-    "hipR": [85.4, 29.8], "kneeR": [42.2, 21.3], "ankleR": [0, 13], "toeR": [6, 3]
+    "head": [0, 43.9, 157], "neck": [0, 40.4, 139.4], "thorax": [0, 36, 116.8], "lumbar": [0, 32.7, 100.1], "pelvis": [0, 29.8, 85.4],
+    "shoulderR": [-18.8, 38, 134.8], "elbowR": [-18.8, 5, 134.8], "wristR": [-18.8, 4.5, 160.8], "handR": [-18.8, 3.6, 168.2],
+    "hipR": [-9, 29.8, 85.4], "kneeR": [-9, 21.3, 42.2], "ankleR": [-9, 13, 0], "toeR": [-24.6, 3, 6],
+    "shoulderL": [18.8, 38, 134.8], "elbowL": [18.8, 5, 134.8], "wristL": [18.8, 4.5, 160.8], "handL": [18.8, 3.6, 168.2],
+    "hipL": [9, 29.8, 85.4], "kneeL": [9, 21.3, 42.2], "ankleL": [9, 13, 0], "toeL": [24.6, 3, 6]
   }
 }

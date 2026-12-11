@@ -1,12 +1,14 @@
 {
   "view": "side",
-  "note": "Start: neutral spine, chest up, bar over the mid-foot, shoulders just in front of the bar.",
+  "note": "auto-converted | Start: neutral spine, chest up, bar over the mid-foot, shoulders just in front of the bar.",
   "joints": {
-    "head": [26.2, 104.1], "neck": [17.2, 88.5], "thorax": [-2.3, 76.3], "lumbar": [-16.7, 67.3], "pelvis": [-29.1, 58.9],
-    "shoulderR": [13.5, 85], "elbowR": [11.3, 52.1], "wristR": [9.5, 26.3], "handR": [9.8, 18.8],
-    "hipR": [-29.1, 58.9], "kneeR": [13.4, 47.8], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 104.1, 26.2], "neck": [0, 88.5, 17.2], "thorax": [0, 76.3, -2.3], "lumbar": [0, 67.3, -16.7], "pelvis": [0, 58.9, -29.1],
+    "shoulderR": [-18.8, 85, 13.5], "elbowR": [-20.1, 52.1, 11.3], "wristR": [-22.8, 26.3, 9.5], "handR": [-22.8, 18.8, 9.8],
+    "hipR": [-9, 58.9, -29.1], "kneeR": [-11.6, 47.8, 13.4], "ankleR": [-9.4, 7, 0], "toeR": [-11.2, 3, 19],
+    "shoulderL": [18.8, 85, 13.5], "elbowL": [20.1, 52.1, 11.3], "wristL": [22.8, 26.3, 9.5], "handL": [22.8, 18.8, 9.8],
+    "hipL": [9, 58.9, -29.1], "kneeL": [11.6, 47.8, 13.4], "ankleL": [13.7, 7, 0], "toeL": [15.6, 3, 19]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
   ]
 }

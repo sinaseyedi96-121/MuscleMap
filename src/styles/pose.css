@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------------ 3D pose figures: turning, view switcher, covers */
+.pose-stage {
+  /* Horizontal swipes turn the figure; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: var(--radius);
+  outline-offset: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pose-stage:active {
+  cursor: grabbing;
+}
+.pose-stage:focus-visible {
+  outline: 2px solid var(--accent, #6cb6ff);
+}
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.view-btn {
+  min-height: 32px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.view-btn:hover:not(:disabled) {
+  color: var(--text-strong);
+  border-color: var(--accent-line, var(--border));
+}
+.view-btn[aria-pressed='true'] {
+  background: var(--surface-2, #1d222b);
+  color: var(--text-strong);
+  border-color: var(--accent-line, var(--text-muted));
+}
+.view-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.view-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.view-switch.is-small {
+  justify-content: center;
+  margin-top: 6px;
+}
+.view-switch.is-small .view-btn {
+  min-height: 30px;
+  min-width: 40px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+/* Cover figures: exercise cards and the exercise page header. */
+.pose-cover {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: calc(var(--radius) - 2px);
+  background: radial-gradient(120% 90% at 50% 40%, #1a1e26 0%, #12151b 80%);
+  overflow: hidden;
+}
+.pose-cover > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ex-card.has-cover {
+  grid-template-columns: 68px 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+.ex-card.has-cover > :not(.pose-cover) {
+  grid-column: 2;
+}
+.ex-card.has-cover > .pose-cover {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  width: 68px;
+}
+.ex-head-cover {
+  float: right;
+  width: 112px;
+  margin: 0 0 8px 14px;
+}
+@media (min-width: 720px) {
+  .ex-head-cover {
+    width: 150px;
+  }
+}

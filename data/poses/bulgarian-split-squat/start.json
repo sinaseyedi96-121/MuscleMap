@@ -1,17 +1,17 @@
 {
   "view": "side",
-  "note": "Top: standing tall on the front (near) leg, back foot on the bench, dumbbells at the sides.",
+  "note": "auto-converted | Top: standing tall on the front (near) leg, back foot on the bench, dumbbells at the sides.",
   "joints": {
-    "head": [-0.6, 165.2], "neck": [-1.8, 147.3], "thorax": [-3, 124.3], "lumbar": [-5.1, 107.4], "pelvis": [-6.1, 92.5],
-    "shoulderR": [-2.1, 142.3], "elbowR": [-0.4, 109.3], "wristR": [1.5, 83.4], "handR": [2, 75.9],
-    "hipR": [-6.1, 92.5], "kneeR": [4.5, 49.8], "ankleR": [0, 7], "toeR": [19, 3],
-    "shoulderL": [-4.6, 142.3], "elbowL": [-2.9, 109.3], "wristL": [-1, 83.4], "handL": [-0.5, 75.9],
-    "hipL": [-8.6, 92.5], "kneeL": [-31.5, 54.8], "ankleL": [-74, 48.5], "toeL": [-93, 45.5]
+    "head": [0, 165.3, -0.6], "neck": [0, 147.3, -1.8], "thorax": [0, 124.3, -3], "lumbar": [0, 107.5, -5.1], "pelvis": [0, 92.5, -6.1],
+    "shoulderR": [-18.8, 142.3, -2.1], "elbowR": [-18.8, 109.3, -0.4], "wristR": [-20.1, 83.4, 1.5], "handR": [-20.1, 76, 2],
+    "hipR": [-9, 92.5, -6.1], "kneeR": [-9.6, 49.8, 4.5], "ankleR": [-9.6, 7, 0], "toeR": [-11.4, 3, 19],
+    "shoulderL": [18.6, 142.3, -4.6], "elbowL": [18.6, 109.3, -2.9], "wristL": [19.9, 83.4, -1], "handL": [19.9, 76, -0.5],
+    "hipL": [8.6, 92.5, -8.6], "kneeL": [8.6, 54.9, -31.4], "ankleL": [10.4, 48.6, -73.9], "toeL": [13.6, 45.6, -92.9]
   },
   "props": [
-    { "type": "frame", "from": [-112, 40], "to": [-112, 0], "width": 3 },
-    { "type": "frame", "from": [-84, 40], "to": [-84, 0], "width": 3 },
-    { "type": "pad", "from": [-124, 40], "to": [-72, 40], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "frame", "from": [0, 40, -112], "to": [0, 0, -112], "width": 3 },
+    { "type": "frame", "from": [0, 40, -84], "to": [0, 0, -84], "width": 3 },
+    { "type": "pad", "from": [0, 40, -124], "to": [0, 40, -72], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
   ]
 }

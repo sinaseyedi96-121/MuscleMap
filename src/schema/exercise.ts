@@ -11,6 +11,7 @@ import {
   POSE_REF_PATTERN,
 } from './constants';
 import { SlugSchema } from './muscle';
+import { POSE_VIEWS } from './pose';
 
 const MuscleIdList = z.array(SlugSchema);
 const Text = z.string().trim().min(1);
@@ -127,6 +128,11 @@ export const ExerciseSchema = z
        * Add a `mid` keyframe when a bone turns more than ~150° (interpolation takes the shortest turn).
        */
       animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional() }).optional(),
+      /**
+       * Cover image on the exercise card and page header, rendered from a pose. Default: the animation's end keyframe
+       * in the three-quarter view. Override either part, e.g. { "pose": "plank/start", "view": "side" }.
+       */
+      cover: z.strictObject({ pose: PoseRef.optional(), view: z.enum(POSE_VIEWS).optional() }).optional(),
     }),
     /** Which detailed illustration opens as Image 2. */
     detailRegion: z.enum(DETAIL_REGIONS),

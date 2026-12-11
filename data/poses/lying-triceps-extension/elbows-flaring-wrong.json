@@ -1,19 +1,20 @@
 {
-  "view": "front",
-  "floor": false,
-  "note": "Seen from above, bottom: elbows flared out wide, forearms angled in to the bar.",
+  "view": "top",
+  "note": "auto-converted | Seen from above, bottom: elbows flared out wide, forearms angled in to the bar.",
   "joints": {
-    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
-    "shoulderR": [-18, 145], "elbowR": [-34, 151], "wristR": [-17, 169.5], "handR": [-17, 172.5],
-    "hipR": [-9, 93], "kneeR": [-16, 50], "ankleR": [-25, 51], "toeR": [-27, 41],
-    "shoulderL": [18, 145], "elbowL": [34, 151], "wristL": [17, 169.5], "handL": [17, 172.5],
-    "hipL": [9, 93], "kneeL": [16, 50], "ankleL": [25, 51], "toeL": [27, 41]
+    "head": [0, 57, -73], "neck": [0, 57, -55], "thorax": [0, 57, -32], "lumbar": [0, 57, -15], "pelvis": [0, 57, 0],
+    "shoulderR": [-18, 63.9, -52], "elbowR": [-34, 92.1, -58], "wristR": [-17, 85.4, -76.5], "handR": [-17, 78.5, -79.5],
+    "hipR": [-9, 57, 0], "kneeR": [-16, 50.8, 43], "ankleR": [-25, 8.8, 42], "toeR": [-28.5, 1.5, 59.7],
+    "shoulderL": [18, 63.9, -52], "elbowL": [34, 92.1, -58], "wristL": [17, 85.4, -76.5], "handL": [17, 78.5, -79.5],
+    "hipL": [9, 57, 0], "kneeL": [16, 50.8, 43], "ankleL": [25, 8.8, 42], "toeL": [28.5, 1.5, 59.7]
   },
   "props": [
-    { "type": "pad", "from": [0, 181], "to": [0, 74], "thickness": 30 },
-    { "type": "barbell", "at": { "mid": ["wristR", "wristL"] }, "plates": "small", "length": 125 }
+    { "type": "frame", "from": [0, 40, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small" }
   ],
   "marks": [
-    { "type": "label", "at": [0, 196], "text": "Seen from above", "anchor": "middle" }
+    { "type": "label", "at": [0, 57, -103], "text": "Seen from above", "anchor": "middle" }
   ]
 }

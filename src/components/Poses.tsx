@@ -1,46 +1,218 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { en } from '../i18n/en';
 import type { Exercise, Mistake } from '../schema/exercise';
-import { poses } from '../data/poses';
+import type { PoseView } from '../schema/pose';
+import { hasPose, poses } from '../data/poses';
 import { useInView, usePageVisible, useReducedMotion } from '../lib/hooks';
 import {
-  animationBounds,
+  clampPitch,
   defaultFocus,
+  fitAspect,
   poseAtPhase,
   poseBounds,
   renderPoseSvg,
+  sameCamera,
+  sampleFrames,
   unionBounds,
+  VIEW_CAMERAS,
+  viewOf,
+  wrapYaw,
   type Bounds,
+  type Camera,
   type NormalizedPose,
   type Ring,
 } from '../lib/pose';
+import '../styles/pose.css';
 
 const PAD = 6; // renderPoseSvg's default padding
+const aspectOf = (b: Bounds) => (b.maxX - b.minX + 2 * PAD) / (b.maxY - b.minY + 2 * PAD);
+const cssAspect = (b: Bounds) => `${b.maxX - b.minX + 2 * PAD} / ${b.maxY - b.minY + 2 * PAD}`;
+/** Frames keep the shape of their default view while turning, within these limits (width / height). */
+const MIN_ASPECT = 0.62;
+const MAX_ASPECT = 1.7;
+
+/** Union of the bounds of all poses in a camera, grown to the given aspect ratio (so the frame never changes shape). */
+function frameFor(list: NormalizedPose[], cam: Camera, aspect?: number): Bounds {
+  const b = unionBounds(...list.map((p) => poseBounds(p, cam)));
+  if (!aspect) return b;
+  // The renderer pads the box by PAD on every side: grow the box so that the padded frame has this aspect.
+  const w = b.maxX - b.minX;
+  const h = b.maxY - b.minY;
+  if ((w + 2 * PAD) / (h + 2 * PAD) < aspect) {
+    const extra = (aspect * (h + 2 * PAD) - 2 * PAD - w) / 2;
+    return { ...b, minX: b.minX - extra, maxX: b.maxX + extra };
+  }
+  const extra = ((w + 2 * PAD) / aspect - 2 * PAD - h) / 2;
+  return { ...b, minY: b.minY - extra, maxY: b.maxY + extra };
+}
+/** Frame shape of a figure set: its default view's, clamped so other views still fit reasonably. */
+function aspectFor(list: NormalizedPose[], cam: Camera): number {
+  return Math.max(MIN_ASPECT, Math.min(MAX_ASPECT, aspectOf(frameFor(list, cam))));
+}
+
+// ------------------------------------------------------------------------------------ camera state
+
 /**
- * Front views: keep the frame on the body, so a 2.2 m barbell or a far-away pulley does not shrink
- * the figure. Props simply run off the edges of the frame.
+ * Camera shared by a set of figures. `null` = each figure set's default camera. Moving to a preset view eases over
+ * ~0.35 s (instantly with reduced motion); dragging sets it directly.
  */
-const FRONT_MARGIN = 30;
-function bodyFrame(b: Bounds, figures: (NormalizedPose | null | undefined)[]): Bounds {
-  const front = figures.filter((p): p is NormalizedPose => !!p && p.view === 'front');
-  if (!front.length) return b;
-  const xs = front.flatMap((p) => Object.values(p.joints).map(([x]) => x));
-  return { ...b, minX: Math.max(b.minX, Math.min(...xs) - FRONT_MARGIN), maxX: Math.min(b.maxX, Math.max(...xs) + FRONT_MARGIN) };
+export function usePoseCamera(): [Camera | null, (to: Camera | null, from: Camera, fallback: Camera) => void, (c: Camera) => void] {
+  const [cam, setCam] = useState<Camera | null>(null);
+  const reduced = useReducedMotion();
+  const raf = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const glide = useCallback(
+    (to: Camera | null, from: Camera, fallback: Camera) => {
+      cancelAnimationFrame(raf.current);
+      const target = to ?? fallback;
+      if (reduced || sameCamera(from, target)) {
+        setCam(to);
+        return;
+      }
+      const t0 = performance.now();
+      const dy = wrapYaw(target.yaw - from.yaw);
+      const dp = target.pitch - from.pitch;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 350);
+        const e = t * t * (3 - 2 * t);
+        if (t < 1) {
+          setCam({ yaw: from.yaw + dy * e, pitch: from.pitch + dp * e });
+          raf.current = requestAnimationFrame(step);
+        } else setCam(to);
+      };
+      raf.current = requestAnimationFrame(step);
+    },
+    [reduced],
+  );
+  const set = useCallback((c: Camera) => {
+    cancelAnimationFrame(raf.current);
+    setCam(c);
+  }, []);
+  return [cam, glide, set];
 }
 
-const aspect = (b: Bounds) => `${b.maxX - b.minX + 2 * PAD} / ${b.maxY - b.minY + 2 * PAD}`;
-
-export function PoseFigure({ pose, bounds, rings, title, className }: { pose: NormalizedPose; bounds: Bounds; rings?: Ring[]; title: string; className?: string }) {
-  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title }), [pose, bounds, rings, title]);
-  return <div className={['pose', className].filter(Boolean).join(' ')} style={{ aspectRatio: aspect(bounds) }} dangerouslySetInnerHTML={{ __html: html }} />;
+/** Pointer drag / swipe and arrow keys turn the camera. Vertical swipes on touch screens still scroll the page. */
+function useOrbit(current: Camera, onChange: (c: Camera) => void, onReset: () => void) {
+  const drag = useRef<{ id: number; x: number; y: number; cam: Camera } | null>(null);
+  const onPointerDown = (e: PointerEvent<HTMLElement>) => {
+    if (e.button !== 0) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, cam: current };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.pointerType === 'mouse' || e.pointerType === 'pen' ? e.clientY - d.y : 0;
+    onChange({ yaw: wrapYaw(d.cam.yaw - dx * 0.6), pitch: clampPitch(d.cam.pitch + dy * 0.45) });
+  };
+  const end = (e: PointerEvent<HTMLElement>) => {
+    if (drag.current?.id === e.pointerId) drag.current = null;
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    const k = e.key;
+    let next: Camera | null = null;
+    if (k === 'ArrowLeft') next = { yaw: wrapYaw(current.yaw + 15), pitch: current.pitch };
+    else if (k === 'ArrowRight') next = { yaw: wrapYaw(current.yaw - 15), pitch: current.pitch };
+    else if (k === 'ArrowUp') next = { yaw: current.yaw, pitch: clampPitch(current.pitch + 10) };
+    else if (k === 'ArrowDown') next = { yaw: current.yaw, pitch: clampPitch(current.pitch - 10) };
+    else if (k === 'Home') {
+      e.preventDefault();
+      onReset();
+      return;
+    }
+    if (next) {
+      e.preventDefault();
+      onChange(next);
+    }
+  };
+  return { onPointerDown, onPointerMove, onPointerUp: end, onPointerCancel: end, onKeyDown };
 }
+
+const SWITCH_VIEWS: PoseView[] = ['front', 'side', 'top', 'three-quarter'];
+
+/** Front / Side / Top / 3/4 buttons plus Reset. */
+export function ViewSwitcher({ current, defaultCam, onPick, onReset, small }: { current: Camera; defaultCam: Camera; onPick: (v: PoseView) => void; onReset: () => void; small?: boolean }) {
+  const on = viewOf(current);
+  const atDefault = sameCamera(current, defaultCam);
+  return (
+    <div className={`view-switch${small ? ' is-small' : ''}`} role="group" aria-label={en.pose.views}>
+      {SWITCH_VIEWS.map((v) => (
+        <button key={v} type="button" className="view-btn" aria-pressed={on === v} aria-label={en.pose.viewLabel[v]} title={en.pose.viewLabel[v]} onClick={() => onPick(v)}>
+          {en.pose.view[v]}
+        </button>
+      ))}
+      <button type="button" className="view-btn view-reset" onClick={onReset} disabled={atDefault} aria-label={en.pose.resetLabel} title={en.pose.resetLabel}>
+        <span aria-hidden="true">↺</span>
+        {!small && <span className="view-reset-text">{en.pose.reset}</span>}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Wraps one or more figures that share a camera: drag / swipe / arrow keys turn them, the switcher picks a view.
+ * `defaultCam` is the authored view of the set.
+ */
+function Turntable({
+  defaultCam,
+  cam,
+  glide,
+  set,
+  label,
+  small,
+  className,
+  children,
+}: {
+  defaultCam: Camera;
+  cam: Camera | null;
+  glide: (to: Camera | null, from: Camera, fallback: Camera) => void;
+  set: (c: Camera) => void;
+  label: string;
+  small?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const current = cam ?? defaultCam;
+  const reset = () => glide(null, current, defaultCam);
+  const orbit = useOrbit(current, set, reset);
+  return (
+    <>
+      <div className={['pose-stage', className].filter(Boolean).join(' ')} tabIndex={0} role="group" aria-label={en.pose.stageLabel(label)} {...orbit}>
+        {children}
+      </div>
+      <ViewSwitcher current={current} defaultCam={defaultCam} small={small} onPick={(v) => glide(VIEW_CAMERAS[v], current, defaultCam)} onReset={reset} />
+    </>
+  );
+}
+
+export function PoseFigure({
+  pose,
+  bounds,
+  rings,
+  title,
+  className,
+  camera,
+}: {
+  pose: NormalizedPose;
+  bounds: Bounds;
+  rings?: Ring[];
+  title: string;
+  className?: string;
+  camera?: Camera;
+}) {
+  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title, camera }), [pose, bounds, rings, title, camera]);
+  return <div className={['pose', className].filter(Boolean).join(' ')} style={{ aspectRatio: cssAspect(bounds) }} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+// ------------------------------------------------------------------------------------ animation
 
 /** One loop: move to the end, hold, move back, hold. A calm pace. */
 const LOOP_MS = 4800;
 const FRAME_MS = 1000 / 30;
 
 /**
- * The looping start ↔ end animation. Pauses when off screen or when the tab is hidden.
+ * The looping start ↔ end animation, viewable from any side. Pauses when off screen or when the tab is hidden.
  * With prefers-reduced-motion it shows the start and end side by side, plus a play button.
  */
 export function PoseAnimation({ exercise }: { exercise: Exercise }) {
@@ -54,20 +226,27 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const phase = useRef(0);
   const inView = useInView(boxRef, '80px');
   const visible = usePageVisible();
+  const [cam, glide, setCam] = usePoseCamera();
 
   const keyframes = useMemo(() => (start && end ? { start, end, mid: mid ?? undefined } : null), [start, end, mid]);
-  const bounds = useMemo(
-    () => (keyframes ? bodyFrame(animationBounds(keyframes), [keyframes.start, keyframes.mid, keyframes.end]) : null),
-    [keyframes],
-  );
+  const frames = useMemo(() => (keyframes ? sampleFrames(keyframes) : null), [keyframes]);
+  const defaultCam = keyframes?.start.camera ?? VIEW_CAMERAS.side;
+  const camera = cam ?? defaultCam;
+  const aspect = useMemo(() => (frames ? aspectFor(frames, defaultCam) : 1), [frames, defaultCam]);
+  const bounds = useMemo(() => (frames ? frameFor(frames, camera, aspect) : null), [frames, camera, aspect]);
   const title = en.exercise.animationLabel(exercise.name);
   const showStatic = reduced && !playing;
 
+  // The loop reads the latest camera and bounds from refs, so turning the figure never restarts it.
+  const live = useRef({ camera, bounds });
+  live.current = { camera, bounds };
+
   useEffect(() => {
     const host = svgRef.current;
-    if (!host || !keyframes || !bounds || showStatic) return;
+    if (!host || !keyframes || showStatic) return;
     const draw = () => {
-      host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, phase.current), { bounds, title });
+      const { camera: c, bounds: b } = live.current;
+      if (b) host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, phase.current), { bounds: b, title, camera: c });
     };
     draw();
     if (!playing || !inView || !visible) return;
@@ -85,7 +264,14 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [keyframes, bounds, playing, inView, visible, showStatic, title]);
+  }, [keyframes, playing, inView, visible, showStatic, title]);
+
+  // While paused, turning the figure redraws the still frame.
+  useEffect(() => {
+    const host = svgRef.current;
+    if (!host || !keyframes || !bounds || showStatic || (playing && inView && visible)) return;
+    host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, phase.current), { bounds, title, camera });
+  }, [camera, bounds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!anim) return null;
   if (start === undefined || end === undefined) return <div className="pose-anim pose-loading" aria-busy="true" />;
@@ -93,20 +279,22 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
   return (
     <div className="pose-anim" ref={boxRef}>
-      {showStatic ? (
-        <div className="pose-static">
-          <figure>
-            <PoseFigure pose={keyframes.start} bounds={bounds} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
-            <figcaption>{en.exercise.startPosition}</figcaption>
-          </figure>
-          <figure>
-            <PoseFigure pose={keyframes.end} bounds={bounds} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
-            <figcaption>{en.exercise.endPosition}</figcaption>
-          </figure>
-        </div>
-      ) : (
-        <div className="pose pose-live" ref={svgRef} style={{ aspectRatio: aspect(bounds) }} />
-      )}
+      <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={title}>
+        {showStatic ? (
+          <div className="pose-static">
+            <figure>
+              <PoseFigure pose={keyframes.start} bounds={bounds} camera={camera} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
+              <figcaption>{en.exercise.startPosition}</figcaption>
+            </figure>
+            <figure>
+              <PoseFigure pose={keyframes.end} bounds={bounds} camera={camera} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
+              <figcaption>{en.exercise.endPosition}</figcaption>
+            </figure>
+          </div>
+        ) : (
+          <div className="pose pose-live" ref={svgRef} style={{ aspectRatio: cssAspect(bounds) }} />
+        )}
+      </Turntable>
       <div className="pose-controls">
         <button
           type="button"
@@ -119,6 +307,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           </span>
           {playing ? en.common.pause : en.common.play}
         </button>
+        <span className="hint">{en.pose.rotateHint}</span>
         {reduced && !playing && <span className="hint">{en.exercise.reducedMotionNote}</span>}
       </div>
     </div>
@@ -129,15 +318,43 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
 function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
   const [wrong, right] = poses.use([mistake.figureWrong, mistake.figureRight]);
-  const bounds = useMemo(() => {
-    const list = [wrong, right].filter((p): p is NormalizedPose => !!p).map(poseBounds);
-    return list.length ? bodyFrame(unionBounds(...list), [wrong, right]) : null;
-  }, [wrong, right]);
+  const [cam, glide, setCam] = usePoseCamera();
+  const both = useMemo(() => [wrong, right].filter((p): p is NormalizedPose => !!p), [wrong, right]);
+  // Both figures of a pair always share one camera: the wrong figure's view unless the user turns them.
+  const defaultCam = both[0]?.camera ?? VIEW_CAMERAS.side;
+  const camera = cam ?? defaultCam;
+  const aspect = useMemo(() => (both.length ? aspectFor(both, defaultCam) : 1), [both, defaultCam]);
+  const bounds = useMemo(() => (both.length ? frameFor(both, camera, aspect) : null), [both, camera, aspect]);
   const rings = (p: NormalizedPose | null | undefined, kind: Ring['kind']): Ring[] =>
     p ? (mistake.focus ?? defaultFocus(mistake.joint, p.view)).map((at) => ({ at, kind })) : [];
   const ringsWrong = useMemo(() => rings(wrong, 'wrong'), [wrong]); // eslint-disable-line react-hooks/exhaustive-deps
   const ringsRight = useMemo(() => rings(right, 'right'), [right]); // eslint-disable-line react-hooks/exhaustive-deps
   const titleId = `mistake-${index}`;
+
+  const pair = (
+    <div className="pair">
+      {(
+        [
+          ['wrong', wrong, ringsWrong, en.mistakes.figureWrong(mistake.title)],
+          ['right', right, ringsRight, en.mistakes.figureRight(mistake.title)],
+        ] as const
+      ).map(([kind, pose, rs, title]) => (
+        <figure key={kind} className={`pair-fig is-${kind}`}>
+          <figcaption className={`verdict verdict-${kind}`}>
+            <span aria-hidden="true" className="verdict-icon">
+              {kind === 'wrong' ? '✕' : '✓'}
+            </span>
+            {kind === 'wrong' ? en.mistakes.wrong : en.mistakes.right}
+          </figcaption>
+          {pose && bounds ? (
+            <PoseFigure pose={pose} bounds={bounds} rings={rs} title={title} camera={camera} />
+          ) : (
+            <div className="pose pose-missing">{pose === null ? en.common.figureMissing : ''}</div>
+          )}
+        </figure>
+      ))}
+    </div>
+  );
 
   return (
     <li className="mistake" aria-labelledby={titleId}>
@@ -147,28 +364,13 @@ function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
           <span className="joint-badge-label">{en.mistakes.jointAtRisk}:</span> {en.joints[mistake.joint]}
         </span>
       </div>
-      <div className="pair">
-        {(
-          [
-            ['wrong', wrong, ringsWrong, en.mistakes.figureWrong(mistake.title)],
-            ['right', right, ringsRight, en.mistakes.figureRight(mistake.title)],
-          ] as const
-        ).map(([kind, pose, rs, title]) => (
-          <figure key={kind} className={`pair-fig is-${kind}`}>
-            <figcaption className={`verdict verdict-${kind}`}>
-              <span aria-hidden="true" className="verdict-icon">
-                {kind === 'wrong' ? '✕' : '✓'}
-              </span>
-              {kind === 'wrong' ? en.mistakes.wrong : en.mistakes.right}
-            </figcaption>
-            {pose && bounds ? (
-              <PoseFigure pose={pose} bounds={bounds} rings={rs} title={title} />
-            ) : (
-              <div className="pose pose-missing">{pose === null ? en.common.figureMissing : ''}</div>
-            )}
-          </figure>
-        ))}
-      </div>
+      {both.length ? (
+        <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={mistake.title} small className="pair-stage">
+          {pair}
+        </Turntable>
+      ) : (
+        pair
+      )}
       <dl className="mistake-text">
         <dt>{en.mistakes.whyRisky}</dt>
         <dd>{mistake.whyRisky}</dd>
@@ -186,5 +388,91 @@ export function MistakeList({ exercise }: { exercise: Exercise }) {
         <MistakeItem key={m.id} mistake={m} index={i} />
       ))}
     </ol>
+  );
+}
+
+// ------------------------------------------------------------------------------------ variation figures
+
+/**
+ * The pose figures of one group of variations (e.g. "Arm path"), sharing one camera so they compare from any side.
+ * `children(camera, frame)` renders each card; null camera = each figure's own default view.
+ */
+export function useVariationCamera(posesInGroup: (NormalizedPose | null | undefined)[]) {
+  const list = posesInGroup.filter((p): p is NormalizedPose => !!p);
+  const [cam, glide, setCam] = usePoseCamera();
+  const defaultCam = list[0]?.camera ?? VIEW_CAMERAS.side;
+  const camera = cam ?? defaultCam;
+  return { list, cam, glide, setCam, defaultCam, camera };
+}
+
+/** One variation's pose figure, framed on its own in the shared camera. */
+export function VariationPose({ pose, camera, title }: { pose: NormalizedPose; camera: Camera; title: string }) {
+  const aspect = useMemo(() => aspectFor([pose], pose.camera), [pose]);
+  const bounds = useMemo(() => frameFor([pose], camera, aspect), [pose, camera, aspect]);
+  return <PoseFigure className="var-pose" pose={pose} bounds={bounds} camera={camera} title={title} />;
+}
+
+/** Small switcher under a row of variation figures sharing a camera. */
+export function VariationTurntable({
+  state,
+  label,
+  children,
+}: {
+  state: ReturnType<typeof useVariationCamera>;
+  label: string;
+  children: ReactNode;
+}) {
+  if (!state.list.length) return <>{children}</>;
+  // No drag here: the row itself scrolls sideways on phones. The buttons turn every figure of the row.
+  const current = state.camera;
+  return (
+    <div className="var-stage" role="group" aria-label={label}>
+      {children}
+      <ViewSwitcher
+        current={current}
+        defaultCam={state.defaultCam}
+        small
+        onPick={(v) => state.glide(VIEW_CAMERAS[v], current, state.defaultCam)}
+        onReset={() => state.glide(null, current, state.defaultCam)}
+      />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------ cover
+
+/** The pose and camera of an exercise's cover image: `media.cover`, else the end keyframe in the 3/4 view. */
+export function coverOf(exercise: Exercise): { ref: string; camera: Camera } | null {
+  const ref = exercise.media.cover?.pose ?? exercise.media.animation?.end ?? exercise.media.animation?.start;
+  if (!ref || !hasPose(ref)) return null;
+  return { ref, camera: VIEW_CAMERAS[exercise.media.cover?.view ?? 'three-quarter'] };
+}
+
+/**
+ * Static cover figure for cards and the page header. Loads its pose only when it scrolls near the viewport, so a
+ * list of 84 exercises does not fetch 84 pose files up front.
+ */
+export function PoseCover({ exercise, className }: { exercise: Exercise; className?: string }) {
+  const boxRef = useRef<HTMLSpanElement>(null);
+  const near = useInView(boxRef, '300px');
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (near) setSeen(true);
+  }, [near]);
+  const cover = coverOf(exercise);
+  const [pose] = poses.use([seen ? cover?.ref : null]);
+  const html = useMemo(() => {
+    if (!pose || !cover) return '';
+    const b = poseBounds(pose, cover.camera, false);
+    return renderPoseSvg(pose, { camera: cover.camera, bounds: fitAspect(b, 1), marks: false, padding: 8 });
+  }, [pose, cover?.camera]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <span
+      ref={boxRef}
+      className={['pose-cover', className].filter(Boolean).join(' ')}
+      role="img"
+      aria-label={en.pose.coverLabel(exercise.name)}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }

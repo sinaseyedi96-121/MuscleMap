@@ -9,7 +9,7 @@ import { useMode } from '../lib/mode';
 import { exerciseHref, navigate } from '../lib/router';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
-import { MistakeList, PoseAnimation } from '../components/Poses';
+import { coverOf, MistakeList, PoseAnimation, PoseCover } from '../components/Poses';
 import { NotFoundPage } from '../components/Shell';
 import { Variations } from '../components/Variations';
 import { BackLink, DifficultyMeter, PhotoCredit, Section } from '../components/ui';
@@ -110,6 +110,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
     <article className="page exercise-page">
       <BackLink fallback="/exercises" />
       <header className="page-head ex-head">
+        {coverOf(exercise) && <PoseCover exercise={exercise} className="ex-head-cover" />}
         <h1 tabIndex={-1}>{exercise.name}</h1>
         {exercise.aliases.length > 0 && (
           <p className="aliases">

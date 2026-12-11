@@ -1,12 +1,14 @@
 {
   "view": "side",
-  "note": "Start with the lower back rounded, bar on the floor.",
+  "note": "auto-converted | Start with the lower back rounded, bar on the floor.",
   "joints": {
-    "head": [34.5, 94], "neck": [17.6, 87.9], "thorax": [-5.4, 88.7], "lumbar": [-22.1, 85.7], "pelvis": [-26.8, 71.5],
-    "shoulderR": [13.5, 85], "elbowR": [11.3, 52.1], "wristR": [9.5, 26.3], "handR": [9.8, 18.8],
-    "hipR": [-26.8, 71.5], "kneeR": [10.8, 48.6], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 94.1, 34.6], "neck": [0, 87.9, 17.6], "thorax": [0, 88.7, -5.4], "lumbar": [0, 85.7, -22.1], "pelvis": [0, 71.5, -26.8],
+    "shoulderR": [-18.8, 85, 13.5], "elbowR": [-20.2, 52.1, 11.3], "wristR": [-22.8, 26.3, 9.5], "handR": [-22.8, 18.9, 9.8],
+    "hipR": [-9, 71.5, -26.8], "kneeR": [-9, 48.6, 10.8], "ankleR": [-7.7, 7, 0], "toeR": [-9.5, 3, 19],
+    "shoulderL": [18.8, 85, 13.5], "elbowL": [20.2, 52.1, 11.3], "wristL": [22.8, 26.3, 9.5], "handL": [22.8, 18.9, 9.8],
+    "hipL": [9, 71.5, -26.8], "kneeL": [9, 48.6, 10.8], "ankleL": [10.3, 7, 0], "toeL": [12.1, 3, 19]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
   ]
 }

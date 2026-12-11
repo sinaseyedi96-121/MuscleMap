@@ -1,20 +1,20 @@
 {
   "view": "front",
-  "note": "Facing the lifter on the incline bench, bottom: upper arms about 45° from the torso, elbows slightly in front, forearms vertical.",
+  "note": "auto-converted | Facing the lifter on the incline bench, bottom: upper arms about 45° from the torso, elbows slightly in front, forearms vertical.",
   "joints": {
-    "head": [0, 105.8], "neck": [0, 93.3], "thorax": [0, 79.3], "lumbar": [0, 67.6], "pelvis": [0, 58],
-    "shoulderR": [-18, 90.3], "elbowR": [-39.1, 66], "wristR": [-39.1, 92], "handR": [-39.1, 99.5],
-    "hipR": [-9, 58], "kneeR": [-13, 50], "ankleR": [-15, 7], "toeR": [-17, 2],
-    "shoulderL": [18, 90.3], "elbowL": [39.1, 66], "wristL": [39.1, 92], "handL": [39.1, 99.5],
-    "hipL": [9, 58], "kneeL": [13, 50], "ankleL": [15, 7], "toeL": [17, 2]
+    "head": [0, 105.8, -55.1], "neck": [0, 93.3, -42.1], "thorax": [0, 79.3, -23.9], "lumbar": [0, 67.6, -11.5], "pelvis": [0, 58, 0],
+    "shoulderR": [-18, 90.3, -35.2], "elbowR": [-39.1, 66, -27.9], "wristR": [-39.1, 92, -27.9], "handR": [-39.1, 99.5, -27.9],
+    "hipR": [-9, 58, 0], "kneeR": [-13, 50, 43.1], "ankleR": [-15, 7, 43.1], "toeR": [-17, 2, 61.8],
+    "shoulderL": [18, 90.3, -35.2], "elbowL": [39.1, 66, -27.9], "wristL": [39.1, 92, -27.9], "handL": [39.1, 99.5, -27.9],
+    "hipL": [9, 58, 0], "kneeL": [13, 50, 43.1], "ankleL": [15, 7, 43.1], "toeL": [17, 2, 61.8]
   },
   "props": [
-    { "type": "frame", "from": [-12, 40], "to": [-12, 0], "width": 3 },
-    { "type": "frame", "from": [12, 40], "to": [12, 0], "width": 3 },
-    { "type": "pad", "from": [0, 46], "to": [0, 110.67738135617431], "thickness": 28 },
-    { "type": "pad", "from": [-17, 42], "to": [17, 42], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" },
-    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "orientation": "side" }
+    { "type": "frame", "from": [-12, 40, 0], "to": [-12, 0, 0], "width": 3 },
+    { "type": "frame", "from": [12, 40, 0], "to": [12, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 46, 0], "to": [0, 110.7, 0], "thickness": 8, "width": 28 },
+    { "type": "pad", "from": [-17, 42, 0], "to": [17, 42, 0], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] } },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] } }
   ],
   "marks": [
     { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dy": -30 }, "label": "45°" }

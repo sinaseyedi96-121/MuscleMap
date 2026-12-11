@@ -1,12 +1,14 @@
 {
   "view": "side",
-  "note": "Bottom: hip crease about level with the knees, chest up, whole foot flat.",
+  "note": "Bottom: hip crease about level with the knees, chest up, whole foot flat, knees over the toes.",
   "joints": {
-    "head": [20, 109.7], "neck": [13, 93.1], "thorax": [-0.8, 74.7], "lumbar": [-11, 61.1], "pelvis": [-19.5, 48.8],
-    "shoulderR": [10, 89.1], "elbowR": [-15.8, 79.3], "wristR": [6, 93.1], "handR": [6, 100.6],
-    "hipR": [-19.5, 48.8], "kneeR": [24, 42.6], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 109.9, 21.4], "neck": [0, 93.9, 13.1], "thorax": [0, 75.2, -0.3], "lumbar": [0, 62.1, -11.2], "pelvis": [0, 50, -20],
+    "shoulderR": [-18.8, 89.3, 11], "elbowR": [-39.1, 71, -7.6], "wristR": [-40, 93.8, 5], "handR": [-40, 99.9, 9.4],
+    "hipR": [-9, 50, -20], "kneeR": [-23.7, 43.5, 21], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 89.3, 11], "elbowL": [39.1, 71, -7.6], "wristL": [40, 93.8, 5], "handL": [40, 99.9, 9.4],
+    "hipL": [9, 50, -20], "kneeL": [23.7, 43.5, 21], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
   ]
 }

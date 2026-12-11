@@ -6,10 +6,10 @@ import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { getMuscle } from '../data/muscles';
 import { poses } from '../data/poses';
 import { useMode } from '../lib/mode';
-import { poseBounds } from '../lib/pose';
+import type { Camera, NormalizedPose } from '../lib/pose';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
-import { PoseFigure } from './Poses';
+import { useVariationCamera, VariationPose, VariationTurntable } from './Poses';
 import { EvidenceBadge, joinNames, RoleSwatch } from './ui';
 
 interface Frame {
@@ -74,7 +74,7 @@ function useFrames(exercise: Exercise): Frame[] | null {
   return frames;
 }
 
-function VariationCard({ v, frames, advanced }: { v: Variation; frames: Frame[] | null; advanced: boolean }) {
+function VariationCard({ v, frames, advanced, pose, camera }: { v: Variation; frames: Frame[] | null; advanced: boolean; pose?: NormalizedPose | null; camera: Camera }) {
   const roles = useMemo(() => {
     const r: Record<string, Role> = {};
     for (const id of v.emphasis.secondary) r[id] = 'secondary';
@@ -96,7 +96,6 @@ function VariationCard({ v, frames, advanced }: { v: Variation; frames: Frame[] 
       })),
     [frames, roles, v.label],
   );
-  const [pose] = poses.use([v.pose]);
   const emphasized = v.emphasis.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n));
 
   return (
@@ -111,7 +110,7 @@ function VariationCard({ v, frames, advanced }: { v: Variation; frames: Frame[] 
             </div>
           ))
         )}
-        {pose && <PoseFigure className="var-pose" pose={pose} bounds={poseBounds(pose)} title={en.variations.poseLabel(v.label)} />}
+        {pose && <VariationPose pose={pose} camera={camera} title={en.variations.poseLabel(v.label)} />}
       </div>
       <h4 className="var-label">{v.label}</h4>
       {emphasized.length > 0 && (
@@ -157,6 +156,26 @@ function VariationCard({ v, frames, advanced }: { v: Variation; frames: Frame[] 
   );
 }
 
+/** A row of variations. Their pose figures share one camera, so they can be compared from any side. */
+function VariationGroup({ name, items, frames, advanced }: { name: string; items: Variation[]; frames: Frame[] | null; advanced: boolean }) {
+  const loaded = poses.use(items.map((v) => v.pose));
+  const cam = useVariationCamera(loaded);
+  const title = name || en.exercise.variationsTitle;
+  return (
+    <div className="var-group">
+      {name && <h3 className="var-group-title">{name}</h3>}
+      <VariationTurntable state={cam} label={title}>
+        <ul className="var-row" aria-label={title}>
+          {items.map((v, i) => (
+            <VariationCard key={v.id} v={v} frames={frames} advanced={advanced} pose={loaded[i]} camera={cam.cam ?? loaded[i]?.camera ?? cam.camera} />
+          ))}
+        </ul>
+      </VariationTurntable>
+      {items.length > 1 && <p className="hint var-swipe">{en.variations.swipeHint}</p>}
+    </div>
+  );
+}
+
 export function Variations({ exercise }: { exercise: Exercise }) {
   const { advanced } = useMode();
   const frames = useFrames(exercise);
@@ -184,15 +203,7 @@ export function Variations({ exercise }: { exercise: Exercise }) {
         </div>
       )}
       {groups.map((g) => (
-        <div className="var-group" key={g.name || 'all'}>
-          {g.name && <h3 className="var-group-title">{g.name}</h3>}
-          <ul className="var-row" aria-label={g.name || en.exercise.variationsTitle}>
-            {g.items.map((v) => (
-              <VariationCard key={v.id} v={v} frames={frames} advanced={advanced} />
-            ))}
-          </ul>
-          {g.items.length > 1 && <p className="hint var-swipe">{en.variations.swipeHint}</p>}
-        </div>
+        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} advanced={advanced} />
       ))}
     </div>
   );

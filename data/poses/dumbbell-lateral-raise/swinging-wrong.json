@@ -2,11 +2,14 @@
   "view": "side",
   "note": "Torso leaning back with the knees bent, heaving the dumbbells up.",
   "joints": {
-    "head": [-23.5, 158.9], "neck": [-19.7, 141.3], "thorax": [-11.9, 119.7], "lumbar": [-6.6, 103.6], "pelvis": [-3, 89],
-    "shoulderR": [-18, 136.6], "elbowR": [-9.3, 113.3], "wristR": [-1.3, 92.8], "handR": [1, 86.9],
-    "hipR": [-3, 89], "kneeR": [13, 48], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 151.2, -37.8], "neck": [0, 135.1, -29.6], "thorax": [0, 116.6, -16], "lumbar": [0, 101.2, -8.9], "pelvis": [0, 87, -4],
+    "shoulderR": [-18.8, 131.7, -25.9], "elbowR": [-40.5, 120.8, -3.5], "wristR": [-54.5, 117.5, 18.1], "handR": [-58.6, 116.5, 24.4],
+    "hipR": [-9, 87, -4], "kneeR": [-14.2, 47.4, 14.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 131.7, -25.9], "elbowL": [40.5, 120.8, -3.5], "wristL": [54.5, 117.5, 18.1], "handL": [58.6, 116.5, 24.4],
+    "hipL": [9, 87, -4], "kneeL": [14.2, 47.4, 14.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
   "props": [
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.8, 0.2, 0.6] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [-0.8, 0.2, 0.6] }
   ]
 }

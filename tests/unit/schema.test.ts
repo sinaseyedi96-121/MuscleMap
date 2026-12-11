@@ -57,15 +57,20 @@ describe('exercise schema', () => {
 });
 
 describe('pose schema', () => {
-  it('requires all left joints or none in side view', () => {
-    const r = PoseSchema.safeParse({
-      view: 'side',
-      joints: {
-        head: [0, 166], neck: [0, 148], thorax: [0, 125], lumbar: [0, 108], pelvis: [0, 93],
-        shoulderR: [0, 143], elbowR: [0, 110], wristR: [0, 84], hipR: [0, 93], kneeR: [0, 50], ankleR: [0, 7], toeR: [19, 3],
-        kneeL: [2, 50],
-      },
-    });
-    expect(r.success).toBe(false);
+  const joints = {
+    head: [0, 166, 1], neck: [0, 148, 0], thorax: [0, 125, 1], lumbar: [0, 108, 0], pelvis: [0, 93, 0],
+    shoulderR: [-18.8, 143, 1], elbowR: [-22.6, 110.2, 0], wristR: [-24.6, 84.3, 1.5], hipR: [-9, 93, 0], kneeR: [-10, 49, 1.5], ankleR: [-10, 7, 0], toeR: [-13, 3, 19],
+    shoulderL: [18.8, 143, 1], elbowL: [22.6, 110.2, 0], wristL: [24.6, 84.3, 1.5], hipL: [9, 93, 0], kneeL: [10, 49, 1.5], ankleL: [10, 7, 0], toeL: [13, 3, 19],
+  };
+  it('accepts a complete 3D pose', () => {
+    expect(PoseSchema.safeParse({ view: 'three-quarter', joints }).success).toBe(true);
+  });
+  it('requires every joint (hands are optional) and three coordinates', () => {
+    const { kneeL: _kneeL, ...missing } = joints;
+    expect(PoseSchema.safeParse({ view: 'side', joints: missing }).success).toBe(false);
+    expect(PoseSchema.safeParse({ view: 'side', joints: { ...joints, kneeL: [10, 49] } }).success).toBe(false);
+  });
+  it('rejects an unknown view', () => {
+    expect(PoseSchema.safeParse({ view: 'above', joints }).success).toBe(false);
   });
 });

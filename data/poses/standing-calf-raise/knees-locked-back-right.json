@@ -1,16 +1,18 @@
 {
   "view": "side",
-  "note": "Top: knees straight but soft.",
+  "note": "auto-converted | Top: knees straight but soft.",
   "joints": {
-    "head": [16.8, 188.6], "neck": [15.5, 170.7], "thorax": [14.3, 147.7], "lumbar": [12.5, 130.8], "pelvis": [11.7, 115.8],
-    "shoulderR": [15.3, 165.7], "elbowR": [38, 147.5], "wristR": [25.3, 167.7], "handR": [26.7, 175.1],
-    "hipR": [11.7, 115.8], "kneeR": [11, 71.8], "ankleR": [5.7, 29.2], "toeR": [19, 15]
+    "head": [0, 188.6, 16.8], "neck": [0, 170.7, 15.5], "thorax": [0, 147.7, 14.3], "lumbar": [0, 130.8, 12.5], "pelvis": [0, 115.8, 11.7],
+    "shoulderR": [-18.8, 165.7, 15.3], "elbowR": [-34.4, 147.5, 38], "wristR": [-44.7, 167.7, 25.3], "handR": [-44.7, 175, 26.7],
+    "hipR": [-9, 115.8, 11.7], "kneeR": [-9, 71.8, 11], "ankleR": [-6.5, 29.2, 5.7], "toeR": [-7.8, 15, 19],
+    "shoulderL": [18.8, 165.7, 15.3], "elbowL": [34.4, 147.5, 38], "wristL": [44.7, 167.7, 25.3], "handL": [44.7, 175, 26.7],
+    "hipL": [9, 115.8, 11.7], "kneeL": [9, 71.8, 11], "ankleL": [11.5, 29.2, 5.7], "toeL": [12.8, 15, 19]
   },
   "props": [
-    { "type": "box", "at": [14, 0], "w": 36, "h": 12 },
-    { "type": "frame", "from": [-46, 0], "to": [-46, 168], "width": 5 },
-    { "type": "frame", "from": [-46, 150], "to": { "joint": "shoulderR", "dx": -10, "dy": 10 }, "width": 4 },
-    { "type": "pad", "from": { "joint": "shoulderR", "dx": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dx": 9, "dy": 10 }, "thickness": 8, "layer": "front" }
+    { "type": "box", "at": [0, 0, 32], "size": [40, 12, 36] },
+    { "type": "frame", "from": [0, 0, -46], "to": [0, 168, -46], "width": 5 },
+    { "type": "frame", "from": [0, 150, -46], "to": { "joint": "shoulderR", "dz": -10, "dy": 10 }, "width": 4 },
+    { "type": "pad", "from": { "joint": "shoulderR", "dz": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dz": 9, "dy": 10 }, "thickness": 8 }
   ],
   "marks": [
     { "type": "line", "from": "hipR", "to": "ankleR", "dashed": true }

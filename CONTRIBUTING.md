@@ -43,7 +43,7 @@ Node 22 or newer.
 1. Copy `data/exercises/barbell-curl.json` (the reference example) to `data/exercises/<id>.json` and fill it in, following [Exercises](#exercises).
 2. Add the pose figures in `data/poses/<id>/` (see [Pose figures](#pose-figures)).
 3. Optional: add open-licensed photos in `data/photos/<id>/` and list them in `CREDITS.md` (see [Photos](#photos)).
-4. Run `npm run figures:preview -- --only=poses --filter=<id>` and look at `.preview/poses/<id>.png`.
+4. Run `npx tsx scripts/media/preview3d.ts <id>` and look at `.preview/3d/<id>.png` (every camera).
 5. Run `npm run validate` and `npm test`.
 
 ## Muscles
@@ -151,31 +151,61 @@ Detail SVG contents (minimum):
 
 ## Pose figures
 
-Simple mannequin figures for the start/end animation and the wrong-vs-right mistake pairs. Every figure is a small JSON file in `data/poses/<exercise-id>/`, drawn by `src/lib/pose` in one consistent style. Schema: `src/schema/pose.ts`. You can write the JSON by hand; the existing figures were made with the kinematics helpers in `scripts/media/` (one module per exercise, `npx tsx scripts/media/build-poses.ts <id>`), which keep bone lengths exact.
+Simple 3D mannequin figures for the start/end animation, the wrong-vs-right mistake pairs, the variation figures and the cover image of every exercise. Every figure is a small JSON file in `data/poses/<exercise-id>/`, drawn by `src/lib/pose` in one consistent style from any camera: the app shows each figure in its author's default view and lets the reader switch to front, side, top or a 3/4 view, or drag to turn it. Schema: `src/schema/pose.ts`.
 
 Names:
 
-- `start.json`, `end.json` (and `mid.json` if needed): the looping animation. The exercise refers to them as `"<id>/start"` and `"<id>/end"` (and `"<id>/mid"`).
+- `start.json`, `end.json` (and `mid.json` if needed): the looping animation, referred to as `"<id>/start"` and `"<id>/end"` (and `"<id>/mid"`).
 - `<mistake-id>-wrong.json` and `<mistake-id>-right.json` for every mistake.
+- `var-<variation-id>.json` for a variation with a figure (`variation.pose`).
+- The cover image is the `end` keyframe in the 3/4 view unless the exercise sets `media.cover`, e.g. `{ "pose": "plank/start", "view": "side" }`.
 
-Coordinates:
+Coordinates (centimetres, 178 cm mannequin), every point is `[x, y, z]`:
 
-- Centimeters for a 178 cm mannequin. **x points right, y points UP, the floor is y = 0.**
-- `"view": "side"`: the figure faces right, so its right side (`…R` joints) is nearest to you. Give the core joints and the right side; the left side is copied with a small offset unless you give **all** left joints (do that whenever the far limbs differ, e.g. lunges, one-arm rows). `"facing": "left"` mirrors the drawing.
-- `"view": "front"`: the figure faces you, so its right side (`…R` joints, negative x) is on your left. All joints are required.
-- `handR`/`handL` (knuckles) are optional; without them the hand continues the forearm.
-- Start from `STANDING_SIDE` or `STANDING_FRONT` in `src/lib/pose/skeleton.ts`. Bones can look shorter than `BONE_LENGTH` (pointing toward you) but never longer; the validator rejects anything longer than 1.2 × length + 2 cm.
+- **x = the figure's LEFT (+)**, so in the front view its right side (`…R` joints) is on your left; **y = up**, the floor is y = 0; **z = forward**, the way the figure faces when it stands in its default orientation.
+- All joints are required except `handR` / `handL` (knuckles; without them the hand continues the forearm).
+- One true length per bone (`BONE_LENGTH` in `src/lib/pose/skeleton.ts`); the validator allows ±1.5 cm. It also rejects elbows and knees bent the wrong way by more than 5° (15° in a `-wrong` figure, where a locked-out joint may be the point) and joints under the floor.
+- `view` is the default camera: `front`, `side` (seen from the figure's right, facing right), `back`, `top` (from above; a standing figure's front points down the screen, a lifter lying face up has the head at the top) or `three-quarter` (front-right, a little from above). `camera: { "yaw": 30, "pitch": 10 }` fine-tunes it (yaw 0 = front, 90 = the figure's right; pitch 90 = from above).
+- `floor: false` hides the floor (hanging figures).
 
-Props (`props`, drawn behind or in front of the body with `layer`): `pad` (bench, seat, backrest), `frame` (metal tube), `box`, `barbell` (side view: plate seen end-on; front view: whole bar, `angle` to rotate), `dumbbell` (`orientation` end or side), `cable` (from hand to pulley, with `handle`), `roller` (leg-machine pads), `bar` (fixed bar seen end-on), `stack` (weight stack). Points can be coordinates, a joint name, `{ "joint": "wristR", "dx": 0, "dy": 3 }`, `{ "mid": ["wristR", "handR"] }` or `{ "along": ["kneeR", "ankleR"], "t": 0.7, "off": -6 }`, so props follow the body. `along` puts the point on a bone: `t` of the way from the first joint to the second, then `off` cm to the side (positive = 90° counter-clockwise from the first→second direction). Use it for props that must turn with a limb, such as a leg-curl pad.
+Props (`props`), placed with points that can be coordinates, a joint name, `{ "joint": "wristR", "dx": 0, "dy": 3, "dz": 0 }`, the average of 2–4 joints `{ "mid": ["wristR", "handR", "wristL", "handL"] }` (a bar in both palms), or `{ "along": ["kneeR", "ankleR"], "t": 0.7, "off": -6 }` (a point on a bone, `off` cm to the side in the direction axis × bone, axis default `[-1, 0, 0]`: in the side view positive `off` is 90° counter-clockwise from the bone) so props follow the body:
+`pad` (bench, seat, backrest: centre line `from` → `to`, `thickness`, `width`, `widthAxis`), `frame` (metal tube), `box` (`at` = centre of its bottom, `size` [x, y, z]), `stack` (weight stack), `barbell` (`axis` default x, `length`, `plates`), `trapbar`, `dumbbell` (handle `axis`), `kettlebell` (`down` = direction from the handle to the bell), `plates` (a plate stack on a sleeve, e.g. T-bar), `wheel` (ab wheel), `cable` (hand → pulley, `handle`), `roller` (leg-machine pads, `axis`, `length`), `bar` (fixed bar, `axis`, `length`). Long props are cut into pieces and sorted by depth with the body; plates far in front of the body are drawn see-through.
 
-Marks (`marks`), used sparingly: `arrow`, `line` (e.g. a dashed vertical over mid-foot), `angle` (arc with a short label such as "45°"), `label` (at most 40 characters, e.g. "Seen from above").
+Marks (`marks`), used sparingly: `arrow`, `line`, `angle` (arc with a short label such as "45°"), `label` (at most 40 characters). Marks are drawn **only in the default camera**: an angle is only true in the view it was measured in.
+
+### Authoring with fk3d
+
+Write figures with the kinematics kit, not by hand: one module per exercise, `scripts/media/poses3d/<id>.ts`, default-exporting `() => ({ start, end, "<mistake>-wrong": …, "var-<id>": … })`. See the three reference modules (`dumbbell-lateral-raise`, `barbell-back-squat`, `barbell-bench-press`).
+
+```ts
+import { figure } from '../fk3d';
+const f = figure({ pelvis: [0, 92.6, 0], pitch: 4 })   // whole body: yaw / pitch (−90 = lying face up) / roll (90 = on its right side)
+  .spine({ flex: 3 })                                  // trunk flexion (+ forward), side bend (+ left), twist (+ left); [lower, mid, upper] or one number
+  .head({ flex: -6 })
+  .shoulder('both', { elevate: 0, protract: -8 })      // shrug, shoulder blades forward / back
+  .arm('both', { elev: 86, plane: 28, elbow: 14 })     // elev 0 hanging … 90 horizontal … 180 overhead; plane 0 = out to the side, 90 = forward
+  .legTo('R', [-11, 7, 0], { foot: 'flat' })           // two-bone IK: ankle on a point, knee toward `pole`, foot flat
+  .legTo('L', [11, 7, 0], { foot: 'flat' });
+f.armTo('R', [-43, 110, -40], { pole: [-1, -1, 0.5], hand: [0, 1, 0] });  // wrist on a bar, elbow toward the pole
+export default () => ({ end: f.pose('front', { note: '…', props: [{ type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: [0, 0, 1] }] }) });
+```
+
+Also: `leg(side, { flex, abd, rot, knee, ankle, toeOut })`, `f.at(joint, point)` (move the whole figure), `f.j('kneeR')` and `f.frame('pelvis' | 'chest' | 'head')` (to place props). Arm angles are measured in the upper-trunk frame and leg angles in the pelvis frame, so a hip hinge is a forward `pitch` with matching hip `flex`.
+
+```bash
+npx tsx scripts/media/build-poses.ts <id>      # checks every pose (schema, bones, elbows/knees, floor, names) and writes data/poses/<id>/
+npx tsx scripts/media/preview3d.ts <id>        # .preview/3d/<id>.png: every figure from front, side, back, top and 3/4
+npx tsx scripts/media/preview3d.ts <id> --frames=5 --big
+```
+
+Figures marked `"note": "auto-converted | …"` were lifted automatically from the old 2D format (`scripts/media/convert2d.ts`); replace them with an fk3d module (the old 2D generators in `scripts/media/legacy2d/poses/` explain the intended positions). The converter skips folders that have a `poses3d` module.
 
 Rules:
 
-- A mistake pair uses the same view, props and framing; only what the mistake is about changes. The app circles the joint at risk (`focus`, or the default for `joint`: back → lumbar, shoulder/elbow/wrist/knee → the near-side joint, both sides in front view, neck → neck).
-- Use the view that shows the fault best: side for spine angle, bar path and depth; front for knees caving in, elbow flare and leaning sideways. For a lifter lying on a bench seen from above, use the front view with `"floor": false` and a "Seen from above" label.
-- Animation keyframes share view, facing and props. The motion rotates each bone around the joint that moves least; if a bone turns more than about 150°, add a `mid` keyframe.
-- Check every figure with `npm run figures:preview -- --only=poses --filter=<id>`: feet on the floor, hands on the bar, joints bending the right way, the fault obvious at phone size.
+- Look at every figure from all five cameras before you call it done: feet on the floor, hands on the bar, joints bending the right way, no limb through the body or a bench, the fault obvious at phone size in the default view.
+- A mistake pair uses the same props and position; only what the mistake is about changes. Both figures always share one camera (the wrong figure's default view first). The app circles the joint at risk (`focus`, or the default for `joint`: back → lumbar, neck → neck, shoulder/elbow/wrist/knee → both sides, or the near (right) side when the default view is `side`).
+- Choose the default view that shows the fault best: side for spine angle, bar path and depth; front for knees caving in and leaning sideways; top for elbow flare on a bench or the arm path of a raise.
+- Animation keyframes share props. The motion turns each bone (in 3D) around the joint that moves least; if a bone turns more than about 150°, add a `mid` keyframe.
 
 ## Photos
 

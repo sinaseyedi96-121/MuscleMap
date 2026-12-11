@@ -7,6 +7,7 @@ import { getMuscle } from '../data/muscles';
 import { muscleName } from '../lib/names';
 import { getExercise } from '../data/exercises';
 import { exerciseHref, goBack, href, parseHash, previousPath } from '../lib/router';
+import { coverOf, PoseCover } from './Poses';
 
 export type SwatchKind = Role | 'off' | 'hl';
 
@@ -132,8 +133,10 @@ export function ExerciseCard({ exercise, role, roleMuscle, compact = false }: { 
     exercise.muscles.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n)),
   );
   const rm = roleMuscle ? getMuscle(roleMuscle) : undefined;
+  const showCover = !compact && coverOf(exercise) !== null;
   return (
-    <a className={`ex-card${compact ? ' ex-card-compact' : ''}`} href={exerciseHref(exercise.id)}>
+    <a className={`ex-card${compact ? ' ex-card-compact' : ''}${showCover ? ' has-cover' : ''}`} href={exerciseHref(exercise.id)}>
+      {showCover && <PoseCover exercise={exercise} />}
       <span className="ex-card-name">{exercise.name}</span>
       {!compact && (
         <span className="ex-card-meta">

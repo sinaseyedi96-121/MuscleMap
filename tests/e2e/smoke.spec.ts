@@ -157,3 +157,54 @@ test('about page lists licenses and the disclaimer', async ({ page }) => {
   await expect(page.getByText('MIT License')).toBeVisible();
   await expect(page.getByText(/CC BY 4\.0/).first()).toBeVisible();
 });
+
+test('pose figures turn: view buttons, drag, arrow keys and reset', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-curl');
+  const anim = page.locator('.pose-anim');
+  const svg = anim.locator('.pose-live svg');
+  await expect(svg).toBeVisible();
+  const side = anim.getByRole('button', { name: 'Show from the side' });
+  const top = anim.getByRole('button', { name: 'Show from above' });
+  const reset = anim.getByRole('button', { name: 'Back to the original view' });
+  // The animation starts in the author's view (side for the curl).
+  await expect(side).toHaveAttribute('aria-pressed', 'true');
+  await expect(reset).toBeDisabled();
+  await top.click();
+  await expect(top).toHaveAttribute('aria-pressed', 'true');
+  await expect(side).toHaveAttribute('aria-pressed', 'false');
+  await reset.click();
+  await expect(side).toHaveAttribute('aria-pressed', 'true');
+  // Arrow keys on the focused figure turn it; Home resets.
+  const stage = anim.locator('.pose-stage');
+  await stage.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(side).toHaveAttribute('aria-pressed', 'false');
+  await expect(reset).toBeEnabled();
+  await page.keyboard.press('Home');
+  await expect(side).toHaveAttribute('aria-pressed', 'true');
+  // Dragging (mouse) turns it too.
+  const box = (await stage.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2, { steps: 5 });
+  await page.mouse.up();
+  await expect(side).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('both figures of a mistake pair share one camera', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-curl');
+  const first = page.locator('.mistake').first();
+  await expect(first.locator('.pair-fig.is-wrong svg')).toBeVisible();
+  const before = await first.locator('.pair-fig.is-right svg').innerHTML();
+  await first.getByRole('button', { name: 'Show from the front' }).click();
+  await expect(first.getByRole('button', { name: 'Show from the front' })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(async () => first.locator('.pair-fig.is-right svg').innerHTML()).not.toBe(before);
+});
+
+test('exercise cards and the exercise header show a cover figure', async ({ page }) => {
+  await page.goto('./#/exercises?q=curl');
+  const card = page.locator('.ex-card').filter({ hasText: curl.name }).first();
+  await expect(card.locator('.pose-cover svg')).toBeVisible();
+  await page.goto('./#/exercise/barbell-curl');
+  await expect(page.locator('.ex-head .pose-cover svg')).toBeVisible();
+});

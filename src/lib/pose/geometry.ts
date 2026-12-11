@@ -1,4 +1,5 @@
-import type { Vec } from './skeleton';
+/** A 2D point (screen space). */
+export type Vec = [number, number];
 
 export const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1]];
 export const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1]];
@@ -50,3 +51,25 @@ export function closedSplinePath(points: Vec[], tension = 0.5): string {
 
 /** Smooth ease-in-out. */
 export const smoothstep = (t: number): number => t * t * (3 - 2 * t);
+
+/** Convex hull (Andrew's monotone chain), counter-clockwise, without collinear points. Returns indices into `pts`. */
+export function hullIndices(pts: Vec[]): number[] {
+  const idx = pts.map((_, i) => i).sort((a, b) => pts[a][0] - pts[b][0] || pts[a][1] - pts[b][1]);
+  if (idx.length < 3) return idx;
+  const cross = (o: number, a: number, b: number) =>
+    (pts[a][0] - pts[o][0]) * (pts[b][1] - pts[o][1]) - (pts[a][1] - pts[o][1]) * (pts[b][0] - pts[o][0]);
+  const lower: number[] = [];
+  for (const i of idx) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], i) <= 1e-9) lower.pop();
+    lower.push(i);
+  }
+  const upper: number[] = [];
+  for (let k = idx.length - 1; k >= 0; k--) {
+    const i = idx[k];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], i) <= 1e-9) upper.pop();
+    upper.push(i);
+  }
+  lower.pop();
+  upper.pop();
+  return lower.concat(upper);
+}

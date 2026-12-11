@@ -8,6 +8,7 @@ export const POSE_COLORS = {
   metalDark: '#5F6976',
   plate: '#363E4A',
   pad: '#2A313B',
+  padTop: '#3B4452',
   padEdge: '#596474',
   cable: '#C9D0DA',
   floor: '#4A525E',
@@ -28,3 +29,22 @@ export const LIMB_WIDTH = {
   headRadius: 11.5,
   outline: 1.4,
 } as const;
+
+/** How far behind the body's centre (cm) a limb has to be to get the full "far" colour. */
+export const DEPTH_SHADE_SPAN = 14;
+
+/** Mixes two #RRGGBB colours (t = 0 → a, 1 → b). */
+export function mixColor(a: string, b: string, t: number): string {
+  const k = Math.max(0, Math.min(1, t));
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  let out = '#';
+  for (const shift of [16, 8, 0]) {
+    const ca = (pa >> shift) & 255;
+    const cb = (pb >> shift) & 255;
+    out += Math.round(ca + (cb - ca) * k)
+      .toString(16)
+      .padStart(2, '0');
+  }
+  return out.toUpperCase();
+}

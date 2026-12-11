@@ -1,9 +1,11 @@
 {
   "view": "side",
-  "note": "Top: head hanging toward the floor, neck bent, chin toward the chest.",
+  "note": "auto-converted | Top: head hanging toward the floor, neck bent, chin toward the chest.",
   "joints": {
-    "head": [20.2, 53.7], "neck": [7.1, 66], "thorax": [-14.3, 57.4], "lumbar": [-30, 51.1], "pelvis": [-43.9, 45.5],
-    "shoulderR": [3, 62.7], "elbowR": [-0.7, 30.2], "wristR": [0, 4.5], "handR": [7.3, 3],
-    "hipR": [-43.9, 45.5], "kneeR": [-84.8, 29], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+    "head": [0, 53.7, 20.3], "neck": [0, 66, 7.1], "thorax": [0, 57.4, -14.2], "lumbar": [0, 51.1, -30], "pelvis": [0, 45.5, -43.9],
+    "shoulderR": [-18.8, 62.7, 3], "elbowR": [-23.1, 30.2, -0.7], "wristR": [-27, 4.5, 0], "handR": [-27.9, 3, 7.3],
+    "hipR": [-9, 45.5, -43.9], "kneeR": [-9, 29, -84.7], "ankleR": [-8, 13, -124.6], "toeR": [-23.6, 3, -118.6],
+    "shoulderL": [18.8, 62.7, 3], "elbowL": [23.1, 30.2, -0.7], "wristL": [27, 4.5, 0], "handL": [27.9, 3, 7.3],
+    "hipL": [9, 45.5, -43.9], "kneeL": [9, 29, -84.7], "ankleL": [10, 13, -124.6], "toeL": [25.6, 3, -118.6]
   }
 }

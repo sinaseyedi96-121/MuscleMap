@@ -2,14 +2,14 @@
   "view": "front",
   "note": "Coming up from the bottom, knees collapsing inward past the feet.",
   "joints": {
-    "head": [0, 132], "neck": [0, 115.6], "thorax": [0, 97], "lumbar": [0, 83.3], "pelvis": [0, 70.9],
-    "shoulderR": [-18.8, 111.5], "elbowR": [-36.8, 101.4], "wristR": [-40, 115.5], "handR": [-40, 123],
-    "hipR": [-9, 70.9], "kneeR": [-11, 46.3], "ankleR": [-20, 7], "toeR": [-27, 2],
-    "shoulderL": [18.8, 111.5], "elbowL": [36.8, 101.4], "wristL": [40, 115.5], "handL": [40, 123],
-    "hipL": [9, 70.9], "kneeL": [11, 46.3], "ankleL": [20, 7], "toeL": [27, 2]
+    "head": [0, 130, 20.9], "neck": [0, 113.6, 13.5], "thorax": [0, 93.4, 2.5], "lumbar": [0, 79.1, -6.7], "pelvis": [0, 66, -14],
+    "shoulderR": [-18.8, 108.7, 12], "elbowR": [-38.9, 88.4, -4.5], "wristR": [-40, 112.6, 5], "handR": [-40, 119.1, 8.6],
+    "hipR": [-9, 66, -14], "kneeR": [-2.4, 41.7, 22.1], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 108.7, 12], "elbowL": [38.9, 88.4, -4.5], "wristL": [40, 112.6, 5], "handL": [40, 119.1, 8.6],
+    "hipL": [9, 66, -14], "kneeL": [2.4, 41.7, 22.1], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "wristL"], "dy": 4 }, "plates": "large", "length": 170, "layer": "back" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
   ],
   "marks": [
     { "type": "arrow", "from": { "joint": "kneeR", "dx": -22 }, "to": { "joint": "kneeR", "dx": -7 } },

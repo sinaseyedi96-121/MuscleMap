@@ -1,17 +1,19 @@
 {
   "view": "side",
-  "note": "Torso leaning back away from the pad, lower back arched.",
+  "note": "auto-converted | Torso leaning back away from the pad, lower back arched.",
   "joints": {
-    "head": [-22.7, 125], "neck": [-18.3, 107.5], "thorax": [-9, 86.5], "lumbar": [-2.6, 70.8], "pelvis": [0, 56],
-    "shoulderR": [-16.3, 103], "elbowR": [1.5, 102.8], "wristR": [23.7, 100], "handR": [30.1, 99.2],
-    "hipR": [0, 56], "kneeR": [43.6, 50.2], "ankleR": [46, 7], "toeR": [65, 3]
+    "head": [0, 125, -22.7], "neck": [0, 107.5, -18.3], "thorax": [0, 86.5, -9], "lumbar": [0, 70.8, -2.6], "pelvis": [0, 56, 0],
+    "shoulderR": [-18.9, 103, -16.3], "elbowR": [-46.7, 102.8, 1.5], "wristR": [-59.9, 100, 23.7], "handR": [-63.7, 99.2, 30.1],
+    "hipR": [-9, 56, 0], "kneeR": [-10.2, 50.2, 43.6], "ankleR": [-10.2, 7.3, 46], "toeR": [-12, 3.3, 65],
+    "shoulderL": [18.9, 103, -16.3], "elbowL": [46.7, 102.8, 1.5], "wristL": [59.9, 100, 23.7], "handL": [63.7, 99.2, 30.1],
+    "hipL": [9, 56, 0], "kneeL": [10.2, 50.2, 43.6], "ankleL": [10.2, 7.3, 46], "toeL": [12, 3.3, 65]
   },
   "props": [
-    { "type": "frame", "from": [-14, 40], "to": [-14, 0], "width": 3 },
-    { "type": "frame", "from": [14, 40], "to": [14, 0], "width": 3 },
-    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
-    { "type": "frame", "from": [24, 70], "to": [24, 0], "width": 5 },
-    { "type": "pad", "from": [17, 72], "to": [17, 124], "thickness": 8 },
+    { "type": "frame", "from": [0, 40, -14], "to": [0, 0, -14], "width": 3 },
+    { "type": "frame", "from": [0, 40, 14], "to": [0, 0, 14], "width": 3 },
+    { "type": "pad", "from": [0, 44, -22], "to": [0, 44, 22], "thickness": 8 },
+    { "type": "frame", "from": [0, 70, 24], "to": [0, 0, 24], "width": 5 },
+    { "type": "pad", "from": [0, 72, 17], "to": [0, 124, 17], "thickness": 8 },
     { "type": "frame", "from": { "joint": "handR", "dy": -7 }, "to": { "joint": "handR", "dy": 7 }, "width": 3 }
   ]
 }

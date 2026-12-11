@@ -1,18 +1,18 @@
 {
   "view": "front",
-  "note": "Arms out, shoulders hiked up toward the ears.",
+  "note": "auto-converted | Arms out, shoulders hiked up toward the ears.",
   "joints": {
-    "head": [0, 129], "neck": [0, 111], "thorax": [0, 88], "lumbar": [0, 71], "pelvis": [0, 56],
-    "shoulderR": [-18.6, 109.5], "elbowR": [-50.5, 108.6], "wristR": [-76.2, 106], "handR": [-83.6, 105.2],
-    "hipR": [-9, 56], "kneeR": [-14, 50.2], "ankleR": [-14, 7], "toeR": [-16, 2],
-    "shoulderL": [18.6, 109.5], "elbowL": [50.5, 108.6], "wristL": [76.2, 106], "handL": [83.6, 105.2],
-    "hipL": [9, 56], "kneeL": [14, 50.2], "ankleL": [14, 7], "toeL": [16, 2]
+    "head": [0, 129, 0], "neck": [0, 111, 0], "thorax": [0, 88, 0], "lumbar": [0, 71, 0], "pelvis": [0, 56, 0],
+    "shoulderR": [-18.6, 109.5, 5.7], "elbowR": [-50.5, 108.6, 14.1], "wristR": [-76.2, 106, 17], "handR": [-83.6, 105.2, 17.9],
+    "hipR": [-9, 56, 0], "kneeR": [-14, 50.2, 43.3], "ankleR": [-14, 7.2, 43.3], "toeR": [-16, 2.2, 62.1],
+    "shoulderL": [18.6, 109.5, 5.7], "elbowL": [50.5, 108.6, 14.1], "wristL": [76.2, 106, 17], "handL": [83.6, 105.2, 17.9],
+    "hipL": [9, 56, 0], "kneeL": [14, 50.2, 43.3], "ankleL": [14, 7.2, 43.3], "toeL": [16, 2.2, 62.1]
   },
   "props": [
-    { "type": "frame", "from": [0, 76], "to": [0, 0], "width": 5 },
-    { "type": "pad", "from": [0, 72], "to": [0, 124], "thickness": 30 },
-    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 4 },
-    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
+    { "type": "frame", "from": [0, 76, 0], "to": [0, 0, 0], "width": 5 },
+    { "type": "pad", "from": [0, 72, 0], "to": [0, 124, 0], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 4 },
+    { "type": "pad", "from": [-22, 44, 0], "to": [22, 44, 0], "thickness": 8 },
     { "type": "frame", "from": { "joint": "handR", "dy": -7 }, "to": { "joint": "handR", "dy": 7 }, "width": 3 },
     { "type": "frame", "from": { "joint": "handL", "dy": -7 }, "to": { "joint": "handL", "dy": 7 }, "width": 3 }
   ]

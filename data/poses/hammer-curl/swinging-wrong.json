@@ -1,12 +1,15 @@
 {
   "view": "side",
-  "note": "Hips pushed forward and torso leaning back to swing the dumbbells.",
+  "note": "auto-converted | Hips pushed forward and torso leaning back to swing the dumbbells.",
   "joints": {
-    "head": [-13.6, 161.3], "neck": [-9.3, 143.8], "thorax": [0.1, 122.8], "lumbar": [5.9, 106.9], "pelvis": [8, 92],
-    "shoulderR": [-7.2, 139.3], "elbowR": [-11.8, 106.6], "wristR": [14.1, 108.9], "handR": [21.6, 109.5],
-    "hipR": [8, 92], "kneeR": [12.3, 48.2], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 161.3, -13.6], "neck": [0, 143.8, -9.3], "thorax": [0, 122.8, 0.1], "lumbar": [0, 106.9, 5.9], "pelvis": [0, 92, 8],
+    "shoulderR": [-18.9, 139.3, -7.2], "elbowR": [-18.9, 106.6, -11.8], "wristR": [-18.9, 108.9, 14.1], "handR": [-18.9, 109.5, 21.6],
+    "hipR": [-9, 92, 8], "kneeR": [-9, 48.2, 12.3], "ankleR": [-8.5, 7, 0], "toeR": [-10.3, 3, 19],
+    "shoulderL": [18.9, 139.3, -7.2], "elbowL": [18.9, 106.6, -11.8], "wristL": [18.9, 108.9, 14.1], "handL": [18.9, 109.5, 21.6],
+    "hipL": [9, 92, 8], "kneeL": [9, 48.2, 12.3], "ankleL": [9.5, 7, 0], "toeL": [11.3, 3, 19]
   },
   "props": [
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
   ]
 }

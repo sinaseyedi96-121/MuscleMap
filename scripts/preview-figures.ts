@@ -1,5 +1,6 @@
 /**
- * Renders figures to PNG contact sheets in .preview/ so they can be inspected by eye.
+ * Renders figures to PNG contact sheets in .preview/ so they can be inspected by eye. Pose figures are drawn in
+ * their default camera only; scripts/media/preview3d.ts shows every camera.
  *
  *   npm run figures:preview                      # everything
  *   npm run figures:preview -- --only=poses      # pose figures only (animations + mistake pairs)
@@ -12,7 +13,7 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { animationBounds, defaultFocus, normalizePose, poseAtProgress, poseBounds, renderPoseSvg, unionBounds, type NormalizedPose } from '../src/lib/pose';
+import { defaultFocus, normalizePose, poseAtProgress, poseBounds, renderPoseSvg, sampleFrames, unionBounds, type NormalizedPose } from '../src/lib/pose';
 import { ExerciseSchema, type Exercise } from '../src/schema/exercise';
 import { MusclesFileSchema } from '../src/schema/muscle';
 import { PoseSchema } from '../src/schema/pose';
@@ -84,9 +85,9 @@ async function main() {
         [anim.start, anim.end, anim.mid].forEach((r) => r && used.add(r));
         if (k.start && k.end) {
           const kf = { start: k.start, end: k.end, mid: k.mid };
-          const bounds = animationBounds(kf);
+          const bounds = unionBounds(...sampleFrames(kf).map((f) => poseBounds(f, kf.start.camera)));
           body += `<h2>Animation (start → end)</h2><div class="row">`;
-          for (const t of [0, 0.25, 0.5, 0.75, 1]) body += card(renderPoseSvg(poseAtProgress(kf, t), { bounds }), `t = ${t}`);
+          for (const t of [0, 0.25, 0.5, 0.75, 1]) body += card(renderPoseSvg(poseAtProgress(kf, t), { bounds, camera: kf.start.camera }), `t = ${t}`);
           body += `</div>`;
         } else body += `<p class="err">animation pose missing: ${esc(JSON.stringify(anim))}</p>`;
       }
@@ -100,11 +101,11 @@ async function main() {
           body += `<p class="err">${esc(m.id)}: missing ${!w ? m.figureWrong : ''} ${!r ? m.figureRight : ''}</p>`;
           continue;
         }
-        const bounds = unionBounds(poseBounds(w), poseBounds(r));
+        const bounds = unionBounds(poseBounds(w, w.camera), poseBounds(r, w.camera));
         const focusW = m.focus ?? defaultFocus(m.joint, w.view);
         const focusR = m.focus ?? defaultFocus(m.joint, r.view);
         body += `<div class="row">${card(renderPoseSvg(w, { bounds, rings: focusW.map((at) => ({ at, kind: 'wrong' as const })) }), `WRONG · ${m.title} (${m.joint})`)}${card(
-          renderPoseSvg(r, { bounds, rings: focusR.map((at) => ({ at, kind: 'right' as const })) }),
+          renderPoseSvg(r, { bounds, camera: w.camera, rings: focusR.map((at) => ({ at, kind: 'right' as const })) }),
           `RIGHT · ${m.figureRight}`,
         )}</div>`;
       }

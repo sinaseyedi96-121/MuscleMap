@@ -15,7 +15,9 @@
     "test": "node scripts/test.mjs run",
     "test:e2e": "playwright test",
     "figures:preview": "tsx scripts/preview-figures.ts",
-    "anatomy:build": "tsx scripts/anatomy/build.ts"
+    "anatomy:build": "tsx scripts/anatomy/build.ts",
+    "poses:build": "tsx scripts/media/build-poses.ts",
+    "poses:preview": "tsx scripts/media/preview3d.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

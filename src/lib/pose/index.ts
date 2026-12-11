@@ -1,5 +1,8 @@
-export { renderPoseSvg, type RenderOptions, type Ring } from './render';
-export { normalizePose, poseBounds, unionBounds, resolvePoint, type Bounds, type NormalizedPose } from './normalize';
-export { interpolatePose, poseAtPhase, poseAtProgress, animationBounds, chooseRoot, type Keyframes } from './interpolate';
-export { BONES, BONE_LENGTH, STANDING_FRONT, STANDING_SIDE, boneKey, defaultFocus, type Vec } from './skeleton';
+export { renderPoseSvg, poseBounds, unionBounds, fitAspect, LONG_PROP_MARGIN, type RenderOptions, type Ring, type Bounds } from './render';
+export { normalizePose, resolvePoint, plateRadius, type NormalizedPose } from './normalize';
+export { interpolatePose, poseAtPhase, poseAtProgress, sampleFrames, chooseRoot, type Keyframes } from './interpolate';
+export { BONES, BONE_LENGTH, BONE_TOLERANCE, STANDING, boneKey, boneLength, defaultFocus } from './skeleton';
+export { VIEW_CAMERAS, PITCH_MIN, PITCH_MAX, basisOf, project, clampPitch, wrapYaw, sameCamera, viewOf, type Camera } from './camera';
 export { POSE_COLORS, LIMB_WIDTH } from './style';
+export type { V3 } from './vec3';
+export { checkPose, elbowWrongBend, kneeWrongBend, HYPEREXTENSION_LIMIT, HYPEREXTENSION_LIMIT_WRONG } from './validate';

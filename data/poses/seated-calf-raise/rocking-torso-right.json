@@ -1,17 +1,19 @@
 {
   "view": "side",
-  "note": "Top: sitting tall, only the ankles move.",
+  "note": "auto-converted | Top: sitting tall, only the ankles move.",
   "joints": {
-    "head": [-44.1, 131], "neck": [-44.7, 113], "thorax": [-43.9, 90], "lumbar": [-44.5, 73], "pelvis": [-44, 58],
-    "shoulderR": [-44.6, 108], "elbowR": [-44.7, 76], "wristR": [-23.9, 86], "handR": [-16.7, 83.8],
-    "hipR": [-44, 58], "kneeR": [-1.8, 70.5], "ankleR": [4.6, 28], "toeR": [19, 15]
+    "head": [0, 131, -44.1], "neck": [0, 113, -44.7], "thorax": [0, 90, -43.9], "lumbar": [0, 73, -44.5], "pelvis": [0, 58, -44],
+    "shoulderR": [-18.8, 108, -44.6], "elbowR": [-26.9, 76, -44.7], "wristR": [-38.9, 86, -23.9], "handR": [-38.9, 83.8, -16.7],
+    "hipR": [-9, 58, -44], "kneeR": [-9, 70.5, -1.8], "ankleR": [-7.7, 28, 4.6], "toeR": [-9.6, 15, 19],
+    "shoulderL": [18.8, 108, -44.6], "elbowL": [26.9, 76, -44.7], "wristL": [38.9, 86, -23.9], "handL": [38.9, 83.8, -16.7],
+    "hipL": [9, 58, -44], "kneeL": [9, 70.5, -1.8], "ankleL": [10.3, 28, 4.6], "toeL": [12.3, 15, 19]
   },
   "props": [
-    { "type": "box", "at": [12, 0], "w": 30, "h": 12 },
-    { "type": "frame", "from": [-50, 46], "to": [-50, 0], "width": 5 },
-    { "type": "pad", "from": [-72, 46], "to": [-24, 46], "thickness": 8 },
-    { "type": "frame", "from": [46, 0], "to": [46, 44], "width": 5 },
-    { "type": "frame", "from": { "along": ["kneeR", "hipR"], "t": 0.08, "off": -14 }, "to": [46, 44], "width": 4 },
-    { "type": "pad", "from": { "along": ["kneeR", "hipR"], "t": 0.08, "off": -14 }, "to": { "along": ["kneeR", "hipR"], "t": 0.42, "off": -14 }, "thickness": 12, "layer": "front" }
+    { "type": "box", "at": [0, 0, 27], "size": [40, 12, 30] },
+    { "type": "frame", "from": [0, 46, -50], "to": [0, 0, -50], "width": 5 },
+    { "type": "pad", "from": [0, 46, -72], "to": [0, 46, -24], "thickness": 8 },
+    { "type": "frame", "from": [0, 0, 46], "to": [0, 44, 46], "width": 5 },
+    { "type": "frame", "from": { "along": ["kneeR", "hipR"], "t": 0.1, "off": -14 }, "to": [0, 44, 46], "width": 4 },
+    { "type": "pad", "from": { "along": ["kneeR", "hipR"], "t": 0.1, "off": -14 }, "to": { "along": ["kneeR", "hipR"], "t": 0.4, "off": -14 }, "thickness": 12 }
   ]
 }

@@ -1,17 +1,20 @@
 {
   "view": "side",
-  "note": "Top: dumbbells curled up, upper arms still hanging straight down.",
+  "note": "auto-converted | Top: dumbbells curled up, upper arms still hanging straight down.",
   "joints": {
-    "head": [-40.8, 118.4], "neck": [-31.5, 103], "thorax": [-17.5, 84.8], "lumbar": [-8.6, 70.3], "pelvis": [0, 58],
-    "shoulderR": [-28.5, 99], "elbowR": [-28.5, 66], "wristR": [-8, 82.1], "handR": [-2.1, 86.7],
-    "hipR": [0, 58], "kneeR": [43.3, 50], "ankleR": [42, 7], "toeR": [61, 3]
+    "head": [0, 118.4, -40.8], "neck": [0, 103, -31.5], "thorax": [0, 84.8, -17.5], "lumbar": [0, 70.3, -8.6], "pelvis": [0, 58, 0],
+    "shoulderR": [-18.8, 99, -28.5], "elbowR": [-18.8, 66, -28.5], "wristR": [-18.8, 82.1, -8.1], "handR": [-18.3, 86.7, -2.2],
+    "hipR": [-9, 58, 0], "kneeR": [-9, 50, 43.3], "ankleR": [-9, 7, 42], "toeR": [-10.8, 3, 61],
+    "shoulderL": [18.8, 99, -28.5], "elbowL": [18.8, 66, -28.5], "wristL": [18.8, 82.1, -8.1], "handL": [19.4, 86.7, -2.2],
+    "hipL": [9, 58, 0], "kneeL": [9, 50, 43.3], "ankleL": [9, 7, 42], "toeL": [10.8, 3, 61]
   },
   "props": [
-    { "type": "frame", "from": [-16, 40], "to": [-16, 0], "width": 3 },
-    { "type": "frame", "from": [20, 40], "to": [20, 0], "width": 3 },
-    { "type": "frame", "from": [-33.753349854126924, 78.31529900407351], "to": [-33.753349854126924, 0], "width": 3 },
-    { "type": "pad", "from": [-18, 42], "to": [26, 43.5], "thickness": 8 },
-    { "type": "pad", "from": [-16.548276194009787, 53.73918376284908], "to": [-58.98745788896539, 114.360268024536], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "end" }
+    { "type": "frame", "from": [0, 40, -16], "to": [0, 0, -16], "width": 3 },
+    { "type": "frame", "from": [0, 40, 20], "to": [0, 0, 20], "width": 3 },
+    { "type": "frame", "from": [0, 78.3, -33.8], "to": [0, 0, -33.8], "width": 3 },
+    { "type": "pad", "from": [0, 42, -18], "to": [0, 43.5, 26], "thickness": 8 },
+    { "type": "pad", "from": [0, 53.7, -16.5], "to": [0, 114.4, -59], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] } },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] } }
   ]
 }

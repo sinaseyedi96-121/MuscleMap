@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "One arm at a time: holding an upright post with the left hand, leaning about 17° away from it, right arm raised.",
+  "joints": {
+    "head": [28, 153.7, -0.9], "neck": [19.6, 137.8, 0], "thorax": [11, 116.5, 1], "lumbar": [4.9, 100.7, 0], "pelvis": [0, 86.5, 0],
+    "shoulderR": [0.3, 140.3, 1.2], "elbowR": [-28.3, 148.8, 15.3], "wristR": [-47.6, 154.8, 31.7], "handR": [-53.1, 156.6, 36.5],
+    "hipR": [-8.6, 89.1, 0], "kneeR": [-22.7, 48.1, 7.3], "ankleR": [-33, 7, 0], "toeR": [-35.7, 3, 18.9],
+    "shoulderL": [35.1, 126.2, 1.2], "elbowL": [61.5, 106.9, -3.3], "wristL": [85.1, 104.2, 7.2], "handL": [85.1, 111.7, 7.2],
+    "hipL": [8.6, 83.9, 0], "kneeL": [0.5, 43.7, 16.1], "ankleL": [-15, 7, 0], "toeL": [-12.3, 3, 18.9]
+  },
+  "props": [
+    { "type": "frame", "from": [89.6, 0, 7.2], "to": [89.6, 200, 7.2], "width": 6 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.6, -0.2, 0.8] }
+  ]
+}

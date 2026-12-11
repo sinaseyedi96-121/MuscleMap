@@ -1,18 +1,20 @@
 {
   "view": "front",
   "floor": false,
-  "note": "Top: shoulders pressed down away from the ears, long neck.",
+  "note": "auto-converted | Top: shoulders pressed down away from the ears, long neck.",
   "joints": {
-    "head": [0, 205.2], "neck": [0, 187.2], "thorax": [0, 164.2], "lumbar": [0, 147.2], "pelvis": [0, 132.2],
-    "shoulderR": [-19, 182.7], "elbowR": [-22.1, 149.9], "wristR": [-24.5, 124], "handR": [-23, 119],
-    "hipR": [-9, 132.2], "kneeR": [-9.5, 88.4], "ankleR": [-9.5, 73.7], "toeR": [-10, 63.7],
-    "shoulderL": [19, 182.7], "elbowL": [22.1, 149.9], "wristL": [24.5, 124], "handL": [23, 119],
-    "hipL": [9, 132.2], "kneeL": [9.5, 88.4], "ankleL": [9.5, 73.7], "toeL": [10, 63.7]
+    "head": [0, 205.2, -2.8], "neck": [0, 187.2, -2.8], "thorax": [0, 164.2, -2.8], "lumbar": [0, 147.2, -2.8], "pelvis": [0, 132.2, -2.8],
+    "shoulderR": [-19, 182.7, -2.8], "elbowR": [-22.1, 149.9, -4.7], "wristR": [-24.5, 124, -4.7], "handR": [-23, 119, 0.7],
+    "hipR": [-9, 132.2, -2.8], "kneeR": [-9.5, 88.4, 1.4], "ankleR": [-9.5, 73.7, -39], "toeR": [-10, 63.7, -55.8],
+    "shoulderL": [19, 182.7, -2.8], "elbowL": [22.1, 149.9, -4.7], "wristL": [24.5, 124, -4.7], "handL": [23, 119, 0.7],
+    "hipL": [9, 132.2, -2.8], "kneeL": [9.5, 88.4, 1.4], "ankleL": [9.5, 73.7, -39], "toeL": [10, 63.7, -55.8]
   },
   "props": [
-    { "type": "frame", "from": [-24.5, 120], "to": [-24.5, 62], "width": 4 },
-    { "type": "frame", "from": [24.5, 120], "to": [24.5, 62], "width": 4 },
-    { "type": "bar", "at": [-24.5, 120], "layer": "front" },
-    { "type": "bar", "at": [24.5, 120], "layer": "front" }
+    { "type": "frame", "from": [-24.5, 120, -2.8], "to": [-24.5, 62, -2.8], "width": 4 },
+    { "type": "frame", "from": [24.5, 120, -2.8], "to": [24.5, 62, -2.8], "width": 4 },
+    { "type": "bar", "at": [-24.5, 120, 0], "axis": [0, 0, 1], "length": 60 },
+    { "type": "bar", "at": [24.5, 120, 0], "axis": [0, 0, 1], "length": 60 },
+    { "type": "bar", "at": [-24.5, 120, 0], "axis": [0, 0, 1], "length": 60 },
+    { "type": "bar", "at": [24.5, 120, 0], "axis": [0, 0, 1], "length": 60 }
   ]
 }

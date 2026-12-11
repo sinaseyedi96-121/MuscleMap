@@ -277,6 +277,20 @@ export const en = {
     source: 'Source',
     changes: 'Changes',
   },
+  pose: {
+    views: 'View',
+    view: { front: 'Front', side: 'Side', back: 'Back', top: 'Top', 'three-quarter': '3/4' } as Record<'front' | 'side' | 'back' | 'top' | 'three-quarter', string>,
+    viewLabel: { front: 'Show from the front', side: 'Show from the side', back: 'Show from behind', top: 'Show from above', 'three-quarter': 'Show at an angle, a little from above' } as Record<
+      'front' | 'side' | 'back' | 'top' | 'three-quarter',
+      string
+    >,
+    reset: 'Reset',
+    resetLabel: 'Back to the original view',
+    rotateHint: 'Drag to turn the figure.',
+    stageLabel: (title: string) => `${title}. Drag, or use the arrow keys, to turn the figure; Home resets the view.`,
+    marksNote: 'Arrows and angles are shown in the original view only.',
+    coverLabel: (name: string) => `${name}: figure`,
+  },
   legend: {
     title: 'Legend',
     deep: 'Deep muscle (dashed outline, lies under the surface)',

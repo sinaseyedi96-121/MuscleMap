@@ -1,12 +1,14 @@
 {
   "view": "side",
-  "note": "Bottom: heels off the floor, weight on the toes.",
+  "note": "Bottom: heels off the floor, weight on the toes, knees pushed far forward.",
   "joints": {
-    "head": [26.4, 113.9], "neck": [20.2, 97], "thorax": [7.2, 78.1], "lumbar": [-2.4, 64], "pelvis": [-10.4, 51.3],
-    "shoulderR": [17.3, 92.9], "elbowR": [-8.1, 81.9], "wristR": [13, 96.7], "handR": [13, 104.2],
-    "hipR": [-10.4, 51.3], "kneeR": [32.9, 43.7], "ankleR": [2.5, 13.3], "toeR": [19, 3]
+    "head": [0, 114.6, 28.8], "neck": [0, 98.2, 21.2], "thorax": [0, 79, 8.6], "lumbar": [0, 65.5, -1.7], "pelvis": [0, 53, -10],
+    "shoulderR": [-18.8, 93.5, 19.3], "elbowR": [-39, 74.5, 1.5], "wristR": [-40, 97.8, 13], "handR": [-40, 104.1, 17.1],
+    "hipR": [-9, 53, -10], "kneeR": [-24, 46.4, 30.8], "ankleR": [-15, 14, 4], "toeR": [-20.4, 2.5, 18.8],
+    "shoulderL": [18.8, 93.5, 19.3], "elbowL": [39, 74.5, 1.5], "wristL": [40, 97.8, 13], "handL": [40, 104.1, 17.1],
+    "hipL": [9, 53, -10], "kneeL": [24, 46.4, 30.8], "ankleL": [15, 14, 4], "toeL": [20.4, 2.5, 18.8]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
   ]
 }

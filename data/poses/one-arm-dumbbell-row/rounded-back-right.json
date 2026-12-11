@@ -1,17 +1,17 @@
 {
   "view": "side",
-  "note": "Back flat, about parallel to the floor, head in line with the spine.",
+  "note": "auto-converted | Back flat, about parallel to the floor, head in line with the spine.",
   "joints": {
-    "head": [51.5, 109.1], "neck": [33.6, 107.2], "thorax": [11.2, 102], "lumbar": [-5.2, 97.6], "pelvis": [-19.5, 93],
-    "shoulderR": [29, 105.1], "elbowR": [29, 72.1], "wristR": [29, 46.1], "handR": [29.5, 38.6],
-    "hipR": [-19.5, 93], "kneeR": [-20.9, 49], "ankleR": [-30, 7], "toeR": [-11, 3],
-    "shoulderL": [28, 104.7], "elbowL": [20.5, 72.6], "wristL": [27.5, 47.5], "handL": [35, 46.5],
-    "hipL": [-22, 93], "kneeL": [-22, 49], "ankleL": [-65, 49], "toeL": [-83, 45]
+    "head": [0, 109.1, 51.5], "neck": [0, 107.2, 33.6], "thorax": [0, 102, 11.2], "lumbar": [0, 97.6, -5.2], "pelvis": [0, 93, -19.5],
+    "shoulderR": [-18.8, 105.1, 29], "elbowR": [-18.8, 72.1, 29], "wristR": [-18.8, 46.1, 29], "handR": [-18.8, 38.6, 29.5],
+    "hipR": [-9, 93, -19.5], "kneeR": [-9, 49, -20.9], "ankleR": [-7.5, 7, -30], "toeR": [-9.3, 3, -11],
+    "shoulderL": [18.5, 104.7, 28], "elbowL": [20, 72.6, 20.5], "wristL": [20, 47.6, 27.5], "handL": [20, 46.6, 34.9],
+    "hipL": [8.6, 93, -22], "kneeL": [8.6, 49, -22], "ankleL": [8.6, 49, -65], "toeL": [15, 45, -83]
   },
   "props": [
-    { "type": "frame", "from": [-68, 36], "to": [-68, 0], "width": 3 },
-    { "type": "frame", "from": [36, 36], "to": [36, 0], "width": 3 },
-    { "type": "pad", "from": [-82, 40], "to": [48, 40], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "frame", "from": [0, 36, -68], "to": [0, 0, -68], "width": 3 },
+    { "type": "frame", "from": [0, 36, 36], "to": [0, 0, 36], "width": 3 },
+    { "type": "pad", "from": [0, 40, -82], "to": [0, 40, 48], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
   ]
 }

@@ -1,12 +1,15 @@
 {
   "view": "side",
-  "note": "Torso still with a slight forward lean, soft knees.",
+  "note": "Torso still with a slight forward lean, soft knees, only the arms moving.",
   "joints": {
-    "head": [10.4, 164.6], "neck": [7.2, 146.9], "thorax": [4, 124.1], "lumbar": [1.1, 107.4], "pelvis": [-1, 92.5],
-    "shoulderR": [6.5, 141.9], "elbowR": [15.3, 118.6], "wristR": [23.3, 98.1], "handR": [25.6, 92.2],
-    "hipR": [-1, 92.5], "kneeR": [3, 50], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 165.2, 6.7], "neck": [0, 147.2, 5.4], "thorax": [0, 124.3, 3.6], "lumbar": [0, 107.5, 0.8], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.2, 6], "elbowR": [-40.5, 119.3, 15.7], "wristR": [-54.5, 102.6, 29.9], "handR": [-58.6, 97.8, 33.9],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-11.9, 49.4, 7.2], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.2, 6], "elbowL": [40.5, 119.3, 15.7], "wristL": [54.5, 102.6, 29.9], "handL": [58.6, 97.8, 33.9],
+    "hipL": [9, 92.6, -0.5], "kneeL": [11.9, 49.4, 7.2], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
   "props": [
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.4, 0.4, 0.8] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [-0.4, 0.4, 0.8] }
   ]
 }

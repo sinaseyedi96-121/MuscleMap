@@ -1,31 +1,25 @@
 /**
- * Writes the pose figures of one or more exercises from their authoring modules.
+ * Writes the 3D pose figures of one or more exercises from their fk3d generators.
  *
  *   npx tsx scripts/media/build-poses.ts barbell-bench-press [push-up ...]
  *   npx tsx scripts/media/build-poses.ts barbell-bench-press --dry     # check only, write nothing
  *
- * Each module scripts/media/poses/<exercise-id>.ts default-exports a function returning
- * { "<pose name>": Pose } (start, end, optional mid, and "<mistake-id>-wrong" / "-right" per planned mistake).
- * Every pose is checked against the schema, the mannequin's bone lengths (no bone longer than canonical
- * + 0.6 cm) and the mistake plan before anything is written to data/poses/<exercise-id>/.
- * A module may also export `stretch`: ["<pose>:<jointA>-<jointB>", ...] for bones that are deliberately
- * drawn longer (e.g. a twisted torso seen from the side); those get the validator's limit (1.2 × length + 2).
- * The JSON files are what the app uses; this script is only an authoring aid.
+ * Each module scripts/media/poses3d/<exercise-id>.ts default-exports a function returning { "<pose name>": Pose }:
+ * start, end, optional mid, "<mistake-id>-wrong" / "-right" per mistake, "var-<variation-id>" per variation figure.
+ * Every pose is checked (schema; bones within ±1.5 cm; no elbow or knee bent the wrong way; nothing under the floor)
+ * and compared with what data/exercises/<id>.json (if it exists) and docs/build/v2/pose-plan.json ask for, before
+ * anything is written to data/poses/<id>/. Files of that folder the module no longer makes are listed (delete them
+ * if they are leftovers). Then check every camera: npx tsx scripts/media/preview3d.ts <id>
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BONES, BONE_LENGTH, boneKey, normalizePose, renderPoseSvg } from '../../src/lib/pose';
+import { checkPose, renderPoseSvg, VIEW_CAMERAS } from '../../src/lib/pose';
 import { PoseSchema, type Pose } from '../../src/schema/pose';
-import { formatPose } from './fk';
+import { formatPose } from './format';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
-const plan = JSON.parse(readFileSync(join(ROOT, 'docs', 'build', 'mistake-plan.json'), 'utf8')) as Record<
-  string,
-  { id: string; view: 'side' | 'front' }[]
->;
-
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const ids = args.filter((a) => !a.startsWith('--'));
@@ -34,57 +28,73 @@ if (!ids.length) {
   process.exit(2);
 }
 
+function wanted(id: string): Set<string> {
+  const want = new Set(['start', 'end']);
+  const exFile = join(ROOT, 'data', 'exercises', `${id}.json`);
+  if (existsSync(exFile)) {
+    const ex = JSON.parse(readFileSync(exFile, 'utf8')) as {
+      media?: { animation?: { start: string; end: string; mid?: string } };
+      mistakes?: { figureWrong: string; figureRight: string }[];
+      variations?: { pose?: string }[];
+    };
+    const refs = [ex.media?.animation?.start, ex.media?.animation?.end, ex.media?.animation?.mid, ...(ex.mistakes ?? []).flatMap((m) => [m.figureWrong, m.figureRight]), ...(ex.variations ?? []).map((v) => v.pose)];
+    for (const r of refs) if (r?.startsWith(`${id}/`)) want.add(r.slice(id.length + 1));
+  }
+  const planFile = join(ROOT, 'docs', 'build', 'v2', 'pose-plan.json');
+  if (existsSync(planFile)) {
+    const plan = JSON.parse(readFileSync(planFile, 'utf8')) as Record<string, { mid?: string; mistakes?: Record<string, unknown>; variations?: Record<string, unknown> }>;
+    const p = plan[id];
+    if (p?.mid) want.add('mid');
+    for (const m of Object.keys(p?.mistakes ?? {})) want.add(`${m}-wrong`).add(`${m}-right`);
+    for (const v of Object.keys(p?.variations ?? {})) want.add(`var-${v}`);
+  }
+  return want;
+}
+
 let failed = false;
 for (const id of ids) {
-  const mod = (await import(pathToFileURL(join(HERE, 'poses', `${id}.ts`)).href)) as {
-    default: () => Record<string, Pose>;
-    stretch?: string[];
-  };
-  const poses = mod.default();
+  const file = join(HERE, 'poses3d', `${id}.ts`);
+  if (!existsSync(file)) {
+    console.log(`\n${id}: no generator at scripts/media/poses3d/${id}.ts`);
+    failed = true;
+    continue;
+  }
+  let poses: Record<string, Pose>;
+  try {
+    const mod = (await import(pathToFileURL(file).href)) as { default: () => Record<string, Pose> };
+    poses = mod.default();
+  } catch (e) {
+    console.log(`\n${id}: generator failed: ${(e as Error).message}`);
+    failed = true;
+    continue;
+  }
   const problems: string[] = [];
   const notes: string[] = [];
-
-  const planned = plan[id];
-  if (!planned) problems.push(`"${id}" is not in the mistake plan`);
-  const want = new Map<string, 'side' | 'front' | undefined>([
-    ['start', undefined],
-    ['end', undefined],
-  ]);
-  for (const m of planned ?? []) {
-    want.set(`${m.id}-wrong`, m.view);
-    want.set(`${m.id}-right`, m.view);
-  }
-  for (const name of want.keys()) if (!poses[name]) problems.push(`missing pose "${name}"`);
-  for (const name of Object.keys(poses)) if (!want.has(name) && name !== 'mid') problems.push(`unexpected pose "${name}"`);
+  const want = wanted(id);
+  for (const name of want) if (!poses[name]) problems.push(`missing pose "${name}" (asked for by the exercise file or the pose plan)`);
+  for (const name of Object.keys(poses)) if (!want.has(name) && name !== 'mid') notes.push(`"${name}" is not referenced yet`);
 
   for (const [name, pose] of Object.entries(poses)) {
-    const r = PoseSchema.safeParse(pose);
+    const r = PoseSchema.safeParse(JSON.parse(formatPose(pose)));
     if (!r.success) {
       problems.push(`${name}: ${r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
       continue;
     }
-    const plannedView = want.get(name);
-    if (plannedView && plannedView !== pose.view) problems.push(`${name}: plan says view "${plannedView}", pose uses "${pose.view}"`);
-    const n = normalizePose(r.data);
-    const short: string[] = [];
-    for (const [a, b] of BONES) {
-      const l = Math.hypot(n.joints[a][0] - n.joints[b][0], n.joints[a][1] - n.joints[b][1]);
-      const canon = BONE_LENGTH[boneKey(a, b)][n.view];
-      // Strict for bones written in the file; far-side bones copied by the renderer get the validator's limit.
-      const written = a in r.data.joints && b in r.data.joints;
-      const stretched = (mod.stretch ?? []).includes(`${name}:${a}-${b}`);
-      const max = written && !stretched ? canon + 0.6 : canon * 1.2 + 2;
-      if (l > max) problems.push(`${name}: bone ${a}-${b} is ${l.toFixed(1)} cm (mannequin ${canon})`);
-      else if (written && l < canon * 0.55 && canon > 10) short.push(`${a}-${b} ${l.toFixed(0)}/${canon}`);
+    for (const p of checkPose(r.data, { wrongFigure: name.endsWith('-wrong') })) problems.push(`${name}: ${p}`);
+    for (const cam of Object.values(VIEW_CAMERAS)) {
+      if (/NaN|Infinity/.test(renderPoseSvg(r.data, { camera: cam }))) {
+        problems.push(`${name}: renders NaN/Infinity`);
+        break;
+      }
     }
-    if (short.length) notes.push(`${name}: foreshortened ${short.join(', ')}`);
-    if (/NaN|Infinity/.test(renderPoseSvg(n))) problems.push(`${name}: renders NaN/Infinity`);
   }
-  for (const k of ['start', 'end', 'mid']) {
-    const p = poses[k];
-    if (p && poses.start && (p.view !== poses.start.view || (p.facing ?? 'right') !== (poses.start.facing ?? 'right'))) {
-      problems.push(`animation keyframe "${k}" must share view and facing with "start"`);
-    }
+  const dir = join(ROOT, 'data', 'poses', id);
+  if (existsSync(dir)) {
+    const stale = readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.replace(/\.json$/, ''))
+      .filter((n) => !poses[n]);
+    if (stale.length) notes.push(`files in data/poses/${id}/ not made by the generator: ${stale.join(', ')}`);
   }
 
   console.log(`\n${id}: ${Object.keys(poses).length} poses`);
@@ -95,7 +105,6 @@ for (const id of ids) {
     continue;
   }
   if (dry) continue;
-  const dir = join(ROOT, 'data', 'poses', id);
   mkdirSync(dir, { recursive: true });
   for (const [name, pose] of Object.entries(poses)) writeFileSync(join(dir, `${name}.json`), formatPose(pose));
   console.log(`  wrote data/poses/${id}/ (${Object.keys(poses).join(', ')})`);

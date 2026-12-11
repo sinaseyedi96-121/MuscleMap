@@ -1,17 +1,19 @@
 {
   "view": "side",
   "floor": false,
-  "note": "Top: legs almost straight, knees soft.",
+  "note": "auto-converted | Top: legs almost straight, knees soft.",
   "joints": {
-    "head": [-56.4, 90.6], "neck": [-44.8, 76.8], "thorax": [-25.5, 64.3], "lumbar": [-12.3, 53.6], "pelvis": [0, 45],
-    "shoulderR": [-40.6, 74.1], "elbowR": [-21.1, 54.2], "wristR": [0, 40], "handR": [6.1, 35.9],
-    "hipR": [0, 45], "kneeR": [32.2, 75], "ankleR": [70.2, 95.2], "toeR": [59.6, 111.4]
+    "head": [0, 90.6, -56.4], "neck": [0, 76.8, -44.8], "thorax": [0, 64.3, -25.5], "lumbar": [0, 53.6, -12.3], "pelvis": [0, 45, 0],
+    "shoulderR": [-18.8, 74.1, -40.6], "elbowR": [-36.5, 54.2, -21.1], "wristR": [-41.9, 40, 0], "handR": [-43.4, 35.9, 6.1],
+    "hipR": [-9, 45, 0], "kneeR": [-9, 75, 32.2], "ankleR": [-9, 95.2, 70.2], "toeR": [-11.3, 111.4, 59.6],
+    "shoulderL": [18.8, 74.1, -40.6], "elbowL": [36.5, 54.2, -21.1], "wristL": [41.9, 40, 0], "handL": [43.4, 35.9, 6.1],
+    "hipL": [9, 45, 0], "kneeL": [9, 75, 32.2], "ankleL": [9, 95.2, 70.2], "toeL": [11.3, 111.4, 59.6]
   },
   "props": [
-    { "type": "pad", "from": [14.738467328480176, 55.38159818175036], "to": [-55.662234367387754, 102.95837293001983], "thickness": 7 },
-    { "type": "pad", "from": [-22, 27], "to": [20, 33], "thickness": 7 },
-    { "type": "pad", "from": { "joint": "ankleR", "dx": 17.182694782833106, "dy": -2.616295090390225 }, "to": { "joint": "ankleR", "dx": -13.930003589374987, "dy": 28.496403281817866 }, "thickness": 5, "layer": "front" },
-    { "type": "bar", "at": [6, 38], "layer": "front" }
+    { "type": "pad", "from": [0, 55.4, 14.7], "to": [0, 103, -55.7], "thickness": 7 },
+    { "type": "pad", "from": [0, 27, -22], "to": [0, 33, 20], "thickness": 7 },
+    { "type": "pad", "from": { "joint": "ankleR", "dz": 17.2, "dy": -2.6 }, "to": { "joint": "ankleR", "dz": -13.9, "dy": 28.5 }, "thickness": 5 },
+    { "type": "bar", "at": [0, 38, 6] }
   ],
   "marks": [
     { "type": "line", "from": "hipR", "to": "ankleR", "dashed": true }

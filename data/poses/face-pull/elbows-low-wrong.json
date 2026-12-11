@@ -1,13 +1,15 @@
 {
   "view": "side",
-  "note": "End: elbows below the hands, rope pulled to the chest, shoulders rolled forward.",
+  "note": "auto-converted | End: elbows below the hands, rope pulled to the chest, shoulders rolled forward.",
   "joints": {
-    "head": [18.8, 162.7], "neck": [12.1, 146.1], "thorax": [3.5, 124.7], "lumbar": [0.5, 108], "pelvis": [0, 93],
-    "shoulderR": [14.3, 140.9], "elbowR": [20.2, 109.4], "wristR": [34.3, 126.9], "handR": [40.6, 130.9],
-    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+    "head": [0, 162.8, 18.8], "neck": [0, 146.1, 12.1], "thorax": [0, 124.7, 3.5], "lumbar": [0, 108, 0.5], "pelvis": [0, 93, 0],
+    "shoulderR": [-18.7, 140.9, 14.3], "elbowR": [-26.5, 109.4, 20.2], "wristR": [-39.6, 126.9, 34.3], "handR": [-40.4, 130.9, 40.6],
+    "hipR": [-9, 93, 0], "kneeR": [-18.1, 50, 2], "ankleR": [-18.1, 7, 0], "toeR": [-19.9, 3, 19],
+    "shoulderL": [18.7, 140.9, 14.3], "elbowL": [26.5, 109.4, 20.2], "wristL": [39.6, 126.9, 34.3], "handL": [40.4, 130.9, 40.6],
+    "hipL": [9, 93, 0], "kneeL": [18.1, 50, 2], "ankleL": [18.1, 7, 0], "toeL": [19.9, 3, 19]
   },
   "props": [
-    { "type": "frame", "from": [113, 0], "to": [113, 205], "width": 5 },
-    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [106, 166], "handle": "rope" }
+    { "type": "frame", "from": [0, 0, 113], "to": [0, 205, 113], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 166, 106], "handle": "rope" }
   ]
 }

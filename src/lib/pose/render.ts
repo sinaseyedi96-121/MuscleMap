@@ -1,17 +1,28 @@
 import type { PoseJoint } from '../../schema/constants';
 import type { Mark, PointRef, Pose, Prop } from '../../schema/pose';
-import { add, angleDelta, closedSplinePath, fmt, norm, perp, scale, sub } from './geometry';
-import { normalizePose, plateRadius, poseBounds, resolvePoint, type Bounds, type NormalizedPose } from './normalize';
-import type { Vec } from './skeleton';
-import { LIMB_WIDTH as W, POSE_COLORS as C } from './style';
+import { basisOf, project, sameCamera, type Basis, type Camera } from './camera';
+import { add, angleDelta, fmt, hullIndices, norm, perp, scale, sub, type Vec } from './geometry';
+import { normalizePose, plateRadius, resolvePoint, type NormalizedPose } from './normalize';
+import { DEPTH_SHADE_SPAN, LIMB_WIDTH as W, mixColor, POSE_COLORS as C } from './style';
+import { anyPerp3, cross3, dist3, dot3, len3, lerp3, madd3, mid3, mul3, norm3, reject3, sub3, type V3 } from './vec3';
 
 export interface Ring {
   at: PoseJoint;
   kind: 'wrong' | 'right';
 }
 
+/** Screen-space box (y UP), in cm. */
+export interface Bounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+}
+
 export interface RenderOptions {
-  /** Shared bounds (pose coordinates) so paired figures and animation frames line up. */
+  /** Camera; default: the pose's own default camera. */
+  camera?: Camera;
+  /** Shared screen bounds so paired figures and animation frames line up. Default: this pose's bounds. */
   bounds?: Bounds;
   /** Circles around joints at risk (mistake figures). */
   rings?: Ring[];
@@ -19,6 +30,8 @@ export interface RenderOptions {
   title?: string;
   padding?: number;
   className?: string;
+  /** Draw the marks (arrows, lines, angles, labels). Default: only when the camera is the pose's default camera. */
+  marks?: boolean;
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,15 +43,14 @@ function line(a: Vec, b: Vec, width: number, color: string, extra = ''): string 
 function circle(c: Vec, r: number, fill: string, extra = ''): string {
   return `<circle cx="${fmt(c[0])}" cy="${fmt(c[1])}" r="${fmt(r)}" fill="${fill}"${extra}/>`;
 }
-function polygon(points: Vec[], fill: string, stroke: string, strokeWidth: number): string {
-  return `<polygon points="${points.map(pt).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${fmt(strokeWidth)}" stroke-linejoin="round"/>`;
+function polygon(points: Vec[], fill: string, stroke: string, strokeWidth: number, extra = ''): string {
+  return `<polygon points="${points.map(pt).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${fmt(strokeWidth)}" stroke-linejoin="round"${extra}/>`;
 }
 
 type Seg = [Vec, Vec, number];
-type Dot = [Vec, number];
 
 /** A group of capsules drawn outline-first so the whole limb reads as one shape. */
-function capsules(segs: Seg[], dots: Dot[], fill: string): string {
+function capsules(segs: Seg[], dots: [Vec, number][], fill: string): string {
   const o = W.outline;
   let s = '';
   for (const [a, b, w] of segs) s += line(a, b, w + 2 * o, C.outline);
@@ -48,204 +60,667 @@ function capsules(segs: Seg[], dots: Dot[], fill: string): string {
   return `<g>${s}</g>`;
 }
 
+/** Points of an ellipse (or circle) in 3D: centre, two unit axes, two radii. */
+function ring3(c: V3, u: V3, v: V3, ru: number, rv: number, n = 16): V3[] {
+  const out: V3[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    out.push(madd3(madd3(c, u, ru * Math.cos(a)), v, rv * Math.sin(a)));
+  }
+  return out;
+}
+
+/** Light direction for shading flat faces of pads and boxes (from above, a little from the front-left). */
+const LIGHT = norm3([0.25, 1, 0.45]);
+
+const LIMB_BIAS = 2;
+const HEAD_BIAS = 1.5;
+/** Pads, boxes and frames usually sit under or behind the body. */
+const SUPPORT_BIAS = -3;
+/** Weights held in the hand are drawn just under the hand so the grip stays visible. */
+const HELD_BIAS = -4;
+/** Long thin props are cut into pieces no longer than this (cm), each sorted by its own depth. */
+const PIECE = 22;
+/** Plates nearer to the camera than the body centre by more than this (cm) are drawn see-through. */
+const XRAY_DEPTH = 25;
+
+/** Projects with the camera basis: SVG point (y down) and depth (larger = nearer). */
+interface Projector {
+  basis: Basis;
+  S: (p: V3) => Vec;
+  depth: (p: V3) => number;
+}
+function projector(cam: Camera): Projector {
+  const basis = basisOf(cam);
+  return {
+    basis,
+    S: (p) => {
+      const q = project(basis, p);
+      return [q[0], -q[1]];
+    },
+    depth: (p) => dot3(p, basis.toCam),
+  };
+}
+
+// ------------------------------------------------------------------------------------ bounds
+
+interface Sample {
+  p: V3;
+  r: number;
+  /** Long props (barbells, fixed bars) may run off the edges of the frame. */
+  long?: boolean;
+}
+
+function propSamples(prop: Prop, J: Record<PoseJoint, V3>): Sample[] {
+  const P = (r: PointRef) => resolvePoint(r, J);
+  const ax = (a: V3 | undefined, d: V3 = [1, 0, 0]) => norm3(a ?? d);
+  switch (prop.type) {
+    case 'pad':
+    case 'frame': {
+      const a = P(prop.from);
+      const b = P(prop.to);
+      const r = prop.type === 'pad' ? Math.max(prop.width ?? 28, prop.thickness ?? 9) / 2 + 1 : 2;
+      return [
+        { p: a, r },
+        { p: b, r },
+      ];
+    }
+    case 'box': {
+      const at = P(prop.at);
+      const [sx, sy, sz] = prop.size;
+      const out: Sample[] = [];
+      for (const dx of [-1, 1]) for (const dz of [-1, 1]) for (const y of [0, sy]) out.push({ p: [at[0] + (dx * sx) / 2, at[1] + y, at[2] + (dz * sz) / 2], r: 1 });
+      return out;
+    }
+    case 'stack': {
+      const at = P(prop.at);
+      const h = prop.h ?? 40;
+      return [
+        { p: at, r: 14 },
+        { p: [at[0], at[1] + h, at[2]], r: 14 },
+      ];
+    }
+    case 'barbell': {
+      const c = P(prop.at);
+      const a = ax(prop.axis);
+      const half = (prop.length ?? 200) / 2;
+      const r = plateRadius(prop.plates) + 1;
+      return [
+        { p: madd3(c, a, -half), r: 3, long: true },
+        { p: madd3(c, a, half), r: 3, long: true },
+        { p: madd3(c, a, -(half - 16)), r, long: true },
+        { p: madd3(c, a, half - 16), r, long: true },
+        { p: c, r: 3 },
+      ];
+    }
+    case 'trapbar': {
+      const c = P(prop.at);
+      const out: Sample[] = [{ p: c, r: 30 }];
+      const r = plateRadius(prop.plates) + 1;
+      for (const s of [-1, 1]) out.push({ p: trapLocal(c, prop.yaw ?? 0, [s * 60, 0, 0]), r, long: true });
+      for (const s of [-1, 1]) out.push({ p: trapLocal(c, prop.yaw ?? 0, [s * 86, 0, 0]), r: 3, long: true });
+      return out;
+    }
+    case 'dumbbell':
+      return [{ p: P(prop.at), r: 12 }];
+    case 'kettlebell': {
+      const h = P(prop.at);
+      return [
+        { p: h, r: 7 },
+        { p: madd3(h, ax(prop.down, [0, -1, 0]), 12), r: 10.5 },
+      ];
+    }
+    case 'plates':
+      return [{ p: P(prop.at), r: plateRadius(prop.plates) + 1 }];
+    case 'wheel': {
+      const c = P(prop.at);
+      const a = ax(prop.axis);
+      return [
+        { p: c, r: 10.5 },
+        { p: madd3(c, a, -17), r: 3 },
+        { p: madd3(c, a, 17), r: 3 },
+      ];
+    }
+    case 'cable':
+      return [
+        { p: P(prop.from), r: 3 },
+        { p: P(prop.to), r: 5 },
+      ];
+    case 'roller': {
+      const c = P(prop.at);
+      const a = ax(prop.axis);
+      const half = (prop.length ?? 26) / 2;
+      const r = (prop.r ?? 6) + 1;
+      return [
+        { p: madd3(c, a, -half), r },
+        { p: madd3(c, a, half), r },
+      ];
+    }
+    case 'bar': {
+      const c = P(prop.at);
+      const a = ax(prop.axis);
+      const half = (prop.length ?? 120) / 2;
+      return [
+        { p: madd3(c, a, -half), r: 3, long: true },
+        { p: madd3(c, a, half), r: 3, long: true },
+        { p: c, r: 3 },
+      ];
+    }
+  }
+}
+
+/** How far (cm) long props may reach past the body before the frame cuts them off. */
+export const LONG_PROP_MARGIN = 30;
+
+function markSamples(mark: Mark, J: Record<PoseJoint, V3>): Sample[] {
+  const P = (r: PointRef) => resolvePoint(r, J);
+  if (mark.type === 'label') return [{ p: P(mark.at), r: 14 }];
+  if (mark.type === 'angle') return [{ p: P(mark.at), r: 22 }];
+  return [
+    { p: P(mark.from), r: 4 },
+    { p: P(mark.to), r: 4 },
+  ];
+}
+
+const emptyBounds = (): Bounds => ({ minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+
 /**
- * Renders a pose as a self-contained SVG string (no ids, no styles, no scripts), so it can be
- * inlined many times on one page. Same input → same output.
+ * Screen bounds of a pose in a camera, including body thickness, props and (in its default camera) marks.
+ * Barbells and fixed bars may run off the frame: they are cut LONG_PROP_MARGIN cm past the body.
+ */
+export function poseBounds(input: Pose | NormalizedPose, camera?: Camera, withMarks?: boolean): Bounds {
+  const pose = normalizePose(input);
+  const cam = camera ?? pose.camera;
+  const pr = projector(cam);
+  const J = pose.joints;
+  const body = emptyBounds();
+  const grow = (b: Bounds, s: Vec, r: number) => {
+    b.minX = Math.min(b.minX, s[0] - r);
+    b.maxX = Math.max(b.maxX, s[0] + r);
+    b.minY = Math.min(b.minY, -s[1] - r);
+    b.maxY = Math.max(b.maxY, -s[1] + r);
+  };
+  for (const [j, p] of Object.entries(J) as [PoseJoint, V3][]) grow(body, pr.S(p), j === 'head' ? 13 : 9);
+  const b = { ...body };
+  for (const prop of pose.props) {
+    for (const s of propSamples(prop, J)) {
+      const q = pr.S(s.p);
+      if (s.long) q[0] = Math.max(body.minX - LONG_PROP_MARGIN + s.r, Math.min(body.maxX + LONG_PROP_MARGIN - s.r, q[0]));
+      grow(b, q, s.r);
+    }
+  }
+  if (withMarks ?? sameCamera(cam, pose.camera)) for (const m of pose.marks) for (const s of markSamples(m, J)) grow(b, pr.S(s.p), s.r);
+  if (pose.floor && cam.pitch < 5) b.minY = Math.min(b.minY, -2);
+  return b;
+}
+
+export function unionBounds(...all: Bounds[]): Bounds {
+  return all.reduce(
+    (acc, b) => ({
+      minX: Math.min(acc.minX, b.minX),
+      minY: Math.min(acc.minY, b.minY),
+      maxX: Math.max(acc.maxX, b.maxX),
+      maxY: Math.max(acc.maxY, b.maxY),
+    }),
+    emptyBounds(),
+  );
+}
+
+/** Grows the bounds evenly to the given width / height ratio, keeping the centre. */
+export function fitAspect(b: Bounds, aspect: number): Bounds {
+  const w = b.maxX - b.minX;
+  const h = b.maxY - b.minY;
+  if (w / h < aspect) {
+    const extra = (h * aspect - w) / 2;
+    return { ...b, minX: b.minX - extra, maxX: b.maxX + extra };
+  }
+  const extra = (w / aspect - h) / 2;
+  return { ...b, minY: b.minY - extra, maxY: b.maxY + extra };
+}
+
+// ------------------------------------------------------------------------------------ trap bar
+
+const DEG = Math.PI / 180;
+function trapLocal(c: V3, yaw: number, p: V3): V3 {
+  const cy = Math.cos(yaw * DEG);
+  const sy = Math.sin(yaw * DEG);
+  return [c[0] + p[0] * cy + p[2] * sy, c[1] + p[1], c[2] - p[0] * sy + p[2] * cy];
+}
+const TRAP_HEX: V3[] = [
+  [-22, 0, -35],
+  [22, 0, -35],
+  [44, 0, 0],
+  [22, 0, 35],
+  [-22, 0, 35],
+  [-44, 0, 0],
+];
+
+// ------------------------------------------------------------------------------------ renderer
+
+interface Part {
+  d: number;
+  s: string;
+  i: number;
+}
+
+/**
+ * Renders a pose as a self-contained SVG string (no ids, no styles, no scripts), so it can be inlined many
+ * times on one page. Orthographic camera, painter's algorithm per body part and prop piece. Same input → same output.
  */
 export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions = {}): string {
   const pose = normalizePose(input);
-  const mirror = pose.facing === 'left' ? -1 : 1;
-  /** Pose coordinates (y up) → SVG coordinates (y down), mirrored when facing left. */
-  const T = (p: Vec): Vec => [p[0] * mirror, -p[1]];
+  const cam = opts.camera ?? pose.camera;
+  const pr = projector(cam);
+  const { S, depth } = pr;
+  const toCam = pr.basis.toCam;
   const J = pose.joints;
-  const S = (j: PoseJoint): Vec => T(J[j]);
-  const R = (ref: PointRef): Vec => T(resolvePoint(ref, J));
-  /** Offset in pose space (dx right, dy up) applied to an SVG point. */
-  const off = (p: Vec, dx: number, dy: number): Vec => [p[0] + dx * mirror, p[1] - dy];
+  const R = (ref: PointRef) => resolvePoint(ref, J);
+  const showMarks = opts.marks ?? sameCamera(cam, pose.camera);
 
-  const bounds = opts.bounds ?? poseBounds(pose);
+  const bounds = opts.bounds ?? poseBounds(pose, cam, showMarks);
   const padding = opts.padding ?? 6;
   const vb = [bounds.minX - padding, -bounds.maxY - padding, bounds.maxX - bounds.minX + 2 * padding, bounds.maxY - bounds.minY + 2 * padding];
 
-  // ---- body pieces -------------------------------------------------------------------
-  const arm = (side: 'R' | 'L'): string => {
-    const sh = S(`shoulder${side}`);
-    const el = S(`elbow${side}`);
-    const wr = S(`wrist${side}`);
-    const hd = S(`hand${side}`);
-    const fill = pose.view === 'side' && side === 'L' ? C.far : C.near;
-    return capsules(
-      [
-        [sh, el, W.upperArm],
-        [el, wr, W.forearm],
-        [wr, hd, W.hand],
-      ],
-      [],
-      fill,
+  const parts: Part[] = [];
+  const push = (d: number, s: string) => parts.push({ d, s, i: parts.length });
+
+  // Body centre for depth shading: limbs behind it get darker.
+  const centre3 = mid3(mid3(J.neck, J.pelvis), J.thorax);
+  const centre = depth(centre3);
+  // Shading compares horizontal depth (seen from above, the full depth): lower body parts are not "far" in a raised view.
+  const shadeDir = cam.pitch > 60 ? toCam : basisOf({ yaw: cam.yaw, pitch: 0 }).toCam;
+  const shadeCentre = dot3(centre3, shadeDir);
+  const shadeOf = (ps: V3[]) => {
+    const d = ps.reduce((s, p) => s + dot3(p, shadeDir), 0) / ps.length;
+    return mixColor(C.far, C.near, 1 - Math.max(0, shadeCentre - d) / DEPTH_SHADE_SPAN);
+  };
+  const meanDepth = (ps: V3[]) => ps.reduce((s, p) => s + depth(p), 0) / ps.length;
+
+  // ---- limbs -------------------------------------------------------------------------
+  for (const side of ['R', 'L'] as const) {
+    const sh = J[`shoulder${side}`];
+    const el = J[`elbow${side}`];
+    const wr = J[`wrist${side}`];
+    const hd = J[`hand${side}`];
+    const d = meanDepth([sh, el, wr, hd]);
+    push(
+      d + LIMB_BIAS,
+      capsules(
+        [
+          [S(sh), S(el), W.upperArm],
+          [S(el), S(wr), W.forearm],
+          [S(wr), S(hd), W.hand],
+        ],
+        [],
+        shadeOf([sh, el, wr, hd]),
+      ),
     );
-  };
-  const leg = (side: 'R' | 'L'): string => {
-    const hp = S(`hip${side}`);
-    const kn = S(`knee${side}`);
-    const an = S(`ankle${side}`);
-    const to = S(`toe${side}`);
-    const fill = pose.view === 'side' && side === 'L' ? C.far : C.near;
-    const segs: Seg[] = [
-      [hp, kn, W.thigh],
-      [kn, an, W.shank],
+  }
+  for (const side of ['R', 'L'] as const) {
+    const hp = J[`hip${side}`];
+    const kn = J[`knee${side}`];
+    const an = J[`ankle${side}`];
+    const to = J[`toe${side}`];
+    // Heel: behind the ankle on the sole side of the foot.
+    const f = norm3(sub3(to, an));
+    const sole = norm3(reject3(sub3(an, kn), f));
+    const heel = madd3(madd3(an, f, -3.5), sole, 4.5);
+    const d = meanDepth([hp, kn, an, to]);
+    push(
+      d + LIMB_BIAS,
+      capsules(
+        [
+          [S(hp), S(kn), W.thigh],
+          [S(kn), S(an), W.shank],
+          [S(heel), S(an), W.foot + 1],
+          [S(heel), S(to), W.foot],
+        ],
+        [],
+        shadeOf([hp, kn, an, to]),
+      ),
+    );
+  }
+
+  // ---- torso: elliptical cross-sections along the spine, hull of each neighbouring pair ----
+  {
+    const lt = norm3(sub3(J.shoulderL, J.shoulderR));
+    const lb = norm3(sub3(J.hipL, J.hipR));
+    const shHalf = dist3(J.shoulderL, J.shoulderR) / 2;
+    const hipHalf = dist3(J.hipL, J.hipR) / 2;
+    const tN = norm3(sub3(J.neck, J.thorax));
+    const tT = norm3(sub3(J.neck, J.lumbar));
+    const tL = norm3(sub3(J.thorax, J.pelvis));
+    const tP = norm3(sub3(J.lumbar, J.pelvis));
+    const sections: [V3, V3, V3, number, number][] = [
+      [madd3(J.neck, tN, 1), tN, lt, 6.5, 8],
+      [madd3(mid3(J.shoulderR, J.shoulderL), tN, -2.5), tN, lt, shHalf + 4, 10.5],
+      [J.thorax, tT, lt, 14.5, 14],
+      [J.lumbar, tL, norm3(lerp3(lt, lb, 0.5)), 12.5, 12],
+      [J.pelvis, tP, lb, hipHalf + 7.5, 13],
+      [madd3(J.pelvis, tP, -8), tP, lb, hipHalf + 3, 10],
     ];
-    if (pose.view === 'side') {
-      // Heel sits behind the ankle on the sole side of the foot (computed in pose space, y up).
-      const a = J[`ankle${side}`];
-      const f = norm(sub(J[`toe${side}`], a));
-      const sole: Vec = [f[1], -f[0]];
-      const heel = T(add(add(a, scale(f, -3.5)), scale(sole, 4.5)));
-      segs.push([heel, an, W.foot + 1], [heel, to, W.foot]);
-    } else {
-      segs.push([an, to, W.foot + 1]);
+    const rings = sections.map(([c, u, leftRef, a, b]) => {
+      const l = norm3(reject3(leftRef, u));
+      const fwd = cross3(l, u);
+      return ring3(c, l, fwd, a, b, 14).map(S);
+    });
+    const polys: Vec[][] = [];
+    for (let i = 0; i < rings.length - 1; i++) {
+      const pts = [...rings[i], ...rings[i + 1]];
+      polys.push(hullIndices(pts).map((k) => pts[k]));
     }
-    return capsules(segs, [], fill);
-  };
-  const torsoSide = (): string => {
-    const pts = [S('neck'), S('thorax'), S('lumbar'), S('pelvis')];
-    const hw = [9.5, 14, 12, 13];
-    const tang = pts.map((_, i) => norm(sub(pts[Math.min(i + 1, 3)], pts[Math.max(i - 1, 0)])));
-    const left = pts.map((p, i) => add(p, scale(perp(tang[i]), hw[i])));
-    const right = pts.map((p, i) => add(p, scale(perp(tang[i]), -hw[i])));
-    const top = add(pts[0], scale(tang[0], -5));
-    const bottom = add(pts[3], scale(tang[3], 7));
-    const d = closedSplinePath([top, ...left, bottom, ...right.reverse()]);
-    return `<path d="${d}" fill="${C.torso}" stroke="${C.outline}" stroke-width="${W.outline}" stroke-linejoin="round"/>`;
-  };
-  const torsoFront = (): string => {
-    const neck = S('neck');
-    const pe = S('pelvis');
-    const u = norm(sub(neck, pe));
-    const vR = norm(sub(S('shoulderR'), S('shoulderL')));
-    const P = (base: Vec, side: 1 | -1, lateral: number, along: number): Vec => add(base, add(scale(vR, side * lateral), scale(u, along)));
-    const sideOf = (s: 1 | -1): Vec[] => {
-      const sh = S(s === 1 ? 'shoulderR' : 'shoulderL');
-      const hp = S(s === 1 ? 'hipR' : 'hipL');
-      return [P(neck, s, 6, 1), P(sh, s, 3, 4), P(sh, s, 5.5, -4), P(S('thorax'), s, 14.5, -3), P(S('lumbar'), s, 12.5, 0), P(hp, s, 6.5, 4), P(hp, s, 7.5, -5)];
-    };
-    const crotch = add(pe, scale(u, -10));
-    const d = closedSplinePath([...sideOf(1), crotch, ...sideOf(-1).reverse()]);
-    return `<path d="${d}" fill="${C.torso}" stroke="${C.outline}" stroke-width="${W.outline}" stroke-linejoin="round"/>`;
-  };
-  const head = (): string => {
-    const h = S('head');
-    const n = S('neck');
-    let s = capsules([[n, h, W.neck]], [[h, W.headRadius]], C.near);
-    if (pose.view === 'side') {
-      // Eye dot on the face side: perpendicular to the neck→head axis, toward +x in pose space.
-      const a = norm(sub(J.head, J.neck));
-      const f: Vec = [a[1], -a[0]];
-      s += circle(T(add(add(J.head, scale(f, 6.3)), scale(a, 2))), 1.7, C.outline);
+    const o = W.outline;
+    let s = '';
+    for (const p of polys) s += polygon(p, C.outline, C.outline, 2 * o);
+    for (const p of polys) s += `<polygon points="${p.map(pt).join(' ')}" fill="${C.torso}"/>`;
+    push(meanDepth(sections.map((x) => x[0])), `<g>${s}</g>`);
+  }
+
+  // ---- head ------------------------------------------------------------------------------
+  {
+    const a = norm3(sub3(J.head, J.neck));
+    const l = norm3(reject3(sub3(J.shoulderL, J.shoulderR), a));
+    const fwd = cross3(l, a);
+    let s = capsules([[S(J.neck), S(J.head), W.neck]], [[S(J.head), W.headRadius]], C.near);
+    for (const sgn of [-1, 1]) {
+      const off = madd3(madd3(mul3(fwd, 6.3), a, 2), l, sgn * 3.2);
+      if (dot3(off, toCam) > 0.5) s += circle(S(madd3(J.head, off, 1)), 1.7, C.outline);
     }
-    return s;
+    push(depth(J.head) + HEAD_BIAS, s);
+  }
+
+  // ---- props --------------------------------------------------------------------------------
+  /** A straight tube cut into pieces. */
+  const tube = (a: V3, b: V3, width: number, color: string, bias: number, piece = PIECE) => {
+    const n = Math.max(1, Math.ceil(dist3(a, b) / piece));
+    for (let i = 0; i < n; i++) {
+      const p0 = lerp3(a, b, i / n);
+      const p1 = lerp3(a, b, (i + 1) / n);
+      push(depth(mid3(p0, p1)) + bias, line(S(p0), S(p1), width, color));
+    }
+  };
+  /** A cylinder (plate, roller, wheel): hull of its two end rings, plus the visible end face and hub. */
+  const cylinder = (c: V3, axis: V3, r: number, halfLen: number, fill: string, stroke: string, strokeW: number, hub: number, bias: number, xray = false) => {
+    const u = anyPerp3(axis);
+    const v = cross3(axis, u);
+    const e0 = madd3(c, axis, -halfLen);
+    const e1 = madd3(c, axis, halfLen);
+    const pts = [...ring3(e0, u, v, r, r), ...ring3(e1, u, v, r, r)].map(S);
+    let s = polygon(
+      hullIndices(pts).map((k) => pts[k]),
+      fill,
+      stroke,
+      strokeW,
+    );
+    const facing = dot3(axis, toCam);
+    if (Math.abs(facing) > 0.08) {
+      const cap = facing > 0 ? e1 : e0;
+      s += `<polygon points="${ring3(cap, u, v, r, r).map(S).map(pt).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${fmt(strokeW * 0.7)}" stroke-linejoin="round"/>`;
+      if (hub > 0) s += `<polygon points="${ring3(cap, u, v, hub, hub, 10).map(S).map(pt).join(' ')}" fill="${C.metal}"/>`;
+    }
+    // Plates far in front of the body would hide it: see-through, so the lifter stays readable.
+    if (xray && depth(c) - centre > XRAY_DEPTH) s = `<g opacity="0.45">${s}</g>`;
+    push(depth(c) + bias, s);
+  };
+  /**
+   * A box along `dir` (length L from c0), `w` / `n` its cross axes with half sizes. Long boxes are cut into
+   * pieces; visible faces are shaded by the light, visible edges drawn, cut faces left out so pieces join seamlessly.
+   */
+  const box = (c0: V3, dir: V3, L: number, w: V3, hw: number, n: V3, hn: number, fill: string, top: string, edge: string, bias: number, decor?: (corners: V3[][], vis: boolean[]) => string) => {
+    if (L < 1e-6) return;
+    const k = Math.max(1, Math.ceil(L / PIECE));
+    const ringCorners = (s: number): V3[] =>
+      (
+        [
+          [-1, -1],
+          [1, -1],
+          [1, 1],
+          [-1, 1],
+        ] as const
+      ).map(([a, b]) => madd3(madd3(madd3(c0, dir, s), w, a * hw), n, b * hn));
+    const faceNormals: V3[] = [madd3([0, 0, 0], n, -1), w, n, madd3([0, 0, 0], w, -1)];
+    const visLong = faceNormals.map((fn) => dot3(fn, toCam) > 0.01);
+    const visStart = dot3(dir, toCam) < -0.01;
+    const visEnd = dot3(dir, toCam) > 0.01;
+    const faceFill = (fn: V3) => mixColor(fill, top, Math.max(0, dot3(fn, LIGHT)));
+    for (let i = 0; i < k; i++) {
+      const first = i === 0;
+      const last = i === k - 1;
+      const s0 = (L * i) / k - (first ? 0 : 0.3);
+      const s1 = (L * (i + 1)) / k + (last ? 0 : 0.3);
+      const r0 = ringCorners(s0);
+      const r1 = ringCorners(s1);
+      let s = '';
+      for (let f = 0; f < 4; f++) {
+        if (!visLong[f]) continue;
+        const q = [r0[f], r0[(f + 1) % 4], r1[(f + 1) % 4], r1[f]].map(S);
+        const col = faceFill(faceNormals[f]);
+        s += polygon(q, col, col, 0.5);
+      }
+      if (first && visStart) {
+        const col = faceFill(madd3([0, 0, 0], dir, -1));
+        s += polygon(r0.map(S), col, col, 0.5);
+      }
+      if (last && visEnd) {
+        const col = faceFill(dir);
+        s += polygon(r1.map(S), col, col, 0.5);
+      }
+      if (decor) s += decor([r0, r1], visLong);
+      // Long edges: corner f sits between faces f-1 and f.
+      for (let f = 0; f < 4; f++) {
+        if (visLong[f] || visLong[(f + 3) % 4]) s += line(S(r0[f]), S(r1[f]), 1.1, edge);
+      }
+      // End edges: edge f of an end ring borders long face f.
+      for (const [isEnd, vis, r] of [
+        [first, visStart, r0],
+        [last, visEnd, r1],
+      ] as const) {
+        if (!isEnd) continue;
+        for (let f = 0; f < 4; f++) if (vis || visLong[f]) s += line(S(r[f]), S(r[(f + 1) % 4]), 1.1, edge);
+      }
+      push(depth(madd3(c0, dir, (s0 + s1) / 2)) + bias, s);
+    }
   };
 
-  // ---- props --------------------------------------------------------------------------
-  const drawProp = (prop: Prop): string => {
+  const drawProp = (prop: Prop) => {
+    const ax = (a: V3 | undefined, d: V3 = [1, 0, 0]) => norm3(a ?? d);
     switch (prop.type) {
       case 'pad': {
         const a = R(prop.from);
         const b = R(prop.to);
-        const n = scale(perp(norm(sub(b, a))), (prop.thickness ?? 9) / 2);
-        return polygon([add(a, n), add(b, n), sub(b, n), sub(a, n)], C.pad, C.padEdge, 1.3);
+        const L = dist3(a, b);
+        if (L < 1e-6) return;
+        const dir = norm3(sub3(b, a));
+        let wAxis: V3 = prop.widthAxis ?? (Math.abs(dir[0]) > 0.9 ? [0, 0, 1] : [1, 0, 0]);
+        if (len3(reject3(norm3(wAxis), dir)) < 1e-3) wAxis = anyPerp3(dir);
+        const w = norm3(reject3(norm3(wAxis), dir));
+        const n = cross3(dir, w);
+        box(a, dir, L, w, (prop.width ?? 28) / 2, n, (prop.thickness ?? 9) / 2, C.pad, C.padTop, C.padEdge, SUPPORT_BIAS);
+        return;
       }
       case 'frame':
-        return line(R(prop.from), R(prop.to), prop.width ?? 3, C.metalDark);
+        tube(R(prop.from), R(prop.to), prop.width ?? 3, C.metalDark, SUPPORT_BIAS);
+        return;
       case 'box':
       case 'stack': {
-        const at = resolvePoint(prop.at, J);
-        const w = prop.type === 'box' ? prop.w : 16;
-        const h = prop.type === 'box' ? prop.h : (prop.h ?? 40);
-        const corners: Vec[] = [at, [at[0] + w, at[1]], [at[0] + w, at[1] + h], [at[0], at[1] + h]].map((p) => T(p as Vec));
-        let s = polygon(corners, prop.type === 'box' ? C.pad : C.plate, C.padEdge, 1.2);
-        if (prop.type === 'stack') {
-          for (let y = 4; y < h; y += 4) s += line(T([at[0] + 1.5, at[1] + y]), T([at[0] + w - 1.5, at[1] + y]), 0.7, C.padEdge);
-        }
-        return s;
+        const at = R(prop.at);
+        const size: V3 = prop.type === 'box' ? prop.size : [24, prop.h ?? 40, 12];
+        const alongX = size[0] >= size[2];
+        const dir: V3 = alongX ? [1, 0, 0] : [0, 0, 1];
+        const w: V3 = alongX ? [0, 0, 1] : [1, 0, 0];
+        const L = alongX ? size[0] : size[2];
+        const c0 = madd3(madd3(at, dir, -L / 2), [0, 1, 0], size[1] / 2);
+        const stackLines =
+          prop.type === 'stack'
+            ? (rings: V3[][], vis: boolean[]) => {
+                // Plate lines across the visible vertical faces (faces 1 and 3 are ±w; the ends are drawn as faces too).
+                let s = '';
+                for (let y = 4; y < size[1] - 1; y += 4) {
+                  for (const f of [1, 3]) {
+                    if (!vis[f]) continue;
+                    const a = rings[0][f];
+                    const b = rings[1][f];
+                    const ys = y - size[1] / 2;
+                    const lift = (p: V3): V3 => [p[0], at[1] + size[1] / 2 + ys, p[2]];
+                    s += line(S(lift(a)), S(lift(b)), 0.7, C.padEdge);
+                  }
+                }
+                return s;
+              }
+            : undefined;
+        box(c0, dir, L, w, (alongX ? size[2] : size[0]) / 2, [0, 1, 0], size[1] / 2, prop.type === 'box' ? C.pad : C.plate, prop.type === 'box' ? C.padTop : C.plate, C.padEdge, SUPPORT_BIAS, stackLines);
+        return;
       }
       case 'barbell': {
         const c = R(prop.at);
-        const r = plateRadius(prop.plates);
-        if (pose.view === 'side') {
-          if (prop.plates === 'none') return circle(c, 2.6, C.metal);
-          return circle(c, r, C.plate, ` stroke="${C.metal}" stroke-width="1.6"`) + circle(c, 3, C.metal);
-        }
+        const a = ax(prop.axis);
         const half = (prop.length ?? 200) / 2;
-        const ang = (((prop.angle ?? 0) * Math.PI) / 180) * mirror;
-        const dir: Vec = [Math.cos(ang), -Math.sin(ang)];
-        const along = (k: number): Vec => add(c, scale(dir, k));
-        let s = line(along(-half), along(half), 2.6, C.metal);
-        if (prop.plates !== 'none') {
+        tube(madd3(c, a, -half), madd3(c, a, half), 2.6, C.metal, HELD_BIAS);
+        if ((prop.plates ?? 'large') !== 'none') {
+          const r = plateRadius(prop.plates);
           for (const sgn of [-1, 1]) {
-            const pc = along(sgn * (half - 16));
-            const n = scale(perp(dir), r);
-            const t = scale(dir, 2.6);
-            s += polygon([add(add(pc, n), t), add(sub(pc, n), t), sub(sub(pc, n), t), sub(add(pc, n), t)], C.plate, C.metal, 1.3);
-            s += line(along(sgn * (half - 22)), along(sgn * (half - 20.5)), 6, C.metal);
+            cylinder(madd3(c, a, sgn * (half - 16)), a, r, 2.8, C.plate, C.metal, 1.4, 3, 0, true);
+            cylinder(madd3(c, a, sgn * (half - 21.5)), a, 3.4, 1, C.metal, C.metalDark, 0.8, 0, 0, true);
           }
         }
-        return s;
+        return;
+      }
+      case 'trapbar': {
+        const c = R(prop.at);
+        const yaw = prop.yaw ?? 0;
+        const L = (p: V3) => trapLocal(c, yaw, p);
+        for (let i = 0; i < 6; i++) tube(L(TRAP_HEX[i]), L(TRAP_HEX[(i + 1) % 6]), 3, C.metal, 0);
+        for (const s of [-1, 1]) {
+          tube(L([s * 31, 0, -20.7]), L([s * 31, 0, 20.7]), 3.2, C.metal, HELD_BIAS);
+          tube(L([s * 44, 0, 0]), L([s * 86, 0, 0]), 3.6, C.metal, 0);
+          if ((prop.plates ?? 'large') !== 'none') {
+            const ax3 = norm3(sub3(L([1, 0, 0]), L([0, 0, 0])));
+            cylinder(L([s * 62, 0, 0]), ax3, plateRadius(prop.plates), 2.8, C.plate, C.metal, 1.4, 3, 0, true);
+          }
+        }
+        return;
       }
       case 'dumbbell': {
         const c = R(prop.at);
-        if ((prop.orientation ?? 'end') === 'end') return circle(c, 8.5, C.plate, ` stroke="${C.metal}" stroke-width="1.4"`) + circle(c, 2.2, C.metal);
-        const ang = (((prop.angle ?? 0) * Math.PI) / 180) * mirror;
-        const dir: Vec = [Math.cos(ang), -Math.sin(ang)];
-        let s = line(add(c, scale(dir, -9)), add(c, scale(dir, 9)), 2.6, C.metal);
-        for (const sgn of [-1, 1]) {
-          const pc = add(c, scale(dir, sgn * 8.5));
-          const n = scale(perp(dir), 8);
-          const t = scale(dir, 2.4);
-          s += polygon([add(add(pc, n), t), add(sub(pc, n), t), sub(sub(pc, n), t), sub(add(pc, n), t)], C.plate, C.metal, 1.2);
+        const a = ax(prop.axis);
+        const u = anyPerp3(a);
+        const v = cross3(a, u);
+        // Handle and both heads as one part, far head first.
+        const head = (sgn: number) => {
+          const hc = madd3(c, a, sgn * 8.5);
+          const pts = [...ring3(madd3(hc, a, -2.4), u, v, 8, 8, 14), ...ring3(madd3(hc, a, 2.4), u, v, 8, 8, 14)].map(S);
+          let h = polygon(
+            hullIndices(pts).map((k) => pts[k]),
+            C.plate,
+            C.metal,
+            1.3,
+          );
+          if (sgn * dot3(a, toCam) > 0.08) h += `<polygon points="${ring3(madd3(hc, a, sgn * 2.4), u, v, 2.2, 2.2, 8).map(S).map(pt).join(' ')}" fill="${C.metal}"/>`;
+          return h;
+        };
+        const nearSgn = dot3(a, toCam) >= 0 ? 1 : -1;
+        const s = head(-nearSgn) + line(S(madd3(c, a, -6)), S(madd3(c, a, 6)), 2.6, C.metal) + head(nearSgn);
+        push(depth(c) + HELD_BIAS, s);
+        return;
+      }
+      case 'kettlebell': {
+        const h = R(prop.at);
+        const d = ax(prop.down, [0, -1, 0]);
+        const g = norm3(len3(reject3([1, 0, 0], d)) > 0.2 ? reject3([1, 0, 0], d) : reject3([0, 0, 1], d));
+        const ball = madd3(h, d, 12);
+        const hc = madd3(h, d, 6);
+        const loop: Vec[] = [];
+        for (let i = 0; i <= 12; i++) {
+          const t = (i / 12) * Math.PI;
+          loop.push(S(madd3(madd3(hc, g, 6 * Math.cos(t)), d, -5 * Math.sin(t))));
         }
-        return s;
+        const handle =
+          `<polyline points="${loop.map(pt).join(' ')}" fill="none" stroke="${C.outline}" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+          `<polyline points="${loop.map(pt).join(' ')}" fill="none" stroke="${C.metalDark}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const bell = circle(S(ball), 9.5, C.plate, ` stroke="${C.metal}" stroke-width="1.4"`);
+        push(depth(ball) + HELD_BIAS, depth(hc) > depth(ball) ? bell + handle : handle + bell);
+        return;
+      }
+      case 'plates':
+        cylinder(R(prop.at), ax(prop.axis), plateRadius(prop.plates), 4, C.plate, C.metal, 1.4, 3, 0, true);
+        return;
+      case 'wheel': {
+        const c = R(prop.at);
+        const a = ax(prop.axis);
+        tube(madd3(c, a, -17), madd3(c, a, 17), 2.8, C.metal, HELD_BIAS, 8);
+        cylinder(c, a, 9.5, 3, C.plate, C.metal, 1.4, 2.5, 0);
+        return;
       }
       case 'cable': {
         const a = R(prop.from);
         const b = R(prop.to);
-        let s = line(a, b, 1.1, C.cable) + circle(b, 3.4, C.metalDark, ` stroke="${C.metal}" stroke-width="1"`);
-        if ((prop.handle ?? 'single') !== 'none') s += circle(a, 2.2, C.metalDark, ` stroke="${C.metal}" stroke-width="0.8"`);
-        return s;
+        tube(a, b, 1.1, C.cable, 0, 30);
+        push(depth(b), circle(S(b), 3.4, C.metalDark, ` stroke="${C.metal}" stroke-width="1"`));
+        if ((prop.handle ?? 'single') !== 'none') push(depth(a) + HELD_BIAS, circle(S(a), 2.2, C.metalDark, ` stroke="${C.metal}" stroke-width="0.8"`));
+        return;
       }
-      case 'roller':
-        return circle(R(prop.at), prop.r ?? 6, C.pad, ` stroke="${C.padEdge}" stroke-width="1.2"`);
-      case 'bar':
-        return circle(R(prop.at), 2.4, C.metal);
+      case 'roller': {
+        const c = R(prop.at);
+        cylinder(c, ax(prop.axis), prop.r ?? 6, (prop.length ?? 26) / 2, C.pad, C.padEdge, 1.2, 0, 0);
+        return;
+      }
+      case 'bar': {
+        const c = R(prop.at);
+        const a = ax(prop.axis);
+        const half = (prop.length ?? 120) / 2;
+        tube(madd3(c, a, -half), madd3(c, a, half), 3.2, C.metal, 0);
+        return;
+      }
     }
   };
-  /**
-   * Layering: "back" props sit behind the body. Front props sit in front of the body; barbells,
-   * dumbbells and rollers are drawn just under the near arm so the hands and wrists stay visible.
-   */
-  const isFront = (p: Prop) => (p.layer ? p.layer === 'front' : ['barbell', 'dumbbell', 'cable', 'roller'].includes(p.type));
-  const underArm = (p: Prop) => isFront(p) && ['barbell', 'dumbbell', 'roller'].includes(p.type);
+  for (const p of pose.props) drawProp(p);
 
-  // ---- marks --------------------------------------------------------------------------
+  // ---- floor ------------------------------------------------------------------------------
+  const out: string[] = [];
+  if (pose.floor) {
+    if (Math.abs(cam.pitch) < 6) {
+      // Seen level: a line across the whole frame, as before.
+      const y = -project(pr.basis, [0, 0, 0])[1];
+      out.push(line([vb[0], y], [vb[0] + vb[2], y], 1.6, C.floor, ' stroke-linecap="butt"'));
+    } else if (cam.pitch > 0) {
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let z0 = Infinity;
+      let z1 = -Infinity;
+      const pts: V3[] = [...Object.values(J), ...pose.props.flatMap((p) => propSamples(p, J).filter((s) => !s.long).map((s) => s.p))];
+      for (const p of pts) {
+        x0 = Math.min(x0, p[0]);
+        x1 = Math.max(x1, p[0]);
+        z0 = Math.min(z0, p[2]);
+        z1 = Math.max(z1, p[2]);
+      }
+      const m = 22;
+      const quad = ([[x0 - m, z0 - m], [x1 + m, z0 - m], [x1 + m, z1 + m], [x0 - m, z1 + m]] as const).map(([x, z]) => S([x, 0, z]));
+      out.push(polygon(quad, C.floor, C.floor, 1.6, ' fill-opacity="0.16" stroke-opacity="0.9"'));
+    }
+  }
+
+  parts.sort((a, b) => a.d - b.d || a.i - b.i);
+  for (const p of parts) out.push(p.s);
+
+  // ---- marks (default camera only) and rings ---------------------------------------------------
+  const SR = (ref: PointRef) => S(R(ref));
   const drawMark = (m: Mark): string => {
     switch (m.type) {
       case 'arrow': {
-        const a = R(m.from);
-        const b = R(m.to);
+        const a = SR(m.from);
+        const b = SR(m.to);
         const d = norm(sub(b, a));
         const n = perp(d);
-        const tip = b;
         const base = sub(b, scale(d, 5.5));
-        return (
-          line(a, sub(b, scale(d, 3)), 1.9, C.mark) +
-          polygon([tip, add(base, scale(n, 3)), sub(base, scale(n, 3))], C.mark, C.mark, 0.8)
-        );
+        return line(a, sub(b, scale(d, 3)), 1.9, C.mark) + polygon([b, add(base, scale(n, 3)), sub(base, scale(n, 3))], C.mark, C.mark, 0.8);
       }
       case 'line':
-        return line(R(m.from), R(m.to), 1.4, C.mark, m.dashed ? ' stroke-dasharray="4 3" opacity="0.85"' : ' opacity="0.85"');
+        return line(SR(m.from), SR(m.to), 1.4, C.mark, m.dashed ? ' stroke-dasharray="4 3" opacity="0.85"' : ' opacity="0.85"');
       case 'angle': {
-        const v = R(m.at);
-        const a = norm(sub(R(m.a), v));
-        const b = norm(sub(R(m.b), v));
+        const v = SR(m.at);
+        const a = norm(sub(SR(m.a), v));
+        const b = norm(sub(SR(m.b), v));
         const r = 13;
         const ta = Math.atan2(a[1], a[0]);
         const delta = angleDelta(ta, Math.atan2(b[1], b[0]));
@@ -260,16 +735,17 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
         return s;
       }
       case 'label': {
-        const p = R(m.at);
+        const p = SR(m.at);
         return `<text x="${fmt(p[0])}" y="${fmt(p[1])}" font-size="7" font-weight="700" font-family="system-ui, sans-serif" text-anchor="${m.anchor ?? 'middle'}" fill="${C.mark}" stroke="${C.outline}" stroke-width="2.4" paint-order="stroke">${esc(m.text)}</text>`;
       }
     }
   };
+  if (showMarks) for (const m of pose.marks) out.push(drawMark(m));
 
-  const drawRing = (ring: Ring): string => {
-    const c = S(ring.at);
+  for (const ring of opts.rings ?? []) {
+    const c = S(J[ring.at]);
     const color = ring.kind === 'wrong' ? C.wrong : C.right;
-    const badge = off(c, 9, 9);
+    const badge: Vec = [c[0] + 9, c[1] - 9];
     let s = circle(c, 10.5, color, ` fill-opacity="0.14" stroke="${color}" stroke-width="2.6"`);
     s += circle(badge, 5.2, color, ` stroke="${C.outline}" stroke-width="1.2"`);
     if (ring.kind === 'wrong') {
@@ -277,28 +753,12 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     } else {
       s += `<polyline points="${pt(add(badge, [-2.5, 0]))} ${pt(add(badge, [-0.6, 2]))} ${pt(add(badge, [2.7, -2.3]))}" fill="none" stroke="${C.outline}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    return s;
-  };
-
-  // ---- assemble -----------------------------------------------------------------------
-  const out: string[] = [];
-  if (pose.floor) out.push(line([vb[0], 0], [vb[0] + vb[2], 0], 1.6, C.floor, ' stroke-linecap="butt"'));
-  for (const p of pose.props) if (!isFront(p)) out.push(drawProp(p));
-  if (pose.view === 'side') {
-    out.push(leg('L'), arm('L'), torsoSide(), head(), leg('R'));
-    for (const p of pose.props) if (underArm(p)) out.push(drawProp(p));
-    out.push(arm('R'));
-  } else {
-    out.push(torsoFront(), head(), leg('R'), leg('L'));
-    for (const p of pose.props) if (underArm(p)) out.push(drawProp(p));
-    out.push(arm('R'), arm('L'));
+    out.push(s);
   }
-  for (const p of pose.props) if (isFront(p) && !underArm(p)) out.push(drawProp(p));
-  for (const m of pose.marks) out.push(drawMark(m));
-  for (const r of opts.rings ?? []) out.push(drawRing(r));
 
   const title = opts.title ? `<title>${esc(opts.title)}</title>` : '';
   const aria = opts.title ? ` role="img" aria-label="${esc(opts.title)}"` : ' aria-hidden="true"';
   const cls = opts.className ? ` class="${esc(opts.className)}"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(fmt).join(' ')}"${aria}${cls}>${title}${out.join('')}</svg>`;
 }
+

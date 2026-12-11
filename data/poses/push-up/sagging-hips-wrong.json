@@ -1,9 +1,11 @@
 {
   "view": "side",
-  "note": "Top: hips sagging well below the line from shoulders to heels, lower back arched.",
+  "note": "auto-converted | Top: hips sagging well below the line from shoulders to heels, lower back arched.",
   "joints": {
-    "head": [16.6, 77.3], "neck": [2.8, 65.8], "thorax": [-14.8, 51], "lumbar": [-26.2, 38.3], "pelvis": [-39.8, 32],
-    "shoulderR": [-0.1, 61.4], "elbowR": [-6.7, 29.3], "wristR": [0, 4.5], "handR": [7.3, 3],
-    "hipR": [-39.8, 32], "kneeR": [-82.7, 22.4], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+    "head": [0, 77.3, 16.6], "neck": [0, 65.8, 2.8], "thorax": [0, 51, -14.8], "lumbar": [0, 38.3, -26.2], "pelvis": [0, 32, -39.8],
+    "shoulderR": [-18.8, 61.4, -0.1], "elbowR": [-22.7, 29.3, -6.7], "wristR": [-26.7, 4.5, 0], "handR": [-27.5, 3, 7.3],
+    "hipR": [-9, 32, -39.8], "kneeR": [-10.9, 22.4, -82.7], "ankleR": [-10.9, 13, -124.7], "toeR": [-26.5, 3, -118.7],
+    "shoulderL": [18.8, 61.4, -0.1], "elbowL": [22.7, 29.3, -6.7], "wristL": [26.7, 4.5, 0], "handL": [27.5, 3, 7.3],
+    "hipL": [9, 32, -39.8], "kneeL": [10.9, 22.4, -82.7], "ankleL": [10.9, 13, -124.7], "toeL": [26.5, 3, -118.7]
   }
 }

@@ -1,14 +1,14 @@
 {
   "view": "side",
-  "note": "Top of the lunge: long step, front foot flat, back heel up, torso tall.",
+  "note": "auto-converted | Top of the lunge: long step, front foot flat, back heel up, torso tall.",
   "joints": {
-    "head": [-26.4, 158.8], "neck": [-27.6, 140.9], "thorax": [-28.4, 117.9], "lumbar": [-30.2, 101], "pelvis": [-31, 86],
-    "shoulderR": [-27.8, 135.9], "elbowR": [-26.7, 102.9], "wristR": [-24.8, 77], "handR": [-24.3, 69.5],
-    "hipR": [-31, 86], "kneeR": [-6.4, 49.5], "ankleR": [0, 7], "toeR": [19, 3],
-    "shoulderL": [-30.3, 135.9], "elbowL": [-29.2, 102.9], "wristL": [-27.3, 77], "handL": [-26.8, 69.5],
-    "hipL": [-33.5, 86], "kneeL": [-54.6, 47.4], "ankleL": [-84.7, 16.7], "toeL": [-71, 3]
+    "head": [0, 158.8, -26.4], "neck": [0, 140.9, -27.6], "thorax": [0, 117.9, -28.4], "lumbar": [0, 101, -30.2], "pelvis": [0, 86, -31],
+    "shoulderR": [-18.8, 135.9, -27.8], "elbowR": [-18.8, 102.9, -26.7], "wristR": [-20.1, 77, -24.8], "handR": [-20.1, 69.5, -24.3],
+    "hipR": [-9, 86, -31], "kneeR": [-9, 49.5, -6.4], "ankleR": [-7.7, 7, 0], "toeR": [-9.5, 3, 19],
+    "shoulderL": [18.7, 135.9, -30.3], "elbowL": [18.7, 102.9, -29.2], "wristL": [19.9, 77, -27.3], "handL": [19.9, 69.5, -26.8],
+    "hipL": [8.6, 86, -33.5], "kneeL": [9.6, 47.4, -54.6], "ankleL": [10.3, 16.7, -84.7], "toeL": [12.5, 3, -71]
   },
   "props": [
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
   ]
 }

@@ -14,7 +14,7 @@ import { DETAIL_REGIONS } from '../../src/schema/constants';
 import { ExerciseSchema, PhotoSchema, type Exercise } from '../../src/schema/exercise';
 import { MusclesFileSchema, SlugSchema, type Muscle } from '../../src/schema/muscle';
 import { PoseSchema } from '../../src/schema/pose';
-import { BONES, BONE_LENGTH, boneKey, normalizePose, renderPoseSvg } from '../../src/lib/pose';
+import { checkPose, normalizePose, renderPoseSvg, VIEW_CAMERAS } from '../../src/lib/pose';
 import { anatomyFiles, exerciseFiles, PATHS, photoFiles, poseFiles, readJson, rel, ROOT } from './files';
 
 export const AREAS = ['muscles', 'exercises', 'anatomy', 'poses', 'photos'] as const;
@@ -144,7 +144,7 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
 
   // ------------------------------------------------------------------ poses
   const poses = poseFiles();
-  const poseView = new Map<string, { view: string; facing: string }>();
+  const poseView = new Map<string, { view: string }>();
   for (const [ref, file] of poses) {
     const j = readJson(file);
     if (j.error) {
@@ -157,18 +157,19 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
       continue;
     }
     const n = normalizePose(r.data);
-    poseView.set(ref, { view: n.view, facing: n.facing });
-    for (const [a, b] of BONES) {
-      const [ax, ay] = n.joints[a];
-      const [bx, by] = n.joints[b];
-      const length = Math.hypot(ax - bx, ay - by);
-      const canon = BONE_LENGTH[boneKey(a, b)]?.[n.view];
-      if (canon === undefined) continue;
-      const max = canon * 1.2 + 2;
-      if (length > max) err('poses', file, `bone ${a}-${b} is ${length.toFixed(1)} cm; the mannequin's is ${canon} cm (max ${max.toFixed(1)})`);
+    poseView.set(ref, { view: n.view });
+    // Bone lengths are always exact. Auto-converted v1 figures (placeholders until a hand-checked fk3d generator
+    // replaces them) only get warnings for wrong-way elbows / knees and the floor.
+    const auto = (r.data.note ?? '').startsWith('auto-converted');
+    for (const problem of checkPose(r.data, { wrongFigure: ref.endsWith('-wrong') })) {
+      if (auto && !problem.startsWith('bone ')) warn('poses', file, `${problem} (auto-converted figure)`);
+      else err('poses', file, problem);
     }
     const svg = renderPoseSvg(n);
     if (/NaN|Infinity/.test(svg)) err('poses', file, 'renders with NaN/Infinity coordinates (check props and marks)');
+    for (const cam of ['front', 'side', 'top', 'three-quarter'] as const) {
+      if (/NaN|Infinity/.test(renderPoseSvg(n, { camera: VIEW_CAMERAS[cam] }))) err('poses', file, `renders with NaN/Infinity coordinates in the ${cam} view`);
+    }
   }
 
   const referenced = new Set<string>();
@@ -184,8 +185,8 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
       needPose(anim.end, file, 'media.animation.end');
       if (anim.mid) needPose(anim.mid, file, 'media.animation.mid');
       const keys = [anim.start, anim.mid, anim.end].filter((k): k is string => !!k).map((k) => poseView.get(k));
-      if (keys.every(Boolean) && new Set(keys.map((k) => `${k!.view}/${k!.facing}`)).size > 1) {
-        err('poses', file, 'animation keyframes must all use the same view and facing');
+      if (keys.every(Boolean) && new Set(keys.map((k) => k!.view)).size > 1) {
+        warn('poses', file, 'animation keyframes use different default views; the animation starts in the view of "start"');
       }
     }
     ex.mistakes.forEach((m, i) => {
@@ -193,7 +194,7 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
       needPose(m.figureRight, file, `mistakes.${i}.figureRight`);
       const a = poseView.get(m.figureWrong);
       const b = poseView.get(m.figureRight);
-      if (a && b && a.view !== b.view) warn('poses', file, `mistakes.${i} (${m.id}): wrong and right figures use different views`);
+      if (a && b && a.view !== b.view) warn('poses', file, `mistakes.${i} (${m.id}): wrong and right figures use different default views (the pair starts in the wrong figure's view)`);
     });
     ex.variations.forEach((v, i) => v.pose && needPose(v.pose, file, `variations.${i}.pose`));
   }
@@ -206,7 +207,7 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
         for (const ref of [`${id}/${m.id}-wrong`, `${id}/${m.id}-right`]) {
           needPose(ref, MISTAKE_PLAN, `${id} mistake "${m.id}"`);
           const pv = poseView.get(ref);
-          if (pv && pv.view !== m.view) warn('poses', poses.get(ref)!, `planned view is "${m.view}" but the pose uses "${pv.view}"`);
+          if (pv && pv.view !== m.view && pv.view !== 'top') warn('poses', poses.get(ref)!, `planned view is "${m.view}" but the pose uses "${pv.view}"`);
         }
       }
     }
