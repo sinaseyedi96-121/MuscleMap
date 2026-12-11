@@ -66,6 +66,8 @@ export const PhotoSchema = z.strictObject({
   /** Path relative to data/photos, e.g. "barbell-curl/start.webp". */
   src: z.string().regex(PHOTO_SRC_PATTERN, 'must be "<exercise-id>/<file>.webp"'),
   alt: z.string().min(5),
+  /** The title the photo has on its source page (licenses such as CC BY ask for it in the credit). */
+  title: Text.optional(),
   /** Which moment of the movement the photo shows. */
   phase: z.enum(['start', 'end', 'other']),
   /** Author / creator exactly as the license requires it to be credited. */

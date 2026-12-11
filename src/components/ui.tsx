@@ -9,13 +9,20 @@ import { exerciseHref } from '../lib/router';
 
 export type SwatchKind = Role | 'off' | 'hl';
 
-/** A photo's author, linked when the author asks for a link in the credit. */
-export function PhotoCredit({ photo }: { photo: Pick<Photo, 'credit' | 'creditUrl'> }) {
-  if (!photo.creditUrl) return <>{photo.credit}</>;
-  return (
+/** A photo's title and author ("“Title” by Author"), the author linked when they ask for a link. */
+export function PhotoCredit({ photo }: { photo: Pick<Photo, 'title' | 'credit' | 'creditUrl'> }) {
+  const author = photo.creditUrl ? (
     <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer">
       {photo.credit}
     </a>
+  ) : (
+    photo.credit
+  );
+  return (
+    <>
+      {photo.title && en.exercise.photoTitleBy(photo.title)}
+      {author}
+    </>
   );
 }
 

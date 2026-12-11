@@ -264,6 +264,7 @@ export const en = {
     reducedMotionNote: 'Motion is reduced on your device, so the start and end positions are shown side by side.',
     noMedia: 'The illustration for this exercise is not available yet.',
     photo: 'Photo',
+    photoTitleBy: (title: string) => `“${title}” by `,
     photoPhase: { start: 'Start', end: 'End', other: '' } as Record<'start' | 'end' | 'other', string>,
     license: 'License',
     source: 'Source',
