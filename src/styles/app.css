@@ -2033,3 +2033,8 @@ dialog.detail::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+/* Outline, fiber and silhouette layers never take taps: they must reach the muscle underneath. */
+.anat :is([data-layer='silhouette'], [data-layer='details'], [data-layer='deep-details']) {
+  pointer-events: none;
+}
