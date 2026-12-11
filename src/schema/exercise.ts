@@ -70,6 +70,8 @@ export const PhotoSchema = z.strictObject({
   phase: z.enum(['start', 'end', 'other']),
   /** Author / creator exactly as the license requires it to be credited. */
   credit: Text,
+  /** A link the author asks to be credited with (e.g. their website); the credit text then links to it. */
+  creditUrl: z.url().optional(),
   license: z.enum(PHOTO_LICENSES),
   licenseUrl: z.url(),
   /** Page where the original file and its license can be checked (not a hotlink target). */

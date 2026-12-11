@@ -12,7 +12,7 @@ import { DetailDialog } from '../components/DetailView';
 import { MistakeList, PoseAnimation } from '../components/Poses';
 import { NotFoundPage } from '../components/Shell';
 import { Variations } from '../components/Variations';
-import { DifficultyMeter, Section } from '../components/ui';
+import { DifficultyMeter, PhotoCredit, Section } from '../components/ui';
 
 const CUE_KEYS = ['back', 'shoulders', 'knees', 'other'] as const;
 
@@ -23,7 +23,7 @@ function PhotoFigure({ photo }: { photo: ShownPhoto }) {
       <img src={photo.url} alt={photo.alt} loading="lazy" decoding="async" />
       <figcaption>
         {phase && <strong className="photo-phase">{phase}. </strong>}
-        {en.exercise.photo}: {photo.credit}.{' '}
+        {en.exercise.photo}: <PhotoCredit photo={photo} />.{' '}
         {en.exercise.license}:{' '}
         <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer license">
           {en.licenses[photo.license] ?? photo.license}

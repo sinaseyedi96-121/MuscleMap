@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react';
 import { en } from '../i18n/en';
 import type { EvidenceLevel, Role } from '../schema/constants';
-import type { Exercise } from '../schema/exercise';
+import type { Exercise, Photo } from '../schema/exercise';
 import type { Muscle } from '../schema/muscle';
 import { getMuscle } from '../data/muscles';
 import { muscleName } from '../lib/names';
 import { exerciseHref } from '../lib/router';
 
 export type SwatchKind = Role | 'off' | 'hl';
+
+/** A photo's author, linked when the author asks for a link in the credit. */
+export function PhotoCredit({ photo }: { photo: Pick<Photo, 'credit' | 'creditUrl'> }) {
+  if (!photo.creditUrl) return <>{photo.credit}</>;
+  return (
+    <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer">
+      {photo.credit}
+    </a>
+  );
+}
 
 /** A small square drawn with exactly the same fill, pattern and outline as the figures. */
 export function RoleSwatch({ kind, deep = false, className }: { kind: SwatchKind; deep?: boolean; className?: string }) {

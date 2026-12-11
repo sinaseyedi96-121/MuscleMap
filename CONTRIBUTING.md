@@ -184,7 +184,7 @@ Photos are optional; the pose animation covers exercises without one.
 - Only files whose license is stated for that specific file and that you have checked yourself on the source page. Prefer public domain and CC0; CC BY and CC BY-SA are fine with full attribution. Accepted values are in `PHOTO_LICENSES` (`src/schema/constants.ts`).
 - Not allowed: unclear or missing licenses, "free to use" without a license, NC or ND licenses, images from `yuhonas/free-exercise-db` / `wrkout/exercises.json` (scraped from commercial sites), and anything hotlinked.
 - Download the original, then crop, resize to at most 1200 px wide and convert to WebP (under 250 KB). Store it as `data/photos/<exercise-id>/<name>.webp`.
-- Record each photo in the exercise (`media.photos`: `src`, `alt`, `phase`, `credit`, `license`, `licenseUrl`, `sourceUrl`, `changes`) **and** in `CREDITS.md` with its path, title, author, source URL, license and changes. CC BY-SA photos stay under the same license after your changes.
+- Record each photo in the exercise (`media.photos`: `src`, `alt`, `phase`, `credit`, `license`, `licenseUrl`, `sourceUrl`, `changes`, plus `creditUrl` when the author asks for a link, such as their website) **and** in `CREDITS.md` with its path, title, author, source URL, license and changes. CC BY-SA photos stay under the same license after your changes.
 
 ## Colors and accessibility
 

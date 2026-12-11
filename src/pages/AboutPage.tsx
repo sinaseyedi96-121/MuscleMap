@@ -3,7 +3,7 @@ import { EVIDENCE_LEVELS, ROLES } from '../schema/constants';
 import { allPhotos } from '../data/photos';
 import { useDocumentTitle } from '../lib/hooks';
 import { exerciseHref } from '../lib/router';
-import { EvidenceBadge, RoleSwatch } from '../components/ui';
+import { EvidenceBadge, PhotoCredit, RoleSwatch } from '../components/ui';
 
 export function AboutPage() {
   useDocumentTitle(en.nav.about);
@@ -93,7 +93,10 @@ export function AboutPage() {
                 <img src={photo.url} alt="" loading="lazy" decoding="async" />
                 <div>
                   <p>
-                    <strong>{photo.credit}</strong>.{' '}
+                    <strong>
+                      <PhotoCredit photo={photo} />
+                    </strong>
+                    .{' '}
                     <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer license">
                       {en.licenses[photo.license] ?? photo.license}
                     </a>
