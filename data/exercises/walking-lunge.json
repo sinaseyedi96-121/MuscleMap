@@ -2,6 +2,7 @@
   "id": "walking-lunge",
   "name": "Walking lunge",
   "aliases": ["lunges", "walking lunges", "dumbbell walking lunge", "forward lunge", "DB lunge"],
+  "family": "single-leg",
   "equipment": ["dumbbell"],
   "region": "legs",
   "difficulty": 2,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Longer steps with a slight forward lean bend the front hip more, so the glutes and adductors do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
+      "pose": "walking-lunge/var-long-lean"
     }
   ],
   "mistakes": [

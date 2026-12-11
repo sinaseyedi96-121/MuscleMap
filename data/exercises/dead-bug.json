@@ -1,0 +1,84 @@
+{
+  "id": "dead-bug",
+  "name": "Dead bug",
+  "aliases": ["deadbug", "dead bugs", "dead bug exercise"],
+  "family": "dead-bug",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Lie on your back with your arms up and knees bent over your hips, then slowly lower the opposite arm and leg while your lower back stays flat. The abs work to stop the lower back from arching.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your arms pointing straight up over your shoulders.",
+      "Lift your legs so your hips and knees are bent about 90 degrees, knees over your hips.",
+      "Breathe out and gently press your lower back into the floor by bracing your abs.",
+      "Slowly lower your right arm behind your head and straighten your left leg toward the floor at the same time.",
+      "Stop just before your lower back starts to lift off the floor, then bring the arm and leg back.",
+      "Repeat with the left arm and right leg. Move slowly and keep breathing."
+    ],
+    "advanced": [
+      "The dead bug is an anti-extension exercise: as the leg lowers, its weight and the pull of the hip flexors tilt the pelvis forward and arch the lower back, and the abs (rectus abdominis, obliques and transversus abdominis) stop it.",
+      "The hip flexors (iliopsoas and rectus femoris) hold the leg up; the further the leg straightens, the longer the lever and the harder the abs must work to keep the pelvis still.",
+      "Moving the opposite arm and leg adds a diagonal challenge, so the obliques also work to keep the trunk from rotating.",
+      "Progress by straightening the leg more, lowering it closer to the floor, or holding a light weight in the hands, not by moving faster."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis", "external-oblique"],
+    "secondary": ["internal-oblique", "transversus-abdominis"],
+    "stabilizers": ["iliopsoas", "rectus-femoris", "serratus-anterior", "deltoid-anterior"]
+  },
+  "variations": [
+    {
+      "id": "knee-bent",
+      "label": "Knee stays bent (heel tap)",
+      "group": "Leg",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis"] },
+      "explanation": "Lowering the leg with the knee bent and tapping the heel to the floor keeps the lever short; the easiest version.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a bent leg is a shorter lever on the pelvis. The same muscles work in every version.",
+      "pose": "dead-bug/var-knee-bent"
+    },
+    {
+      "id": "leg-straight",
+      "label": "Leg straightens fully",
+      "group": "Leg",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis", "iliopsoas"] },
+      "explanation": "Straightening the leg until it hovers just above the floor makes the lever long, so the abs work much harder to keep the lower back down.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a straight leg is a longer lever on the pelvis. The same muscles work in every version."
+    }
+  ],
+  "variationNote": "The versions change how hard the abs must work, not which muscles do the job. Arm-only and leg-only versions are easier steps toward the full movement.",
+  "mistakes": [
+    {
+      "id": "back-arching",
+      "title": "Letting the lower back arch",
+      "joint": "back",
+      "whyRisky": "When the leg goes lower than the abs can control, the pelvis tips forward and the lower back arches off the floor, so the back takes the load instead of the abs.",
+      "fix": "Keep your lower back pressed into the floor. Lower the leg only as far as you can without it lifting; bend the knee more if needed.",
+      "figureWrong": "dead-bug/back-arching-wrong",
+      "figureRight": "dead-bug/back-arching-right"
+    },
+    {
+      "id": "head-lifting",
+      "title": "Lifting the head and straining the neck",
+      "joint": "neck",
+      "whyRisky": "Lifting the head off the floor to watch the limbs holds the neck bent forward for the whole set without helping the abs.",
+      "fix": "Rest your head on the floor and look up at the ceiling.",
+      "figureWrong": "dead-bug/head-lifting-wrong",
+      "figureRight": "dead-bug/head-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Lower back pressed into the floor."],
+    "shoulders": ["Arms reach long, shoulders relaxed."],
+    "knees": [],
+    "other": ["Opposite arm and leg move together.", "Slow and controlled; keep breathing.", "Head down, eyes on the ceiling."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dead-bug/start", "end": "dead-bug/end" }
+  },
+  "detailRegion": "core"
+}

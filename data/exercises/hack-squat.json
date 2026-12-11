@@ -1,0 +1,105 @@
+{
+  "id": "hack-squat",
+  "name": "Hack squat (machine)",
+  "aliases": ["hack squat", "machine hack squat", "hack squat machine", "sled hack squat", "plate-loaded hack squat"],
+  "family": "squat",
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Stand on an angled platform with your back against the pad and the shoulder pads on top of your shoulders, then squat down and drive back up. The sled guides the path, so you can push the quads hard without balancing a bar.",
+  "steps": {
+    "beginner": [
+      "Step into the machine with your back flat against the pad and your shoulders under the shoulder pads.",
+      "Place your feet about shoulder-width apart in the middle of the platform, toes turned out slightly.",
+      "Straighten your legs to lift the sled and release the safety handles.",
+      "Breathe in, brace your abs and lower yourself under control, letting your knees travel forward in line with your toes.",
+      "Go as deep as you can while your lower back and hips stay against the pad, ideally until your thighs are at least parallel to the platform.",
+      "Drive back up through your whole foot, breathing out near the top, and stop just short of locking your knees.",
+      "Re-engage the safety handles before you step out."
+    ],
+    "advanced": [
+      "The vasti straighten the knees and the glutes and adductor magnus straighten the hips. Because the back pad supports the torso at a fixed angle, the knees can travel far forward, so the hack squat is strongly quad-dominant.",
+      "The back pad takes most of the work of holding the torso away from the lower back and abs, so fatigue in the legs, not the trunk, ends the set.",
+      "Foot position changes the share between knees and hips: feet low on the platform bend the knees more (more quads); feet high bend the hips more (more glutes and adductors).",
+      "Depth matters for muscle growth: in a squat study, deeper squats grew the glutes and adductors more than half squats, while the quads grew similarly.",
+      "The fixed path does not remove the need for knee control: keep the knees tracking over the toes."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "rectus-abdominis", "soleus"]
+  },
+  "variations": [
+    {
+      "id": "feet-low",
+      "label": "Feet low on the platform",
+      "group": "Foot height",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "Feet low let the knees bend more and travel further forward, so the quads do a bigger share. Keep your heels down.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles; studies on hack squat foot position are few, and the quads dominate in every position."
+    },
+    {
+      "id": "feet-high",
+      "label": "Feet high on the platform",
+      "group": "Foot height",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Feet high bend the hips more and the knees less, so the glutes and adductors do a bigger share; the quads still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles; studies on hack squat foot position are few.",
+      "pose": "hack-squat/var-feet-high"
+    },
+    {
+      "id": "narrow-stance",
+      "label": "Feet narrow (hip-width)",
+      "group": "Stance width",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus"] },
+      "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles and squat studies; studies on hack squat stance width are few."
+    },
+    {
+      "id": "wide-stance",
+      "label": "Feet wide, toes out",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-longus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "adductor-magnus"] },
+      "explanation": "A wide stance with the toes turned out brings in more of the inner thighs and glutes; the quads still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "By analogy with barbell squat EMG studies, which found stance width changing glute and inner-thigh activity but not the quads. Not tested on the hack squat.",
+      "pose": "hack-squat/var-wide-stance"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-curling",
+      "title": "Letting the hips curl off the pad",
+      "joint": "back",
+      "whyRisky": "Going so deep that the hips roll forward off the back pad rounds the lower back while the legs hold a heavy load, so the spine takes part of that load in a flexed position.",
+      "fix": "Lower only as far as your hips and lower back stay flat on the pad. Placing your feet a little higher often helps.",
+      "figureWrong": "hack-squat/hips-curling-wrong",
+      "figureRight": "hack-squat/hips-curling-right"
+    },
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees cave in",
+      "joint": "knee",
+      "whyRisky": "When the knees collapse toward each other, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Keep your knees in line with your toes as you lower and drive up. Set your feet about shoulder-width apart, toes turned out slightly, and push through your whole foot.",
+      "figureWrong": "hack-squat/knees-caving-wrong",
+      "figureRight": "hack-squat/knees-caving-right",
+      "focus": ["kneeR", "kneeL"]
+    }
+  ],
+  "cues": {
+    "back": ["Back and hips stay on the pad."],
+    "shoulders": ["Shoulders snug under the pads."],
+    "knees": ["Knees travel forward in line with your toes.", "Stop just short of locking out."],
+    "other": ["Push through your whole foot.", "Lower under control."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "hack-squat/start", "end": "hack-squat/end" }
+  },
+  "detailRegion": "thigh-front"
+}

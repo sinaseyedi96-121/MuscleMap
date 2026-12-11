@@ -1,0 +1,107 @@
+{
+  "id": "assisted-pull-up",
+  "name": "Machine-assisted pull-up",
+  "aliases": ["assisted pull-up", "assisted chin-up", "assisted pull-up machine", "gravitron", "assisted pullup"],
+  "family": "vertical-pull",
+  "equipment": ["machine"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Kneel or stand on the machine's platform and do pull-ups while a counterweight lifts part of your bodyweight. It trains the same muscles as the pull-up with a load you can choose.",
+  "steps": {
+    "beginner": [
+      "Choose the assistance on the weight stack: more weight means more help, so start high and reduce it as you get stronger.",
+      "Step up and grip the handles with your palms facing away, hands slightly wider than your shoulders.",
+      "Place your knees (or feet) on the platform and lower yourself until your arms are straight.",
+      "Pull your shoulder blades down and slightly back to start the pull.",
+      "Breathe out and pull yourself up by driving your elbows down toward your ribs until your chin is over the handles.",
+      "Lower yourself slowly until your arms are straight again, breathing in.",
+      "Step off carefully only when the platform is at its top position."
+    ],
+    "advanced": [
+      "The movement is the same as a pull-up: the lats and teres major pull the upper arms down toward the body (shoulder adduction and extension) while the biceps, brachialis and brachioradialis bend the elbows.",
+      "The counterweight removes a set part of your bodyweight, so you can do full-range reps with good form, and reduce the help step by step until you can do unassisted pull-ups.",
+      "As you pull, the shoulder blades move down and rotate downward, controlled by the lower traps and rhomboids. Setting them at the start of each rep keeps the shoulder steady at the bottom.",
+      "Kneeling on the pad makes it easy to keep the body still; the trunk muscles work less than in a free-hanging pull-up, where they stop the swing.",
+      "Grip changes the arm muscles more than the back: palms toward you gives the biceps better leverage, while the lats work hard with every grip."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi"],
+    "secondary": ["teres-major", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis", "trapezius-lower", "rhomboids", "deltoid-posterior", "pectoralis-major-sternocostal"],
+    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "overhand",
+      "label": "Overhand (pull-up grip)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["trapezius-lower", "teres-major", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "Palms facing away, hands slightly wider than the shoulders: the lats lead, and the lower traps work harder than with an underhand grip.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of unassisted pull-ups and chin-ups found similar lat activity and more lower-trap activity with the overhand grip. Short-term measures; assisted versions were not tested.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        }
+      ]
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand (chin-up grip)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["pectoralis-major-sternocostal", "brachialis", "teres-major"] },
+      "explanation": "Palms facing you, hands about shoulder-width: the biceps get better leverage and work harder, while the lats work about as hard as with the overhand grip.",
+      "evidence": "moderate",
+      "evidenceNote": "Fits forearm anatomy, and one EMG study of unassisted chin-ups found more biceps and chest activity than in the pull-up, with similar lat activity. Assisted versions were not tested.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        }
+      ],
+      "pose": "assisted-pull-up/var-underhand"
+    },
+    {
+      "id": "neutral",
+      "label": "Neutral (palms facing each other)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["brachioradialis", "brachialis", "biceps-long-head", "biceps-short-head", "teres-major"] },
+      "explanation": "Most machines have parallel handles too: a middle ground that many people find easier on the shoulders and elbows, with more help from the brachioradialis.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few.",
+      "pose": "assisted-pull-up/var-neutral"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "shoulders-shrugged",
+      "title": "Hanging with the shoulders up by the ears",
+      "joint": "shoulder",
+      "whyRisky": "Letting the shoulders ride up to the ears at the bottom leaves the shoulder joint hanging on its passive structures and starts the pull from an unstable position.",
+      "fix": "At the bottom, keep your arms straight but pull your shoulders down and slightly back before each rep.",
+      "figureWrong": "assisted-pull-up/shoulders-shrugged-wrong",
+      "figureRight": "assisted-pull-up/shoulders-shrugged-right"
+    },
+    {
+      "id": "neck-craning",
+      "title": "Craning the neck to get the chin over",
+      "joint": "neck",
+      "whyRisky": "Reaching up with the chin at the top bends the neck sharply backward under strain, while the body itself stays short of the handles.",
+      "fix": "Keep your head in line with your body and pull your chest toward the handles. Add assistance if you cannot reach the top.",
+      "figureWrong": "assisted-pull-up/neck-craning-wrong",
+      "figureRight": "assisted-pull-up/neck-craning-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stay tall on the pad; no swinging."],
+    "shoulders": ["Shoulders down before each rep.", "Drive your elbows down toward your ribs."],
+    "knees": [],
+    "other": ["Chest toward the handles, head neutral.", "Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "assisted-pull-up/start", "end": "assisted-pull-up/end" }
+  },
+  "detailRegion": "upper-back"
+}

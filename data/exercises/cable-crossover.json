@@ -2,6 +2,7 @@
   "id": "cable-crossover",
   "name": "Cable crossover (fly)",
   "aliases": ["cable fly", "cable flye", "cable chest fly", "pec fly", "standing cable fly", "crossover"],
+  "family": "chest-fly",
   "equipment": ["cable"],
   "region": "chest",
   "difficulty": 1,
@@ -35,7 +36,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
       "explanation": "Pulleys set high, hands sweeping down and together: the pull lines up with the lower, downward-running chest fibers.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce, so treat it as a reasonable idea, not a proven effect."
+      "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce, so treat it as a reasonable idea, not a proven effect.",
+      "pose": "cable-crossover/var-high-to-low"
     },
     {
       "id": "low-to-high",
@@ -44,7 +46,18 @@
       "emphasis": { "primary": ["pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
       "explanation": "Pulleys set low, hands sweeping up and together: the pull follows the upward line of the upper chest fibers, and the front delts help more.",
       "evidence": "limited",
-      "evidenceNote": "Based on fiber direction and on the upper chest's role in raising the arm forward. Direct studies comparing cable heights are scarce."
+      "evidenceNote": "Based on fiber direction and on the upper chest's role in raising the arm forward. Direct studies comparing cable heights are scarce.",
+      "pose": "cable-crossover/var-low-to-high"
+    },
+    {
+      "id": "mid-height",
+      "label": "Middle (pulleys at shoulder height)",
+      "group": "Cable height",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "Pulleys set about level with the shoulders, hands sweeping straight across in front of the chest: the pull lines up with the middle of the chest, much like a pec deck.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce.",
+      "pose": "cable-crossover/var-mid-height"
     }
   ],
   "mistakes": [

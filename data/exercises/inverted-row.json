@@ -1,0 +1,105 @@
+{
+  "id": "inverted-row",
+  "name": "Inverted row",
+  "aliases": ["bodyweight row", "body row", "Australian pull-up", "horizontal row"],
+  "family": "row",
+  "equipment": ["bodyweight"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Hang under a bar set about waist height with your body straight and pull your chest up to the bar. It is a bodyweight row that you make easier or harder by changing your body angle.",
+  "steps": {
+    "beginner": [
+      "Set a bar in a rack or Smith machine at about waist height.",
+      "Lie under it and grip the bar with your hands slightly wider than your shoulders, palms facing your feet.",
+      "Straighten your legs, rest on your heels and lift your hips so your body forms a straight line from head to heels.",
+      "Brace your abs and squeeze your glutes; let your arms hang straight with your shoulder blades spread.",
+      "Breathe out and pull your chest up to the bar, driving your elbows back and squeezing your shoulder blades together.",
+      "Lower yourself slowly until your arms are straight, breathing in. Keep the straight body line throughout.",
+      "To make it easier, bend your knees and put your feet flat, or raise the bar."
+    ],
+    "advanced": [
+      "It is a horizontal pull: the lats and teres major draw the upper arms back toward the body, the middle traps and rhomboids pull the shoulder blades together, the rear delts help, and the elbow flexors bend the elbows.",
+      "The body works as a plank turned face up, so the abs, glutes and spinal erectors hold the trunk straight while you pull.",
+      "Your body angle sets the load: the more upright you are, the less of your bodyweight you lift; a horizontal body, or feet raised on a bench, lifts the most.",
+      "Rings or a suspension trainer let the hands turn freely, which many people find more comfortable for the wrists and elbows.",
+      "Pulling the bar to the lower chest keeps the elbows at about 45 degrees from the body; pulling it to the upper chest with the elbows out shifts work to the upper back and rear delts."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["rectus-abdominis", "external-oblique", "gluteus-maximus", "erector-spinae", "infraspinatus", "teres-minor", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "overhand",
+      "label": "Overhand grip",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "brachialis", "brachioradialis", "teres-major"] },
+      "explanation": "Palms facing your feet, hands a little wider than the shoulders: the elbows tend to travel out a bit, bringing in more upper-back and rear-delt work.",
+      "evidence": "limited",
+      "evidenceNote": "Based on anatomy and on rowing studies with small differences between grips; not tested in the inverted row directly."
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand grip",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["trapezius-middle", "rhomboids", "brachialis", "teres-major"] },
+      "explanation": "Palms facing your head, hands about shoulder-width: the elbows stay closer to the body and the biceps get better leverage.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy (the biceps pulls best with the palm up); not compared directly in the inverted row.",
+      "pose": "inverted-row/var-underhand"
+    },
+    {
+      "id": "knees-bent",
+      "label": "Knees bent, feet flat",
+      "group": "Body position",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["biceps-long-head", "biceps-short-head", "gluteus-maximus"] },
+      "explanation": "Bending the knees and putting the feet flat takes some of your weight on the legs, so the row is easier. The same back muscles work; the glutes help hold the hips up.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: with the feet closer and the knees bent, the legs carry more of the body's weight, so the arms pull less of it.",
+      "pose": "inverted-row/var-knees-bent"
+    },
+    {
+      "id": "feet-elevated",
+      "label": "Feet raised on a bench",
+      "group": "Body position",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major", "rectus-abdominis"] },
+      "explanation": "Raising the feet level with the bar puts the body horizontal or lower, so you lift more of your weight. The muscles are the same; the row gets harder.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the more horizontal the body, the larger the share of bodyweight the arms have to pull.",
+      "pose": "inverted-row/var-feet-elevated"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "sagging-hips",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips drop, the lower back hangs into an arch and the trunk stops working as one piece, which loads the lower back and shortens the pull.",
+      "fix": "Squeeze your glutes and brace your abs so your body stays straight from head to heels. Bend your knees if you cannot hold the line.",
+      "figureWrong": "inverted-row/sagging-hips-wrong",
+      "figureRight": "inverted-row/sagging-hips-right"
+    },
+    {
+      "id": "neck-craning",
+      "title": "Reaching for the bar with the chin",
+      "joint": "neck",
+      "whyRisky": "Pushing the chin up toward the bar to finish a rep bends the neck backward under strain while the body is short of the bar.",
+      "fix": "Keep your head in line with your body and pull your chest, not your chin, to the bar.",
+      "figureWrong": "inverted-row/neck-craning-wrong",
+      "figureRight": "inverted-row/neck-craning-right"
+    }
+  ],
+  "cues": {
+    "back": ["Straight line from head to heels.", "Squeeze your glutes."],
+    "shoulders": ["Squeeze your shoulder blades together at the top.", "Elbows back, about 45 degrees from your body."],
+    "knees": [],
+    "other": ["Chest to the bar, not the chin.", "Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "inverted-row/start", "end": "inverted-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

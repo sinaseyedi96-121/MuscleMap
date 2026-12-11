@@ -1,0 +1,112 @@
+{
+  "id": "machine-chest-press",
+  "name": "Machine chest press",
+  "aliases": ["chest press", "chest press machine", "seated chest press", "machine bench press", "seated machine press"],
+  "family": "bench-press",
+  "equipment": ["machine"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "Sit with your back against the pad and press the handles forward until your arms are straight. The machine guides the path, so you can train the chest, front delts and triceps hard without balancing a weight.",
+  "steps": {
+    "beginner": [
+      "Adjust the seat so the handles are level with the middle of your chest.",
+      "Sit with your back and head against the pad and your feet flat on the floor.",
+      "Grip the handles, wrists straight, and pull your shoulder blades back and down into the pad.",
+      "Breathe out and press the handles forward until your arms are straight but not locked hard.",
+      "Return slowly until your hands are just in front of your chest or you feel a comfortable stretch, breathing in.",
+      "Keep your shoulder blades against the pad on every rep."
+    ],
+    "advanced": [
+      "The chest (both heads of the pectoralis major) brings the upper arms forward and toward the midline, the front delts help raise them forward and the triceps straighten the elbows, as in the bench press.",
+      "Because the machine fixes the path, the stabilizing muscles of the shoulder work less than with a barbell or dumbbells, and you can take sets close to failure safely without a spotter.",
+      "Seat height changes the angle of the press relative to your torso: hands level with the mid chest press like a flat bench; a lower seat (hands higher) presses more like an incline.",
+      "Many machines have a foot lever or adjustable start position. Set the start so the handles begin just in front of your chest, not far behind it.",
+      "Converging machines bring the hands together as you press, adding a little of the fly movement at the end."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["serratus-anterior", "subscapularis", "infraspinatus", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "handles-mid-chest",
+      "label": "Handles at mid-chest height",
+      "group": "Seat height",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "The standard setting: the press runs straight forward from the mid chest, like a flat bench press.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from the flat bench press and from how the seat changes the arm angle; machine seat heights have hardly been compared in studies."
+    },
+    {
+      "id": "seat-low",
+      "label": "Seat lower (handles at upper-chest height)",
+      "group": "Seat height",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "deltoid-anterior"], "secondary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Lowering the seat raises the handles relative to your shoulders, so you press forward and slightly up, more like an incline press: the upper chest and front delts take a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "By analogy with incline bench press EMG studies, where the upper chest and front delts work more as the press angle rises. Not tested on machines.",
+      "pose": "machine-chest-press/var-seat-low"
+    },
+    {
+      "id": "horizontal-handles",
+      "label": "Horizontal handles (palms down)",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Palms facing down, elbows angled out about 45 to 60 degrees: the usual bench-press position.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching practice. The difference between handle types on chest press machines has not been studied directly."
+    },
+    {
+      "id": "vertical-handles",
+      "label": "Vertical handles (palms facing in)",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "explanation": "Palms facing each other keep the elbows closer to your sides; many people find this more comfortable for the shoulders, and the triceps may help a little more.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Based on coaching experience and on comparison with close-grip pressing; not compared directly on machines.",
+      "pose": "machine-chest-press/var-vertical-handles"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "handles-too-high",
+      "title": "Setting the seat so the handles are at neck height",
+      "joint": "shoulder",
+      "whyRisky": "With the seat far too low, you press from above the shoulders with the elbows high and flared, which pushes the front of the shoulder into a strained position at the start of each rep.",
+      "fix": "Raise the seat until the handles are level with the middle of your chest and your elbows sit a little below your shoulders.",
+      "figureWrong": "machine-chest-press/handles-too-high-wrong",
+      "figureRight": "machine-chest-press/handles-too-high-right"
+    },
+    {
+      "id": "shoulders-rolling-forward",
+      "title": "Rolling the shoulders forward off the pad",
+      "joint": "shoulder",
+      "whyRisky": "Letting the shoulders come off the pad as you press tips the shoulder blades forward, so the front delts and the front of the shoulder take more of the load and the chest less.",
+      "fix": "Keep your shoulder blades pinned back and down against the pad and press only until your arms are straight.",
+      "figureWrong": "machine-chest-press/shoulders-rolling-forward-wrong",
+      "figureRight": "machine-chest-press/shoulders-rolling-forward-right"
+    },
+    {
+      "id": "back-off-pad",
+      "title": "Arching the back off the pad",
+      "joint": "back",
+      "whyRisky": "Pushing the chest up and the lower back away from the pad to move a heavy stack arches the lower back under load and changes the press angle.",
+      "fix": "Keep your hips and upper back against the pad and your feet flat. Lower the weight if you have to arch to finish a rep.",
+      "figureWrong": "machine-chest-press/back-off-pad-wrong",
+      "figureRight": "machine-chest-press/back-off-pad-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips and upper back stay on the pad."],
+    "shoulders": ["Shoulder blades back and down against the pad.", "Elbows a little below shoulder height."],
+    "knees": [],
+    "other": ["Handles level with your mid chest.", "Press until the arms are straight, then return slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end" }
+  },
+  "detailRegion": "chest"
+}

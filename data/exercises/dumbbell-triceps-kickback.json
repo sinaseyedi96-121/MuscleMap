@@ -1,0 +1,102 @@
+{
+  "id": "dumbbell-triceps-kickback",
+  "name": "Dumbbell triceps kickback",
+  "aliases": ["triceps kickback", "tricep kickback", "dumbbell kickback", "bent-over triceps extension", "one-arm kickback"],
+  "family": "triceps-extension",
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Lean forward with your upper arm held along your side and straighten your elbow to swing a dumbbell back. The triceps work hardest at the end, when the arm is almost straight.",
+  "steps": {
+    "beginner": [
+      "Place your left knee and left hand on a flat bench, with your right foot on the floor, so your back is flat and about parallel to the floor.",
+      "Hold a dumbbell in your right hand, palm facing in.",
+      "Lift your right upper arm until it is in line with your torso, elbow bent about 90 degrees, forearm hanging straight down.",
+      "Breathe out and straighten your elbow, moving the dumbbell back until your whole arm is straight and in line with your body.",
+      "Pause briefly, then bend your elbow slowly back to 90 degrees, breathing in.",
+      "Keep your upper arm still throughout. Finish the set, then switch sides."
+    ],
+    "advanced": [
+      "All three heads of the triceps straighten the elbow. With the upper arm held back along the torso, the long head, which crosses the shoulder, works at a fairly short length.",
+      "Gravity pulls straight down, so the dumbbell is hardest to hold when the forearm is level with the floor, at the end of the rep, and gives almost no resistance at the start, with the forearm hanging. Use a weight you can hold at the top for a moment.",
+      "The rear delts and lats hold the upper arm up against the torso; if the upper arm drops, the movement turns into a swing.",
+      "A cable kickback keeps tension at the start of the movement too; it is a separate exercise with the same muscles."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "secondary": [],
+    "stabilizers": ["deltoid-posterior", "latissimus-dorsi", "teres-major", "erector-spinae", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "bench-supported",
+      "label": "One arm, hand and knee on a bench",
+      "group": "Posture",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-posterior"] },
+      "explanation": "Supporting yourself on a bench keeps the back flat and the torso still, so you can focus on one arm.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; supported and unsupported kickbacks have not been compared in studies."
+    },
+    {
+      "id": "standing-hinged",
+      "label": "Both arms, standing hinged forward",
+      "group": "Posture",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["erector-spinae", "deltoid-posterior"] },
+      "explanation": "Standing with the hips hinged and both arms working saves time, but your lower back holds the hinge for the whole set. The triceps work the same.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; supported and unsupported kickbacks have not been compared in studies.",
+      "pose": "dumbbell-triceps-kickback/var-standing-hinged"
+    },
+    {
+      "id": "upper-arm-level",
+      "label": "Upper arm in line with the torso",
+      "group": "Upper arm position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-posterior"] },
+      "explanation": "The standard position: all three heads straighten the elbow, with the rear delt holding the arm up.",
+      "evidence": "limited",
+      "evidenceNote": "Standard triceps anatomy; upper-arm angles in the kickback have hardly been studied."
+    },
+    {
+      "id": "upper-arm-raised",
+      "label": "Upper arm raised slightly behind the torso",
+      "group": "Upper arm position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head"], "secondary": ["triceps-long-head", "deltoid-posterior", "latissimus-dorsi"] },
+      "explanation": "Lifting the upper arm a little higher than the torso shortens the long head further, so the lateral and medial heads take a larger share. The rear delt and lats work harder to hold the arm up.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy (the long head crosses the shoulder and is shortened when the arm is held back). Not tested directly for muscle growth.",
+      "pose": "dumbbell-triceps-kickback/var-upper-arm-raised"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "upper-arm-dropping",
+      "title": "Swinging the upper arm",
+      "joint": "elbow",
+      "whyRisky": "Letting the upper arm drop and swing forward and back throws the dumbbell up with momentum, so the elbow snaps straight at speed and the triceps get less of the work.",
+      "fix": "Hold your upper arm still in line with your torso and move only your forearm. Use a lighter dumbbell if your upper arm moves.",
+      "figureWrong": "dumbbell-triceps-kickback/upper-arm-dropping-wrong",
+      "figureRight": "dumbbell-triceps-kickback/upper-arm-dropping-right"
+    },
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back",
+      "joint": "back",
+      "whyRisky": "Letting the back round while leaning forward leaves the spine hanging on its ligaments, and in the standing version it carries the weight of the torso and dumbbells that way for the whole set.",
+      "fix": "Keep your back flat, chest long and abs braced. Support yourself on a bench if your back tires.",
+      "figureWrong": "dumbbell-triceps-kickback/rounded-back-wrong",
+      "figureRight": "dumbbell-triceps-kickback/rounded-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, about parallel to the floor."],
+    "shoulders": ["Upper arm stays still, in line with your torso."],
+    "knees": [],
+    "other": ["Straighten the elbow fully and pause.", "Lower slowly to 90 degrees."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end" }
+  },
+  "detailRegion": "upper-arm"
+}

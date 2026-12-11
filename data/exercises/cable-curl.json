@@ -1,0 +1,102 @@
+{
+  "id": "cable-curl",
+  "name": "Cable curl",
+  "aliases": ["cable biceps curl", "cable bicep curl", "standing cable curl", "cable bar curl", "rope cable curl", "Bayesian curl"],
+  "family": "biceps-curl",
+  "equipment": ["cable"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Stand facing a low pulley and curl a bar or handle up toward your shoulders with your elbows by your sides. The cable keeps the biceps working at the bottom and top, where free weights go light.",
+  "steps": {
+    "beginner": [
+      "Set a pulley at its lowest position with a straight or EZ bar.",
+      "Grip the bar with your palms facing up, hands about shoulder-width apart, and stand tall about one step from the machine.",
+      "Let your arms hang straight with the bar in front of your thighs and your elbows by your sides.",
+      "Breathe out and curl the bar up toward your upper chest, keeping your elbows still.",
+      "Pause briefly at the top.",
+      "Lower slowly until your arms are straight, breathing in."
+    ],
+    "advanced": [
+      "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palms up the biceps has its best leverage.",
+      "A free weight pulls straight down, so it gives little resistance with the arms straight or fully bent. The cable pulls toward the pulley, so standing a step back keeps tension on the biceps at the bottom and near the top.",
+      "Single handles let each arm work on its own and the wrist turn freely.",
+      "Standing with your back to the pulley and the arm drawn slightly behind the body (sometimes called the Bayesian curl) works the biceps from a longer, more stretched position at the bottom, similar to an incline curl."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "bar",
+      "label": "Straight or EZ bar",
+      "group": "Attachment",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "Palms up on a bar gives the biceps its best leverage; an EZ bar angles the wrists a little for comfort.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+    },
+    {
+      "id": "rope",
+      "label": "Rope (thumbs up)",
+      "group": "Attachment",
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "explanation": "Holding a rope with the thumbs up turns it into a cable hammer curl: the brachioradialis and brachialis take a bigger share.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
+      "pose": "cable-curl/var-rope"
+    },
+    {
+      "id": "facing-pulley",
+      "label": "Facing the pulley, arms at your sides",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "The standard setup: the upper arms hang by your sides and the biceps works through its normal range.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from biceps anatomy; cable setups have been compared only in small studies."
+    },
+    {
+      "id": "facing-away",
+      "label": "Facing away, arm behind the body",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head"], "secondary": ["biceps-short-head", "brachialis"] },
+      "explanation": "With your back to a low pulley and one arm drawn slightly behind you, the long head of the biceps, which starts above the shoulder joint, is stretched more at the bottom.",
+      "evidence": "limited",
+      "evidenceNote": "The extra stretch follows from anatomy, as in the incline dumbbell curl. Whether it builds more biceps than the standard setup has not been settled.",
+      "pose": "cable-curl/var-facing-away"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back to pull the weight up",
+      "joint": "back",
+      "whyRisky": "Leaning back against the cable and throwing the hips forward arches the lower back under load and lets the body weight do the lifting instead of the biceps.",
+      "fix": "Stand tall with your abs braced and glutes squeezed. Choose a weight you can curl with your torso still.",
+      "figureWrong": "cable-curl/leaning-back-wrong",
+      "figureRight": "cable-curl/leaning-back-right"
+    },
+    {
+      "id": "elbows-forward",
+      "title": "Letting the elbows drift forward",
+      "joint": "shoulder",
+      "whyRisky": "Letting the elbows travel far in front of the body turns the curl into a front raise: the front of the shoulder holds the load and the biceps lose tension at the top.",
+      "fix": "Keep your elbows by your sides and stop when your forearms are close to vertical.",
+      "figureWrong": "cable-curl/elbows-forward-wrong",
+      "figureRight": "cable-curl/elbows-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall, torso still."],
+    "shoulders": ["Shoulders down and relaxed."],
+    "knees": ["Soft knees."],
+    "other": ["Elbows stay by your sides.", "Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
+  },
+  "detailRegion": "upper-arm"
+}

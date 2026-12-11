@@ -2,6 +2,7 @@
   "id": "lat-pulldown",
   "name": "Lat pulldown",
   "aliases": ["lat pull-down", "pulldown", "lat pull", "cable pulldown", "wide-grip pulldown", "close-grip pulldown"],
+  "family": "vertical-pull",
   "equipment": ["cable", "machine"],
   "region": "back",
   "difficulty": 1,
@@ -61,7 +62,8 @@
           "citation": "Signorile JF, Zink AJ, Szwed SP (2002). A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. J Strength Cond Res 16(4):539-546.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12423182/"
         }
-      ]
+      ],
+      "pose": "lat-pulldown/var-close-neutral"
     },
     {
       "id": "underhand",
@@ -80,7 +82,8 @@
           "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
-      ]
+      ],
+      "pose": "lat-pulldown/var-underhand"
     }
   ],
   "mistakes": [

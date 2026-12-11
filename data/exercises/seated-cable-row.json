@@ -2,6 +2,7 @@
   "id": "seated-cable-row",
   "name": "Seated cable row",
   "aliases": ["cable row", "seated row", "low row", "V-handle row", "seated cable rows"],
+  "family": "row",
   "equipment": ["cable", "machine"],
   "region": "back",
   "difficulty": 1,
@@ -44,7 +45,27 @@
       "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
       "explanation": "A wide overhand bar with the elbows out at about 60 to 90 degrees from the body shifts work to the mid traps, rhomboids and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few."
+      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few.",
+      "pose": "seated-cable-row/var-wide-elbows-out"
+    },
+    {
+      "id": "underhand-bar",
+      "label": "Straight bar, palms up",
+      "group": "Grip and elbow path",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["trapezius-middle", "rhomboids", "brachialis", "teres-major"] },
+      "explanation": "An underhand grip about shoulder-width keeps the elbows close to the body and gives the biceps better leverage, so the arms help more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy (the biceps pulls best with the palm up); direct comparisons of row grips are few and show modest differences.",
+      "pose": "seated-cable-row/var-underhand-bar"
+    },
+    {
+      "id": "wide-neutral",
+      "label": "Wide neutral handle (palms facing)",
+      "group": "Grip and elbow path",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major", "brachioradialis"] },
+      "explanation": "A wide handle with the palms facing each other puts the elbows between the two paths above: the lats and the mid back share the work, and many lifters find the grip comfortable.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; handle types on the cable row have not been compared directly."
     }
   ],
   "mistakes": [

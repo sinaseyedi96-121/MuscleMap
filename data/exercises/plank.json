@@ -1,7 +1,8 @@
 {
   "id": "plank",
   "name": "Plank",
-  "aliases": ["front plank", "forearm plank", "elbow plank", "side plank", "prone bridge"],
+  "aliases": ["front plank", "forearm plank", "elbow plank", "prone bridge"],
+  "family": "plank",
   "equipment": ["bodyweight"],
   "region": "core",
   "difficulty": 1,
@@ -18,7 +19,6 @@
     "advanced": [
       "The plank is an anti-extension exercise: gravity tries to sag the hips and arch the lower back, and the abs (rectus abdominis, transversus abdominis and obliques) stop it.",
       "A slight backward tilt of the pelvis (tucking the tailbone) with the glutes squeezed increases the work for the abs; a sagging or piked position takes it away.",
-      "The side plank moves the challenge to the side: the obliques, quadratus lumborum and gluteus medius hold the body up against gravity.",
       "Once you can hold a solid minute, progress with harder versions, such as elbows farther forward or one foot lifted, rather than only longer holds."
     ]
   },
@@ -29,38 +29,23 @@
   },
   "variations": [
     {
-      "id": "front-plank",
-      "label": "Front plank",
-      "group": "Plank type",
+      "id": "forearms",
+      "label": "On the forearms",
+      "group": "Arm support",
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis"] },
-      "explanation": "Face down on forearms and toes: the abs stop your hips from sagging toward the floor.",
-      "evidence": "moderate",
-      "evidenceNote": "EMG studies show the abs working at moderate levels in the front plank, which suits endurance and trunk control more than maximal strength.",
-      "sources": [
-        {
-          "citation": "Ekstrom RA, Donatelli RA, Carp KC (2007). Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. J Orthop Sports Phys Ther 37(12):754-762.",
-          "url": "https://doi.org/10.2519/jospt.2007.2471"
-        }
-      ]
+      "explanation": "The standard plank: elbows under the shoulders, body low to the floor.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the trunk muscles do the same job in both versions."
     },
     {
-      "id": "side-plank",
-      "label": "Side plank",
-      "group": "Plank type",
-      "emphasis": { "primary": ["external-oblique", "internal-oblique", "quadratus-lumborum", "gluteus-medius"], "secondary": ["transversus-abdominis", "rectus-abdominis"] },
-      "explanation": "On one forearm and the side of your feet: the obliques, the QL and the side glute hold your body up against gravity.",
-      "evidence": "moderate",
-      "evidenceNote": "EMG studies found high external oblique and gluteus medius activity in the side plank, and a small fine-wire study found the QL more active than other trunk muscles in this position. Short-term measures, small samples.",
-      "sources": [
-        {
-          "citation": "Ekstrom RA, Donatelli RA, Carp KC (2007). Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. J Orthop Sports Phys Ther 37(12):754-762.",
-          "url": "https://doi.org/10.2519/jospt.2007.2471"
-        },
-        {
-          "citation": "McGill S, Juker D, Kropf P (1996). Quantitative intramuscular myoelectric activity of quadratus lumborum during a wide variety of tasks. Clin Biomech 11(3):170-172.",
-          "url": "https://doi.org/10.1016/0268-0033(95)00056-9"
-        }
-      ]
+      "id": "straight-arms",
+      "label": "On the hands, arms straight",
+      "group": "Arm support",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["serratus-anterior", "deltoid-anterior", "transversus-abdominis"] },
+      "explanation": "Holding the top of a push-up raises the shoulders, which makes the hold slightly easier for the abs and asks more of the shoulders and serratus anterior.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the body angle and from the shoulder carrying the weight on a straight arm; not compared directly in studies.",
+      "pose": "plank/var-straight-arms"
     }
   ],
   "mistakes": [

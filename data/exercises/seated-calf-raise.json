@@ -2,6 +2,7 @@
   "id": "seated-calf-raise",
   "name": "Seated calf raise",
   "aliases": ["seated calf raises", "seated calf machine", "bent-knee calf raise", "soleus raise"],
+  "family": "calf-raise",
   "equipment": ["machine"],
   "region": "legs",
   "difficulty": 1,
@@ -56,7 +57,8 @@
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
-      ]
+      ],
+      "pose": "standing-calf-raise/end"
     },
     {
       "id": "toes-out",
@@ -65,7 +67,8 @@
       "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-medial"] },
       "explanation": "Turning the toes out may shift a little of the remaining calf work to the inner gastrocnemius head; the soleus still does most of the work.",
       "evidence": "limited",
-      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller."
+      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller.",
+      "pose": "seated-calf-raise/var-toes-out"
     },
     {
       "id": "toes-in",
@@ -74,7 +77,8 @@
       "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-lateral"] },
       "explanation": "Turning the toes in may shift a little of the remaining calf work to the outer gastrocnemius head; the soleus still does most of the work.",
       "evidence": "limited",
-      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller."
+      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller.",
+      "pose": "seated-calf-raise/var-toes-in"
     }
   ],
   "mistakes": [

@@ -1,0 +1,109 @@
+{
+  "id": "barbell-shrug",
+  "name": "Barbell shrug",
+  "aliases": ["shrug", "shrugs", "barbell shoulder shrug", "trap shrug", "behind-the-back shrug"],
+  "family": "shrug",
+  "equipment": ["barbell"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Hold a barbell at arm's length and lift your shoulders straight up toward your ears, then lower them slowly. It trains the upper traps, which lift the shoulder blades.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet hip-width apart and hold the bar in front of your thighs with an overhand grip, hands about shoulder-width apart.",
+      "Let your arms hang straight and your shoulders drop down.",
+      "Breathe out and lift your shoulders straight up toward your ears as high as you can, keeping your arms straight.",
+      "Pause for a moment at the top.",
+      "Lower your shoulders slowly all the way down, breathing in.",
+      "Keep your head in line with your spine; do not push your chin forward."
+    ],
+    "advanced": [
+      "The shrug is shoulder blade elevation, done mainly by the upper traps, with help from the levator scapulae (a small neck muscle not shown here) and the rhomboids.",
+      "Straight up and down is all you need. Rolling the shoulders backward or forward in circles adds no useful work, because the traps lift the shoulder blades in a straight line.",
+      "Letting the shoulders sink fully at the bottom and pausing at the top uses the whole range; heavy partial reps mostly train the grip.",
+      "Grip often gives out before the traps. Lifting straps are a common way around this; the forearm muscles otherwise work hard to hold the bar.",
+      "The arms stay straight: bending the elbows turns the lift into a partial upright row and lets the biceps help."
+    ]
+  },
+  "muscles": {
+    "primary": ["trapezius-upper"],
+    "secondary": ["rhomboids", "trapezius-middle"],
+    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus"]
+  },
+  "variations": [
+    {
+      "id": "shoulder-width",
+      "label": "Shoulder-width grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
+      "explanation": "The standard grip: the arms hang straight down and the upper traps lift the shoulder blades straight up.",
+      "evidence": "strong",
+      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy."
+    },
+    {
+      "id": "wide-grip",
+      "label": "Wide grip (arms angled out)",
+      "group": "Grip width",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["trapezius-lower", "trapezius-middle", "serratus-anterior"] },
+      "explanation": "A wider grip holds the arms slightly out to the sides, which tilts the shoulder blades upward a little. In a related study this brought in more of the upper and lower traps.",
+      "evidence": "limited",
+      "evidenceNote": "One EMG study found more upper- and lower-trap activity in a shrug with the arms held about 30 degrees out to the sides than in a standard shrug. It did not test a wide barbell grip, which puts the arms in a similar but not identical position.",
+      "sources": [
+        {
+          "citation": "Pizzari T, Wickham J, Balster S, Ganderton C, Watson L (2014). Modifying a shrug exercise can facilitate the upward rotator muscles of the scapula. Clin Biomech 29(2):201-205.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24342452/"
+        }
+      ],
+      "pose": "barbell-shrug/var-wide-grip"
+    },
+    {
+      "id": "bar-in-front",
+      "label": "Bar in front of the thighs",
+      "group": "Bar position",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
+      "explanation": "The usual position: easy to set up from a rack.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard practice; bar positions have not been compared in studies."
+    },
+    {
+      "id": "bar-behind",
+      "label": "Bar behind the back",
+      "group": "Bar position",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["trapezius-middle", "rhomboids"] },
+      "explanation": "Holding the bar behind your thighs pulls the shoulders slightly back, which some lifters feel more between the shoulder blades. The upper traps still do most of the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience only; not compared in studies.",
+      "pose": "barbell-shrug/var-bar-behind"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rolling-shoulders",
+      "title": "Rolling the shoulders in circles",
+      "joint": "shoulder",
+      "whyRisky": "Rolling the shoulders forward or backward under a heavy bar moves the shoulder joints through a loaded circle. The extra motion adds no work for the traps and makes the bar harder to control.",
+      "fix": "Lift your shoulders straight up toward your ears and lower them straight down.",
+      "figureWrong": "barbell-shrug/rolling-shoulders-wrong",
+      "figureRight": "barbell-shrug/rolling-shoulders-right"
+    },
+    {
+      "id": "head-forward",
+      "title": "Pushing the chin forward",
+      "joint": "neck",
+      "whyRisky": "The upper traps attach to the neck and the base of the skull. Jutting the head forward while they pull hard holds the neck out of line under load, which raises the strain on it.",
+      "fix": "Keep your head in line with your spine, chin slightly tucked, and look straight ahead.",
+      "figureWrong": "barbell-shrug/head-forward-wrong",
+      "figureRight": "barbell-shrug/head-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall, abs braced."],
+    "shoulders": ["Shoulders straight up to your ears, then straight down.", "Pause at the top."],
+    "knees": [],
+    "other": ["Arms stay straight.", "Chin slightly tucked, eyes forward."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
+  },
+  "detailRegion": "upper-back"
+}

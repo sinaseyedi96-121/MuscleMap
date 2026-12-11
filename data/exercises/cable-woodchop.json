@@ -1,0 +1,102 @@
+{
+  "id": "cable-woodchop",
+  "name": "Cable woodchop",
+  "aliases": ["woodchop", "wood chop", "cable wood chop", "cable chop", "high-to-low woodchop", "low-to-high woodchop", "cable lift"],
+  "family": "rotation",
+  "equipment": ["cable"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Stand side-on to a cable and pull the handle diagonally across your body, from high to low or low to high, turning through your hips and trunk. It trains the obliques in a rotating movement.",
+  "steps": {
+    "beginner": [
+      "Set a pulley at its highest position with a single handle or rope, and stand side-on to it, feet a little wider than shoulder-width.",
+      "Reach up and across with both hands to grip the handle above the shoulder nearest the machine, arms almost straight.",
+      "Brace your abs and keep your chest up.",
+      "Breathe out and pull the handle down and across your body toward the outside of your far knee, turning your shoulders and letting your back foot pivot.",
+      "Keep your arms long; the turn comes from your trunk and hips, not from pulling with the arms.",
+      "Return slowly along the same diagonal, breathing in. Finish the set, then switch sides."
+    ],
+    "advanced": [
+      "Turning the trunk is done by the obliques working as a pair: the external oblique on one side and the internal oblique on the other. The rectus abdominis helps in the high-to-low chop, which also bends the trunk a little.",
+      "Letting the back foot and the hips turn spreads the rotation over the hips and the upper back, where most of the trunk's turning range is; the lower back itself turns only a few degrees.",
+      "The glutes and hip rotators of both legs turn the pelvis and brake the movement, so the chop also trains the hips.",
+      "Keeping the hips square instead and turning only the shoulders makes it closer to an anti-rotation exercise, with more work for the obliques and less range."
+    ]
+  },
+  "muscles": {
+    "primary": ["external-oblique", "internal-oblique"],
+    "secondary": ["rectus-abdominis", "gluteus-maximus", "gluteus-medius", "deltoid-anterior", "deltoid-posterior"],
+    "stabilizers": ["transversus-abdominis", "multifidus", "erector-spinae", "quadratus-lumborum", "latissimus-dorsi", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "high-to-low",
+      "label": "High to low",
+      "group": "Direction",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique", "rectus-abdominis"], "secondary": ["latissimus-dorsi", "gluteus-maximus"] },
+      "explanation": "Pulling from a high pulley down across the body adds some forward bending to the turn, so the rectus abdominis helps more.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from the direction of the pull and the abs' roles; the two directions have been compared only in small EMG studies, if at all."
+    },
+    {
+      "id": "low-to-high",
+      "label": "Low to high",
+      "group": "Direction",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["gluteus-maximus", "erector-spinae", "deltoid-anterior"] },
+      "explanation": "Lifting from a low pulley up across the body adds some straightening of the trunk and hips, so the glutes and back muscles help more.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from the direction of the pull; not compared directly in studies.",
+      "pose": "cable-woodchop/var-low-to-high"
+    },
+    {
+      "id": "hips-turn",
+      "label": "Hips and back foot turn",
+      "group": "Hips",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique", "gluteus-maximus"], "secondary": ["gluteus-medius", "rectus-abdominis"] },
+      "explanation": "Pivoting the back foot lets the hips share the rotation, which gives a larger, more athletic movement.",
+      "evidence": "limited",
+      "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies."
+    },
+    {
+      "id": "hips-square",
+      "label": "Hips kept square",
+      "group": "Hips",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["transversus-abdominis", "rectus-abdominis"] },
+      "explanation": "Keeping the feet planted and the hips facing forward limits the turn to the trunk, so the obliques work harder over a smaller range.",
+      "evidence": "limited",
+      "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies.",
+      "pose": "cable-woodchop/var-hips-square"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "twisting-lower-back",
+      "title": "Forcing the turn through the lower back",
+      "joint": "back",
+      "whyRisky": "Planting the feet hard and twisting as far as possible while bending forward forces the lower back, which turns only a little, to take rotation under load.",
+      "fix": "Let your back foot pivot and your hips turn with the pull, keep your chest up and turn only as far as is comfortable.",
+      "figureWrong": "cable-woodchop/twisting-lower-back-wrong",
+      "figureRight": "cable-woodchop/twisting-lower-back-right"
+    },
+    {
+      "id": "pulling-with-arms",
+      "title": "Pulling with the arms",
+      "joint": "shoulder",
+      "whyRisky": "Bending the elbows and yanking the handle down turns the chop into an arm pull: the shoulders take the load and the trunk hardly turns.",
+      "fix": "Keep your arms long and almost straight, and move the handle by turning your shoulders and hips.",
+      "figureWrong": "cable-woodchop/pulling-with-arms-wrong",
+      "figureRight": "cable-woodchop/pulling-with-arms-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest up; turn, do not slump."],
+    "shoulders": ["Arms long; the trunk moves the handle."],
+    "knees": ["Soft knees; let the back foot pivot."],
+    "other": ["Move along one smooth diagonal.", "Return slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" }
+  },
+  "detailRegion": "core"
+}

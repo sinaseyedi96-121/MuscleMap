@@ -2,6 +2,7 @@
   "id": "overhead-cable-triceps-extension",
   "name": "Overhead cable triceps extension",
   "aliases": ["overhead triceps extension", "overhead tricep extension", "cable overhead extension", "rope overhead extension", "French press"],
+  "family": "triceps-extension",
   "equipment": ["cable"],
   "region": "arms",
   "difficulty": 1,
@@ -57,7 +58,8 @@
           "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
           "url": "https://doi.org/10.1080/17461391.2022.2100279"
         }
-      ]
+      ],
+      "pose": "cable-triceps-pushdown/end"
     }
   ],
   "mistakes": [

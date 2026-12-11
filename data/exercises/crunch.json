@@ -1,0 +1,103 @@
+{
+  "id": "crunch",
+  "name": "Crunch",
+  "aliases": ["crunches", "ab crunch", "abdominal crunch", "floor crunch", "basic crunch"],
+  "family": "crunch",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Lie on your back with your knees bent and curl your shoulders off the floor toward your hips. It trains the long muscle down the front of the belly by bending the upper spine.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your knees bent and your feet flat on the floor, hip-width apart.",
+      "Cross your arms over your chest, or rest your fingertips lightly beside your head.",
+      "Tuck your chin slightly, as if holding an apple under it.",
+      "Breathe out and curl your head, shoulders and upper back off the floor, bringing your ribs toward your pelvis.",
+      "Pause briefly when your shoulder blades are just off the floor.",
+      "Lower slowly back down, breathing in. Keep your lower back on the floor throughout."
+    ],
+    "advanced": [
+      "The crunch is spinal flexion: the rectus abdominis pulls the ribcage toward the pelvis. The obliques help, and the range is short because the lower back stays on the floor.",
+      "Unlike a full sit-up, the hips do not bend, so the hip flexors (iliopsoas) do very little and the abs do the work.",
+      "The hands are only a light support for the head; pulling on the neck adds no work for the abs.",
+      "To make it harder, hold a plate on your chest, or reach your arms overhead to lengthen the lever. Slow, controlled reps beat fast, short ones.",
+      "Curling one shoulder toward the opposite knee adds rotation and brings in more of the obliques."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis"],
+    "secondary": ["external-oblique", "internal-oblique"],
+    "stabilizers": ["transversus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "straight",
+      "label": "Straight up",
+      "group": "Direction",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
+      "explanation": "Curling straight toward the hips works the rectus abdominis most, with the obliques helping.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the rectus abdominis is the main muscle that bends the spine forward."
+    },
+    {
+      "id": "twisting",
+      "label": "Twisting (shoulder toward the opposite knee)",
+      "group": "Direction",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["rectus-abdominis"] },
+      "explanation": "Rotating as you curl brings one shoulder toward the opposite knee, so the obliques, which twist the trunk, do more of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Fits the obliques' known role in twisting the trunk; direct comparisons of straight and twisting crunches are few and small.",
+      "pose": "crunch/var-twisting"
+    },
+    {
+      "id": "arms-crossed",
+      "label": "Arms crossed on the chest",
+      "group": "Arm position",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
+      "explanation": "The easiest arm position: the arms' weight sits close to the hips, so the lever is short.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the farther the arms are from the hips, the longer the lever. The muscles are the same."
+    },
+    {
+      "id": "arms-overhead",
+      "label": "Arms reaching overhead",
+      "group": "Arm position",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
+      "explanation": "Reaching your arms past your head lengthens the lever, so the same crunch is noticeably harder for the abs.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the farther the arms are from the hips, the longer the lever. The muscles are the same.",
+      "pose": "crunch/var-arms-overhead"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "neck-yanking",
+      "title": "Pulling on the head",
+      "joint": "neck",
+      "whyRisky": "Pulling the head forward with the hands bends the neck under force and lets the arms do work that should come from the abs.",
+      "fix": "Cross your arms on your chest, or rest your fingertips lightly beside your head, and keep a small gap between chin and chest.",
+      "figureWrong": "crunch/neck-yanking-wrong",
+      "figureRight": "crunch/neck-yanking-right"
+    },
+    {
+      "id": "sitting-all-the-way-up",
+      "title": "Sitting all the way up with the feet held",
+      "joint": "back",
+      "whyRisky": "Hooking the feet and pulling all the way up turns the crunch into a sit-up: the hip flexors do much of the lifting and pull on the lower back as they do.",
+      "fix": "Curl only until your shoulder blades leave the floor, with your feet free and your lower back on the floor.",
+      "figureWrong": "crunch/sitting-all-the-way-up-wrong",
+      "figureRight": "crunch/sitting-all-the-way-up-right"
+    }
+  ],
+  "cues": {
+    "back": ["Lower back stays on the floor."],
+    "shoulders": [],
+    "knees": [],
+    "other": ["Ribs toward your hips.", "Small gap between chin and chest.", "Breathe out as you curl up."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "crunch/start", "end": "crunch/end" }
+  },
+  "detailRegion": "core"
+}

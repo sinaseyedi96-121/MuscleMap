@@ -2,6 +2,7 @@
   "id": "goblet-squat",
   "name": "Goblet squat",
   "aliases": ["dumbbell goblet squat", "kettlebell goblet squat", "goblet squats", "front-loaded squat"],
+  "family": "squat",
   "equipment": ["dumbbell"],
   "region": "legs",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "A wide stance with the toes turned out asks more of the glutes and probably the inner thighs; the quads still work hard.",
       "evidence": "limited",
-      "evidenceNote": "Based on back-squat EMG studies, which found more glute activity with a wide stance and mixed results for the inner thigh; not studied in the goblet squat itself."
+      "evidenceNote": "Based on back-squat EMG studies, which found more glute activity with a wide stance and mixed results for the inner thigh; not studied in the goblet squat itself.",
+      "pose": "goblet-squat/var-wide-stance"
     },
     {
       "id": "heels-flat",
@@ -62,7 +64,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "Heels on a small plate or wedge let the knees travel further forward and the torso stay more upright, which shifts more of the work to the quads.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in knee and hip angles; direct studies on muscle activity or growth are lacking."
+      "evidenceNote": "Follows from the change in knee and hip angles; direct studies on muscle activity or growth are lacking.",
+      "pose": "goblet-squat/var-heels-raised"
     }
   ],
   "mistakes": [

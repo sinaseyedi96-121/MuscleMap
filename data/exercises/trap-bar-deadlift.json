@@ -1,0 +1,125 @@
+{
+  "id": "trap-bar-deadlift",
+  "name": "Trap-bar deadlift",
+  "aliases": ["trap bar deadlift", "hex bar deadlift", "hexagonal bar deadlift", "trap bar lift", "hex bar lift"],
+  "family": "hip-hinge",
+  "equipment": ["other"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Stand inside a hexagonal bar, grip the side handles and stand up with it. The load sits in line with your body, so the lift is shared more evenly between the knees and hips than in a straight-bar deadlift.",
+  "steps": {
+    "beginner": [
+      "Step into the middle of the trap bar with your feet about hip-width apart, the handles in line with the middle of your feet.",
+      "Push your hips back and bend your knees to reach the handles, gripping them in the middle with your palms facing in.",
+      "Set your back flat, chest up and shoulders slightly in front of the handles, arms straight.",
+      "Breathe in and brace your abs, then pull the slack out of the bar by tightening your grip and your back.",
+      "Push the floor away with your whole foot and stand up tall, hips and knees straightening together.",
+      "Lower the bar by pushing your hips back and bending your knees, keeping your back flat, until the plates touch the floor."
+    ],
+    "advanced": [
+      "The knees straighten (knee extension) through the vasti and the hips straighten (hip extension) through the glutes, hamstrings and adductor magnus. The spinal erectors hold the back flat throughout.",
+      "With the handles at your sides instead of in front of your shins, the load stays closer to your hips. In one biomechanics study this lowered the peak load on the lower back and hips and raised it at the knees compared with a straight-bar deadlift, and lifters lifted more.",
+      "Because the torso can stay more upright and the bar never has to travel around the knees, the trap-bar deadlift is often easier to learn than the conventional deadlift.",
+      "Most trap bars have high and low handles. The high handles shorten the distance you pull, which helps people who cannot reach the low handles with a flat back.",
+      "You can lift it more like a squat (hips lower, more knee bend) or more like a hinge (hips higher, less knee bend). The more the knees bend, the more the quads work."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus", "erector-spinae", "rectus-femoris"],
+    "stabilizers": ["latissimus-dorsi", "trapezius-upper", "trapezius-middle", "rhomboids", "wrist-flexors", "multifidus", "quadratus-lumborum", "rectus-abdominis", "transversus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "trap-bar",
+      "label": "Trap bar (this exercise)",
+      "group": "Bar (compared with the straight-bar deadlift)",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
+      "explanation": "Standing inside the hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
+      "evidence": "moderate",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar, and a heavier one-rep max. One study; no long-term comparison.",
+      "sources": [
+        {
+          "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        }
+      ]
+    },
+    {
+      "id": "straight-bar",
+      "label": "Straight bar (conventional deadlift)",
+      "group": "Bar (compared with the straight-bar deadlift)",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "adductor-magnus"] },
+      "explanation": "With the bar in front of the shins, the hips and lower back carry a larger share of the load and the knees less.",
+      "evidence": "moderate",
+      "evidenceNote": "Same study: higher peak loads at the lower back and hips and a lower load at the knees with the straight bar. One study; no long-term comparison.",
+      "sources": [
+        {
+          "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        }
+      ],
+      "pose": "conventional-deadlift/start"
+    },
+    {
+      "id": "low-handles",
+      "label": "Low handles",
+      "group": "Handle height",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "erector-spinae", "adductor-magnus"] },
+      "explanation": "The low handles give the full range, starting as deep as a straight-bar deadlift.",
+      "evidence": "strong",
+      "evidenceNote": "Simple geometry: lower handles mean a longer pull. The working muscles are the same."
+    },
+    {
+      "id": "high-handles",
+      "label": "High handles",
+      "group": "Handle height",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "erector-spinae"] },
+      "explanation": "The high handles start you a few centimeters higher, so the hips and knees bend less at the bottom. Useful if you cannot reach the low handles with a flat back; you will usually lift more.",
+      "evidence": "strong",
+      "evidenceNote": "Simple geometry: higher handles mean a shorter pull. Whether the shorter range changes muscle growth has not been tested.",
+      "pose": "trap-bar-deadlift/var-high-handles"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "When the lower back rounds as the bar leaves the floor, the spine is loaded in a flexed position, and the heavier the bar, the greater that load. The hips and legs also do less of the work.",
+      "fix": "Set a flat back before you pull: chest up, hips back, brace your abs and tighten your grip. Use the high handles or less weight if you cannot reach the bar with a flat back.",
+      "figureWrong": "trap-bar-deadlift/rounded-back-wrong",
+      "figureRight": "trap-bar-deadlift/rounded-back-right"
+    },
+    {
+      "id": "hips-shooting-up",
+      "title": "Letting the hips shoot up first",
+      "joint": "back",
+      "whyRisky": "If the hips rise before the bar moves, the knees straighten early and the torso tips forward, so the lower back has to lift the load from a long lever.",
+      "fix": "Push the floor away so your hips and shoulders rise together. Think of standing up, not of lifting your hips.",
+      "figureWrong": "trap-bar-deadlift/hips-shooting-up-wrong",
+      "figureRight": "trap-bar-deadlift/hips-shooting-up-right"
+    },
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees cave in",
+      "joint": "knee",
+      "whyRisky": "When the knees collapse inward past the feet, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Push your knees out so they stay in line with your toes as you stand up.",
+      "figureWrong": "trap-bar-deadlift/knees-caving-wrong",
+      "figureRight": "trap-bar-deadlift/knees-caving-right",
+      "focus": ["kneeR", "kneeL"]
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, chest up.", "Brace before every rep."],
+    "shoulders": ["Shoulders down; arms long like hooks."],
+    "knees": ["Knees in line with your toes."],
+    "other": ["Handles in line with the middle of your feet.", "Push the floor away; hips and shoulders rise together."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
+  },
+  "detailRegion": "thigh-front"
+}

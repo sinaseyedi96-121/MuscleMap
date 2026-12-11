@@ -2,6 +2,7 @@
   "id": "pallof-press",
   "name": "Pallof press",
   "aliases": ["Pallof", "Paloff press", "anti-rotation press", "cable anti-rotation press", "half-kneeling Pallof press"],
+  "family": "anti-rotation",
   "equipment": ["cable"],
   "region": "core",
   "difficulty": 1,

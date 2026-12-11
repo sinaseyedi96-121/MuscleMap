@@ -1,0 +1,113 @@
+{
+  "id": "dumbbell-rear-delt-fly",
+  "name": "Bent-over dumbbell rear-delt fly",
+  "aliases": ["rear delt fly", "bent-over reverse fly", "reverse dumbbell fly", "bent-over lateral raise", "rear lateral raise", "rear delt raise"],
+  "family": "rear-delt-fly",
+  "equipment": ["dumbbell"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Hinge forward at the hips and raise two dumbbells out to your sides with slightly bent arms. It trains the rear delts and the muscles between the shoulder blades.",
+  "steps": {
+    "beginner": [
+      "Hold a light dumbbell in each hand and stand with your feet hip-width apart.",
+      "Bend your knees slightly and hinge forward at the hips until your torso is close to parallel with the floor, back flat.",
+      "Let the dumbbells hang under your shoulders, palms facing each other, elbows slightly bent.",
+      "Breathe out and raise your arms out to the sides in a wide arc, leading with your elbows, until your upper arms are about level with your torso.",
+      "Pause briefly, then lower the dumbbells slowly, breathing in.",
+      "Keep your torso and head still throughout; only your arms move."
+    ],
+    "advanced": [
+      "With the torso bent forward, raising the arms out to the sides moves them backward relative to the body (horizontal abduction). The rear delt is the prime mover, helped by the infraspinatus and teres minor, which also turn the arm outward.",
+      "The middle traps and rhomboids pull the shoulder blades together near the top. Letting the shoulder blades move a little is normal; squeezing them hard shifts work toward the upper back.",
+      "Holding the hinge takes work from the spinal erectors, glutes and hamstrings. If your lower back tires before your shoulders, use a bench to support your chest.",
+      "Arms out at about 90 degrees from the torso keep the work on the rear delts; letting the elbows drift toward the hips turns it into a row and brings in the lats.",
+      "Very light dumbbells are normal; the rear delt is a small muscle on a long lever."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-posterior"],
+    "secondary": ["infraspinatus", "teres-minor", "trapezius-middle", "rhomboids", "deltoid-lateral"],
+    "stabilizers": ["trapezius-lower", "erector-spinae", "gluteus-maximus", "biceps-femoris-long-head", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "standing-hinged",
+      "label": "Standing, hinged forward",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["trapezius-middle", "rhomboids", "erector-spinae"] },
+      "explanation": "The standard version: your lower back, glutes and hamstrings also work to hold the hinge.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: holding the torso bent forward needs the hip and back extensors to work the whole set. The rear delt does the same job in every posture."
+    },
+    {
+      "id": "seated-bent-over",
+      "label": "Seated, chest toward the thighs",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["trapezius-middle", "rhomboids"] },
+      "explanation": "Sitting on the end of a bench and leaning your chest toward your thighs takes most of the load off the lower back and legs.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the postures have not been compared in studies.",
+      "pose": "dumbbell-rear-delt-fly/var-seated-bent-over"
+    },
+    {
+      "id": "chest-supported",
+      "label": "Chest on an incline bench",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["trapezius-middle", "rhomboids", "infraspinatus"] },
+      "explanation": "Lying face down on a low incline bench supports your chest, so your lower back is free and it is hard to swing the weights.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the postures have not been compared in studies.",
+      "pose": "dumbbell-rear-delt-fly/var-chest-supported"
+    },
+    {
+      "id": "arms-wide",
+      "label": "Arms out at about 90°",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["infraspinatus", "teres-minor", "trapezius-middle"] },
+      "explanation": "Raising the arms straight out to the sides, in line with the shoulders, lines up with the fibers of the rear delt.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the rear delt fibers and on coaching experience; arm angles in the rear-delt fly have been compared only in small EMG studies, if at all."
+    },
+    {
+      "id": "arms-angled-back",
+      "label": "Elbows angled toward the hips (about 45°)",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-posterior", "latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids"] },
+      "explanation": "Sweeping the arms back toward the hips moves the arm partly in the direction of a row, so the lats and teres major help more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the line of pull of the lats and rear delts; not compared directly in studies.",
+      "pose": "dumbbell-rear-delt-fly/var-arms-angled-back"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Letting the lower back round while you hold the hinge leaves the spine to carry the weight of the torso and the dumbbells on its ligaments instead of on the back muscles.",
+      "fix": "Push your hips back, keep your back flat and your chest long. If you cannot hold it, support your chest on an incline bench.",
+      "figureWrong": "dumbbell-rear-delt-fly/rounded-back-wrong",
+      "figureRight": "dumbbell-rear-delt-fly/rounded-back-right"
+    },
+    {
+      "id": "torso-swinging",
+      "title": "Jerking the torso up",
+      "joint": "back",
+      "whyRisky": "Lifting the chest with each rep to swing the weights up uses momentum from the lower back and hips, which jerks the spine under load and takes the work off the rear delts.",
+      "fix": "Keep your torso still and parallel to the floor; use lighter dumbbells so only your arms move.",
+      "figureWrong": "dumbbell-rear-delt-fly/torso-swinging-wrong",
+      "figureRight": "dumbbell-rear-delt-fly/torso-swinging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, hips pushed back.", "Torso still; only the arms move."],
+    "shoulders": ["Lead with your elbows, out to the sides.", "Keep your shoulders away from your ears."],
+    "knees": ["Soft knees."],
+    "other": ["Slight, fixed bend in the elbows.", "Use light dumbbells and lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/end" }
+  },
+  "detailRegion": "shoulder"
+}

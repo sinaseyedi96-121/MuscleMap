@@ -1,0 +1,125 @@
+{
+  "id": "dumbbell-overhead-triceps-extension",
+  "name": "Dumbbell overhead triceps extension",
+  "aliases": ["overhead triceps extension", "seated dumbbell triceps extension", "dumbbell French press", "overhead dumbbell extension", "two-hand overhead extension", "one-arm overhead triceps extension"],
+  "family": "triceps-extension",
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Hold a dumbbell overhead with both hands and lower it behind your head by bending your elbows, then straighten your arms again. With the arms overhead, the long head of the triceps works at a long, stretched length.",
+  "steps": {
+    "beginner": [
+      "Sit on a bench with back support, or stand with your feet hip-width apart, and hold one dumbbell with both hands under the top plate.",
+      "Press the dumbbell overhead until your arms are straight, elbows pointing forward and close to your head.",
+      "Brace your abs and keep your ribs down.",
+      "Breathe in and lower the dumbbell behind your head by bending only your elbows, until your forearms are a little below parallel to the floor or you feel a comfortable stretch.",
+      "Breathe out and straighten your elbows to lift the dumbbell back overhead.",
+      "Keep your upper arms still; only your forearms move."
+    ],
+    "advanced": [
+      "All three triceps heads straighten the elbow. The long head also crosses the shoulder, so with the arms overhead it is stretched and works at a long length.",
+      "In a 12-week study, training the triceps with the arms overhead built more muscle than the same exercise with the arms at the sides, most of all in the long head.",
+      "Keeping the elbows pointing forward lines the forearms up with the movement; elbows flaring out lets the shoulders help and loads the elbow at an angle.",
+      "The load is hardest to hold at the bottom, where the dumbbell is farthest behind the elbow. Control that part of the rep rather than bouncing out of it.",
+      "If your shoulders do not tolerate the full overhead position, a back-supported seat and a slightly shorter range usually help."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"],
+    "secondary": [],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "serratus-anterior", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "arms-overhead",
+      "label": "Arms overhead (this exercise)",
+      "group": "Arm position (compared with pushdowns)",
+      "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
+      "explanation": "Overhead, the long head, which crosses the shoulder, is stretched and works at a longer length. In a 12-week study the triceps grew more this way, the long head most of all.",
+      "evidence": "moderate",
+      "evidenceNote": "One well-controlled 12-week MRI study of 21 adults (each arm trained one way, on a cable machine) found about 1.5 times more long-head growth overhead, and more growth in the other heads too. A single study, so not yet a settled finding.",
+      "sources": [
+        {
+          "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
+          "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        }
+      ]
+    },
+    {
+      "id": "arms-at-sides",
+      "label": "Arms at your sides (pushdown)",
+      "group": "Arm position (compared with pushdowns)",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head"], "secondary": ["triceps-long-head"] },
+      "explanation": "With the arms at your sides the long head is much less stretched. All three heads still work, but the same study found less growth than overhead.",
+      "evidence": "moderate",
+      "evidenceNote": "Same 12-week MRI study: the arm trained at the side grew less, both in the long head and in the other two heads (measured together). A single study, so not yet a settled finding.",
+      "sources": [
+        {
+          "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
+          "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        }
+      ],
+      "pose": "cable-triceps-pushdown/end"
+    },
+    {
+      "id": "seated",
+      "label": "Seated with back support",
+      "group": "Posture",
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": [] },
+      "explanation": "A bench with an upright back pad stops your lower back from arching, so you can focus on the triceps. The triceps do the same work as standing.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; seated and standing versions have not been compared for the triceps."
+    },
+    {
+      "id": "standing",
+      "label": "Standing",
+      "group": "Posture",
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": ["rectus-abdominis"] },
+      "explanation": "Standing, your abs have to hold your ribs down against the weight overhead. The triceps work the same; the trunk works more.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; seated and standing versions have not been compared for the triceps.",
+      "pose": "dumbbell-overhead-triceps-extension/var-standing"
+    },
+    {
+      "id": "one-arm",
+      "label": "One arm at a time",
+      "group": "Arms",
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": [] },
+      "explanation": "Holding a lighter dumbbell in one hand lets the elbow point straight up and the wrist turn freely, which some people find more comfortable. The muscles are the same.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; one-arm and two-hand versions have not been compared in studies.",
+      "pose": "dumbbell-overhead-triceps-extension/var-one-arm"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arching-back",
+      "title": "Over-arching the lower back",
+      "joint": "back",
+      "whyRisky": "With the arms overhead, the ribs tend to flare and the lower back arches, especially as the weight gets heavy. The lower back then holds an arched position under load.",
+      "fix": "Sit against a back pad or brace your abs and keep your ribs down. Lower the weight if your back starts to arch.",
+      "figureWrong": "dumbbell-overhead-triceps-extension/arching-back-wrong",
+      "figureRight": "dumbbell-overhead-triceps-extension/arching-back-right"
+    },
+    {
+      "id": "elbows-flaring",
+      "title": "Letting the elbows flare out",
+      "joint": "elbow",
+      "whyRisky": "When the elbows flare wide, the forearms no longer move in line with the load, so the elbow is loaded at an angle and the shoulders start to help.",
+      "fix": "Keep your elbows pointing forward, close to your head, and move only your forearms.",
+      "figureWrong": "dumbbell-overhead-triceps-extension/elbows-flaring-wrong",
+      "figureRight": "dumbbell-overhead-triceps-extension/elbows-flaring-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down; back against the pad if seated."],
+    "shoulders": ["Upper arms still, close to your head."],
+    "knees": [],
+    "other": ["Elbows point forward.", "Lower under control to a comfortable stretch."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-overhead-triceps-extension/start", "end": "dumbbell-overhead-triceps-extension/end" }
+  },
+  "detailRegion": "upper-arm"
+}

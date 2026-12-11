@@ -2,6 +2,7 @@
   "id": "romanian-deadlift",
   "name": "Romanian deadlift",
   "aliases": ["RDL", "Romanian deadlifts", "barbell RDL", "single-leg RDL"],
+  "family": "hip-hinge",
   "equipment": ["barbell"],
   "region": "legs",
   "difficulty": 2,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["gluteus-medius", "adductor-magnus"] },
       "explanation": "Standing on one leg makes the side glute (gluteus medius) work hard to keep the pelvis level, and each leg works on its own. You will use much less weight.",
       "evidence": "limited",
-      "evidenceNote": "Follows from single-leg balance mechanics (the gluteus medius keeps the pelvis level when you stand on one leg); direct comparisons with the two-leg version are few."
+      "evidenceNote": "Follows from single-leg balance mechanics (the gluteus medius keeps the pelvis level when you stand on one leg); direct comparisons with the two-leg version are few.",
+      "pose": "romanian-deadlift/var-single-leg"
     }
   ],
   "mistakes": [

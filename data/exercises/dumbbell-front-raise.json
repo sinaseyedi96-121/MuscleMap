@@ -1,0 +1,103 @@
+{
+  "id": "dumbbell-front-raise",
+  "name": "Dumbbell front raise",
+  "aliases": ["front raise", "front delt raise", "front dumbbell raise", "forward raise", "alternating front raise"],
+  "family": "front-raise",
+  "equipment": ["dumbbell"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Raise dumbbells straight in front of you to shoulder height with your arms almost straight. It isolates the front delts, which already work hard in every pressing exercise.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet hip-width apart, a dumbbell in each hand in front of your thighs, palms facing your body.",
+      "Brace your abs, stand tall and keep a slight bend in your elbows.",
+      "Breathe out and raise one or both dumbbells straight in front of you until your arms are about level with your shoulders.",
+      "Pause briefly without leaning back.",
+      "Lower the dumbbells slowly to your thighs, breathing in.",
+      "Choose a light weight; the front raise needs much less than a press."
+    ],
+    "advanced": [
+      "The front delt raises the arm forward (shoulder flexion), helped by the upper (clavicular) part of the chest. The shoulder blade rotates upward as the arm rises, driven by the serratus anterior and the upper traps.",
+      "The dumbbell is hardest to hold when the arm is level with the floor and almost weightless at the bottom, so slow, controlled reps matter more than heavy weight.",
+      "The front delts already do a lot of work in bench presses and overhead presses. Many lifters need little or no extra front-delt work; the front raise is most useful when pressing is limited.",
+      "Leaning back turns part of the lift into a back extension and shortens the lever; keep the torso still.",
+      "Raising above shoulder height is fine if comfortable, but the upper traps and serratus anterior take a larger share as the shoulder blade rotates further."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior"],
+    "secondary": ["pectoralis-major-clavicular", "deltoid-lateral", "serratus-anterior", "trapezius-upper"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "trapezius-lower", "biceps-long-head", "erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "palms-down",
+      "label": "Palms down",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular"] },
+      "explanation": "The classic grip. With the palms down the arm is turned slightly inward, and the side delt helps a little more.",
+      "evidence": "limited",
+      "evidenceNote": "Based on how arm rotation changes the line of pull of the delt parts; front-raise grips have been compared only in small EMG studies, if at all."
+    },
+    {
+      "id": "thumbs-up",
+      "label": "Thumbs up (neutral grip)",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["pectoralis-major-clavicular", "biceps-long-head"] },
+      "explanation": "Palms facing each other turns the arm slightly outward. Many people find it more comfortable for the shoulder; the front delt still does the work.",
+      "evidence": "limited",
+      "evidenceNote": "The comfort benefit comes from coaching experience and shoulder anatomy (outward rotation keeps more room at the top of the shoulder); no growth study compares the grips.",
+      "pose": "dumbbell-front-raise/var-thumbs-up"
+    },
+    {
+      "id": "standing",
+      "label": "Standing",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["pectoralis-major-clavicular", "erector-spinae", "rectus-abdominis"] },
+      "explanation": "Standing, your trunk has to hold still against the weight in front of you, and it is easier to cheat by leaning back.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; standing and seated front raises have not been compared in studies."
+    },
+    {
+      "id": "seated",
+      "label": "Seated",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["pectoralis-major-clavicular"] },
+      "explanation": "Sitting on a bench removes help from the legs and hips and makes it harder to swing, so the front delts must lift the weight on their own.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; standing and seated front raises have not been compared in studies.",
+      "pose": "dumbbell-front-raise/var-seated"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "swinging",
+      "title": "Leaning back to swing the weights up",
+      "joint": "back",
+      "whyRisky": "Leaning back and using the hips to heave the dumbbells up arches the lower back under load and takes work away from the front delts.",
+      "fix": "Stand tall, squeeze your glutes and brace your abs. Use lighter dumbbells or raise one arm at a time.",
+      "figureWrong": "dumbbell-front-raise/swinging-wrong",
+      "figureRight": "dumbbell-front-raise/swinging-right"
+    },
+    {
+      "id": "shrugging",
+      "title": "Shrugging the shoulders up",
+      "joint": "shoulder",
+      "whyRisky": "Hiking the shoulders toward the ears lets the upper traps lift the weight and crowds the space at the top of the shoulder joint as the arm rises.",
+      "fix": "Keep your shoulders down and away from your ears and stop at about shoulder height.",
+      "figureWrong": "dumbbell-front-raise/shrugging-wrong",
+      "figureRight": "dumbbell-front-raise/shrugging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Torso still; no leaning back."],
+    "shoulders": ["Shoulders down, away from your ears.", "Stop at about shoulder height."],
+    "knees": ["Soft knees."],
+    "other": ["Slight bend in the elbows.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end" }
+  },
+  "detailRegion": "shoulder"
+}

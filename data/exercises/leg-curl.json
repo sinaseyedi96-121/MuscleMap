@@ -2,6 +2,7 @@
   "id": "leg-curl",
   "name": "Lying or seated leg curl",
   "aliases": ["leg curl", "lying leg curl", "seated leg curl", "hamstring curl", "prone leg curl", "leg curls", "machine leg curl"],
+  "family": "leg-curl",
   "equipment": ["machine"],
   "region": "legs",
   "difficulty": 1,
@@ -56,7 +57,8 @@
           "citation": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2021). Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. Med Sci Sports Exerc 53(4):825-837.",
           "url": "https://doi.org/10.1249/MSS.0000000000002523"
         }
-      ]
+      ],
+      "pose": "leg-curl/var-seated"
     },
     {
       "id": "feet-flexed",

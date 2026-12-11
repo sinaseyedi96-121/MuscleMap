@@ -1,0 +1,102 @@
+{
+  "id": "cable-pull-through",
+  "name": "Cable pull-through",
+  "aliases": ["pull-through", "cable pull through", "glute pull-through", "rope pull-through"],
+  "family": "hip-hinge",
+  "equipment": ["cable"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Stand facing away from a low pulley with a rope between your legs, hinge forward at the hips and drive them forward to stand up. It teaches the hip hinge and trains the glutes and hamstrings with little load on the back.",
+  "steps": {
+    "beginner": [
+      "Set a pulley at its lowest position with a rope attachment.",
+      "Face away from the machine, reach between your legs to grab the rope with both hands, and walk forward two or three steps.",
+      "Stand with your feet a little wider than hip-width, toes slightly out, arms straight and hands between your thighs.",
+      "Breathe in and push your hips back, letting the rope pull your hands back between your legs; keep your back flat and knees softly bent.",
+      "When you feel a stretch in the back of your thighs, drive your hips forward and stand tall, squeezing your glutes, breathing out.",
+      "Finish standing straight, not leaning back. Your arms only hold the rope; they do not pull."
+    ],
+    "advanced": [
+      "The movement is a hip hinge: the hips bend and straighten while the spine stays neutral. The gluteus maximus and the hamstrings straighten the hips (hip extension), helped by the adductor magnus.",
+      "The cable pulls backward and down rather than straight down, so the load is lighter on the lower back than in a deadlift and the hardest point is near the top, where the glutes are shortest.",
+      "Because the load is light and the cable steadies the movement, it is a good way to learn the hinge before Romanian deadlifts or kettlebell swings.",
+      "More knee bend lets the hips sit lower and shifts some work from the hamstrings to the glutes; straighter knees stretch the hamstrings more."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"],
+    "secondary": ["adductor-magnus", "erector-spinae"],
+    "stabilizers": ["rectus-abdominis", "transversus-abdominis", "latissimus-dorsi", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "soft-knees",
+      "label": "Knees only slightly bent",
+      "group": "Knee bend",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "explanation": "Keeping the knees nearly straight stretches the hamstrings more at the bottom, so they share the work with the glutes.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in the pull-through."
+    },
+    {
+      "id": "more-knee-bend",
+      "label": "More knee bend",
+      "group": "Knee bend",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "explanation": "Bending the knees more lets the hips sit lower and slackens the hamstrings a little, so the glutes take a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in the pull-through.",
+      "pose": "cable-pull-through/var-more-knee-bend"
+    },
+    {
+      "id": "hip-width",
+      "label": "Feet hip-width",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["adductor-magnus"] },
+      "explanation": "A narrower stance is the plainest hinge, with the glutes and hamstrings sharing the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; stance widths in the pull-through have not been compared in studies."
+    },
+    {
+      "id": "wide-stance",
+      "label": "Wide stance, toes out",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "A wider stance gives the rope more room and brings in more of the inner thighs, much like a sumo stance.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience and reasoning from sumo deadlift and wide-stance squat studies; not tested in the pull-through.",
+      "pose": "cable-pull-through/var-wide-stance"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back to reach lower",
+      "joint": "back",
+      "whyRisky": "Bending the spine instead of the hips to let the rope go further back loads the lower back in a flexed position and takes the stretch off the hamstrings.",
+      "fix": "Push your hips back with a flat back and stop when you feel the stretch in your hamstrings, even if the rope does not go far.",
+      "figureWrong": "cable-pull-through/rounded-back-wrong",
+      "figureRight": "cable-pull-through/rounded-back-right"
+    },
+    {
+      "id": "leaning-back",
+      "title": "Leaning back at the top",
+      "joint": "back",
+      "whyRisky": "Pushing the hips past straight and leaning back to finish arches the lower back under the cable's pull instead of ending the rep with the glutes.",
+      "fix": "Finish standing tall with your hips straight and your glutes squeezed, ribs down, body in a straight line.",
+      "figureWrong": "cable-pull-through/leaning-back-wrong",
+      "figureRight": "cable-pull-through/leaning-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back; hinge at the hips.", "Stand tall at the top; do not lean back."],
+    "shoulders": ["Arms long; they only hold the rope."],
+    "knees": ["Soft knees."],
+    "other": ["Push your hips back, then drive them forward.", "Squeeze your glutes at the top."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-pull-through/start", "end": "cable-pull-through/end" }
+  },
+  "detailRegion": "hip"
+}

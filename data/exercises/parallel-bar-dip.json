@@ -2,6 +2,7 @@
   "id": "parallel-bar-dip",
   "name": "Parallel-bar dip",
   "aliases": ["dip", "dips", "chest dip", "triceps dip", "bar dip"],
+  "family": "dip",
   "equipment": ["bodyweight"],
   "region": "chest",
   "difficulty": 3,
@@ -36,7 +37,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-anterior"] },
       "explanation": "Leaning your torso forward, with the elbows drifting slightly out, shifts more of the work to the chest.",
       "evidence": "limited",
-      "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly."
+      "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly.",
+      "pose": "parallel-bar-dip/var-forward-lean"
     },
     {
       "id": "upright",
@@ -45,7 +47,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "deltoid-anterior"] },
       "explanation": "Keeping your torso upright and your elbows close to your sides puts more of the work on the triceps.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly."
+      "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly.",
+      "pose": "parallel-bar-dip/var-upright"
     }
   ],
   "mistakes": [

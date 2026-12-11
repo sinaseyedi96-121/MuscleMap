@@ -2,6 +2,7 @@
   "id": "hip-abduction-machine",
   "name": "Hip abduction machine",
   "aliases": ["hip abduction", "abductor machine", "outer thigh machine", "seated hip abduction", "glute abduction machine"],
+  "family": "hip-abduction",
   "equipment": ["machine"],
   "region": "legs",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["gluteus-minimus", "tensor-fasciae-latae"] },
       "explanation": "Leaning forward bends the hips more, which many lifters say lets them feel the glute max more. This comes from gym experience, not research.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience only. There is a plausible anatomical reason (with the hip bent, the upper glute max fibers help move the thigh outward), but it has not been tested directly."
+      "evidenceNote": "Coaching experience only. There is a plausible anatomical reason (with the hip bent, the upper glute max fibers help move the thigh outward), but it has not been tested directly.",
+      "pose": "hip-abduction-machine/var-lean-forward"
     }
   ],
   "mistakes": [

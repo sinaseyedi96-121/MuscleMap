@@ -1,0 +1,83 @@
+{
+  "id": "hip-adduction-machine",
+  "name": "Hip adduction machine",
+  "aliases": ["adductor machine", "inner thigh machine", "seated hip adduction", "thigh adductor machine", "adduction machine"],
+  "family": "hip-adduction",
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Sit in the machine with the pads against the inside of your knees and squeeze your legs together against the resistance. It trains the inner-thigh muscles that pull the legs toward the midline.",
+  "steps": {
+    "beginner": [
+      "Set the start position so your legs open to a comfortable stretch, not as wide as they will go.",
+      "Sit with your back against the pad and place the inside of your knees or lower thighs against the pads, feet on the footrests.",
+      "Hold the handles and brace your abs.",
+      "Breathe out and squeeze your legs together until the pads meet or nearly meet.",
+      "Pause briefly, then let your legs open slowly back to the start, breathing in.",
+      "Keep your back against the pad and your hips on the seat throughout."
+    ],
+    "advanced": [
+      "Bringing the thighs toward the midline is hip adduction. The adductor magnus, longus and brevis do most of it, helped by the gracilis and pectineus.",
+      "The adductor magnus also straightens the hip, which is why it works hard in deep squats and lunges as well. The machine trains all the adductors in their main job.",
+      "The start position sets how far the inner thighs are stretched. A moderate stretch is enough; forcing the legs very wide adds strain where the adductors attach near the groin.",
+      "Like the abduction machine, it lets you train the hip muscles directly without balancing, which makes it useful for building strength the big lifts do not fully cover."
+    ]
+  },
+  "muscles": {
+    "primary": ["adductor-magnus", "adductor-longus", "adductor-brevis"],
+    "secondary": ["gracilis", "pectineus"],
+    "stabilizers": ["rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "upright",
+      "label": "Sitting upright",
+      "group": "Torso position",
+      "emphasis": { "primary": ["adductor-magnus", "adductor-longus", "adductor-brevis"], "secondary": ["gracilis", "pectineus"] },
+      "explanation": "Sitting upright against the pad is the standard setup and trains the adductors as a group.",
+      "evidence": "limited",
+      "evidenceNote": "Standard anatomy of hip adduction; torso positions on this machine have hardly been studied."
+    },
+    {
+      "id": "lean-forward",
+      "label": "Leaning forward",
+      "group": "Torso position",
+      "emphasis": { "primary": ["adductor-magnus", "adductor-longus"], "secondary": ["adductor-brevis", "gracilis"] },
+      "explanation": "Leaning the torso forward bends the hips more, which some lifters feel more in the inner thighs. It is a popular idea rather than a shown effect.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience only; not compared in studies.",
+      "pose": "hip-adduction-machine/var-lean-forward"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rocking",
+      "title": "Rocking the torso to move the weight",
+      "joint": "back",
+      "whyRisky": "Throwing the torso forward and back to help the legs close jerks the lower back with each rep and takes work away from the inner thighs.",
+      "fix": "Keep your back against the pad and your hands on the handles. Lower the weight until only your legs move.",
+      "figureWrong": "hip-adduction-machine/rocking-wrong",
+      "figureRight": "hip-adduction-machine/rocking-right"
+    },
+    {
+      "id": "slumped",
+      "title": "Slumping down in the seat",
+      "joint": "back",
+      "whyRisky": "Sliding the hips forward and rounding the lower back while the legs push hard holds the spine in a slumped position under effort.",
+      "fix": "Sit tall with your hips all the way back in the seat and your lower back against the pad.",
+      "figureWrong": "hip-adduction-machine/slumped-wrong",
+      "figureRight": "hip-adduction-machine/slumped-right"
+    }
+  ],
+  "cues": {
+    "back": ["Sit tall, back against the pad."],
+    "shoulders": [],
+    "knees": [],
+    "other": ["Start from a comfortable stretch, not the widest setting.", "Squeeze, pause, then open slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "hip-adduction-machine/start", "end": "hip-adduction-machine/end" }
+  },
+  "detailRegion": "hip"
+}

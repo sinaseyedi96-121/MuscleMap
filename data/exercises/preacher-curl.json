@@ -2,6 +2,7 @@
   "id": "preacher-curl",
   "name": "Preacher curl",
   "aliases": ["preacher curls", "Scott curl", "EZ-bar preacher curl", "dumbbell preacher curl", "machine preacher curl"],
+  "family": "biceps-curl",
   "equipment": ["barbell", "dumbbell"],
   "region": "arms",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "Dumbbells or a hammer bar with the thumbs up shift more of the work to the brachialis and brachioradialis.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "pose": "preacher-curl/var-neutral"
     }
   ],
   "mistakes": [

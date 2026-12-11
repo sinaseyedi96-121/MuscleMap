@@ -2,6 +2,7 @@
   "id": "reverse-pec-deck",
   "name": "Reverse pec deck",
   "aliases": ["rear delt fly", "reverse fly", "reverse machine fly", "rear delt machine", "reverse pec fly"],
+  "family": "rear-delt-fly",
   "equipment": ["machine"],
   "region": "shoulders",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["trapezius-lower", "infraspinatus", "teres-minor"] },
       "explanation": "Letting the shoulder blades spread apart at the start and squeezing them together at the end adds work for the mid traps and rhomboids.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what the muscles do; EMG comparisons of the two styles are few."
+      "evidenceNote": "Follows from what the muscles do; EMG comparisons of the two styles are few.",
+      "pose": "reverse-pec-deck/var-blades-squeezed"
     }
   ],
   "mistakes": [

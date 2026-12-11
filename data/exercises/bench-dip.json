@@ -1,0 +1,94 @@
+{
+  "id": "bench-dip",
+  "name": "Bench dip",
+  "aliases": ["bench dips", "triceps dip", "tricep bench dip", "chair dip", "bench triceps dip"],
+  "family": "dip",
+  "equipment": ["bodyweight"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Support yourself on your hands on the edge of a bench behind you and lower your body by bending your elbows, then press back up. It is a simple bodyweight exercise for the triceps.",
+  "steps": {
+    "beginner": [
+      "Sit on the edge of a sturdy bench and place your hands on the edge beside your hips, fingers pointing forward.",
+      "Walk your feet forward and slide your hips off the bench, so you are holding yourself up with straight arms. Keep your knees bent and your feet flat.",
+      "Keep your back close to the bench and your shoulders down, away from your ears.",
+      "Breathe in and bend your elbows to lower your body until your upper arms are about parallel to the floor, or a little less.",
+      "Breathe out and press through your palms to straighten your arms.",
+      "To make it harder, straighten your legs; to make it easier, bring your feet closer."
+    ],
+    "advanced": [
+      "The triceps straighten the elbows. Because the arms move back behind the body, the front delts and the chest also help, especially near the bottom.",
+      "Going deep pulls the upper arms far behind the body (shoulder extension) while you hold your bodyweight, which places a large stretch on the front of the shoulder. Stop at a depth your shoulders are comfortable with.",
+      "Keeping the hips close to the bench keeps the shoulders in a better position than letting the body drift forward away from the hands.",
+      "Your legs carry part of your weight. Feet close with knees bent carry the most; legs straight, or feet raised on a second bench, leave more for the arms."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"],
+    "stabilizers": ["pectoralis-minor", "trapezius-lower", "rhomboids", "latissimus-dorsi", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "knees-bent",
+      "label": "Knees bent, feet close",
+      "group": "Leg position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior"] },
+      "explanation": "The easiest version: your legs take a good part of your weight.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the closer and more bent the legs, the more of your weight they support. The muscles are the same in every version."
+    },
+    {
+      "id": "legs-straight",
+      "label": "Legs straight, heels on the floor",
+      "group": "Leg position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
+      "explanation": "With the legs straight and the heels far out, the arms carry more of your weight, so the dip is harder.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the farther the feet, the more weight on the arms. The muscles are the same in every version.",
+      "pose": "bench-dip/var-legs-straight"
+    },
+    {
+      "id": "feet-elevated",
+      "label": "Feet raised on a second bench",
+      "group": "Leg position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
+      "explanation": "Raising the feet to bench height puts even more of your weight on your arms. A plate on your lap adds more still.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the higher the feet, the more weight on the arms. The muscles are the same in every version.",
+      "pose": "bench-dip/var-feet-elevated"
+    }
+  ],
+  "variationNote": "Leg position changes how much of your weight the arms lift, not which muscles do the work. The triceps lead in every version, with the front delts and chest helping.",
+  "mistakes": [
+    {
+      "id": "too-deep",
+      "title": "Dipping too deep",
+      "joint": "shoulder",
+      "whyRisky": "Lowering until the upper arms point steeply upward behind you pulls the shoulders far into extension while they carry your bodyweight, which puts a large stretch on the front of the shoulder.",
+      "fix": "Lower until your upper arms are about parallel to the floor, or less if your shoulders feel strained, then press up.",
+      "figureWrong": "bench-dip/too-deep-wrong",
+      "figureRight": "bench-dip/too-deep-right"
+    },
+    {
+      "id": "hips-drifting",
+      "title": "Letting the hips drift away from the bench",
+      "joint": "shoulder",
+      "whyRisky": "When the hips move forward, away from the hands, the shoulders are pulled behind the body and roll forward at the bottom, so the front of the shoulder takes more of the load.",
+      "fix": "Keep your back close to the bench so your hips move straight up and down, and keep your shoulders down and back.",
+      "figureWrong": "bench-dip/hips-drifting-wrong",
+      "figureRight": "bench-dip/hips-drifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back close to the bench."],
+    "shoulders": ["Shoulders down, away from your ears.", "Stop with your upper arms about parallel to the floor."],
+    "knees": [],
+    "other": ["Fingers forward, elbows pointing back.", "Press through your palms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "bench-dip/start", "end": "bench-dip/end" }
+  },
+  "detailRegion": "upper-arm"
+}

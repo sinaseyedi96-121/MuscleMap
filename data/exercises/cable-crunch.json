@@ -2,6 +2,7 @@
   "id": "cable-crunch",
   "name": "Cable crunch",
   "aliases": ["kneeling cable crunch", "rope crunch", "kneeling rope crunch", "cable ab crunch", "cable crunches"],
+  "family": "crunch",
   "equipment": ["cable"],
   "region": "core",
   "difficulty": 1,
@@ -46,7 +47,8 @@
       "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["rectus-abdominis"] },
       "explanation": "Turning as you curl adds trunk rotation, which is the obliques' job: the external oblique on one side works with the internal oblique on the other. Do all reps to one side, then switch.",
       "evidence": "limited",
-      "evidenceNote": "Based on functional anatomy rather than direct comparisons with the straight cable crunch; the rectus abdominis still does much of the curling."
+      "evidenceNote": "Based on functional anatomy rather than direct comparisons with the straight cable crunch; the rectus abdominis still does much of the curling.",
+      "pose": "cable-crunch/var-twisting"
     }
   ],
   "mistakes": [

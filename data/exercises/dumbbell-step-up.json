@@ -1,0 +1,105 @@
+{
+  "id": "dumbbell-step-up",
+  "name": "Dumbbell step-up",
+  "aliases": ["step-up", "step up", "box step-up", "bench step-up", "weighted step-up"],
+  "family": "single-leg",
+  "equipment": ["dumbbell"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Hold a dumbbell in each hand, put one foot on a box or bench and step up onto it by pushing through that leg. One leg does the work, so the glutes and quads also have to keep the hip and knee steady.",
+  "steps": {
+    "beginner": [
+      "Stand facing a sturdy box or bench about knee height or a little lower, a dumbbell in each hand at your sides.",
+      "Place your whole right foot on the box, knee in line with your toes.",
+      "Lean your torso slightly forward and push down through your right heel and midfoot to step up, bringing your left foot up beside it.",
+      "Stand tall on top of the box.",
+      "Step back down with your left foot first, lowering under control with your right leg, then bring the right foot down.",
+      "Do all reps on one leg, then switch. Let the back foot help as little as possible."
+    ],
+    "advanced": [
+      "The working leg straightens the knee (vasti) and the hip (glutes and adductor magnus). The gluteus medius keeps the pelvis level and the knee in line while you stand on one leg.",
+      "Box height sets how much the hip and knee bend at the start: a higher box bends both more and asks more of the glutes; a lower box is easier and more quad-dominant.",
+      "Pushing off with the back foot turns the exercise into a jump and takes the work off the front leg. Keep the back foot light or lift it slightly before you push.",
+      "Lowering slowly with the working leg doubles the useful work per rep; dropping down wastes it.",
+      "A slight forward lean of the torso puts the hips over the front foot and brings in more of the glutes."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "erector-spinae", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "low-box",
+      "label": "Lower box (about mid-shin)",
+      "group": "Box height",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "A lower box bends the hip and knee less at the start, so the quads do most of the work and the step is easier to control.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles; step heights have been compared only in small EMG studies."
+    },
+    {
+      "id": "high-box",
+      "label": "Higher box (about knee height)",
+      "group": "Box height",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["adductor-magnus", "biceps-femoris-long-head"] },
+      "explanation": "A higher box bends the hip more at the start, so the glutes and adductors take a bigger share. Do not go so high that your lower back rounds or you have to push off the back foot.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles and on squat depth studies; step heights have been compared only in small EMG studies.",
+      "pose": "dumbbell-step-up/var-high-box"
+    },
+    {
+      "id": "upright",
+      "label": "Upright torso",
+      "group": "Torso",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "Staying upright keeps the hips behind the front foot, so the knee does more of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from joint angles, as in the split squat; not tested directly in the step-up."
+    },
+    {
+      "id": "forward-lean",
+      "label": "Slight forward lean",
+      "group": "Torso",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["adductor-magnus", "erector-spinae"] },
+      "explanation": "Leaning the torso forward from the hips puts the hips over the front foot and brings in more of the glutes.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from joint angles, as in the split squat; not tested directly in the step-up.",
+      "pose": "dumbbell-step-up/var-forward-lean"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-caving",
+      "title": "Letting the front knee cave in",
+      "joint": "knee",
+      "whyRisky": "When the knee falls inward as you step up, it bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Keep your front knee in line with your toes. Push through the whole foot and use a lower box or lighter dumbbells if the knee still caves.",
+      "figureWrong": "dumbbell-step-up/knee-caving-wrong",
+      "figureRight": "dumbbell-step-up/knee-caving-right",
+      "focus": ["kneeR"]
+    },
+    {
+      "id": "heel-lifting",
+      "title": "Stepping up on the toes",
+      "joint": "knee",
+      "whyRisky": "With only the front of the foot on the box, the weight shifts forward onto the toes and the knee takes more of the load, while the glutes do less.",
+      "fix": "Place your whole foot on the box and push through your heel and midfoot.",
+      "figureWrong": "dumbbell-step-up/heel-lifting-wrong",
+      "figureRight": "dumbbell-step-up/heel-lifting-right",
+      "focus": ["ankleR"]
+    }
+  ],
+  "cues": {
+    "back": ["Chest up; slight forward lean is fine."],
+    "shoulders": ["Shoulders down, dumbbells hanging still."],
+    "knees": ["Front knee in line with your toes."],
+    "other": ["Whole foot on the box.", "Back foot stays light.", "Step down slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-step-up/start", "end": "dumbbell-step-up/end" }
+  },
+  "detailRegion": "thigh-front"
+}

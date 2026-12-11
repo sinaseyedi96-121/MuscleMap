@@ -1,0 +1,84 @@
+{
+  "id": "machine-shoulder-press",
+  "name": "Machine shoulder press",
+  "aliases": ["shoulder press machine", "seated machine shoulder press", "machine overhead press", "machine military press", "seated shoulder press machine"],
+  "family": "shoulder-press",
+  "equipment": ["machine"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Sit with your back against the pad and press the handles overhead until your arms are straight. The machine guides the path, so you can push the front delts and triceps hard without balancing a weight.",
+  "steps": {
+    "beginner": [
+      "Adjust the seat so the handles are about level with your shoulders, or slightly below, when you sit.",
+      "Sit with your back against the pad and your feet flat on the floor.",
+      "Grip the handles with your wrists straight, elbows under your hands and slightly in front of your body.",
+      "Brace your abs and breathe out as you press the handles up until your arms are straight but not locked hard.",
+      "Lower slowly until your hands are back at about shoulder height, breathing in.",
+      "Keep your lower back against the pad throughout."
+    ],
+    "advanced": [
+      "The front delts raise the arms forward and up (shoulder flexion), the side delts help, especially with the elbows out to the sides, and the triceps straighten the elbows. The upper chest helps at the bottom of the press.",
+      "As the arms go overhead, the shoulder blades rotate upward, driven by the serratus anterior and the upper and lower traps.",
+      "The fixed path and back pad mean less work for the trunk and the small stabilizing muscles than a standing barbell press, so you can usually handle more weight and train closer to failure safely.",
+      "The start height sets the range of motion: handles at shoulder height give a full range; starting far below the shoulders adds stretch on the front of the shoulder without much benefit.",
+      "Machines that bring the handles slightly forward and together follow the shoulder's natural line and are often more comfortable than a straight vertical path."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior"],
+    "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-lower", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "palms-forward",
+      "label": "Palms forward (horizontal handles)",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "explanation": "With the palms facing forward, the elbows point out to the sides and the side delts help a bit more.",
+      "evidence": "limited",
+      "evidenceNote": "Based on how the elbow position changes the line of pull of the delt parts; grips on shoulder press machines have not been compared directly."
+    },
+    {
+      "id": "palms-facing",
+      "label": "Palms facing each other (vertical handles)",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "explanation": "A neutral grip brings the elbows forward, in front of the body. The front delts lead, and many people find it easier on the shoulders.",
+      "evidence": "limited",
+      "evidenceNote": "The comfort benefit comes from coaching experience; the shift toward the front delts follows from the arm path. Not tested on machines.",
+      "pose": "machine-shoulder-press/var-palms-facing"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arching-back",
+      "title": "Arching the back off the pad",
+      "joint": "back",
+      "whyRisky": "Pushing the chest up and the lower back away from the pad to finish a heavy rep arches the lower back under load and turns the press into an incline press.",
+      "fix": "Keep your lower back on the pad, ribs down and abs braced. Lower the weight if you have to arch.",
+      "figureWrong": "machine-shoulder-press/arching-back-wrong",
+      "figureRight": "machine-shoulder-press/arching-back-right"
+    },
+    {
+      "id": "start-too-low",
+      "title": "Starting with the hands far below the shoulders",
+      "joint": "shoulder",
+      "whyRisky": "With the seat set too high, the handles start well below shoulder level, so each rep begins with the elbows dropped far down and back and the front of the shoulder stretched under load.",
+      "fix": "Lower the seat until the handles start about level with your shoulders, elbows under your hands.",
+      "figureWrong": "machine-shoulder-press/start-too-low-wrong",
+      "figureRight": "machine-shoulder-press/start-too-low-right"
+    }
+  ],
+  "cues": {
+    "back": ["Lower back stays on the pad; ribs down."],
+    "shoulders": ["Handles start about level with your shoulders.", "Elbows under your hands, slightly in front of your body."],
+    "knees": [],
+    "other": ["Wrists straight.", "Press to straight arms, then lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "machine-shoulder-press/start", "end": "machine-shoulder-press/end" }
+  },
+  "detailRegion": "shoulder"
+}

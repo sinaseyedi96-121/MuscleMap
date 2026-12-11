@@ -1,0 +1,85 @@
+{
+  "id": "nordic-hamstring-curl",
+  "name": "Nordic hamstring curl",
+  "aliases": ["Nordic curl", "Nordic hamstring exercise", "Nordics", "Russian hamstring curl", "natural leg curl"],
+  "family": "leg-curl",
+  "equipment": ["bodyweight"],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "Kneel with your ankles held down and lower your upright body slowly toward the floor, resisting with your hamstrings. It is a hard bodyweight exercise that loads the hamstrings mainly while they lengthen.",
+  "steps": {
+    "beginner": [
+      "Kneel on a pad with your ankles hooked under a fixed support or held down by a partner.",
+      "Keep your body straight from knees to head, hips extended and abs braced, arms ready in front of your chest.",
+      "Breathe in and lean forward slowly from the knees, keeping your hips straight, resisting the fall with your hamstrings.",
+      "Lower as slowly and as far as you can control, then catch yourself with your hands in a push-up position.",
+      "Push lightly off the floor to help yourself back up to kneeling, using your hamstrings as much as you can.",
+      "Start with a few reps; the exercise is much harder than it looks and causes a lot of next-day soreness at first."
+    ],
+    "advanced": [
+      "The hamstrings bend the knee (knee flexion). In the Nordic curl they work mainly while lengthening under load (an eccentric contraction), braking the body's fall from the knees.",
+      "Keeping the hips straight is the key: the hamstrings then have to hold the hips and bend against the knees at the same time. Bending at the hips shortens the lever and makes the exercise easier.",
+      "The load rises the further you lean, so most people can only control the first part of the range at first. A band attached high behind you, or a partial range, lets you build up.",
+      "The calves (gastrocnemius) also help bend the knee, and the glutes hold the hips straight.",
+      "Because the exercise causes a lot of soreness when new, start with one or two easy sets and build up over several weeks."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"],
+    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"],
+    "stabilizers": ["gluteus-maximus", "erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "full",
+      "label": "Full range, unassisted",
+      "group": "Assistance",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "Lowering all the way to the floor with no help is the hardest version.",
+      "evidence": "strong",
+      "evidenceNote": "Simple mechanics: the further you lean, the longer the lever the hamstrings must resist. The muscles are the same in every version."
+    },
+    {
+      "id": "band-assisted",
+      "label": "Band-assisted",
+      "group": "Assistance",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "A band attached high behind you and looped around your chest takes part of your weight, so you can control a longer range.",
+      "evidence": "strong",
+      "evidenceNote": "Simple mechanics: the band supports part of the body's weight. The muscles are the same in every version.",
+      "pose": "nordic-hamstring-curl/var-band-assisted"
+    }
+  ],
+  "variationNote": "The variations change how hard the exercise is, not which muscles do the work: the hamstrings lead in every version, helped by the calves.",
+  "mistakes": [
+    {
+      "id": "hips-piking",
+      "title": "Bending at the hips",
+      "joint": "back",
+      "whyRisky": "Folding at the hips as you lower lets the body jackknife instead of lowering as one piece: the hamstrings work less, and the lower back often rounds as the torso drops toward the floor.",
+      "fix": "Squeeze your glutes and keep a straight line from knees to head. Lower only as far as you can keep that line, then catch yourself.",
+      "figureWrong": "nordic-hamstring-curl/hips-piking-wrong",
+      "figureRight": "nordic-hamstring-curl/hips-piking-right"
+    },
+    {
+      "id": "uncontrolled-drop",
+      "title": "Falling to the floor on stiff arms",
+      "joint": "wrist",
+      "whyRisky": "Dropping the last part of the way and landing on straight, locked arms sends the impact through the wrists and elbows.",
+      "fix": "Keep your hands ready in front of your chest and catch yourself softly with bent elbows, as in the bottom of a push-up.",
+      "figureWrong": "nordic-hamstring-curl/uncontrolled-drop-wrong",
+      "figureRight": "nordic-hamstring-curl/uncontrolled-drop-right"
+    }
+  ],
+  "cues": {
+    "back": ["Straight line from knees to head.", "Squeeze your glutes."],
+    "shoulders": [],
+    "knees": ["Kneel on a pad; ankles firmly held."],
+    "other": ["Lower as slowly as you can.", "Catch yourself softly with bent arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "nordic-hamstring-curl/start", "end": "nordic-hamstring-curl/end" }
+  },
+  "detailRegion": "thigh-back"
+}

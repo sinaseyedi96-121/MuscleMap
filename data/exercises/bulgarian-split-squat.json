@@ -2,6 +2,7 @@
   "id": "bulgarian-split-squat",
   "name": "Bulgarian split squat",
   "aliases": ["Bulgarian squat", "rear-foot-elevated split squat", "RFESS", "dumbbell Bulgarian split squat"],
+  "family": "single-leg",
   "equipment": ["dumbbell"],
   "region": "legs",
   "difficulty": 2,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "A longer stride with a slight forward lean bends the front hip more, so the glutes and adductors do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
+      "pose": "bulgarian-split-squat/var-long-lean"
     }
   ],
   "mistakes": [

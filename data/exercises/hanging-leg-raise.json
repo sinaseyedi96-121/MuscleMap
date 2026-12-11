@@ -2,6 +2,7 @@
   "id": "hanging-leg-raise",
   "name": "Hanging knee / leg raise",
   "aliases": ["hanging knee raise", "hanging leg raise", "hanging leg raises", "hanging knee raises", "captain's chair leg raise", "knee raise"],
+  "family": "leg-raise",
   "equipment": ["bodyweight"],
   "region": "core",
   "difficulty": 2,
@@ -48,7 +49,8 @@
       "emphasis": { "primary": ["iliopsoas", "rectus-femoris", "rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
       "explanation": "Straight legs make a longer lever, so the hip flexors must produce more force and the abs must work harder to hold the pelvis. With a straight knee the rectus femoris helps more. Tight hamstrings can stop you short of the top.",
       "evidence": "limited",
-      "evidenceNote": "That straight legs are harder follows from lever mechanics; how the work shifts between muscles is based on anatomy rather than direct comparisons of the two versions."
+      "evidenceNote": "That straight legs are harder follows from lever mechanics; how the work shifts between muscles is based on anatomy rather than direct comparisons of the two versions.",
+      "pose": "hanging-leg-raise/var-straight-legs"
     },
     {
       "id": "pelvis-still",
@@ -57,7 +59,8 @@
       "emphasis": { "primary": ["iliopsoas", "rectus-femoris"], "secondary": ["rectus-abdominis", "external-oblique", "internal-oblique"] },
       "explanation": "If the legs rise only to about hip height and the pelvis does not roll up, the hip flexors do the lifting. The abs work hard, but mostly to hold the pelvis and keep the lower back from arching.",
       "evidence": "strong",
-      "evidenceNote": "Basic functional anatomy: the hip flexors cross the hip joint and lift the legs; the abs do not cross it. The two styles have not been compared directly."
+      "evidenceNote": "Basic functional anatomy: the hip flexors cross the hip joint and lift the legs; the abs do not cross it. The two styles have not been compared directly.",
+      "pose": "hanging-leg-raise/var-pelvis-still"
     },
     {
       "id": "pelvis-curled",

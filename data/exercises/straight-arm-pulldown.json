@@ -1,0 +1,102 @@
+{
+  "id": "straight-arm-pulldown",
+  "name": "Straight-arm cable pulldown",
+  "aliases": ["straight-arm pulldown", "straight-arm lat pulldown", "cable pullover", "standing cable pullover", "stiff-arm pulldown"],
+  "family": "pullover",
+  "equipment": ["cable"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Stand facing a high pulley and sweep a bar or rope down to your thighs with your arms almost straight. With no elbow bend to help, the lats do the pulling on their own.",
+  "steps": {
+    "beginner": [
+      "Set a pulley at its highest position with a straight bar or a rope.",
+      "Grip the attachment with your hands about shoulder-width apart and step back one or two steps.",
+      "Stand with your feet hip-width apart, knees soft, and lean your torso slightly forward from the hips, back flat.",
+      "Start with your arms reaching up and forward along the cable, elbows slightly bent.",
+      "Breathe out and sweep the bar down in an arc toward your thighs, keeping the elbow bend fixed.",
+      "Pause briefly when your hands reach your thighs, then let your arms rise slowly back to the start, breathing in."
+    ],
+    "advanced": [
+      "The movement is shoulder extension: pulling the upper arm down and back from in front of the body. The lats and teres major do most of it, with help from the long head of the triceps, which crosses the shoulder, and the lower chest fibers early in the arc.",
+      "Because the elbows do not bend, the biceps cannot help. That makes the exercise a common way to train the lats when the arms tire first in pulldowns and rows.",
+      "The abs work hard to stop the cable pulling your ribs up and arching your back as your arms rise at the start of each rep.",
+      "The resistance is highest where the cable is at right angles to your arms. Leaning forward a little keeps tension on the lats near the top of the arc."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi"],
+    "secondary": ["teres-major", "triceps-long-head", "pectoralis-major-sternocostal", "deltoid-posterior"],
+    "stabilizers": ["rectus-abdominis", "external-oblique", "erector-spinae", "trapezius-lower", "rhomboids", "triceps-lateral-head", "triceps-medial-head", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "straight-bar",
+      "label": "Straight bar",
+      "group": "Attachment",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
+      "explanation": "A straight bar keeps both hands fixed and the path simple; the movement stops when the bar meets your thighs.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; attachments for this exercise have not been compared in studies."
+    },
+    {
+      "id": "rope",
+      "label": "Rope",
+      "group": "Attachment",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head", "deltoid-posterior"] },
+      "explanation": "A rope lets your hands spread and travel past your hips, so the arms can move a little further back at the end. The same muscles do the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "The longer range follows from the setup; whether it adds anything for muscle growth has not been tested.",
+      "pose": "straight-arm-pulldown/var-rope"
+    },
+    {
+      "id": "slight-lean",
+      "label": "Slight forward lean",
+      "group": "Torso",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
+      "explanation": "Standing almost upright with a small lean, the pull runs from in front of the face down to the thighs.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard coaching setup; torso angles have not been compared in studies."
+    },
+    {
+      "id": "hinged",
+      "label": "Hinged forward (torso about 45°)",
+      "group": "Torso",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head", "erector-spinae"] },
+      "explanation": "Hinging further forward lets the arms start more overhead relative to your torso, so the lats begin from a longer, more stretched position. Your back muscles also hold the hinge.",
+      "evidence": "limited",
+      "evidenceNote": "The longer range follows from the torso angle. Whether starting from a more stretched position builds more lat muscle has not been tested for this exercise.",
+      "pose": "straight-arm-pulldown/var-hinged"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "back-arching",
+      "title": "Arching the lower back",
+      "joint": "back",
+      "whyRisky": "As the arms rise at the start of each rep, the cable pulls the ribs up; if the abs let go, the lower back arches under the pull of the stack.",
+      "fix": "Brace your abs and keep your ribs down, with a flat back and a slight hinge, before you start each rep.",
+      "figureWrong": "straight-arm-pulldown/back-arching-wrong",
+      "figureRight": "straight-arm-pulldown/back-arching-right"
+    },
+    {
+      "id": "shoulders-shrugging",
+      "title": "Letting the shoulders ride up",
+      "joint": "shoulder",
+      "whyRisky": "Letting the stack pull the shoulders up toward the ears at the top of each rep hangs the load on the shoulder joint instead of on the lats, which start the next rep from a slack position.",
+      "fix": "At the top, keep your shoulders down and away from your ears; start each pull by drawing your shoulder blades down.",
+      "figureWrong": "straight-arm-pulldown/shoulders-shrugging-wrong",
+      "figureRight": "straight-arm-pulldown/shoulders-shrugging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, ribs down, abs braced."],
+    "shoulders": ["Shoulders down, away from your ears.", "Sweep the arms down in a wide arc."],
+    "knees": ["Soft knees."],
+    "other": ["Slight, fixed bend in the elbows.", "Let the arms rise slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "straight-arm-pulldown/start", "end": "straight-arm-pulldown/end" }
+  },
+  "detailRegion": "upper-back"
+}

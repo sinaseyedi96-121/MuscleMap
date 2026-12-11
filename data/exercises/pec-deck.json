@@ -1,0 +1,103 @@
+{
+  "id": "pec-deck",
+  "name": "Pec deck (machine fly)",
+  "aliases": ["pec deck", "machine fly", "chest fly machine", "butterfly machine", "seated machine fly", "pec fly machine"],
+  "family": "chest-fly",
+  "equipment": ["machine"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "Sit with your back against the pad and bring the machine's arms together in front of your chest in a wide arc. The machine keeps tension on the chest through the whole range, including at the end when the hands meet.",
+  "steps": {
+    "beginner": [
+      "Adjust the seat so the handles are at about chest height when you sit with your back against the pad.",
+      "Set the start position so your hands are level with your body or slightly behind it, not far behind.",
+      "Grip the handles with a slight bend in your elbows and press your shoulder blades back into the pad.",
+      "Breathe out and bring the handles together in front of your chest in a wide arc.",
+      "Pause briefly when your hands meet, keeping your shoulders against the pad.",
+      "Return slowly until your hands are back at the start position, breathing in."
+    ],
+    "advanced": [
+      "The chest brings the upper arms toward each other across the body (horizontal adduction) with the elbow angle fixed, as in the dumbbell fly, so the triceps do not help.",
+      "Unlike a dumbbell fly, the machine's cam keeps resistance on the chest when the hands come together, so the inner part of the range is loaded too.",
+      "The start position sets how far the chest is stretched. A little behind the body is enough; going far behind loads the front of the shoulder more than the chest.",
+      "Seat height changes the angle of the arms: hands at chest height line up with the mid chest; a lower seat, with the hands at shoulder height or above, brings in more of the upper chest and the front delts.",
+      "Keeping the shoulder blades against the pad stops the shoulders from rolling forward at the end of each rep."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior"],
+    "stabilizers": ["biceps-long-head", "biceps-short-head", "subscapularis", "infraspinatus", "serratus-anterior"]
+  },
+  "variations": [
+    {
+      "id": "hands-chest-height",
+      "label": "Hands at chest height",
+      "group": "Seat height",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "The standard setting: the arms sweep together at chest height, in line with the large mid part of the chest.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the chest fibers; seat heights on the pec deck have hardly been compared in studies."
+    },
+    {
+      "id": "hands-shoulder-height",
+      "label": "Seat lower (hands at shoulder height)",
+      "group": "Seat height",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "deltoid-anterior"], "secondary": ["pectoralis-major-sternocostal"] },
+      "explanation": "With the arms higher, the sweep lines up more with the upper chest fibers and the front delts help more.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from fiber direction and from incline press studies; not tested on the pec deck directly.",
+      "pose": "pec-deck/var-hands-shoulder-height"
+    },
+    {
+      "id": "handles",
+      "label": "Handles, arms almost straight",
+      "group": "Arm style",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "Holding handles with slightly bent elbows puts the load at your hands, on a longer lever; the biceps also work to hold the elbow angle.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience and simple lever mechanics; the two machine styles have not been compared for muscle growth."
+    },
+    {
+      "id": "elbow-pads",
+      "label": "Elbow pads, forearms upright",
+      "group": "Arm style",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "On older machines you push pads with your forearms and elbows bent 90 degrees. The chest still does the work; the biceps and grip are hardly involved.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the two machine styles have not been compared in studies.",
+      "pose": "pec-deck/var-elbow-pads"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "start-too-far-back",
+      "title": "Starting with the arms far behind the body",
+      "joint": "shoulder",
+      "whyRisky": "Setting the start position so the hands begin far behind the body stretches the front of the shoulder under load at the start of every rep, which loads the shoulder joint more than the chest.",
+      "fix": "Set the machine so your hands start level with your body or slightly behind it, where you feel a comfortable stretch across the chest.",
+      "figureWrong": "pec-deck/start-too-far-back-wrong",
+      "figureRight": "pec-deck/start-too-far-back-right"
+    },
+    {
+      "id": "shoulders-rolling-forward",
+      "title": "Rolling the shoulders forward",
+      "joint": "shoulder",
+      "whyRisky": "Letting the shoulders come off the pad as the hands meet tips the shoulder blades forward, so the front delts and the front of the shoulder take over from the chest.",
+      "fix": "Keep your shoulder blades back against the pad and your chest up; bring only your arms together.",
+      "figureWrong": "pec-deck/shoulders-rolling-forward-wrong",
+      "figureRight": "pec-deck/shoulders-rolling-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back flat against the pad."],
+    "shoulders": ["Shoulder blades stay back against the pad.", "Start with your hands level with your body, not far behind."],
+    "knees": [],
+    "other": ["Slight, fixed bend in the elbows.", "Pause when the hands meet, then return slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "pec-deck/start", "end": "pec-deck/end" }
+  },
+  "detailRegion": "chest"
+}

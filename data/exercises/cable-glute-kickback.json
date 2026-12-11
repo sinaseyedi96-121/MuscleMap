@@ -1,0 +1,103 @@
+{
+  "id": "cable-glute-kickback",
+  "name": "Cable glute kickback",
+  "aliases": ["glute kickback", "cable kickback", "cable hip extension", "standing cable kickback"],
+  "family": "glute-kickback",
+  "equipment": ["cable"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Strap a cuff around one ankle at a low pulley and push that leg back behind you while holding the machine. It trains the glute of one leg at a time.",
+  "steps": {
+    "beginner": [
+      "Attach an ankle cuff to a low pulley and strap it around your right ankle.",
+      "Face the machine, hold the frame with both hands and step back so the cable is tight.",
+      "Stand on your left leg with a soft knee, hinge forward slightly from the hips and brace your abs.",
+      "Breathe out and push your right leg back and up, leading with your heel, until your hip is straight or slightly behind you.",
+      "Squeeze your glute for a moment without arching your lower back.",
+      "Let the leg return slowly forward, breathing in. Finish the set, then switch legs."
+    ],
+    "advanced": [
+      "The movement is hip extension: the gluteus maximus is the prime mover, helped by the hamstrings of the working leg.",
+      "The range is limited by how far the hip itself can extend, usually only a little past straight. Going further only arches the lower back.",
+      "Hinging the torso forward a little lets the hip start from a more bent position, so the glute works over a longer range.",
+      "Bending the working knee slackens the hamstrings at the hip, so the glute does a larger share; a straighter knee lets the hamstrings help more.",
+      "The standing leg works too: its gluteus medius holds the pelvis level for the whole set."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus"],
+    "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "erector-spinae", "rectus-abdominis", "external-oblique"]
+  },
+  "variations": [
+    {
+      "id": "knee-straight",
+      "label": "Leg straight",
+      "group": "Knee",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": [] },
+      "explanation": "Kicking back with a nearly straight knee lets the hamstrings help the glute straighten the hip.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in this exercise."
+    },
+    {
+      "id": "knee-bent",
+      "label": "Knee bent about 90°",
+      "group": "Knee",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "With the knee bent, the hamstrings are already short and help less at the hip, so the glute does a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings (they lose force when shortened at the knee); not compared directly in this exercise.",
+      "pose": "cable-glute-kickback/var-knee-bent"
+    },
+    {
+      "id": "upright",
+      "label": "Torso upright",
+      "group": "Torso",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Standing tall makes the movement short: the leg starts straight under you and can only go a little behind.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the range of hip extension; torso angles have not been compared for growth."
+    },
+    {
+      "id": "hinged",
+      "label": "Torso hinged forward",
+      "group": "Torso",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
+      "explanation": "Leaning forward about 30 to 45 degrees starts the hip from a more bent position, so the glute works over a longer range and from a more stretched position.",
+      "evidence": "limited",
+      "evidenceNote": "The longer range follows from the torso angle; whether it builds more glute has not been tested for this exercise.",
+      "pose": "cable-glute-kickback/var-hinged"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "overarching",
+      "title": "Arching the lower back to kick higher",
+      "joint": "back",
+      "whyRisky": "Once the hip is fully straight, the leg can only go higher if the lower back arches, so the extra height comes from bending the spine under the cable's pull rather than from the glute.",
+      "fix": "Stop when your hip is straight or just behind you. Keep your ribs down and your abs braced.",
+      "figureWrong": "cable-glute-kickback/overarching-wrong",
+      "figureRight": "cable-glute-kickback/overarching-right"
+    },
+    {
+      "id": "hip-rotating",
+      "title": "Twisting the hips open",
+      "joint": "back",
+      "whyRisky": "Turning the pelvis and lower back to swing the leg up and out twists the lower back under load and moves the work away from the glute.",
+      "fix": "Keep both hips facing the machine and move only the working leg straight back.",
+      "figureWrong": "cable-glute-kickback/hip-rotating-wrong",
+      "figureRight": "cable-glute-kickback/hip-rotating-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down; lower back still.", "Hips square to the machine."],
+    "shoulders": [],
+    "knees": ["Soft knee on the standing leg."],
+    "other": ["Lead with your heel.", "Squeeze at the top, then return slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-glute-kickback/start", "end": "cable-glute-kickback/end" }
+  },
+  "detailRegion": "hip"
+}

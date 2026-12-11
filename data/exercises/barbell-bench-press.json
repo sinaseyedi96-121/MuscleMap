@@ -2,6 +2,7 @@
   "id": "barbell-bench-press",
   "name": "Barbell bench press",
   "aliases": ["bench press", "flat bench press", "flat bench", "BB bench press", "barbell chest press"],
+  "family": "bench-press",
   "equipment": ["barbell"],
   "region": "chest",
   "difficulty": 2,
@@ -43,7 +44,8 @@
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
         }
-      ]
+      ],
+      "pose": "barbell-bench-press/var-wide-grip"
     },
     {
       "id": "medium-grip",
@@ -73,7 +75,8 @@
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
         }
-      ]
+      ],
+      "pose": "barbell-bench-press/var-close-grip"
     }
   ],
   "mistakes": [

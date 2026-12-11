@@ -2,6 +2,7 @@
   "id": "barbell-bent-over-row",
   "name": "Barbell bent-over row",
   "aliases": ["bent-over row", "barbell row", "bent over barbell row", "BB row", "Pendlay row", "Yates row"],
+  "family": "row",
   "equipment": ["barbell"],
   "region": "back",
   "difficulty": 3,
@@ -46,7 +47,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["trapezius-middle", "rhomboids", "brachialis", "teres-major"] },
       "explanation": "Palms facing forward, about shoulder-width: the elbows stay closer to your sides and the biceps help more.",
       "evidence": "limited",
-      "evidenceNote": "Follows from forearm anatomy (the biceps has better leverage with the palms up) and the closer elbow path; few studies compare row grips directly."
+      "evidenceNote": "Follows from forearm anatomy (the biceps has better leverage with the palms up) and the closer elbow path; few studies compare row grips directly.",
+      "pose": "barbell-bent-over-row/var-underhand"
     },
     {
       "id": "torso-flat",
@@ -55,7 +57,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "erector-spinae", "biceps-femoris-long-head"] },
       "explanation": "A torso nearly parallel to the floor gives the back muscles the longest pull, but the lower back and hamstrings work harder to hold the position.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and lever lengths; the effect of torso angle on muscle growth has not been studied directly."
+      "evidenceNote": "Based on joint angles and lever lengths; the effect of torso angle on muscle growth has not been studied directly.",
+      "pose": "barbell-bent-over-row/var-torso-flat"
     },
     {
       "id": "torso-45",

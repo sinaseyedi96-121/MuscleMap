@@ -2,6 +2,7 @@
   "id": "standing-calf-raise",
   "name": "Standing calf raise",
   "aliases": ["calf raise", "standing calf raises", "calf raise machine", "heel raise", "machine calf raise"],
+  "family": "calf-raise",
   "equipment": ["machine"],
   "region": "legs",
   "difficulty": 1,
@@ -56,7 +57,8 @@
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
-      ]
+      ],
+      "pose": "seated-calf-raise/end"
     },
     {
       "id": "toes-out",
@@ -75,7 +77,8 @@
           "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
         }
-      ]
+      ],
+      "pose": "standing-calf-raise/var-toes-out"
     },
     {
       "id": "toes-in",
@@ -94,7 +97,8 @@
           "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
         }
-      ]
+      ],
+      "pose": "standing-calf-raise/var-toes-in"
     }
   ],
   "mistakes": [

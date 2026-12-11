@@ -2,6 +2,7 @@
   "id": "back-extension-45",
   "name": "45° back extension",
   "aliases": ["back extension", "hyperextension", "45-degree back extension", "Roman chair back extension", "hip extension"],
+  "family": "hip-hinge",
   "equipment": ["bodyweight"],
   "region": "back",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["erector-spinae", "multifidus"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Rounding the spine slowly at the bottom and uncurling it on the way up makes the spinal erectors move the spine through its range.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small. Use a light load and a slow, controlled curl."
+      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small. Use a light load and a slow, controlled curl.",
+      "pose": "back-extension-45/var-spine-curl"
     }
   ],
   "mistakes": [

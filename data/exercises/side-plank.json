@@ -1,0 +1,110 @@
+{
+  "id": "side-plank",
+  "name": "Side plank",
+  "aliases": ["side bridge", "side planks", "forearm side plank", "lateral plank", "side plank with leg lift"],
+  "family": "plank",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Lie on your side and lift your hips so your body forms a straight line supported on one forearm and the side of your feet. The obliques, the deep side-of-trunk muscle and the side glute hold you up against gravity.",
+  "steps": {
+    "beginner": [
+      "Lie on your right side with your legs straight and stacked, and your right elbow on the floor directly under your shoulder, forearm pointing forward.",
+      "Brace your abs and squeeze your glutes.",
+      "Lift your hips off the floor so your body forms a straight line from head to feet, resting on your forearm and the side of your bottom foot.",
+      "Push the floor away with your forearm so your shoulder does not sink toward your ear.",
+      "Hold while breathing steadily, starting with about 15 to 30 seconds.",
+      "Lower your hips slowly, then switch sides. If it is too hard, bend your knees and support yourself on your bottom knee."
+    ],
+    "advanced": [
+      "The side plank resists side-bending: gravity pulls the hips toward the floor, and the obliques and quadratus lumborum (a deep muscle between the lowest rib and the pelvis) on the lower side hold the trunk straight.",
+      "The gluteus medius of the bottom leg holds the hip up by working against the pull toward the floor; the side plank is one of the stronger bodyweight exercises for it.",
+      "In EMG studies the side plank produced high external oblique and gluteus medius activity, and a small fine-wire study found the quadratus lumborum more active than other trunk muscles in this position.",
+      "The shoulder of the supporting arm works too: the serratus anterior and the rotator cuff keep the shoulder blade and shoulder joint steady under the body's weight.",
+      "Progress by straightening the legs, lifting the top leg, or adding slow hip dips, rather than only holding longer."
+    ]
+  },
+  "muscles": {
+    "primary": ["external-oblique", "internal-oblique", "quadratus-lumborum", "gluteus-medius"],
+    "secondary": ["transversus-abdominis", "rectus-abdominis", "gluteus-minimus", "erector-spinae"],
+    "stabilizers": ["gluteus-maximus", "serratus-anterior", "deltoid-lateral", "supraspinatus", "infraspinatus", "adductor-magnus", "tensor-fasciae-latae"]
+  },
+  "variations": [
+    {
+      "id": "knees-bent",
+      "label": "Knees bent",
+      "group": "Version",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique", "quadratus-lumborum"], "secondary": ["gluteus-medius", "transversus-abdominis"] },
+      "explanation": "Supporting yourself on your bottom knee shortens the lever, so the hold is easier. A good starting point.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load on the trunk muscles. The same muscles work.",
+      "pose": "side-plank/var-knees-bent"
+    },
+    {
+      "id": "legs-straight",
+      "label": "Legs straight",
+      "group": "Version",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique", "quadratus-lumborum", "gluteus-medius"], "secondary": ["transversus-abdominis", "rectus-abdominis"] },
+      "explanation": "The standard side plank: the obliques, the quadratus lumborum and the side glute hold your body up against gravity.",
+      "evidence": "moderate",
+      "evidenceNote": "EMG studies found high external oblique and gluteus medius activity in the side plank, and a small fine-wire study found the QL more active than other trunk muscles in this position. Short-term measures, small samples.",
+      "sources": [
+        {
+          "citation": "Ekstrom RA, Donatelli RA, Carp KC (2007). Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises. J Orthop Sports Phys Ther 37(12):754-762.",
+          "url": "https://doi.org/10.2519/jospt.2007.2471"
+        },
+        {
+          "citation": "McGill S, Juker D, Kropf P (1996). Quantitative intramuscular myoelectric activity of quadratus lumborum during a wide variety of tasks. Clin Biomech 11(3):170-172.",
+          "url": "https://doi.org/10.1016/0268-0033(95)00056-9"
+        }
+      ]
+    },
+    {
+      "id": "top-leg-lifted",
+      "label": "Top leg lifted",
+      "group": "Version",
+      "emphasis": { "primary": ["gluteus-medius", "external-oblique", "internal-oblique"], "secondary": ["gluteus-minimus", "gluteus-maximus", "quadratus-lumborum", "tensor-fasciae-latae"] },
+      "explanation": "Raising the top leg while holding the side plank adds hip abduction, so the gluteus medius works hard on both sides: the top leg lifts and the bottom leg holds the hips up.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 24 people ranked the side plank with the top leg lifted highest of 18 exercises for gluteus medius activity, and it also gave high gluteus maximus activity. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "Boren K, Conrey C, Le Coguic J, Paprocki L, Voight M, Robinson TK (2011). Electromyographic analysis of gluteus medius and gluteus maximus during rehabilitation exercises. Int J Sports Phys Ther 6(3):206-223.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22034614/"
+        }
+      ],
+      "pose": "side-plank/var-top-leg-lifted"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-sagging",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips drop toward the floor, the trunk bends sideways and hangs on the joints and ligaments of the lower back instead of being held by the obliques and QL.",
+      "fix": "Lift your hips until your body forms a straight line from head to feet. End the hold, or bend your knees, when you can no longer keep the line.",
+      "figureWrong": "side-plank/hips-sagging-wrong",
+      "figureRight": "side-plank/hips-sagging-right"
+    },
+    {
+      "id": "shoulder-sinking",
+      "title": "Sinking into the shoulder",
+      "joint": "shoulder",
+      "whyRisky": "Letting the body sag down between the shoulder blades pushes the supporting shoulder up toward the ear and hangs your weight on the shoulder joint.",
+      "fix": "Keep your elbow under your shoulder and push the floor away so your shoulder stays down, away from your ear.",
+      "figureWrong": "side-plank/shoulder-sinking-wrong",
+      "figureRight": "side-plank/shoulder-sinking-right"
+    }
+  ],
+  "cues": {
+    "back": ["Straight line from head to feet; hips up."],
+    "shoulders": ["Elbow under the shoulder; push the floor away."],
+    "knees": [],
+    "other": ["Squeeze your glutes.", "Breathe steadily; do not hold your breath."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "side-plank/start", "end": "side-plank/end" }
+  },
+  "detailRegion": "core"
+}

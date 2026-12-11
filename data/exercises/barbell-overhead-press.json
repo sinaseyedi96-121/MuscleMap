@@ -2,6 +2,7 @@
   "id": "barbell-overhead-press",
   "name": "Standing barbell overhead press",
   "aliases": ["overhead press", "OHP", "military press", "standing press", "shoulder press", "barbell shoulder press"],
+  "family": "shoulder-press",
   "equipment": ["barbell"],
   "region": "shoulders",
   "difficulty": 2,
@@ -45,7 +46,39 @@
       "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
       "explanation": "Hands well outside the shoulders shorten the press and let the elbows point more to the sides, which may bring in more side delt while the triceps do a little less.",
       "evidence": "limited",
-      "evidenceNote": "A plausible idea based on joint angles; studies comparing grip widths in the overhead press are few and small. Very wide grips can be uncomfortable for the shoulders."
+      "evidenceNote": "A plausible idea based on joint angles; studies comparing grip widths in the overhead press are few and small. Very wide grips can be uncomfortable for the shoulders.",
+      "pose": "barbell-overhead-press/var-wide-grip"
+    },
+    {
+      "id": "standing",
+      "label": "Standing (this exercise)",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "rectus-abdominis", "external-oblique", "erector-spinae"] },
+      "explanation": "Standing, your legs and trunk hold you steady under the bar. In one study the rear delts in particular worked harder standing than seated.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 15 men pressing at 80% of their maximum found rear-delt activity about a quarter lower when seated with a barbell; differences in the side delt and triceps were smaller and uncertain. Short-term measures.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "label": "Seated with back support",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "explanation": "Sitting against an upright back pad takes the legs out and gives the trunk support, so the press is more stable. The front delts and triceps still do the main work.",
+      "evidence": "moderate",
+      "evidenceNote": "Same EMG study: with a barbell, rear-delt activity was about a quarter lower seated, with smaller, uncertain differences elsewhere. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ],
+      "pose": "barbell-overhead-press/var-seated"
     }
   ],
   "mistakes": [

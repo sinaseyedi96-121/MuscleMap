@@ -1,0 +1,84 @@
+{
+  "id": "chest-supported-dumbbell-row",
+  "name": "Chest-supported dumbbell row",
+  "aliases": ["incline dumbbell row", "chest-supported row", "prone incline row", "incline bench row"],
+  "family": "row",
+  "equipment": ["dumbbell"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Lie face down on an incline bench and row two dumbbells up toward your hips and lower ribs. The bench holds your torso, so the back muscles can work without your lower back holding a hinge.",
+  "steps": {
+    "beginner": [
+      "Set a bench to a low incline, about 30 to 45 degrees, and lie face down with your chest on the pad and your chin just over the top.",
+      "Place your feet on the floor or the bench frame and let your arms hang straight down, a dumbbell in each hand, palms facing each other.",
+      "Pull your shoulder blades slightly back to start.",
+      "Breathe out and row the dumbbells up toward your lower ribs, driving your elbows back and close to your body.",
+      "Pause briefly with your shoulder blades squeezed together.",
+      "Lower the dumbbells slowly until your arms are straight, breathing in. Keep your chest on the pad."
+    ],
+    "advanced": [
+      "The lats and teres major pull the upper arms back (shoulder extension), and the middle traps and rhomboids pull the shoulder blades together. The rear delts help, and the elbow flexors bend the elbows.",
+      "With the chest supported, the lower back, glutes and hamstrings do almost nothing, so the set ends when the back muscles tire, not when your hinge gives out.",
+      "Letting the shoulder blades move forward at the bottom and squeezing them together at the top uses the full range of the middle traps and rhomboids.",
+      "The elbow path decides which muscles lead: elbows close to the body and back toward the hips favor the lats; elbows out to the sides favor the upper back and rear delts.",
+      "Keeping your chin over the top of the pad and your neck neutral avoids craning the head up to watch the weights."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "elbows-in",
+      "label": "Elbows close, toward the hips",
+      "group": "Elbow path",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "biceps-long-head", "biceps-short-head", "brachialis"] },
+      "explanation": "Palms facing each other and elbows tucked, rowing toward the hips: the pull lines up with the lats.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of elbow paths in rows are few and show modest differences."
+    },
+    {
+      "id": "elbows-out",
+      "label": "Elbows out at about 60–90°",
+      "group": "Elbow path",
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
+      "explanation": "Palms facing your feet and elbows flared out, rowing toward the chest: the work shifts to the mid traps, rhomboids and rear delts.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few.",
+      "pose": "chest-supported-dumbbell-row/var-elbows-out"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "chest-off-pad",
+      "title": "Lifting the chest off the pad",
+      "joint": "back",
+      "whyRisky": "Arching up off the bench to heave the dumbbells uses the lower back to swing the weight and arches it under load, which defeats the purpose of the support.",
+      "fix": "Keep your chest pressed into the pad on every rep. If you have to lift off, use lighter dumbbells.",
+      "figureWrong": "chest-supported-dumbbell-row/chest-off-pad-wrong",
+      "figureRight": "chest-supported-dumbbell-row/chest-off-pad-right"
+    },
+    {
+      "id": "neck-craning",
+      "title": "Craning the head up",
+      "joint": "neck",
+      "whyRisky": "Lifting the head to look forward bends the neck sharply backward and holds it there for the whole set.",
+      "fix": "Keep your chin just over the top of the pad and look down at the floor a little in front of the bench.",
+      "figureWrong": "chest-supported-dumbbell-row/neck-craning-wrong",
+      "figureRight": "chest-supported-dumbbell-row/neck-craning-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest stays on the pad."],
+    "shoulders": ["Drive your elbows back.", "Squeeze your shoulder blades together at the top, let them spread at the bottom."],
+    "knees": [],
+    "other": ["Neck neutral, eyes down.", "Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "chest-supported-dumbbell-row/start", "end": "chest-supported-dumbbell-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

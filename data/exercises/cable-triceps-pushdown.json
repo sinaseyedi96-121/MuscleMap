@@ -2,6 +2,7 @@
   "id": "cable-triceps-pushdown",
   "name": "Cable triceps pushdown",
   "aliases": ["triceps pushdown", "tricep pushdown", "cable pushdown", "rope pushdown", "triceps pressdown", "reverse-grip pushdown"],
+  "family": "triceps-extension",
   "equipment": ["cable"],
   "region": "arms",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
       "explanation": "Spreading the rope ends at the bottom lets the wrists turn freely. Lifters often say they feel the outer (lateral) head more, but the muscles used are about the same as with a bar.",
       "evidence": "anecdotal",
-      "evidenceNote": "The feeling of more outer-head work comes from lifters' experience; it has not been shown to change which head grows."
+      "evidenceNote": "The feeling of more outer-head work comes from lifters' experience; it has not been shown to change which head grows.",
+      "pose": "cable-triceps-pushdown/var-rope"
     },
     {
       "id": "reverse-grip",
@@ -53,7 +55,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["wrist-flexors"] },
       "explanation": "Palms up on a bar: the forearm muscles must work harder to hold on, so you will use less weight. Claims that it targets the medial head are not established.",
       "evidence": "limited",
-      "evidenceNote": "The extra grip demand follows from the hand position; head-specific claims rest mainly on lifters' experience."
+      "evidenceNote": "The extra grip demand follows from the hand position; head-specific claims rest mainly on lifters' experience.",
+      "pose": "cable-triceps-pushdown/var-reverse-grip"
     }
   ],
   "variationNote": "Attachments change comfort, grip and how much weight you can use more than which triceps head does the work; the differences between heads are small.",

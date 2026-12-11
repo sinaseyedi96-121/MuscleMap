@@ -2,6 +2,7 @@
   "id": "barbell-back-squat",
   "name": "Barbell back squat",
   "aliases": ["back squat", "squat", "barbell squat", "high-bar squat", "low-bar squat", "BB squat"],
+  "family": "squat",
   "equipment": ["barbell"],
   "region": "legs",
   "difficulty": 3,
@@ -57,7 +58,8 @@
           "citation": "Glassbrook DJ, Helms ER, Brown SR, Storey AG (2017). A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res 31(9):2618-2634.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
         }
-      ]
+      ],
+      "pose": "barbell-back-squat/var-low-bar"
     },
     {
       "id": "normal-stance",
@@ -95,7 +97,8 @@
           "citation": "McCaw ST, Melrose DR (1999). Stance width and bar load effects on leg muscle activity during the parallel squat. Med Sci Sports Exerc 31(3):428-436.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
         }
-      ]
+      ],
+      "pose": "barbell-back-squat/var-wide-stance"
     },
     {
       "id": "half-squat",
@@ -110,7 +113,8 @@
           "citation": "Kubo K, Ikebukuro T, Yata H (2019). Effects of squat training with different depths on lower limb muscle volumes. Eur J Appl Physiol 119(9):1933-1942.",
           "url": "https://doi.org/10.1007/s00421-019-04181-y"
         }
-      ]
+      ],
+      "pose": "barbell-back-squat/var-half-squat"
     },
     {
       "id": "full-squat",

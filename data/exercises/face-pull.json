@@ -2,6 +2,7 @@
   "id": "face-pull",
   "name": "Face pull",
   "aliases": ["rope face pull", "cable face pull", "face pulls", "rear delt rope pull"],
+  "family": "face-pull",
   "equipment": ["cable"],
   "region": "back",
   "difficulty": 1,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["deltoid-posterior", "trapezius-middle", "rhomboids"], "secondary": ["infraspinatus", "teres-minor", "trapezius-lower"] },
       "explanation": "Pulling the rope straight toward your face with the elbows high, like a high row, keeps the focus on the rear delts, mid traps and rhomboids.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what these muscles do; EMG comparisons of face-pull styles are scarce."
+      "evidenceNote": "Follows from what these muscles do; EMG comparisons of face-pull styles are scarce.",
+      "pose": "face-pull/var-without-rotation"
     }
   ],
   "mistakes": [

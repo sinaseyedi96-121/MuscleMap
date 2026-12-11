@@ -1,0 +1,103 @@
+{
+  "id": "good-morning",
+  "name": "Barbell good morning",
+  "aliases": ["good morning", "good mornings", "barbell good morning", "bent-knee good morning", "goodmorning"],
+  "family": "hip-hinge",
+  "equipment": ["barbell"],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "With a barbell on your upper back, hinge forward at the hips with a flat back until your torso is close to parallel, then stand back up. It trains the hamstrings, glutes and lower back together.",
+  "steps": {
+    "beginner": [
+      "Set a light bar on your upper back as for a back squat and step out of the rack.",
+      "Stand with your feet hip-width apart and your knees softly bent.",
+      "Breathe in, brace your abs and pull your shoulder blades together to hold the bar tight.",
+      "Push your hips back and lean your torso forward, keeping your back flat and your knees at the same slight bend.",
+      "Stop when you feel a strong stretch in the back of your thighs, or when your torso is close to parallel to the floor, whichever comes first.",
+      "Drive your hips forward to stand back up, breathing out near the top.",
+      "Start much lighter than in a squat; the bar sits on a long lever."
+    ],
+    "advanced": [
+      "The good morning is a hip hinge with the load on the back: the glutes, hamstrings and adductor magnus straighten the hips, while the spinal erectors hold the back flat against a long lever.",
+      "Because the bar sits high on the back, far from the hips when you lean forward, a light bar creates a large load at the hips and lower back. That is why it is done with much less weight than a squat or deadlift.",
+      "Depth is set by your hamstring flexibility and your ability to keep a flat back, not by a fixed angle. Stopping where your back starts to round keeps the work on the hips.",
+      "More knee bend lets the hips travel back further and slackens the hamstrings slightly; straighter knees stretch the hamstrings more and make the lift harder."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus", "erector-spinae"],
+    "secondary": ["adductor-magnus", "multifidus"],
+    "stabilizers": ["rectus-abdominis", "transversus-abdominis", "quadratus-lumborum", "trapezius-middle", "rhomboids", "latissimus-dorsi"]
+  },
+  "variations": [
+    {
+      "id": "soft-knees",
+      "label": "Knees slightly bent",
+      "group": "Knee bend",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["gluteus-maximus", "adductor-magnus"] },
+      "explanation": "Keeping the knees nearly straight stretches the hamstrings most, so they do a large share of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; knee angles in the good morning have hardly been studied."
+    },
+    {
+      "id": "bent-knees",
+      "label": "Knees bent more",
+      "group": "Knee bend",
+      "emphasis": { "primary": ["gluteus-maximus", "erector-spinae"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "explanation": "Bending the knees more lets the hips sit back further and slackens the hamstrings a little, so the glutes take a bigger share and you can usually go deeper.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in studies.",
+      "pose": "good-morning/var-bent-knees"
+    },
+    {
+      "id": "hip-width",
+      "label": "Feet hip-width",
+      "group": "Stance width",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["erector-spinae", "adductor-magnus"] },
+      "explanation": "The standard stance: the hamstrings and glutes share the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; stance widths have not been compared in the good morning."
+    },
+    {
+      "id": "wide-stance",
+      "label": "Wide stance, toes out",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
+      "explanation": "A wider stance brings in more of the inner thighs and often lets you hinge with a flatter back.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience and reasoning from sumo deadlift and wide-stance squat studies; not tested in the good morning.",
+      "pose": "good-morning/var-wide-stance"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back",
+      "joint": "back",
+      "whyRisky": "The bar sits on a long lever when you lean forward. If the back rounds, the spine is loaded in a flexed position under that lever, and the hips do less of the work.",
+      "fix": "Keep your back flat and your chest long, and stop the descent as soon as your back starts to round. Use a lighter bar.",
+      "figureWrong": "good-morning/rounded-back-wrong",
+      "figureRight": "good-morning/rounded-back-right"
+    },
+    {
+      "id": "knees-locked",
+      "title": "Locking the knees straight",
+      "joint": "knee",
+      "whyRisky": "Pushing the knees fully straight or back while you lean forward pulls hard on the hamstrings and the back of the knee and usually forces the lower back to round to reach depth.",
+      "fix": "Keep a soft, fixed bend in your knees from the start to the end of each rep.",
+      "figureWrong": "good-morning/knees-locked-wrong",
+      "figureRight": "good-morning/knees-locked-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, chest long.", "Brace before you lean."],
+    "shoulders": ["Squeeze the bar into your upper back."],
+    "knees": ["Soft, fixed bend in the knees."],
+    "other": ["Push your hips back; stop at a strong hamstring stretch.", "Light bar."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "good-morning/start", "end": "good-morning/end" }
+  },
+  "detailRegion": "thigh-back"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "glute-bridge",
+  "name": "Glute bridge",
+  "aliases": ["bridge", "hip bridge", "floor bridge", "bodyweight glute bridge", "single-leg glute bridge"],
+  "family": "glute-bridge",
+  "equipment": ["bodyweight"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Lie on your back with your knees bent and lift your hips until your body forms a straight line from shoulders to knees. It trains the glutes with no equipment and is the floor version of the hip thrust.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your knees bent and your feet flat on the floor, hip-width apart, heels about a hand's length from your glutes.",
+      "Rest your arms on the floor by your sides.",
+      "Brace your abs and tuck your pelvis slightly so your lower back is flat.",
+      "Breathe out and push through your heels to lift your hips until your shoulders, hips and knees form a straight line.",
+      "Squeeze your glutes at the top for a second without arching your lower back.",
+      "Lower your hips slowly to the floor, breathing in."
+    ],
+    "advanced": [
+      "The movement is hip extension: the gluteus maximus is the prime mover, helped by the hamstrings and the adductor magnus.",
+      "With the shoulders on the floor, the range of motion is shorter than in a hip thrust on a bench, and the glutes are hardest to hold at the top, where the hips are fully straight.",
+      "A slight backward tilt of the pelvis at the top (tucking the tailbone) keeps the work on the glutes; arching the lower back to lift higher shifts it to the back muscles.",
+      "Doing it on one leg roughly doubles the load on the working side and asks the gluteus medius to keep the pelvis level.",
+      "To add load, rest a dumbbell or plate on your hips, or use a band just above the knees."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus"],
+    "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"],
+    "stabilizers": ["gluteus-medius", "vastus-lateralis", "vastus-medialis", "vastus-intermedius", "erector-spinae", "rectus-abdominis", "external-oblique"]
+  },
+  "variations": [
+    {
+      "id": "feet-closer",
+      "label": "Feet closer to the glutes",
+      "group": "Foot position",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Feet closer bend the knees more, so the quads help a little and the hamstrings less.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+    },
+    {
+      "id": "feet-farther",
+      "label": "Feet farther away",
+      "group": "Foot position",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["adductor-magnus"] },
+      "explanation": "Feet farther from the glutes straighten the knees more, so the hamstrings help more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "pose": "glute-bridge/var-feet-farther"
+    },
+    {
+      "id": "two-legs",
+      "label": "Two legs",
+      "group": "Stance",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Both feet on the floor share the work; the standard version.",
+      "evidence": "strong",
+      "evidenceNote": "Simple mechanics: two legs share the load."
+    },
+    {
+      "id": "single-leg",
+      "label": "Single leg",
+      "group": "Stance",
+      "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Lifting one leg puts the whole load on the other side, and the gluteus medius works to stop the pelvis tipping toward the lifted leg.",
+      "evidence": "limited",
+      "evidenceNote": "The higher load on one side is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level, supported by small EMG studies of single-leg exercises.",
+      "pose": "glute-bridge/var-single-leg"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "overarching",
+      "title": "Arching the lower back at the top",
+      "joint": "back",
+      "whyRisky": "Pushing the hips higher than a straight line by arching the lower back puts the lower back under load in an extended position and takes work away from the glutes.",
+      "fix": "Stop when your shoulders, hips and knees form a straight line. Keep your ribs down and tuck your pelvis slightly as you squeeze your glutes.",
+      "figureWrong": "glute-bridge/overarching-wrong",
+      "figureRight": "glute-bridge/overarching-right"
+    },
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees fall in",
+      "joint": "knee",
+      "whyRisky": "When the knees drift toward each other as the hips rise, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee, and the glutes do less of the work.",
+      "fix": "Keep your knees in line with your feet, about hip-width apart. A light band just above the knees is a good reminder.",
+      "figureWrong": "glute-bridge/knees-caving-wrong",
+      "figureRight": "glute-bridge/knees-caving-right",
+      "focus": ["kneeR", "kneeL"]
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down; straight line from shoulders to knees at the top."],
+    "shoulders": [],
+    "knees": ["Knees in line with your feet."],
+    "other": ["Push through your heels.", "Squeeze your glutes at the top for a second."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "glute-bridge/start", "end": "glute-bridge/end" }
+  },
+  "detailRegion": "hip"
+}

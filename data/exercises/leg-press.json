@@ -2,6 +2,7 @@
   "id": "leg-press",
   "name": "Leg press",
   "aliases": ["leg press machine", "45-degree leg press", "sled leg press", "seated leg press", "machine leg press"],
+  "family": "squat",
   "equipment": ["machine"],
   "region": "legs",
   "difficulty": 1,
@@ -36,7 +37,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet high on the platform bend the hips more and the knees less, so the glutes do a bigger share; the quads still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position."
+      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
+      "pose": "leg-press/var-feet-high"
     },
     {
       "id": "feet-low",
@@ -45,7 +47,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "Feet low on the platform let the knees bend and travel further forward, so the quads do a bigger share. Keep your heels down.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position."
+      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
+      "pose": "leg-press/var-feet-low"
     },
     {
       "id": "narrow-stance",
@@ -63,7 +66,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet wide with the toes turned out bring in more of the inner thighs and glutes; the quads still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few."
+      "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few.",
+      "pose": "leg-press/var-wide-stance"
     }
   ],
   "mistakes": [

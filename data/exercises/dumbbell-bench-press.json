@@ -1,0 +1,113 @@
+{
+  "id": "dumbbell-bench-press",
+  "name": "Dumbbell bench press",
+  "aliases": ["dumbbell press", "DB bench press", "flat dumbbell press", "dumbbell chest press", "flat dumbbell bench press"],
+  "family": "bench-press",
+  "equipment": ["dumbbell"],
+  "region": "chest",
+  "difficulty": 2,
+  "summary": "Lie on a flat bench and press two dumbbells from chest level to straight arms. Each arm works on its own, so the chest, front delts and triceps also have to keep the weights steady.",
+  "steps": {
+    "beginner": [
+      "Sit on the end of a flat bench with a dumbbell standing on each thigh.",
+      "Lie back and use your knees to help lift the dumbbells to your chest, then press them up over your shoulders.",
+      "Plant your feet flat on the floor and pull your shoulder blades back and down into the bench.",
+      "Breathe in and lower the dumbbells slowly to the sides of your chest, elbows about 45 to 60 degrees from your body.",
+      "Stop when the dumbbells are about level with your chest or you feel a comfortable stretch.",
+      "Breathe out and press the dumbbells up and slightly together until your arms are straight over your shoulders.",
+      "To finish, bring the dumbbells to your chest, lift your knees and sit up with the weights resting on your thighs."
+    ],
+    "advanced": [
+      "Both heads of the pectoralis major bring the upper arms toward each other across the body (horizontal adduction). The front delts help raise the arms forward and the triceps straighten the elbows.",
+      "Because each hand moves freely, the rotator cuff and the muscles around the shoulder blade work harder to keep the dumbbells steady than with a barbell. Most people lift a little less in total than on the barbell bench press.",
+      "Dumbbells can go a little deeper than a barbell, which stops at the chest. A deeper bottom position stretches the chest more; go only as deep as your shoulders stay comfortable.",
+      "Pressing the dumbbells slightly together at the top keeps the forearms close to vertical. Clanking them together adds nothing for the chest.",
+      "Your wrists should stay stacked over your elbows. If the dumbbells drift outside your elbows, the load pulls the arms out and down at the bottom."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "serratus-anterior", "trapezius-middle", "rhomboids", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "palms-forward",
+      "label": "Palms facing your feet",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "The classic grip, like holding a barbell: the elbows angle out to about 45 to 60 degrees and the chest does most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "That the chest leads in a flat press is standard anatomy. How much the grip changes the share of each muscle with dumbbells has hardly been studied."
+    },
+    {
+      "id": "neutral-grip",
+      "label": "Palms facing each other",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders, and the triceps may do a little more of the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "The comfort benefit and the shift toward the triceps come from coaching experience and from comparison with close-grip pressing; this grip has not been compared directly with dumbbells.",
+      "pose": "dumbbell-bench-press/var-neutral-grip"
+    },
+    {
+      "id": "both-arms",
+      "label": "Both arms together",
+      "group": "Arms",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Pressing both dumbbells at once is the standard version: the two sides balance each other, so the trunk has little twisting to resist.",
+      "evidence": "strong",
+      "evidenceNote": "Simple mechanics: two equal loads on either side of the body cancel each other's twisting pull. The chest, front delts and triceps do the same job in both versions."
+    },
+    {
+      "id": "one-arm",
+      "label": "One arm at a time",
+      "group": "Arms",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "external-oblique", "internal-oblique"] },
+      "explanation": "Pressing one dumbbell while the other hand holds the bench pulls your body toward the working side, so the obliques work to keep you flat. The chest still does the pressing.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from simple mechanics (the load sits on one side of the body); direct studies of the one-arm dumbbell bench press are few.",
+      "pose": "dumbbell-bench-press/var-one-arm"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-flared",
+      "title": "Flaring the elbows out to 90°",
+      "joint": "shoulder",
+      "whyRisky": "With the upper arms straight out to the sides, the dumbbells come down level with the neck and the front of the shoulder is pushed into a strained position at the bottom of each rep.",
+      "fix": "Angle your elbows about 45 to 60 degrees from your torso and lower the dumbbells to the sides of your mid to lower chest.",
+      "figureWrong": "dumbbell-bench-press/elbows-flared-wrong",
+      "figureRight": "dumbbell-bench-press/elbows-flared-right"
+    },
+    {
+      "id": "too-deep",
+      "title": "Letting the dumbbells sink too low",
+      "joint": "shoulder",
+      "whyRisky": "Letting the elbows drop far below the bench pulls the upper arms back past the body under load, which strains the front of the shoulder, often with the dumbbells drifting out wide.",
+      "fix": "Lower the dumbbells until they are about level with your chest or you feel a comfortable stretch, keeping your wrists over your elbows, then press.",
+      "figureWrong": "dumbbell-bench-press/too-deep-wrong",
+      "figureRight": "dumbbell-bench-press/too-deep-right"
+    },
+    {
+      "id": "hips-off-bench",
+      "title": "Lifting the hips off the bench",
+      "joint": "back",
+      "whyRisky": "Bridging the hips up forces the lower back into a steep arch while it carries the load, and the dumbbells become harder to control.",
+      "fix": "Keep your glutes on the bench and your feet flat. A moderate arch with your upper back pressed into the bench is fine.",
+      "figureWrong": "dumbbell-bench-press/hips-off-bench-wrong",
+      "figureRight": "dumbbell-bench-press/hips-off-bench-right"
+    }
+  ],
+  "cues": {
+    "back": ["Glutes on the bench, feet flat on the floor."],
+    "shoulders": ["Shoulder blades back and down into the bench.", "Elbows about 45 to 60 degrees from your sides."],
+    "knees": [],
+    "other": ["Wrists stacked over your elbows.", "Lower slowly to chest level, then press up and slightly together."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end" }
+  },
+  "detailRegion": "chest"
+}

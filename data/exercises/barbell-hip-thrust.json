@@ -2,6 +2,7 @@
   "id": "barbell-hip-thrust",
   "name": "Barbell hip thrust",
   "aliases": ["hip thrust", "hip thrusts", "barbell hip thrusts"],
+  "family": "glute-bridge",
   "equipment": ["barbell"],
   "region": "legs",
   "difficulty": 2,
@@ -44,7 +45,27 @@
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet farther away straighten the knees more, so the hamstrings help more and the quads less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "pose": "barbell-hip-thrust/var-feet-farther"
+    },
+    {
+      "id": "two-legs",
+      "label": "Two legs",
+      "group": "Stance",
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Both feet on the floor share the load; the standard version and the one to load heavy.",
+      "evidence": "strong",
+      "evidenceNote": "Simple mechanics: two legs share the load."
+    },
+    {
+      "id": "single-leg",
+      "label": "Single leg",
+      "group": "Stance",
+      "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Driving through one foot puts the whole load on one side, and the gluteus medius works to keep the pelvis level. Usually done with bodyweight or a light dumbbell.",
+      "evidence": "limited",
+      "evidenceNote": "The higher load per leg is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level.",
+      "pose": "barbell-hip-thrust/var-single-leg"
     }
   ],
   "mistakes": [

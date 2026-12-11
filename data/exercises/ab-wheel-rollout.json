@@ -1,0 +1,84 @@
+{
+  "id": "ab-wheel-rollout",
+  "name": "Ab-wheel rollout",
+  "aliases": ["ab wheel", "ab roller", "ab wheel rollout", "ab rollout", "kneeling rollout", "standing rollout"],
+  "family": "rollout",
+  "equipment": ["other"],
+  "region": "core",
+  "difficulty": 2,
+  "summary": "Kneel holding an ab wheel and roll it forward until your body is nearly straight, then pull it back. The abs work hard to stop your lower back from sagging as the body lengthens.",
+  "steps": {
+    "beginner": [
+      "Kneel on a pad with your knees hip-width apart and hold the ab wheel handles on the floor under your shoulders.",
+      "Brace your abs, squeeze your glutes and tuck your pelvis slightly so your back is flat or a little rounded.",
+      "Breathe in and roll the wheel forward slowly, letting your hips and arms move forward together.",
+      "Go only as far as you can keep your lower back from sagging; your arms move toward overhead.",
+      "Breathe out and pull the wheel back toward your knees by pressing it down and bringing your arms back under your shoulders.",
+      "Start with a short range, for example rolling toward a wall that stops the wheel, and go further as you get stronger."
+    ],
+    "advanced": [
+      "The rollout is an anti-extension exercise like the plank, but with a moving, much longer lever: as the wheel goes forward, gravity tries to sag the hips and arch the lower back, and the rectus abdominis and obliques stop it.",
+      "The lats and teres major pull the arms back down from overhead on the way back, so the upper back is trained as well.",
+      "The hip flexors help hold the pelvis; keeping the glutes squeezed and the pelvis tucked keeps the work on the abs rather than letting the lower back arch.",
+      "From the knees most people can work up to a nearly straight body. Rollouts from the feet (standing) are much harder and need a strong base first."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis", "external-oblique"],
+    "secondary": ["internal-oblique", "transversus-abdominis", "latissimus-dorsi", "teres-major"],
+    "stabilizers": ["serratus-anterior", "triceps-long-head", "deltoid-anterior", "gluteus-maximus", "iliopsoas", "rectus-femoris"]
+  },
+  "variations": [
+    {
+      "id": "kneeling",
+      "label": "From the knees",
+      "group": "Start position",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "latissimus-dorsi"] },
+      "explanation": "The standard version: the body pivots at the knees, so the lever is shorter and the load manageable.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load. The same muscles work in both versions."
+    },
+    {
+      "id": "standing",
+      "label": "From the feet",
+      "group": "Start position",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "latissimus-dorsi", "transversus-abdominis"] },
+      "explanation": "Starting from the feet makes the body lever much longer, so the abs and lats work far harder. An advanced version.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a longer body lever means more load. The same muscles work in both versions.",
+      "pose": "ab-wheel-rollout/var-standing"
+    }
+  ],
+  "variationNote": "Kneeling, standing and partial-range versions change how hard the rollout is, not which muscles do the work.",
+  "mistakes": [
+    {
+      "id": "back-sagging",
+      "title": "Letting the lower back sag",
+      "joint": "back",
+      "whyRisky": "Rolling further than the abs can hold lets the hips drop and the lower back arch, so the lower back hangs on its joints while carrying the weight of the body on a long lever.",
+      "fix": "Keep your pelvis tucked and your glutes squeezed, and roll out only as far as you can without your back arching. Use a wall to limit the range.",
+      "figureWrong": "ab-wheel-rollout/back-sagging-wrong",
+      "figureRight": "ab-wheel-rollout/back-sagging-right"
+    },
+    {
+      "id": "hips-piking",
+      "title": "Leading with the hips back",
+      "joint": "back",
+      "whyRisky": "Pushing the hips back and up instead of letting them travel forward with the wheel shortens the movement, so the abs do little, and the lower back often rounds and then arches as you try to go further.",
+      "fix": "Let your hips move forward as the wheel rolls, so your body forms one line from knees to shoulders at the far end.",
+      "figureWrong": "ab-wheel-rollout/hips-piking-wrong",
+      "figureRight": "ab-wheel-rollout/hips-piking-right"
+    }
+  ],
+  "cues": {
+    "back": ["Pelvis tucked, glutes squeezed.", "Back flat or slightly rounded, not sagging."],
+    "shoulders": ["Pull the wheel back by pressing it down."],
+    "knees": ["Kneel on a pad."],
+    "other": ["Roll out only as far as you can control.", "Hips travel forward with the wheel."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end" }
+  },
+  "detailRegion": "core"
+}

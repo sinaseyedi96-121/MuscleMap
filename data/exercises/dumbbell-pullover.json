@@ -1,0 +1,109 @@
+{
+  "id": "dumbbell-pullover",
+  "name": "Dumbbell pullover",
+  "aliases": ["pullover", "DB pullover", "lying dumbbell pullover", "cross-bench pullover", "bent-arm pullover"],
+  "family": "pullover",
+  "equipment": ["dumbbell"],
+  "region": "back",
+  "difficulty": 2,
+  "summary": "Lie on a bench holding one dumbbell over your chest, lower it in an arc behind your head and pull it back. Both the chest and the lats work to bring the arms forward from overhead.",
+  "steps": {
+    "beginner": [
+      "Lie on a flat bench with your feet flat on the floor and your head supported.",
+      "Hold one dumbbell with both hands under the top plate, palms against the inside of the plate, arms over your chest with a slight bend in the elbows.",
+      "Brace your abs and keep your lower back in its natural curve.",
+      "Breathe in and lower the dumbbell slowly in an arc behind your head, keeping the elbow bend fixed.",
+      "Stop when your upper arms are about level with your head or you feel a comfortable stretch through your chest and the sides of your back.",
+      "Breathe out and pull the dumbbell back along the same arc until it is over your chest."
+    ],
+    "advanced": [
+      "The movement is shoulder extension from overhead: the lats, the lower (sternocostal) part of the chest and the teres major pull the arms down and forward, helped by the long head of the triceps.",
+      "In one small EMG study of the barbell pullover, the chest was more active than the lats overall, so treat the pullover as a chest and back exercise rather than a pure lat exercise.",
+      "The load is hardest to hold with the arms near overhead, where the dumbbell is farthest from the shoulders, and almost zero when it is over the chest.",
+      "Going far behind the head raises the stretch on the shoulder a lot. Stop at a range where your shoulders stay comfortable and your ribs stay down.",
+      "Lying across the bench, with only the upper back on it and the hips low, is an older style. Lying along the bench is easier to hold steady."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"],
+    "secondary": ["teres-major", "triceps-long-head", "pectoralis-major-clavicular", "serratus-anterior"],
+    "stabilizers": ["rectus-abdominis", "triceps-lateral-head", "triceps-medial-head", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "elbows-in",
+      "label": "Elbows pointing forward (narrow)",
+      "group": "Elbow position",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
+      "explanation": "The usual position: the elbows stay about shoulder-width apart and point toward your feet, and the chest and lats share the work.",
+      "evidence": "limited",
+      "evidenceNote": "One small EMG study of the barbell pullover (8 men) found the chest more active than the lats overall. Elbow position was not tested.",
+      "sources": [
+        {
+          "citation": "Marchetti PH, Uchida MC (2011). Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG. J Appl Biomech 27(4):380-384.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/"
+        }
+      ]
+    },
+    {
+      "id": "elbows-out",
+      "label": "Elbows flared out",
+      "group": "Elbow position",
+      "emphasis": { "primary": ["latissimus-dorsi", "pectoralis-major-sternocostal"], "secondary": ["teres-major", "deltoid-posterior"] },
+      "explanation": "Coaches often say that flaring the elbows out turns the pullover into more of a lat exercise. It is a plausible idea from the lats' line of pull, but it has not been shown.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience only. The EMG study cited with the narrow version measured a standard barbell pullover and found the chest more active than the lats.",
+      "pose": "dumbbell-pullover/var-elbows-out"
+    },
+    {
+      "id": "along-bench",
+      "label": "Lying along the bench",
+      "group": "Body position",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
+      "explanation": "Your whole back and head rest on the bench, which makes it easy to keep your ribs down and the lower back still.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the two body positions have not been compared in studies."
+    },
+    {
+      "id": "across-bench",
+      "label": "Lying across the bench",
+      "group": "Body position",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "gluteus-maximus", "rectus-abdominis"] },
+      "explanation": "Only your upper back rests on the bench and your hips hang lower. The glutes and abs work to hold the bridge; the same chest and lat muscles move the arms.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the two body positions have not been compared in studies.",
+      "pose": "dumbbell-pullover/var-across-bench"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "too-far-back",
+      "title": "Lowering the dumbbell too far behind the head",
+      "joint": "shoulder",
+      "whyRisky": "Letting the dumbbell sink far below the bench behind your head puts a large stretch on the shoulder with the weight on its longest lever, which loads the shoulder joint more than the muscles.",
+      "fix": "Stop when your upper arms are about level with your head or at a comfortable stretch, then pull the dumbbell back.",
+      "figureWrong": "dumbbell-pullover/too-far-back-wrong",
+      "figureRight": "dumbbell-pullover/too-far-back-right"
+    },
+    {
+      "id": "ribs-flaring",
+      "title": "Arching the lower back as the arms go back",
+      "joint": "back",
+      "whyRisky": "Reaching back with loose abs lets the ribs flare and the lower back arch off the bench, so the back bends under load instead of the shoulders moving.",
+      "fix": "Brace your abs and keep your ribs down; lower the dumbbell only as far as you can without your back arching.",
+      "figureWrong": "dumbbell-pullover/ribs-flaring-wrong",
+      "figureRight": "dumbbell-pullover/ribs-flaring-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down, lower back still on the bench."],
+    "shoulders": ["Lower in an arc to a comfortable stretch.", "Pull the dumbbell back over your chest."],
+    "knees": [],
+    "other": ["Slight, fixed bend in the elbows.", "Hold the dumbbell securely under the top plate."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end" }
+  },
+  "detailRegion": "upper-back"
+}

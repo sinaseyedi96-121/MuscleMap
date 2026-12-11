@@ -2,6 +2,7 @@
   "id": "seated-dumbbell-shoulder-press",
   "name": "Seated dumbbell shoulder press",
   "aliases": ["dumbbell shoulder press", "seated dumbbell press", "DB shoulder press", "dumbbell overhead press", "seated shoulder press"],
+  "family": "shoulder-press",
   "equipment": ["dumbbell"],
   "region": "shoulders",
   "difficulty": 1,
@@ -44,7 +45,39 @@
       "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-lateral"] },
       "explanation": "Palms facing each other with the elbows in front of your body makes the press more of a forward raise, so the front delts and upper chest do more. Many lifters find it easier on the shoulders.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction the elbows travel and on coaching experience; direct EMG comparisons of dumbbell grips are few. The comfort benefit is reported by lifters."
+      "evidenceNote": "Based on the direction the elbows travel and on coaching experience; direct EMG comparisons of dumbbell grips are few. The comfort benefit is reported by lifters.",
+      "pose": "seated-dumbbell-shoulder-press/var-palms-facing"
+    },
+    {
+      "id": "seated",
+      "label": "Seated with back support (this exercise)",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "The back pad makes the press more stable, so most people lift more weight seated. In one study the side and rear delts were less active seated than standing.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 15 men found a seated dumbbell press one-rep max about 10% higher than standing, with side-delt activity about 15% and rear-delt activity about 24% lower seated. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ]
+    },
+    {
+      "id": "standing",
+      "label": "Standing",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "rectus-abdominis"] },
+      "explanation": "Standing, your body has to balance the dumbbells: the delts were more active in one study, although lifters handled about 10% less weight.",
+      "evidence": "moderate",
+      "evidenceNote": "Same EMG study: standing with dumbbells gave the highest delt activity of the four presses tested but the lowest one-rep max. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ],
+      "pose": "seated-dumbbell-shoulder-press/var-standing"
     }
   ],
   "mistakes": [

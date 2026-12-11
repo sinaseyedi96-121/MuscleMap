@@ -2,6 +2,7 @@
   "id": "lying-triceps-extension",
   "name": "Lying triceps extension (skull crusher)",
   "aliases": ["skull crusher", "skullcrusher", "skull crushers", "lying French press", "EZ-bar skull crusher", "lying tricep extension"],
+  "family": "triceps-extension",
   "equipment": ["barbell"],
   "region": "arms",
   "difficulty": 2,
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
       "explanation": "Letting the upper arms tilt back so the bar lowers behind your head moves the arm toward overhead, which stretches the long head more.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the long head crossing the shoulder and fits a cable study that found more triceps growth with the arms overhead, but no study has compared these two bar paths directly."
+      "evidenceNote": "Follows from the long head crossing the shoulder and fits a cable study that found more triceps growth with the arms overhead, but no study has compared these two bar paths directly.",
+      "pose": "lying-triceps-extension/var-behind-head"
     }
   ],
   "mistakes": [

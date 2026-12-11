@@ -1,0 +1,83 @@
+{
+  "id": "concentration-curl",
+  "name": "Concentration curl",
+  "aliases": ["seated concentration curl", "dumbbell concentration curl", "one-arm concentration curl", "concentration curls"],
+  "family": "biceps-curl",
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Sit on a bench, brace the back of your upper arm against your inner thigh and curl a dumbbell toward your shoulder. The braced arm cannot swing, so the elbow flexors do all the lifting.",
+  "steps": {
+    "beginner": [
+      "Sit on the end of a bench with your feet wider than hip-width and a dumbbell in one hand.",
+      "Lean forward from the hips and rest the back of your upper arm against the inside of your thigh, just above the knee, arm hanging straight with the palm facing away from the thigh.",
+      "Put your other hand on your other thigh for support.",
+      "Breathe out and curl the dumbbell up toward your shoulder, keeping your upper arm against your thigh.",
+      "Pause briefly at the top.",
+      "Lower slowly until your arm is straight, breathing in. Finish the set, then switch arms."
+    ],
+    "advanced": [
+      "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palm up and the upper arm braced, the biceps has its best leverage and nothing else can help.",
+      "Because the upper arm hangs slightly in front of the body, the long head of the biceps is a little shorter than in a standing curl. This takes nothing away from the exercise; it just trains the biceps at a slightly shorter length.",
+      "The load is heaviest when the forearm is level with the floor and drops near the top, where the dumbbell sits almost over the elbow.",
+      "Working one arm at a time lets you watch the muscle and keep strict form, which is why the exercise is popular for finishing a workout."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["wrist-flexors", "erector-spinae"]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palm up",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "The standard grip: palm facing up gives the biceps its best leverage.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+    },
+    {
+      "id": "thumb-up",
+      "label": "Thumb up (hammer grip)",
+      "group": "Grip",
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "explanation": "Turning the thumb up shifts work to the brachialis and brachioradialis, as in a hammer curl.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
+      "pose": "concentration-curl/var-thumb-up"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "torso-heaving",
+      "title": "Heaving the torso back",
+      "joint": "back",
+      "whyRisky": "Sitting up and pulling the shoulder back to lift the dumbbell uses the back and shoulder to finish the rep: the spine twists with the load in one hand, and the biceps get less of the work.",
+      "fix": "Stay leaning forward with your torso still and your upper arm on your thigh. Use a lighter dumbbell if you have to heave.",
+      "figureWrong": "concentration-curl/torso-heaving-wrong",
+      "figureRight": "concentration-curl/torso-heaving-right"
+    },
+    {
+      "id": "wrist-curling",
+      "title": "Curling the wrist in",
+      "joint": "wrist",
+      "whyRisky": "Bending the wrist toward the forearm at the top shifts part of the effort to the wrist and forearm muscles and puts the wrist in a bent position under load.",
+      "fix": "Keep your wrist straight, knuckles in line with your forearm, from bottom to top.",
+      "figureWrong": "concentration-curl/wrist-curling-wrong",
+      "figureRight": "concentration-curl/wrist-curling-right"
+    }
+  ],
+  "cues": {
+    "back": ["Lean forward and keep your torso still."],
+    "shoulders": ["Upper arm stays against your inner thigh."],
+    "knees": [],
+    "other": ["Wrist straight.", "Lower slowly to a straight arm."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end" }
+  },
+  "detailRegion": "upper-arm"
+}

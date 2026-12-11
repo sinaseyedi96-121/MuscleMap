@@ -1,0 +1,103 @@
+{
+  "id": "t-bar-row",
+  "name": "T-bar row",
+  "aliases": ["T bar row", "landmine row", "T-bar rows", "V-handle T-bar row", "corner row"],
+  "family": "row",
+  "equipment": ["barbell"],
+  "region": "back",
+  "difficulty": 2,
+  "summary": "Stand over a barbell anchored at one end, hinge forward and row the loaded end to your chest with a handle. The fixed arc and close handle let you row heavy with a stable path.",
+  "steps": {
+    "beginner": [
+      "Anchor one end of a barbell in a landmine or a corner and load plates on the other end.",
+      "Stand astride the bar near the plates, feet about shoulder-width apart, and hook a close-grip V-handle under the bar just behind the collar.",
+      "Bend your knees slightly and hinge forward at the hips until your torso is about 45 degrees to the floor, back flat and chest up.",
+      "Brace your abs and let your arms hang straight, holding the handle.",
+      "Breathe out and pull the handle toward your lower chest, driving your elbows back past your body.",
+      "Pause briefly, then lower the weight slowly until your arms are straight, breathing in. Keep your torso angle the same on every rep."
+    ],
+    "advanced": [
+      "Pulling the upper arms back toward the hips (shoulder extension) is done by the lats and teres major, while the middle traps and rhomboids pull the shoulder blades together. The rear delts help, and the biceps, brachialis and brachioradialis bend the elbows.",
+      "Because one end of the bar is fixed, the plates travel in an arc toward you. This keeps the load close to your body, which makes it easier to hold your position than with a free barbell row.",
+      "The spinal erectors, glutes and hamstrings hold the hinge for the whole set. The more horizontal the torso, the harder they work.",
+      "Small plates let you pull the handle higher before the plates hit your chest, giving a longer range of motion.",
+      "A chest-supported T-bar machine takes the lower back out of the exercise; it is a separate piece of equipment with the same pulling muscles."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["erector-spinae", "multifidus", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "rectus-abdominis", "infraspinatus", "teres-minor", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "close-neutral",
+      "label": "Close V-handle (palms facing)",
+      "group": "Handle",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "brachialis", "brachioradialis"] },
+      "explanation": "The classic handle: hands close together with palms facing, so the elbows stay near the body and travel back toward the hips, in line with the lats.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the lats' line of pull (they draw the upper arm down and back toward the hip). Handles on the T-bar row have not been compared directly."
+    },
+    {
+      "id": "wide-overhand",
+      "label": "Wide handles, palms down",
+      "group": "Handle",
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "teres-major", "trapezius-lower"] },
+      "explanation": "Wide handles move the elbows out from the body, which shifts more of the work to the upper back and rear delts.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm, the rear delt's main job. Direct studies are few.",
+      "pose": "t-bar-row/var-wide-overhand"
+    },
+    {
+      "id": "torso-45",
+      "label": "Torso at about 45°",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior", "erector-spinae"] },
+      "explanation": "The usual position: easier on the lower back for heavy sets, with a slightly shorter pull than a flatter torso.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from the direction of the pull relative to the torso; torso angles in rowing have been studied very little."
+    },
+    {
+      "id": "torso-low",
+      "label": "Torso lower, closer to parallel",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "erector-spinae", "teres-major"] },
+      "explanation": "Leaning further forward pulls the arms straight back toward the torso over a longer range, but the lower back has to work harder to hold the position.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoning from mechanics (a more horizontal torso is a longer lever on the lower back); not compared directly for muscle growth.",
+      "pose": "t-bar-row/var-torso-low"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Rounding the lower back while bent over holds the spine in a flexed position while the plates hang in front of you, which raises the load on the lower back on every rep.",
+      "fix": "Push your hips back, keep your chest up and your back flat, and brace before every rep. Use less weight if your back starts to round.",
+      "figureWrong": "t-bar-row/rounded-back-wrong",
+      "figureRight": "t-bar-row/rounded-back-right"
+    },
+    {
+      "id": "standing-up",
+      "title": "Standing up to heave the weight",
+      "joint": "back",
+      "whyRisky": "Jerking the torso upright to move the plates turns the row into a swing powered by the lower back and hips, which loads the spine in a sudden movement and takes work away from the upper back.",
+      "fix": "Keep your torso angle fixed from the first rep to the last; only your arms and shoulder blades move.",
+      "figureWrong": "t-bar-row/standing-up-wrong",
+      "figureRight": "t-bar-row/standing-up-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, chest up.", "Torso angle stays the same on every rep."],
+    "shoulders": ["Drive your elbows back past your body.", "Squeeze your shoulder blades together at the top."],
+    "knees": ["Soft knees."],
+    "other": ["Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

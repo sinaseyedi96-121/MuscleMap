@@ -2,6 +2,7 @@
   "id": "incline-dumbbell-curl",
   "name": "Incline dumbbell curl",
   "aliases": ["incline curl", "incline bench curl", "seated incline curl", "incline biceps curl"],
+  "family": "biceps-curl",
   "equipment": ["dumbbell"],
   "region": "arms",
   "difficulty": 1,
@@ -43,7 +44,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "With the arms at your sides, both heads share the work in the usual way and you can lift more weight.",
       "evidence": "limited",
-      "evidenceNote": "Based on anatomy; studies comparing muscle growth between incline and standing curls are few."
+      "evidenceNote": "Based on anatomy; studies comparing muscle growth between incline and standing curls are few.",
+      "pose": "dumbbell-curl/start"
     }
   ],
   "mistakes": [

@@ -1,0 +1,85 @@
+{
+  "id": "dumbbell-fly",
+  "name": "Dumbbell fly",
+  "aliases": ["dumbbell flye", "flat dumbbell fly", "chest fly", "pec fly", "DB fly", "dumbbell chest fly"],
+  "family": "chest-fly",
+  "equipment": ["dumbbell"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "Lie on a bench and open your arms out to the sides in a wide arc, then bring the dumbbells back together over your chest. The elbows stay slightly bent, so the chest does the work without help from the triceps.",
+  "steps": {
+    "beginner": [
+      "Lie on a flat bench with a dumbbell in each hand and your feet flat on the floor.",
+      "Press the dumbbells up over your chest, palms facing each other, elbows slightly bent.",
+      "Pull your shoulder blades back and down into the bench.",
+      "Breathe in and open your arms out to the sides in a wide arc, keeping the same slight bend in your elbows.",
+      "Stop when your upper arms are about level with the bench or you feel a comfortable stretch across your chest.",
+      "Breathe out and bring the dumbbells back up along the same arc until they are over your chest, as if hugging a large tree.",
+      "Use much lighter dumbbells than for pressing."
+    ],
+    "advanced": [
+      "The fly is a single-joint movement: the chest brings the upper arms toward each other across the body (horizontal adduction) while the elbow angle stays fixed, so the triceps do not help.",
+      "The load is hardest to hold at the bottom, where the dumbbells are farthest out from the shoulders, and almost zero at the top, where they sit over the shoulder joint. That is why the fly trains the chest mostly in its stretched position.",
+      "The biceps and the front delts hold the slight elbow bend and steady the arm; the rotator cuff keeps the ball of the shoulder centered.",
+      "Bending the elbows more shortens the lever and makes the exercise easier; it slowly turns into a press. Keep the bend fixed.",
+      "Compared with cable flies, dumbbells give little tension near the top, so there is no need to squeeze the dumbbells together."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior"],
+    "stabilizers": ["biceps-long-head", "biceps-short-head", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "flat-bench",
+      "label": "Flat bench",
+      "group": "Bench angle",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "On a flat bench the arms move across the body at chest height, which lines up with the large mid and lower part of the chest.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the chest fibers and on bench press studies; bench angles in the fly have hardly been compared directly."
+    },
+    {
+      "id": "incline-bench",
+      "label": "Incline bench (about 30°)",
+      "group": "Bench angle",
+      "emphasis": { "primary": ["pectoralis-major-clavicular"], "secondary": ["pectoralis-major-sternocostal", "deltoid-anterior"] },
+      "explanation": "On a low incline the arms also move upward relative to the torso, so the upper chest takes a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "By analogy with incline press EMG studies, which found more upper-chest activity at about 30 to 45 degrees. Not tested directly for the fly.",
+      "pose": "dumbbell-fly/var-incline-bench"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "too-deep",
+      "title": "Lowering the arms too far",
+      "joint": "shoulder",
+      "whyRisky": "Letting the arms drop far below the bench puts a large stretch on the front of the shoulder with the dumbbells on a long lever, which raises the load on the shoulder joint more than on the chest.",
+      "fix": "Stop when your upper arms are about level with the bench or you feel a comfortable stretch, then bring the dumbbells back up.",
+      "figureWrong": "dumbbell-fly/too-deep-wrong",
+      "figureRight": "dumbbell-fly/too-deep-right"
+    },
+    {
+      "id": "elbows-locked",
+      "title": "Locking the elbows straight",
+      "joint": "elbow",
+      "whyRisky": "With straight elbows the dumbbells sit on the longest possible lever, which puts a strain on the inside of the elbow and the front of the shoulder at the bottom of the arc.",
+      "fix": "Keep a slight, fixed bend in your elbows from top to bottom, as if hugging a large tree.",
+      "figureWrong": "dumbbell-fly/elbows-locked-wrong",
+      "figureRight": "dumbbell-fly/elbows-locked-right"
+    }
+  ],
+  "cues": {
+    "back": ["Feet flat, glutes on the bench."],
+    "shoulders": ["Shoulder blades back and down.", "Stop at a comfortable stretch, upper arms about level with the bench."],
+    "knees": [],
+    "other": ["Slight, fixed bend in the elbows.", "Move in a wide arc, as if hugging a tree."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-fly/start", "end": "dumbbell-fly/end" }
+  },
+  "detailRegion": "chest"
+}

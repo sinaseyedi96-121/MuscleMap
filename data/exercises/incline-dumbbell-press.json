@@ -2,6 +2,7 @@
   "id": "incline-dumbbell-press",
   "name": "Incline dumbbell press",
   "aliases": ["incline dumbbell bench press", "incline DB press", "incline press", "incline dumbbell chest press"],
+  "family": "incline-press",
   "equipment": ["dumbbell"],
   "region": "chest",
   "difficulty": 2,
@@ -46,7 +47,8 @@
           "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
         }
-      ]
+      ],
+      "pose": "incline-dumbbell-press/var-low-incline"
     },
     {
       "id": "steep-incline",
@@ -65,7 +67,27 @@
           "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
         }
-      ]
+      ],
+      "pose": "incline-dumbbell-press/var-steep-incline"
+    },
+    {
+      "id": "palms-forward",
+      "label": "Palms facing your feet",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "The classic grip, like holding a barbell: the elbows angle out to about 45 to 60 degrees and the upper chest leads.",
+      "evidence": "limited",
+      "evidenceNote": "That the chest leads in an incline press is standard anatomy and fits incline EMG studies; grips with dumbbells have hardly been compared."
+    },
+    {
+      "id": "neutral-grip",
+      "label": "Palms facing each other",
+      "group": "Grip",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal"] },
+      "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders; the front delts and triceps may do a little more.",
+      "evidence": "anecdotal",
+      "evidenceNote": "The comfort benefit and the shift toward the front delts and triceps come from coaching experience and comparison with close-grip pressing; not compared directly.",
+      "pose": "incline-dumbbell-press/var-neutral-grip"
     }
   ],
   "mistakes": [

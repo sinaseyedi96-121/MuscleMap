@@ -1,0 +1,102 @@
+{
+  "id": "barbell-wrist-curl",
+  "name": "Barbell wrist curl",
+  "aliases": ["wrist curl", "seated wrist curl", "forearm curl", "reverse wrist curl", "wrist flexion curl"],
+  "family": "wrist-curl",
+  "equipment": ["barbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Rest your forearms on your thighs or a bench with your wrists over the edge, palms up, and curl a light barbell up by bending only your wrists. It trains the forearm muscles that bend the wrist and close the hand.",
+  "steps": {
+    "beginner": [
+      "Sit on the end of a bench with your feet flat and hold a light barbell with your palms facing up, hands about shoulder-width apart.",
+      "Rest your forearms on your thighs (or on the bench between your knees) so your wrists and hands hang just past your knees.",
+      "Let the bar lower slowly, bending your wrists back as far as is comfortable.",
+      "Breathe out and curl the bar up by bending only your wrists, as high as you can.",
+      "Pause briefly at the top, then lower slowly, breathing in.",
+      "Keep your forearms on your thighs throughout; only your hands move."
+    ],
+    "advanced": [
+      "The wrist and finger flexors, on the palm side of the forearm, bend the wrist toward the palm (wrist flexion). The same muscles close the hand around the bar, so they also do the work of gripping.",
+      "Letting the bar roll down to your fingertips at the bottom and closing your hand again before curling the wrist adds work for the finger flexors over a longer range.",
+      "Turning the palms down makes it a reverse wrist curl: the extensors on the back of the forearm lift the hand instead. They are weaker, so use much less weight.",
+      "The movement is small and the muscles are small. Light weight and higher reps with a full, controlled range are the usual approach."
+    ]
+  },
+  "muscles": {
+    "primary": ["wrist-flexors"],
+    "secondary": [],
+    "stabilizers": []
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palms up (wrist curl)",
+      "group": "Grip",
+      "emphasis": { "primary": ["wrist-flexors"], "secondary": [] },
+      "explanation": "With the palms up, the flexors on the palm side of the forearm lift the bar.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the wrist flexors bend the wrist toward the palm."
+    },
+    {
+      "id": "palms-down",
+      "label": "Palms down (reverse wrist curl)",
+      "group": "Grip",
+      "emphasis": { "primary": ["wrist-extensors"], "secondary": ["wrist-flexors"] },
+      "explanation": "With the palms down, the extensors on the back of the forearm lift the bar; the flexors still grip it. Use much less weight.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the wrist extensors pull the hand back (wrist extension).",
+      "pose": "barbell-wrist-curl/var-palms-down"
+    },
+    {
+      "id": "bar-in-palm",
+      "label": "Bar stays in the palm",
+      "group": "Range",
+      "emphasis": { "primary": ["wrist-flexors"], "secondary": [] },
+      "explanation": "Keeping a full grip the whole time trains the wrist part of the movement only.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy; the two ranges have not been compared for growth."
+    },
+    {
+      "id": "roll-to-fingers",
+      "label": "Bar rolls to the fingertips",
+      "group": "Range",
+      "emphasis": { "primary": ["wrist-flexors"], "secondary": [] },
+      "explanation": "Letting the bar roll down to the fingers and closing the hand again adds finger-flexor work over a longer range, which helps grip strength.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy (the finger flexors close the hand); not compared directly for growth or grip strength.",
+      "pose": "barbell-wrist-curl/var-roll-to-fingers"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "too-heavy-bounce",
+      "title": "Bouncing a heavy bar at the bottom",
+      "joint": "wrist",
+      "whyRisky": "Dropping a heavy bar into the bottom position and bouncing out of it forces the wrist far back under load at speed, which strains the wrist and the tendons on the palm side.",
+      "fix": "Use a light bar and lower it slowly to a comfortable stretch, then curl up without a bounce.",
+      "figureWrong": "barbell-wrist-curl/too-heavy-bounce-wrong",
+      "figureRight": "barbell-wrist-curl/too-heavy-bounce-right"
+    },
+    {
+      "id": "forearms-lifting",
+      "title": "Lifting the forearms off the thighs",
+      "joint": "wrist",
+      "whyRisky": "Raising the forearms to help the bar up uses the elbows and shoulders to swing it, which jerks the wrist at the top and takes the work off the forearm muscles.",
+      "fix": "Keep your forearms pressed onto your thighs or the bench, and move only your hands.",
+      "figureWrong": "barbell-wrist-curl/forearms-lifting-wrong",
+      "figureRight": "barbell-wrist-curl/forearms-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": [],
+    "shoulders": [],
+    "knees": [],
+    "other": ["Forearms stay on your thighs.", "Only the hands move.", "Light weight, slow and full range."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" }
+  },
+  "detailRegion": "forearm"
+}

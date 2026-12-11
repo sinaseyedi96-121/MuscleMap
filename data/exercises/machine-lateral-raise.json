@@ -1,0 +1,85 @@
+{
+  "id": "machine-lateral-raise",
+  "name": "Machine lateral raise",
+  "aliases": ["lateral raise machine", "seated machine lateral raise", "machine side raise", "machine side lateral raise", "delt raise machine"],
+  "family": "lateral-raise",
+  "equipment": ["machine"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Sit in the machine with the pads against the outside of your arms and lift your arms out to the sides to shoulder height. The machine guides the path and keeps the side delts loaded from bottom to top.",
+  "steps": {
+    "beginner": [
+      "Adjust the seat so the machine's pivot points line up with your shoulder joints when you sit tall.",
+      "Sit with your chest or back against the pad, as the machine is designed, and place the outside of your upper arms or elbows against the arm pads.",
+      "Hold the handles lightly with your elbows bent and your shoulders relaxed and down.",
+      "Breathe out and raise your arms out to the sides, leading with your elbows, until your upper arms are about level with your shoulders.",
+      "Pause briefly, then lower slowly until the weight stack almost touches, breathing in.",
+      "Keep your torso still against the pad throughout."
+    ],
+    "advanced": [
+      "The side delt lifts the arm out to the side (abduction); the supraspinatus helps and keeps the ball of the shoulder centered in its socket.",
+      "Because the machine rotates around a fixed pivot, the resistance stays on the side delts through the whole arc, unlike a dumbbell, which gives almost no resistance at the bottom.",
+      "Lining up the pivot with the shoulder joint is the most important setting: if they are out of line, the pads slide along the arm and the resistance no longer matches the movement of the shoulder.",
+      "Pushing with the outside of the upper arm or elbow rather than gripping hard keeps the work on the shoulder instead of the forearms.",
+      "Above shoulder height the shoulder blades rotate further upward, so the upper traps and serratus anterior work harder."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-lateral"],
+    "secondary": ["supraspinatus", "deltoid-anterior", "deltoid-posterior", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["infraspinatus", "teres-minor", "trapezius-lower"]
+  },
+  "variations": [
+    {
+      "id": "both-arms",
+      "label": "Both arms together",
+      "group": "Arms",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
+      "explanation": "The standard way: both arms rise together and the machine holds your torso in place.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard practice; the muscles are the same as in the one-arm version."
+    },
+    {
+      "id": "one-arm",
+      "label": "One arm at a time",
+      "group": "Arms",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
+      "explanation": "Working one arm at a time lets you focus on one shoulder and can help if one side is weaker. The muscles do not change.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; one-arm and two-arm machine raises have not been compared in studies.",
+      "pose": "machine-lateral-raise/var-one-arm"
+    }
+  ],
+  "variationNote": "The machine fixes the arm path, so there is little room for variations that shift the work between muscles. Seat height and pad position are settings to fit your body (pivot in line with the shoulder), not ways to change which muscles work.",
+  "mistakes": [
+    {
+      "id": "pivot-misaligned",
+      "title": "Shoulders not lined up with the pivot",
+      "joint": "shoulder",
+      "whyRisky": "With the seat too high or too low, the machine's arms swing around a different point than your shoulders. The pads then push the arm up at an awkward angle and slide along it, which loads the shoulder unevenly.",
+      "fix": "Adjust the seat so the pivot points sit level with your shoulder joints before you start.",
+      "figureWrong": "machine-lateral-raise/pivot-misaligned-wrong",
+      "figureRight": "machine-lateral-raise/pivot-misaligned-right"
+    },
+    {
+      "id": "shrugging",
+      "title": "Shrugging the shoulders up",
+      "joint": "shoulder",
+      "whyRisky": "Hiking the shoulders toward the ears lets the upper traps lift the weight and crowds the space at the top of the shoulder joint as the arms rise.",
+      "fix": "Keep your shoulders down and relaxed, lead with your elbows and stop at about shoulder height. Lower the weight if you cannot lift without shrugging.",
+      "figureWrong": "machine-lateral-raise/shrugging-wrong",
+      "figureRight": "machine-lateral-raise/shrugging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Torso still against the pad."],
+    "shoulders": ["Shoulder joints in line with the pivots.", "Shoulders down; lead with your elbows.", "Stop at about shoulder height."],
+    "knees": [],
+    "other": ["Light grip; push with the outside of your arms.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "machine-lateral-raise/start", "end": "machine-lateral-raise/end" }
+  },
+  "detailRegion": "shoulder"
+}

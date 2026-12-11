@@ -2,6 +2,7 @@
   "id": "push-up",
   "name": "Push-up",
   "aliases": ["press-up", "pushup", "push up"],
+  "family": "push-up",
   "equipment": ["bodyweight"],
   "region": "chest",
   "difficulty": 1,
@@ -42,7 +43,8 @@
           "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
         }
-      ]
+      ],
+      "pose": "push-up/var-wide-hands"
     },
     {
       "id": "shoulder-width",
@@ -72,7 +74,38 @@
           "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
         }
-      ]
+      ],
+      "pose": "push-up/var-narrow-hands"
+    },
+    {
+      "id": "knees",
+      "label": "On the knees",
+      "group": "Body angle",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior", "pectoralis-major-clavicular"] },
+      "explanation": "Resting on your knees shortens the lever, so you push less of your weight. A good way to build up to full push-ups.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load on the arms. The same muscles work.",
+      "pose": "push-up/var-knees"
+    },
+    {
+      "id": "hands-elevated",
+      "label": "Hands on a bench (incline)",
+      "group": "Body angle",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior"] },
+      "explanation": "With your hands raised, more of your weight rests on your feet, so the push-up is easier. The arms push slightly downward relative to the body.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the higher the hands, the smaller the share of bodyweight on them. The muscles are the same.",
+      "pose": "push-up/var-hands-elevated"
+    },
+    {
+      "id": "feet-elevated",
+      "label": "Feet on a bench (decline)",
+      "group": "Body angle",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
+      "explanation": "With your feet raised, more of your weight is on your hands, so the push-up is harder, and the arms push more upward relative to the body, which brings in more upper chest and front delt.",
+      "evidence": "limited",
+      "evidenceNote": "The heavier load is simple mechanics; the shift toward the upper chest and front delts is reasoning from the arm angle, as in incline presses, and has not been well tested for push-ups.",
+      "pose": "push-up/var-feet-elevated"
     }
   ],
   "mistakes": [

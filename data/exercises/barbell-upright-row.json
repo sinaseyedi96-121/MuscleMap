@@ -1,0 +1,112 @@
+{
+  "id": "barbell-upright-row",
+  "name": "Barbell upright row",
+  "aliases": ["upright row", "upright barbell row", "wide-grip upright row", "EZ-bar upright row"],
+  "family": "upright-row",
+  "equipment": ["barbell"],
+  "region": "shoulders",
+  "difficulty": 2,
+  "summary": "Stand tall and pull a barbell straight up along your body, leading with your elbows, until it is level with your lower chest. It trains the side delts and the upper traps together.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet hip-width apart, holding the bar in front of your thighs with an overhand grip about shoulder-width or a little wider.",
+      "Brace your abs and keep your chest up.",
+      "Breathe out and pull the bar straight up close to your body, leading with your elbows.",
+      "Stop when your upper arms are about level with your shoulders and the bar is around your lower chest.",
+      "Lower the bar slowly back to your thighs, breathing in.",
+      "Keep your torso upright; do not lean back or swing."
+    ],
+    "advanced": [
+      "Lifting the elbows out to the sides is shoulder abduction, done by the side delts with help from the supraspinatus and front delts. As the arms rise, the upper traps and serratus anterior rotate the shoulder blades upward and the upper traps lift them.",
+      "The biceps, brachialis and brachioradialis bend the elbows; with a narrow grip they do more of the work.",
+      "In the upright row the upper arm is turned inward while it rises. Combined with a narrow grip and a high pull, this narrows the space at the top of the shoulder, which some people find uncomfortable. A grip at least shoulder-width and a stop at about shoulder height keep it comfortable for most.",
+      "Grip width changes the work: in one EMG study, a wider grip increased side-delt and trap activity and reduced biceps activity.",
+      "An EZ bar lets the wrists turn slightly, which many lifters find easier on the wrists."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-lateral", "trapezius-upper"],
+    "secondary": ["deltoid-anterior", "deltoid-posterior", "supraspinatus", "serratus-anterior", "trapezius-middle", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["infraspinatus", "teres-minor", "trapezius-lower", "erector-spinae", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "narrow-grip",
+      "label": "Narrow grip (hands close together)",
+      "group": "Grip width",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["deltoid-lateral", "trapezius-upper", "deltoid-anterior", "brachialis"] },
+      "explanation": "Hands about half shoulder-width apart: the elbows bend more, so the biceps work harder, and the side delts and traps do relatively less.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 16 trained men compared grips of half, one and two times shoulder width: biceps activity was highest with the narrowest grip, and delt and trap activity lowest. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
+        }
+      ],
+      "pose": "barbell-upright-row/var-narrow-grip"
+    },
+    {
+      "id": "shoulder-width-grip",
+      "label": "Shoulder-width grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "A good default: the side delts and upper traps share the work, and most people find the shoulders comfortable.",
+      "evidence": "moderate",
+      "evidenceNote": "In the same EMG study, side-delt and trap activity rose and biceps activity fell from the narrow to the wider grips. One study, short-term measures.",
+      "sources": [
+        {
+          "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
+        }
+      ]
+    },
+    {
+      "id": "wide-grip",
+      "label": "Wide grip (about twice shoulder-width)",
+      "group": "Grip width",
+      "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-posterior", "trapezius-middle", "deltoid-anterior"] },
+      "explanation": "A wide grip makes the lift more like a lateral raise with bent arms: side-delt and trap activity are highest and the biceps help least.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 16 trained men found the highest side-delt, rear-delt and trap activity and the lowest biceps activity with a grip twice shoulder width. Short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
+        }
+      ],
+      "pose": "barbell-upright-row/var-wide-grip"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "pulling-too-high",
+      "title": "Pulling the bar up to the chin",
+      "joint": "shoulder",
+      "whyRisky": "Pulling the bar to the chin with a narrow grip lifts the elbows well above the shoulders while the upper arms are turned inward, which narrows the space at the top of the shoulder where the rotator cuff tendons run.",
+      "fix": "Use a grip at least shoulder-width and stop when your upper arms are about level with your shoulders, the bar around your lower chest.",
+      "figureWrong": "barbell-upright-row/pulling-too-high-wrong",
+      "figureRight": "barbell-upright-row/pulling-too-high-right"
+    },
+    {
+      "id": "leaning-back",
+      "title": "Leaning back to swing the bar up",
+      "joint": "back",
+      "whyRisky": "Throwing the hips forward and leaning back arches the lower back under load and uses momentum instead of the shoulders.",
+      "fix": "Stand tall with your abs braced and glutes squeezed. Use a weight you can lift with your torso still.",
+      "figureWrong": "barbell-upright-row/leaning-back-wrong",
+      "figureRight": "barbell-upright-row/leaning-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall; torso still."],
+    "shoulders": ["Lead with your elbows.", "Stop when your upper arms are level with your shoulders."],
+    "knees": [],
+    "other": ["Grip at least shoulder-width.", "Bar close to your body on the way up and down."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-upright-row/start", "end": "barbell-upright-row/end" }
+  },
+  "detailRegion": "shoulder"
+}

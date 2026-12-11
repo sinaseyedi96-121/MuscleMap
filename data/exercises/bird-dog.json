@@ -1,0 +1,93 @@
+{
+  "id": "bird-dog",
+  "name": "Bird dog",
+  "aliases": ["bird dogs", "quadruped arm and leg raise", "birddog", "opposite arm and leg raise"],
+  "family": "bird-dog",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "On your hands and knees, reach one arm forward and the opposite leg back until both are level with your body, without letting your back move. It trains the back and trunk muscles to hold the spine still.",
+  "steps": {
+    "beginner": [
+      "Kneel on all fours with your hands under your shoulders and your knees under your hips.",
+      "Set your back flat, like a tabletop, and brace your abs lightly.",
+      "Breathe out and slowly reach your right arm forward and your left leg back until both are level with your body.",
+      "Hold for two or three seconds without letting your hips tip or your lower back arch.",
+      "Bring the arm and leg back to the start under control, breathing in.",
+      "Repeat on the other side. Keep your head in line with your spine, eyes on the floor."
+    ],
+    "advanced": [
+      "The bird dog is a stability exercise: the back extensors (erector spinae and multifidus) and the glutes hold the raised leg and the spine, while the obliques and the other abs stop the trunk from rotating and arching.",
+      "Lifting one hand and the opposite knee leaves the body balanced on two diagonal points, so the trunk has to resist twisting toward the unsupported side.",
+      "The leg only needs to reach hip height. Lifting it higher arches the lower back and moves the work from the glutes to the spine.",
+      "In EMG studies the back muscles work at fairly low levels, which suits endurance and control rather than strength. Long, steady holds are the usual way to progress."
+    ]
+  },
+  "muscles": {
+    "primary": ["erector-spinae", "gluteus-maximus"],
+    "secondary": ["multifidus", "gluteus-medius", "deltoid-anterior", "trapezius-lower"],
+    "stabilizers": ["external-oblique", "internal-oblique", "rectus-abdominis", "transversus-abdominis", "serratus-anterior", "quadratus-lumborum", "biceps-femoris-long-head"]
+  },
+  "variations": [
+    {
+      "id": "arm-and-leg",
+      "label": "Opposite arm and leg",
+      "group": "Limbs lifted",
+      "emphasis": { "primary": ["erector-spinae", "gluteus-maximus"], "secondary": ["multifidus", "deltoid-anterior", "external-oblique", "internal-oblique"] },
+      "explanation": "The full version: the back extensors and glutes hold the raised limbs, and the trunk resists twisting on two points of support.",
+      "evidence": "limited",
+      "evidenceNote": "The roles follow from anatomy and are consistent with small EMG studies of quadruped exercises; no growth data."
+    },
+    {
+      "id": "leg-only",
+      "label": "Leg only",
+      "group": "Limbs lifted",
+      "emphasis": { "primary": ["gluteus-maximus", "erector-spinae"], "secondary": ["multifidus", "biceps-femoris-long-head"] },
+      "explanation": "Lifting only the leg is easier to balance; the glute and back extensors do the work.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from which muscles lift the leg back (hip extension); not compared directly in studies.",
+      "pose": "bird-dog/var-leg-only"
+    },
+    {
+      "id": "arm-only",
+      "label": "Arm only",
+      "group": "Limbs lifted",
+      "emphasis": { "primary": ["deltoid-anterior", "trapezius-lower"], "secondary": ["erector-spinae", "serratus-anterior"] },
+      "explanation": "Lifting only the arm is the easiest step: the front delt and lower traps raise it, and the back and trunk muscles have less to hold.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from which muscles raise the arm overhead; not compared directly in studies.",
+      "pose": "bird-dog/var-arm-only"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "back-arching",
+      "title": "Lifting the leg too high",
+      "joint": "back",
+      "whyRisky": "Raising the leg above hip height can only happen by arching the lower back, which moves the work from the glutes to the spine.",
+      "fix": "Reach the leg straight back and stop at hip height, keeping your back flat like a tabletop.",
+      "figureWrong": "bird-dog/back-arching-wrong",
+      "figureRight": "bird-dog/back-arching-right"
+    },
+    {
+      "id": "hips-rotating",
+      "title": "Letting the hip tip open",
+      "joint": "back",
+      "whyRisky": "When the hip of the raised leg rotates up and out, the lower back twists, and the trunk muscles stop doing their main job of holding it still.",
+      "fix": "Keep both hips level, as if balancing a glass of water on your lower back. Reach the leg straight back, not out to the side.",
+      "figureWrong": "bird-dog/hips-rotating-wrong",
+      "figureRight": "bird-dog/hips-rotating-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, like a tabletop.", "Hips level; no twisting."],
+    "shoulders": ["Push the floor away with the supporting hand."],
+    "knees": [],
+    "other": ["Reach long, not high.", "Head in line with your spine.", "Move slowly and hold each rep."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "bird-dog/start", "end": "bird-dog/end" }
+  },
+  "detailRegion": "lower-back"
+}

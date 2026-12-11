@@ -2,6 +2,7 @@
   "id": "pull-up",
   "name": "Pull-up / chin-up",
   "aliases": ["pull-up", "chin-up", "pullup", "chinup", "pull up", "chin up", "wide-grip pull-up", "neutral-grip pull-up"],
+  "family": "vertical-pull",
   "equipment": ["bodyweight"],
   "region": "back",
   "difficulty": 3,
@@ -57,7 +58,8 @@
           "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
-      ]
+      ],
+      "pose": "pull-up/var-underhand"
     },
     {
       "id": "neutral",
@@ -66,7 +68,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["brachioradialis", "brachialis", "biceps-long-head", "biceps-short-head", "teres-major"] },
       "explanation": "Palms facing each other on parallel handles: a middle ground that many lifters find easier on the shoulders and elbows, with more help from the brachioradialis.",
       "evidence": "limited",
-      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few."
+      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few.",
+      "pose": "pull-up/var-neutral"
     },
     {
       "id": "wide-overhand",
@@ -75,7 +78,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "deltoid-posterior"] },
       "explanation": "Hands well outside the shoulders shorten the pull and reduce help from the arms. The popular claim that it builds wider lats is not established.",
       "evidence": "limited",
-      "evidenceNote": "EMG studies show the lats working hard with every grip width; no study shows that a wide grip builds more lat width than other grips."
+      "evidenceNote": "EMG studies show the lats working hard with every grip width; no study shows that a wide grip builds more lat width than other grips.",
+      "pose": "pull-up/var-wide-overhand"
     }
   ],
   "mistakes": [

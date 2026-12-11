@@ -1,0 +1,109 @@
+{
+  "id": "dumbbell-shrug",
+  "name": "Dumbbell shrug",
+  "aliases": ["DB shrug", "dumbbell shoulder shrug", "shrug", "shrugs", "seated dumbbell shrug"],
+  "family": "shrug",
+  "equipment": ["dumbbell"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Hold a dumbbell in each hand at your sides and lift your shoulders straight up toward your ears, then lower them slowly. The dumbbells hang beside your body, so the arms stay in a natural position.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet hip-width apart and a dumbbell in each hand, arms straight at your sides, palms facing in.",
+      "Let your shoulders drop down and brace your abs.",
+      "Breathe out and lift your shoulders straight up toward your ears as high as you can, keeping your arms straight.",
+      "Pause for a moment at the top.",
+      "Lower your shoulders slowly all the way down, breathing in.",
+      "Keep your head in line with your spine and look straight ahead."
+    ],
+    "advanced": [
+      "The shrug is shoulder blade elevation, done mainly by the upper traps, with help from the levator scapulae (a small neck muscle not shown here) and the rhomboids.",
+      "With dumbbells at your sides the weight hangs in line with the shoulders, so nothing pushes the shoulders forward as a barbell in front of the thighs can.",
+      "Straight up and down is enough; rolling the shoulders in circles adds no useful work.",
+      "Grip is usually the limit with heavy dumbbells. Straps help if your hands give out before your traps.",
+      "Holding the arms slightly out to the sides tilts the shoulder blades upward; in one EMG study this brought in more of the upper and lower traps."
+    ]
+  },
+  "muscles": {
+    "primary": ["trapezius-upper"],
+    "secondary": ["rhomboids", "trapezius-middle"],
+    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus"]
+  },
+  "variations": [
+    {
+      "id": "arms-at-sides",
+      "label": "Arms straight down at your sides",
+      "group": "Arm position",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
+      "explanation": "The standard shrug: the upper traps lift the shoulder blades straight up.",
+      "evidence": "strong",
+      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy."
+    },
+    {
+      "id": "arms-out",
+      "label": "Arms angled about 30° out to the sides",
+      "group": "Arm position",
+      "emphasis": { "primary": ["trapezius-upper", "trapezius-lower"], "secondary": ["trapezius-middle", "serratus-anterior"] },
+      "explanation": "Holding the dumbbells a little away from your body tilts the shoulder blades upward, which brings in more of the lower traps along with the upper traps.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study (23 healthy adults and 14 people with unstable shoulders) found more upper- and lower-trap activity with the arms about 30 degrees out to the sides than in a standard shrug. One short-term study; no growth data.",
+      "sources": [
+        {
+          "citation": "Pizzari T, Wickham J, Balster S, Ganderton C, Watson L (2014). Modifying a shrug exercise can facilitate the upward rotator muscles of the scapula. Clin Biomech 29(2):201-205.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24342452/"
+        }
+      ],
+      "pose": "dumbbell-shrug/var-arms-out"
+    },
+    {
+      "id": "standing",
+      "label": "Standing",
+      "group": "Posture",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "erector-spinae"] },
+      "explanation": "The usual version; the legs and trunk hold you upright and let you use heavy dumbbells.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard practice; standing and seated shrugs have not been compared in studies."
+    },
+    {
+      "id": "seated",
+      "label": "Seated on a bench",
+      "group": "Posture",
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids"] },
+      "explanation": "Sitting removes any help from the legs and makes it harder to bounce the weight, so the traps lift on their own. You will usually use a little less weight.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; not compared in studies.",
+      "pose": "dumbbell-shrug/var-seated"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rolling-shoulders",
+      "title": "Rolling the shoulders in circles",
+      "joint": "shoulder",
+      "whyRisky": "Rolling the shoulders forward or backward under heavy dumbbells moves the shoulder joints through a loaded circle. The extra motion adds no work for the traps.",
+      "fix": "Lift your shoulders straight up toward your ears and lower them straight down.",
+      "figureWrong": "dumbbell-shrug/rolling-shoulders-wrong",
+      "figureRight": "dumbbell-shrug/rolling-shoulders-right"
+    },
+    {
+      "id": "head-forward",
+      "title": "Pushing the chin forward",
+      "joint": "neck",
+      "whyRisky": "The upper traps attach to the neck and the base of the skull. Jutting the head forward while they pull hard holds the neck out of line under load, which raises the strain on it.",
+      "fix": "Keep your head in line with your spine, chin slightly tucked, and look straight ahead.",
+      "figureWrong": "dumbbell-shrug/head-forward-wrong",
+      "figureRight": "dumbbell-shrug/head-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall, abs braced."],
+    "shoulders": ["Shoulders straight up to your ears, then straight down.", "Pause at the top."],
+    "knees": [],
+    "other": ["Arms stay straight.", "Chin slightly tucked, eyes forward."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-shrug/start", "end": "dumbbell-shrug/end" }
+  },
+  "detailRegion": "upper-back"
+}

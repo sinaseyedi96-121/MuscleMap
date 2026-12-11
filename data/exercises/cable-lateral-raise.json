@@ -1,0 +1,122 @@
+{
+  "id": "cable-lateral-raise",
+  "name": "Cable lateral raise",
+  "aliases": ["cable side raise", "single-arm cable lateral raise", "one-arm cable lateral raise", "cable lat raise", "cable side lateral raise"],
+  "family": "lateral-raise",
+  "equipment": ["cable"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Stand side-on to a low pulley and raise the handle out to your side to shoulder height, one arm at a time. The cable keeps the side delt working near the bottom, where a dumbbell gives almost no resistance.",
+  "steps": {
+    "beginner": [
+      "Set a pulley at its lowest position with a single handle.",
+      "Stand side-on to the machine and take the handle with your far hand, so the cable runs across the front of your body.",
+      "Stand tall with your feet hip-width apart, hold the frame with your free hand and brace your abs.",
+      "With a slight bend in your elbow, breathe out and raise your arm out to the side, slightly in front of your body, leading with your elbow.",
+      "Stop when your arm is about level with your shoulder.",
+      "Lower slowly until your hand is in front of your hip, breathing in. Finish the set, then switch sides."
+    ],
+    "advanced": [
+      "The side delt lifts the arm out to the side (abduction), helped by the supraspinatus, which also keeps the ball of the shoulder centered in its socket.",
+      "A dumbbell pulls straight down, so it gives almost no resistance with the arm by your side and the most when the arm is level with the floor. The cable pulls toward the pulley, so the side delt already has to work at the bottom, and the resistance is more even through the range.",
+      "Starting with the hand slightly across the body lets the side delt work from a more stretched position than a dumbbell allows.",
+      "Raising the arm about 30 degrees in front of straight out (the scapular plane) follows the shoulder's natural line of movement and is comfortable for most people.",
+      "Training one arm at a time lets you hold the frame, keep your torso still and focus on the working shoulder."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-lateral"],
+    "secondary": ["supraspinatus", "deltoid-anterior", "deltoid-posterior", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["infraspinatus", "teres-minor", "trapezius-lower", "external-oblique", "internal-oblique"]
+  },
+  "variations": [
+    {
+      "id": "cable-in-front",
+      "label": "Cable in front of the body",
+      "group": "Cable path",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-anterior", "supraspinatus"] },
+      "explanation": "The usual setup: the cable crosses in front of your hips, and the arm rises slightly in front of the body, where most people find the shoulder comfortable.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the line of pull and the scapular plane described in shoulder anatomy; the two cable paths have not been compared in studies."
+    },
+    {
+      "id": "cable-behind",
+      "label": "Cable behind the body",
+      "group": "Cable path",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-posterior", "supraspinatus"] },
+      "explanation": "Running the cable behind your back pulls the arm slightly backward as it rises, so the rear delt helps a little more. Some lifters prefer the feel; the side delt still does most of the work.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Popular among coaches and lifters; there is no direct study comparing it with the front path.",
+      "pose": "cable-lateral-raise/var-cable-behind"
+    },
+    {
+      "id": "standing-upright",
+      "label": "Standing upright",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
+      "explanation": "Standing tall, the hand starts just in front of the hip. It is the simplest setup and easy to keep strict.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard coaching setup; standing upright and leaning away have not been compared in studies."
+    },
+    {
+      "id": "leaning-away",
+      "label": "Leaning away from the machine",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "external-oblique", "internal-oblique"] },
+      "explanation": "Holding the frame and leaning your body away lets the arm start farther across the body, so the side delt begins each rep from a more stretched position. The muscles are the same; the obliques work to hold the lean.",
+      "evidence": "limited",
+      "evidenceNote": "The larger range follows from the body angle. Whether starting from a more stretched position builds more side delt has not been tested for this exercise.",
+      "pose": "cable-lateral-raise/var-leaning-away"
+    },
+    {
+      "id": "low-pulley",
+      "label": "Pulley at the lowest setting",
+      "group": "Pulley height",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
+      "explanation": "With the pulley near the floor, the cable pulls down and across the body, so the effort is spread fairly evenly from bottom to top.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the angle between the cable and the arm. Pulley heights have not been compared in studies."
+    },
+    {
+      "id": "hip-height-pulley",
+      "label": "Pulley at about hip height",
+      "group": "Pulley height",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior"] },
+      "explanation": "A pulley set level with your hand at the start pulls more sideways, so the side delt is loaded hardest early in the lift and less near shoulder height.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the angle between the cable and the arm; no study has compared the effect on muscle growth.",
+      "pose": "cable-lateral-raise/var-hip-height-pulley"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "torso-swinging",
+      "title": "Leaning and swinging the body",
+      "joint": "back",
+      "whyRisky": "Bending sideways or jerking the torso to start the rep moves the effort to the trunk and lower back and takes it away from the side delt.",
+      "fix": "Hold the frame, stand tall with your abs braced and move only your arm. Use a lighter weight if your torso moves.",
+      "figureWrong": "cable-lateral-raise/torso-swinging-wrong",
+      "figureRight": "cable-lateral-raise/torso-swinging-right"
+    },
+    {
+      "id": "shrugging",
+      "title": "Shrugging the shoulder up",
+      "joint": "shoulder",
+      "whyRisky": "Hiking the shoulder toward the ear as you lift lets the upper traps take over and crowds the space at the top of the shoulder joint as the arm rises.",
+      "fix": "Keep your shoulder down, away from your ear, lead with your elbow and stop at about shoulder height.",
+      "figureWrong": "cable-lateral-raise/shrugging-wrong",
+      "figureRight": "cable-lateral-raise/shrugging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Torso still; hold the frame."],
+    "shoulders": ["Shoulder down, away from your ear.", "Lead with your elbow and stop at about shoulder height."],
+    "knees": [],
+    "other": ["Slight, fixed bend in the elbow.", "Lower slowly until the hand is in front of your hip."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" }
+  },
+  "detailRegion": "shoulder"
+}

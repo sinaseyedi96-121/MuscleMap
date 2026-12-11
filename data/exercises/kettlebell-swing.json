@@ -1,0 +1,125 @@
+{
+  "id": "kettlebell-swing",
+  "name": "Kettlebell swing",
+  "aliases": ["KB swing", "Russian kettlebell swing", "two-hand kettlebell swing", "hip-hinge swing", "American kettlebell swing"],
+  "family": "hip-hinge",
+  "equipment": ["kettlebell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Hinge at the hips to swing a kettlebell back between your legs, then snap your hips forward so it floats up to about chest height. It is a fast, powerful hip hinge for the glutes and hamstrings.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet a little wider than hip-width, a kettlebell on the floor about a foot in front of you.",
+      "Push your hips back with a flat back, grip the handle with both hands and tilt the bell toward you.",
+      "Hike the bell back between your thighs like a football snap, high up near your groin.",
+      "Drive your hips forward hard and stand tall, squeezing your glutes, so the bell swings forward and up. Breathe out sharply at the top.",
+      "Let the bell float to about chest height with straight arms; the arms only guide it.",
+      "As the bell falls, keep standing until it nearly reaches your hips, then push your hips back and let it swing between your legs again.",
+      "To stop, let the swing get smaller and set the bell down in front of you with a flat back."
+    ],
+    "advanced": [
+      "The swing is a ballistic hip hinge: the glutes and hamstrings straighten the hips explosively (hip extension) and the bell's momentum carries it up. The knees bend only a little.",
+      "In one EMG study, a hinge-style swing produced more hamstring activity than a squat-style swing with more knee bend.",
+      "At the top the body should form a straight line, like a standing plank: glutes squeezed, abs braced, ribs down. Leaning back adds nothing and arches the lower back.",
+      "The spinal erectors hold the back flat as the bell pulls you forward at the bottom; the lats keep the arms close to the body on the backswing.",
+      "Swinging the bell overhead (the American swing) adds shoulder range without adding hip work; most coaches stop at chest height."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"],
+    "secondary": ["adductor-magnus", "erector-spinae", "vastus-lateralis", "vastus-medialis"],
+    "stabilizers": ["rectus-abdominis", "transversus-abdominis", "external-oblique", "internal-oblique", "latissimus-dorsi", "deltoid-anterior", "trapezius-upper", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "hinge-swing",
+      "label": "Hinge style (hips back, little knee bend)",
+      "group": "Swing style",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["adductor-magnus", "erector-spinae"] },
+      "explanation": "Pushing the hips back with only a little knee bend puts most of the work on the glutes and hamstrings. This is the usual way to swing.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 14 people found more hamstring activity in the hinge-style swing than in a squat-style swing and a swing with an extra knee drive. Short-term measures; no growth data.",
+      "sources": [
+        {
+          "citation": "Del Monte MJ, Opar DA, Timmins RG, Ross JA, Keogh JWL, Lorenzen C (2020). Hamstring myoelectrical activity during three different kettlebell swing exercises. J Strength Cond Res 34(7):1953-1958.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28930870/"
+        }
+      ]
+    },
+    {
+      "id": "squat-swing",
+      "label": "Squat style (more knee bend)",
+      "group": "Swing style",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "explanation": "Bending the knees more at the bottom makes the swing more like a squat: the quads help more and the hamstrings less.",
+      "evidence": "moderate",
+      "evidenceNote": "The same EMG study found less hamstring activity in the squat-style swing; it did not measure the quads, so their larger role is reasoning from the knee angle.",
+      "sources": [
+        {
+          "citation": "Del Monte MJ, Opar DA, Timmins RG, Ross JA, Keogh JWL, Lorenzen C (2020). Hamstring myoelectrical activity during three different kettlebell swing exercises. J Strength Cond Res 34(7):1953-1958.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28930870/"
+        }
+      ],
+      "pose": "kettlebell-swing/var-squat-swing"
+    },
+    {
+      "id": "two-hand",
+      "label": "Two hands",
+      "group": "Hands",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["erector-spinae"] },
+      "explanation": "Both hands on the handle keep the bell centered and the swing balanced; the standard version.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Standard coaching practice; the hip muscles do the same job with one or two hands."
+    },
+    {
+      "id": "one-hand",
+      "label": "One hand",
+      "group": "Hands",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["external-oblique", "internal-oblique", "erector-spinae"] },
+      "explanation": "Swinging with one hand pulls the body to one side, so the obliques and back muscles work to keep the trunk square. The grip also works harder.",
+      "evidence": "limited",
+      "evidenceNote": "The off-center load is simple mechanics; the extra trunk work has not been measured in direct comparisons.",
+      "pose": "kettlebell-swing/var-one-hand"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back at the bottom",
+      "joint": "back",
+      "whyRisky": "When the back rounds as the bell swings between the legs, the spine is bent while it brakes a fast-moving load, so the lower back takes a large part of the force.",
+      "fix": "Hike the bell high between your thighs and push your hips back with a flat back and your chest up. Use a lighter bell until the hinge is solid.",
+      "figureWrong": "kettlebell-swing/rounded-back-wrong",
+      "figureRight": "kettlebell-swing/rounded-back-right"
+    },
+    {
+      "id": "leaning-back",
+      "title": "Leaning back at the top",
+      "joint": "back",
+      "whyRisky": "Throwing the shoulders back as the bell rises arches the lower back while it is pulled by the bell, instead of ending the swing with the glutes.",
+      "fix": "Finish standing tall in a straight line: glutes squeezed, abs braced, ribs down.",
+      "figureWrong": "kettlebell-swing/leaning-back-wrong",
+      "figureRight": "kettlebell-swing/leaning-back-right"
+    },
+    {
+      "id": "lifting-with-arms",
+      "title": "Lifting the bell with the arms",
+      "joint": "shoulder",
+      "whyRisky": "Raising the bell with the shoulders like a front raise loads the shoulders with a swinging weight and takes the power away from the hips.",
+      "fix": "Keep your arms long and relaxed. Let the hip drive send the bell up; it should float to chest height on its own.",
+      "figureWrong": "kettlebell-swing/lifting-with-arms-wrong",
+      "figureRight": "kettlebell-swing/lifting-with-arms-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back; hinge, do not squat.", "Stand tall at the top; no leaning back."],
+    "shoulders": ["Arms long and relaxed; they only guide the bell."],
+    "knees": ["Soft knees, little bend."],
+    "other": ["Hike the bell high between your thighs.", "Snap your hips forward and squeeze your glutes."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "kettlebell-swing/start", "end": "kettlebell-swing/end" }
+  },
+  "detailRegion": "hip"
+}

@@ -2,6 +2,7 @@
   "id": "one-arm-dumbbell-row",
   "name": "One-arm dumbbell row",
   "aliases": ["dumbbell row", "single-arm dumbbell row", "one-arm row", "DB row", "bench dumbbell row"],
+  "family": "row",
   "equipment": ["dumbbell"],
   "region": "back",
   "difficulty": 1,
@@ -44,7 +45,27 @@
       "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
       "explanation": "Letting the elbow travel out to the side and pulling toward the chest shifts work to the mid traps, rhomboids and rear delt.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy: with the elbow out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few."
+      "evidenceNote": "Follows from anatomy: with the elbow out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few.",
+      "pose": "one-arm-dumbbell-row/var-elbow-flared"
+    },
+    {
+      "id": "knee-on-bench",
+      "label": "Hand and knee on a bench",
+      "group": "Support",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior"] },
+      "explanation": "The standard setup: the bench supports your torso, so the lower back has little to hold.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the two supports have not been compared in studies. The back muscles do the same job."
+    },
+    {
+      "id": "standing-staggered",
+      "label": "Standing, one hand on a bench",
+      "group": "Support",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "erector-spinae", "gluteus-maximus"] },
+      "explanation": "Standing in a staggered stance with one hand on a bench or rack lets you use a heavier dumbbell and a longer pull, but your legs and lower back work more to hold the hinge.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; the two supports have not been compared in studies.",
+      "pose": "one-arm-dumbbell-row/var-standing-staggered"
     }
   ],
   "mistakes": [
