@@ -1,0 +1,81 @@
+{
+  "id": "seated-dumbbell-shoulder-press",
+  "name": "Seated dumbbell shoulder press",
+  "aliases": ["dumbbell shoulder press", "seated dumbbell press", "DB shoulder press", "dumbbell overhead press", "seated shoulder press"],
+  "equipment": ["dumbbell"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "A seated press that drives two dumbbells from shoulder height to straight arms overhead. The backrest keeps your torso steady so the shoulders and triceps do the work.",
+  "steps": {
+    "beginner": [
+      "Set a bench upright or nearly upright and sit with your back against the pad and your feet flat.",
+      "Rest the dumbbells on your thighs, then lift them one at a time to shoulder height, using a small knee kick if needed.",
+      "Hold them beside your shoulders with your palms facing forward and your elbows slightly in front of your body.",
+      "Brace your abs and keep your ribs down and your back against the pad.",
+      "Breathe out and press the dumbbells up until your arms are straight, letting them come a little closer together at the top.",
+      "Lower them slowly back to about shoulder height, breathing in."
+    ],
+    "advanced": [
+      "The front and side delts raise the arms overhead while the triceps straighten the elbows. Because each dumbbell moves on its own, the rotator cuff works to keep each shoulder centered.",
+      "Elbows slightly in front of the body (the scapular plane, about 30 degrees forward of straight out to the side) follow the shoulder's natural line of movement and suit most people.",
+      "The backrest removes most of the balance demand of the standing press, so the shoulders and triceps can be worked hard with less effort from the trunk.",
+      "Lower to about shoulder height or a little below. Going much deeper adds little for the delts and takes the shoulder into a deeper stretch under load."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior"],
+    "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-lower", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "palms-forward",
+      "label": "Palms forward",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-lateral", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "explanation": "Palms forward with the elbows out to the sides makes the press more of an outward lift of the arms, which brings in more side delt.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction the elbows travel (out to the side rather than forward) and on coaching experience; direct EMG comparisons of dumbbell grips are few."
+    },
+    {
+      "id": "palms-facing",
+      "label": "Palms facing each other",
+      "group": "Grip",
+      "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-lateral"] },
+      "explanation": "Palms facing each other with the elbows in front of your body makes the press more of a forward raise, so the front delts and upper chest do more. Many lifters find it easier on the shoulders.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction the elbows travel and on coaching experience; direct EMG comparisons of dumbbell grips are few. The comfort benefit is reported by lifters."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arching-back",
+      "title": "Arching the back off the backrest",
+      "joint": "back",
+      "whyRisky": "Arching off the backrest and sliding the hips forward turns the press into an incline press and puts the lower back into a deep arch under the load.",
+      "fix": "Keep your hips back and your back against the pad, ribs down and feet planted. If you need to arch to finish a rep, the dumbbells are too heavy.",
+      "figureWrong": "seated-dumbbell-shoulder-press/arching-back-wrong",
+      "figureRight": "seated-dumbbell-shoulder-press/arching-back-right"
+    },
+    {
+      "id": "elbows-behind",
+      "title": "Pulling the elbows back behind the body",
+      "joint": "shoulder",
+      "whyRisky": "Pulling the elbows behind the line of the torso at the bottom puts the shoulder in a wide, turned-out position under load, which strains the front of the shoulder joint.",
+      "fix": "At the bottom, keep your elbows slightly in front of your body, about 30 degrees forward, with your forearms vertical under the dumbbells.",
+      "figureWrong": "seated-dumbbell-shoulder-press/elbows-behind-wrong",
+      "figureRight": "seated-dumbbell-shoulder-press/elbows-behind-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back against the pad, ribs down.", "Feet planted to stay steady."],
+    "shoulders": ["Elbows slightly in front of your body, not pulled back.", "Lower only to about shoulder height."],
+    "knees": [],
+    "other": ["Wrists stacked over your elbows.", "Press up and slightly in; the dumbbells do not need to touch."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" }
+  },
+  "detailRegion": "shoulder"
+}

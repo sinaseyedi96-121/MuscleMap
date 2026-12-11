@@ -1,0 +1,118 @@
+{
+  "id": "push-up",
+  "name": "Push-up",
+  "aliases": ["press-up", "pushup", "push up"],
+  "equipment": ["bodyweight"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "A bodyweight press from the floor. It trains the chest, front delts and triceps while your core holds your body in a straight line.",
+  "steps": {
+    "beginner": [
+      "Place your hands on the floor slightly wider than your shoulders, fingers pointing forward.",
+      "Step your feet back until your body forms a straight line from head to heels, with your weight on your hands and toes.",
+      "Brace your abs and squeeze your glutes to keep your hips in line.",
+      "Breathe in and bend your elbows to lower your chest toward the floor, elbows angled about 45 degrees from your body.",
+      "Stop when your chest is just above the floor, then push the floor away until your arms are straight. Breathe out as you push.",
+      "Keep the straight line the whole time. To make it easier, put your hands on a bench or do push-ups from your knees."
+    ],
+    "advanced": [
+      "The push-up is a pressing movement like the bench press: the pectoralis major and front delts bring the arms forward and across the body (horizontal adduction) while the triceps straighten the elbows.",
+      "Unlike on a bench, your shoulder blades are free to move. Let them come together a little as you lower and spread apart as you push up; the serratus anterior does that last push and keeps the shoulder blades flat against the rib cage.",
+      "The trunk works like a plank: the abs, obliques and glutes hold the spine and hips still against gravity, which is why sagging hips are the most common fault.",
+      "Hand width mainly changes how far the elbows bend. Closer hands bend them more, so the triceps work harder.",
+      "Make it harder by slowing the lowering, pausing at the bottom or raising your feet on a step. Raised feet shift some of the work toward the upper chest and front delts."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["serratus-anterior", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "rectus-abdominis", "external-oblique", "transversus-abdominis", "gluteus-maximus"]
+  },
+  "variations": [
+    {
+      "id": "wide-hands",
+      "label": "Hands wide",
+      "group": "Hand width",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "Hands well outside the shoulders bend the elbows less, so the triceps do less. It is often said to target the chest, but a study found the chest no more active than with hands close.",
+      "evidence": "limited",
+      "evidenceNote": "In one EMG study of 40 people, both the chest and the triceps were less active with a wide hand position than with a narrow one. The popular claim that wide push-ups build more chest is not supported.",
+      "sources": [
+        {
+          "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
+        }
+      ]
+    },
+    {
+      "id": "shoulder-width",
+      "label": "Hands shoulder-width",
+      "group": "Hand width",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Hands just outside the shoulders: the standard push-up, with the chest leading and the front delts and triceps assisting.",
+      "evidence": "moderate",
+      "evidenceNote": "The reference position in push-up EMG studies, which show the chest and triceps both working hard. Short-term measures only.",
+      "sources": [
+        {
+          "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
+        }
+      ]
+    },
+    {
+      "id": "narrow-hands",
+      "label": "Hands narrow",
+      "group": "Hand width",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular", "deltoid-anterior"] },
+      "explanation": "Hands close together under the chest bend the elbows more, so the triceps work harder. In one study the chest also worked harder than with hands wide.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 40 people found more triceps and more chest activity with a narrow hand position than a wide one, which fits the greater elbow bend. Short-term measures, not long-term growth data.",
+      "sources": [
+        {
+          "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "sagging-hips",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips drop, the lower back sags into an arch and hangs on its joints instead of being held by the abs and glutes, which raises the load on the lower back and takes work away from the chest.",
+      "fix": "Squeeze your glutes and brace your abs so your body forms a straight line from head to heels. If you cannot hold the line, put your hands on a bench.",
+      "figureWrong": "push-up/sagging-hips-wrong",
+      "figureRight": "push-up/sagging-hips-right"
+    },
+    {
+      "id": "elbows-flared",
+      "title": "Flaring the elbows out to 90°",
+      "joint": "shoulder",
+      "whyRisky": "With the upper arms straight out in a T shape, the front of the shoulder is pushed into a strained position at the bottom of every rep.",
+      "fix": "Keep your elbows about 45 degrees from your body so your arms and torso form an arrow shape, with your hands under or slightly outside your shoulders.",
+      "figureWrong": "push-up/elbows-flared-wrong",
+      "figureRight": "push-up/elbows-flared-right"
+    },
+    {
+      "id": "head-dropping",
+      "title": "Dropping the head",
+      "joint": "neck",
+      "whyRisky": "Letting the head hang keeps the neck bent forward under the weight of the head for the whole set, and the chin tends to reach for the floor before the chest does.",
+      "fix": "Keep your head in line with your spine and look at the floor just ahead of your hands. Your chest, not your chin, should come closest to the floor.",
+      "figureWrong": "push-up/head-dropping-wrong",
+      "figureRight": "push-up/head-dropping-right"
+    }
+  ],
+  "cues": {
+    "back": ["Straight line from head to heels: abs braced, glutes tight."],
+    "shoulders": ["Elbows about 45 degrees from your body, like an arrow, not a T.", "At the top, push the floor away so your shoulder blades spread apart."],
+    "knees": [],
+    "other": ["Head in line with your spine, eyes on the floor just ahead of your hands.", "Your chest reaches the floor first, not your chin or hips."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "push-up/start", "end": "push-up/end" }
+  },
+  "detailRegion": "chest"
+}

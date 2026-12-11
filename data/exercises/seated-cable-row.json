@@ -1,0 +1,81 @@
+{
+  "id": "seated-cable-row",
+  "name": "Seated cable row",
+  "aliases": ["cable row", "seated row", "low row", "V-handle row", "seated cable rows"],
+  "equipment": ["cable", "machine"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "A seated cable row: pull a handle from straight arms toward your lower ribs while your torso stays upright. It trains the lats and the muscles between the shoulder blades.",
+  "steps": {
+    "beginner": [
+      "Sit on the bench with your feet on the footplate and your knees slightly bent.",
+      "Grip the handle and sit up tall with your arms straight, chest up and back flat, leaning forward only slightly from the hips.",
+      "Breathe out and pull the handle toward your lower ribs, driving your elbows back close to your body.",
+      "Squeeze your shoulder blades together at the end, with your torso about upright.",
+      "Let your arms straighten slowly and allow your shoulder blades to move forward, keeping your back flat. Breathe in as you return."
+    ],
+    "advanced": [
+      "The row pulls the upper arms back (shoulder extension) while the shoulder blades move together (retraction). The lats drive the arm movement, and the middle traps and rhomboids pull the shoulder blades together.",
+      "Let the shoulder blades move: reaching them forward at the start and squeezing them together at the end trains the mid back through its full range, while the lower back stays still.",
+      "Elbow path sets the split: elbows close to the body and aimed at the hips favor the lats; elbows flared out toward shoulder height favor the mid traps, rhomboids and rear delts.",
+      "The torso should move very little. A small forward lean at the start is fine; rocking back and forth turns the row into a hip swing.",
+      "The erector spinae hold the torso upright the whole time (isometric work), so a heavy row also trains the back extensors."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["erector-spinae", "infraspinatus", "teres-minor", "wrist-flexors", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "close-elbows-in",
+      "label": "Close grip, elbows in",
+      "group": "Grip and elbow path",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "biceps-long-head", "biceps-short-head", "brachialis"] },
+      "explanation": "A close handle with the elbows tucked and pulled back toward the hips lines up with the lats' line of pull.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of row grips are few and show modest differences."
+    },
+    {
+      "id": "wide-elbows-out",
+      "label": "Wide grip, elbows out",
+      "group": "Grip and elbow path",
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
+      "explanation": "A wide overhand bar with the elbows out at about 60 to 90 degrees from the body shifts work to the mid traps, rhomboids and rear delts.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Reaching forward by rounding the lower back lets the weight stack pull your spine into a flexed position at the start of each rep, so the lower back has to straighten under load every time you pull.",
+      "fix": "Lean forward only slightly from the hips with your back flat and chest up. Let your arms and shoulder blades reach forward, not your lower back.",
+      "figureWrong": "seated-cable-row/rounded-back-wrong",
+      "figureRight": "seated-cable-row/rounded-back-right"
+    },
+    {
+      "id": "rocking-back",
+      "title": "Rocking far back to finish the pull",
+      "joint": "back",
+      "whyRisky": "Swinging the torso far back past vertical uses body weight to move the load, so the lower back works as a lever and the back muscles you are training do less.",
+      "fix": "Finish with your torso about upright and the handle at your lower ribs. Keep the torso still; if you have to rock, lower the weight.",
+      "figureWrong": "seated-cable-row/rocking-back-wrong",
+      "figureRight": "seated-cable-row/rocking-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Sit tall with a flat back; your torso stays still.", "Lean forward only slightly from the hips."],
+    "shoulders": ["Squeeze your shoulder blades together at the end.", "Keep your shoulders down, away from your ears."],
+    "knees": [],
+    "other": ["Pull to your lower ribs, elbows close to your body.", "Return slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "seated-cable-row/start", "end": "seated-cable-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

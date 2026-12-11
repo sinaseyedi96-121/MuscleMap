@@ -1,0 +1,131 @@
+{
+  "id": "standing-calf-raise",
+  "name": "Standing calf raise",
+  "aliases": ["calf raise", "standing calf raises", "calf raise machine", "heel raise", "machine calf raise"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Rise onto the balls of your feet under a machine's shoulder pads with your knees straight. It trains both calf muscles, the gastrocnemius and the soleus.",
+  "steps": {
+    "beginner": [
+      "Set the shoulder pads so you can stand under them with your knees almost straight.",
+      "Place the balls of your feet on the edge of the platform, about hip-width apart, with your heels hanging off.",
+      "Stand tall under the pads with your abs braced and your knees straight but not locked.",
+      "Breathe out and rise onto the balls of your feet as high as you can.",
+      "Pause for a moment at the top.",
+      "Lower your heels slowly below the platform until you feel a stretch in your calves, then pause briefly before the next rep."
+    ],
+    "advanced": [
+      "The calf muscles point the foot (plantarflexion). The gastrocnemius crosses both the knee and the ankle, so with straight knees it is stretched and contributes fully; the soleus works in every knee position.",
+      "Use the full range: a deep stretch at the bottom and a full rise at the top. A short pause at the bottom takes the bounce out of the Achilles tendon, so the muscles do more of the work.",
+      "In a 12-week study, standing calf raises grew the gastrocnemius far more than seated raises, while the soleus grew about the same with both.",
+      "Toe direction changes the share between the inner and outer calf heads only slightly; pointing the toes straight ahead is a good default."
+    ]
+  },
+  "muscles": {
+    "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"],
+    "secondary": [],
+    "stabilizers": ["erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "knees-straight",
+      "label": "Knees straight (this exercise)",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral"], "secondary": ["soleus"] },
+      "explanation": "With straight knees the gastrocnemius, which crosses the knee, is stretched and does a large share; in a 12-week study, standing raises grew it far more than seated ones.",
+      "evidence": "strong",
+      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both.",
+      "sources": [
+        {
+          "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
+          "url": "https://doi.org/10.3389/fphys.2023.1272106"
+        }
+      ]
+    },
+    {
+      "id": "knees-bent",
+      "label": "Knees bent (seated raise)",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "With the knees bent, as on a seated machine, the gastrocnemius is slack and contributes less, so the soleus does a bigger share of the work.",
+      "evidence": "strong",
+      "evidenceNote": "Basic two-joint muscle mechanics. A bigger share does not mean more growth: in a 12-week study the soleus grew about the same with seated and standing raises.",
+      "sources": [
+        {
+          "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
+          "url": "https://doi.org/10.3389/fphys.2023.1272106"
+        }
+      ]
+    },
+    {
+      "id": "toes-out",
+      "label": "Toes turned out",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["gastrocnemius-medial"], "secondary": ["gastrocnemius-lateral", "soleus"] },
+      "explanation": "Turning the toes out may shift a little more work to the inner calf head. The effect is small.",
+      "evidence": "limited",
+      "evidenceNote": "One EMG study and one small 9-week study in young men point the same way, but the differences were small and have not been widely repeated.",
+      "sources": [
+        {
+          "citation": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG (2011). Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions. J Strength Cond Res 25(3):634-639.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581696/"
+        },
+        {
+          "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
+          "url": "https://doi.org/10.1519/JSC.0000000000003674"
+        }
+      ]
+    },
+    {
+      "id": "toes-in",
+      "label": "Toes turned in",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["gastrocnemius-lateral"], "secondary": ["gastrocnemius-medial", "soleus"] },
+      "explanation": "Turning the toes in may shift a little more work to the outer calf head. The effect is small.",
+      "evidence": "limited",
+      "evidenceNote": "One EMG study and one small 9-week study in young men point the same way, but the differences were small and have not been widely repeated.",
+      "sources": [
+        {
+          "citation": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG (2011). Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions. J Strength Cond Res 25(3):634-639.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20581696/"
+        },
+        {
+          "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
+          "url": "https://doi.org/10.1519/JSC.0000000000003674"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knees-locked-back",
+      "title": "Pushing the knees back into a hard lock",
+      "joint": "knee",
+      "whyRisky": "Pushing the knees back into a hard lock under a heavy load rests the weight on the back of the knee joints at the end of their range instead of on the muscles.",
+      "fix": "Keep your knees straight but soft, not pushed back. The movement happens only at the ankles.",
+      "figureWrong": "standing-calf-raise/knees-locked-back-wrong",
+      "figureRight": "standing-calf-raise/knees-locked-back-right"
+    },
+    {
+      "id": "slumped-back",
+      "title": "Slumping under the shoulder pads",
+      "joint": "back",
+      "whyRisky": "Slumping under the pads with the upper back rounded and the hips bent lets the spine carry the load in a bent position and makes it harder to stay balanced.",
+      "fix": "Stand tall under the pads with your abs braced, chest up and body in a straight line from shoulders to ankles.",
+      "figureWrong": "standing-calf-raise/slumped-back-wrong",
+      "figureRight": "standing-calf-raise/slumped-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall with your abs braced; body in a straight line."],
+    "shoulders": [],
+    "knees": ["Knees straight but soft, not pushed back."],
+    "other": ["Full range: deep stretch at the bottom, full rise at the top.", "Pause briefly at the bottom; no bouncing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end" }
+  },
+  "detailRegion": "lower-leg"
+}

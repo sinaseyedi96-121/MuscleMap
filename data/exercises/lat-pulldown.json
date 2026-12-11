@@ -1,0 +1,117 @@
+{
+  "id": "lat-pulldown",
+  "name": "Lat pulldown",
+  "aliases": ["lat pull-down", "pulldown", "lat pull", "cable pulldown", "wide-grip pulldown", "close-grip pulldown"],
+  "equipment": ["cable", "machine"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "A seated cable exercise that copies the pull-up: pull a bar from overhead down to your upper chest. You choose the load, so it suits every level.",
+  "steps": {
+    "beginner": [
+      "Adjust the thigh pad so your thighs fit snugly under it with your feet flat on the floor.",
+      "Stand and grip the bar slightly wider than your shoulders, palms facing away, then sit down with your arms straight overhead.",
+      "Lean back slightly, lift your chest and pull your shoulder blades down.",
+      "Breathe out and pull the bar down to your upper chest, driving your elbows down toward your sides.",
+      "Pause briefly with the bar near your chest without leaning further back.",
+      "Let the bar rise slowly until your arms are straight again, breathing in as it rises."
+    ],
+    "advanced": [
+      "The pulldown trains the same pattern as the pull-up: the lats and teres major pull the upper arms down toward the body while the elbow flexors bend the elbows. Unlike the pull-up, you can set any load below your body weight.",
+      "Start each rep by drawing the shoulder blades down (scapular depression), which the lower traps do. Then pull with the elbows, as if driving them into your back pockets.",
+      "A slight lean back lets the bar pass your face and reach the upper chest. More lean shifts the work toward the mid back and turns the pulldown into a row.",
+      "In one EMG study, pulling to the front produced more lat activity than pulling behind the neck, so the front version is both easier on the shoulders and at least as effective.",
+      "Grip mostly changes how much the arms help; the lats do the bulk of the work with every grip."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi"],
+    "secondary": ["teres-major", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis", "trapezius-lower", "rhomboids", "deltoid-posterior", "pectoralis-major-sternocostal"],
+    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "wide-overhand",
+      "label": "Wide overhand",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "deltoid-posterior", "brachioradialis"] },
+      "explanation": "Palms facing away, hands well outside the shoulders, bar to the upper chest. The lats work at least as hard as with any other grip; it is not proven to build wider lats.",
+      "evidence": "moderate",
+      "evidenceNote": "Two small EMG studies found more lat activity with palms facing away than toward you; in the second, grip width itself made little difference. No growth study shows that a wide grip builds more lat width.",
+      "sources": [
+        {
+          "citation": "Signorile JF, Zink AJ, Szwed SP (2002). A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. J Strength Cond Res 16(4):539-546.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12423182/"
+        },
+        {
+          "citation": "Lusk SJ, Hale BD, Russell DM (2010). Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res 24(7):1895-1900.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20543740/"
+        }
+      ]
+    },
+    {
+      "id": "close-neutral",
+      "label": "Close neutral (V-handle)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "Palms facing each other on a close handle: the elbows travel down in front of your body, the arms help a bit more and the lats still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "In one EMG study a close grip produced somewhat less lat activity than a wide grip to the front. Differences between grips are modest, and the choice mostly comes down to comfort.",
+      "sources": [
+        {
+          "citation": "Signorile JF, Zink AJ, Szwed SP (2002). A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. J Strength Cond Res 16(4):539-546.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12423182/"
+        }
+      ]
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "teres-major", "pectoralis-major-sternocostal"] },
+      "explanation": "Palms facing you, hands about shoulder-width: the biceps are in a stronger position to help, while the lats still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Fits forearm anatomy and a chin-up study that found more biceps activity with palms toward you. However, a pulldown study found similar biceps activity with both grips and slightly more lat activity with palms away.",
+      "sources": [
+        {
+          "citation": "Lusk SJ, Hale BD, Russell DM (2010). Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res 24(7):1895-1900.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20543740/"
+        },
+        {
+          "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "behind-the-neck",
+      "title": "Pulling the bar behind the neck",
+      "joint": "shoulder",
+      "whyRisky": "Pulling the bar behind the head forces the upper arms back and turned outward at the same time and pushes the head and neck forward. Many lifters' shoulders cannot reach that position comfortably under load.",
+      "fix": "Pull the bar in front of your face to your upper chest, with a slight lean back and your head in line with your spine.",
+      "figureWrong": "lat-pulldown/behind-the-neck-wrong",
+      "figureRight": "lat-pulldown/behind-the-neck-right"
+    },
+    {
+      "id": "leaning-far-back",
+      "title": "Leaning far back to row the weight down",
+      "joint": "back",
+      "whyRisky": "Leaning far back uses body weight to move the bar and arches the lower back while it swings under load; the lats also get less of the work.",
+      "fix": "Lean back only slightly, about 10 to 20 degrees, and keep your torso still. Pull the bar to your upper chest; if you have to swing, lower the weight.",
+      "figureWrong": "lat-pulldown/leaning-far-back-wrong",
+      "figureRight": "lat-pulldown/leaning-far-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Slight lean back, about 10 to 20 degrees; your torso stays still."],
+    "shoulders": ["Pull your shoulder blades down before you bend your arms.", "Bar to the upper chest, in front of your face."],
+    "knees": [],
+    "other": ["Drive your elbows down toward your sides.", "Let the bar rise slowly to straight arms.", "Thighs snug under the pad, feet flat."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "lat-pulldown/start", "end": "lat-pulldown/end" }
+  },
+  "detailRegion": "upper-back"
+}

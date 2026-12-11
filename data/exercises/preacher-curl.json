@@ -1,0 +1,81 @@
+{
+  "id": "preacher-curl",
+  "name": "Preacher curl",
+  "aliases": ["preacher curls", "Scott curl", "EZ-bar preacher curl", "dumbbell preacher curl", "machine preacher curl"],
+  "equipment": ["barbell", "dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "A curl with your upper arms resting on an angled pad. The pad stops any swinging, so the elbow flexors, mainly the biceps and brachialis, do the work, especially near the bottom.",
+  "steps": {
+    "beginner": [
+      "Adjust the seat so the top of the pad sits under your armpits when you sit.",
+      "Rest the backs of your upper arms flat on the pad and hold the bar or dumbbells with your palms facing up.",
+      "Start with your arms almost straight and your wrists straight.",
+      "Breathe out and curl the weight up until your forearms are close to vertical.",
+      "Lower the weight slowly, over about two to three seconds, until your arms are almost straight. Breathe in as you lower.",
+      "Keep your upper arms on the pad and your hips on the seat throughout."
+    ],
+    "advanced": [
+      "The pad fixes the upper arm in front of the body, so you cannot swing or use the shoulders; the elbow flexors do all the lifting.",
+      "Because the arm is angled forward, the load is hardest near the bottom, where the forearm is level with the floor. That is also where the biceps are most stretched, so control this part of the rep.",
+      "With the arm in front of the body, the long head of the biceps is shortened at the shoulder, so it is less stretched than in an incline curl. The brachialis works the same in any arm position.",
+      "An EZ bar angles the palms slightly inward, which many lifters find easier on the wrists and elbows."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palms up",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "Palms facing up (a straight bar, EZ bar or dumbbells) gives the biceps its best leverage, so it does the biggest share of the work.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips."
+    },
+    {
+      "id": "neutral",
+      "label": "Thumbs up (neutral)",
+      "group": "Grip",
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "explanation": "Dumbbells or a hammer bar with the thumbs up shift more of the work to the brachialis and brachioradialis.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "dropping-to-lockout",
+      "title": "Dropping into a locked elbow",
+      "joint": "elbow",
+      "whyRisky": "Letting the weight drop into a locked elbow at the bottom stops it abruptly at the end of the elbow's range, with the arm stretched over the pad, which puts a sudden pull on the elbow and the biceps tendon.",
+      "fix": "Lower the weight slowly and stop when your arm is almost straight, then start the next rep without bouncing.",
+      "figureWrong": "preacher-curl/dropping-to-lockout-wrong",
+      "figureRight": "preacher-curl/dropping-to-lockout-right"
+    },
+    {
+      "id": "wrists-bent-back",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "When the hands tip back under the bar, the wrist and the tendons on the palm side of the forearm take strain that should be handled by the elbow flexors.",
+      "fix": "Keep your wrists straight, knuckles in line with your forearms. An EZ bar or dumbbells can be easier on the wrists.",
+      "figureWrong": "preacher-curl/wrists-bent-back-wrong",
+      "figureRight": "preacher-curl/wrists-bent-back-right"
+    }
+  ],
+  "cues": {
+    "back": [],
+    "shoulders": ["Upper arms stay flat on the pad."],
+    "knees": [],
+    "other": ["Stop just short of a locked elbow at the bottom.", "Wrists straight, knuckles in line with your forearms.", "Lower slowly, especially near the bottom."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "preacher-curl/start", "end": "preacher-curl/end" }
+  },
+  "detailRegion": "upper-arm"
+}

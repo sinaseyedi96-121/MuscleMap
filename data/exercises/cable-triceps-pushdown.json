@@ -1,0 +1,91 @@
+{
+  "id": "cable-triceps-pushdown",
+  "name": "Cable triceps pushdown",
+  "aliases": ["triceps pushdown", "tricep pushdown", "cable pushdown", "rope pushdown", "triceps pressdown", "reverse-grip pushdown"],
+  "equipment": ["cable"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Push a cable handle down from chest height until your arms are straight, with your elbows pinned to your sides. A simple, joint-friendly way to train all three heads of the triceps.",
+  "steps": {
+    "beginner": [
+      "Attach a straight bar, angled bar or rope to a high pulley.",
+      "Grip it with your palms facing down (or facing each other on a rope) and stand close to the machine, feet hip-width apart.",
+      "Pull the handle down until your elbows are bent about 90 degrees, and pin your elbows to your sides.",
+      "Lean forward slightly from the hips with your chest up and your abs braced.",
+      "Breathe out and push the handle down until your arms are straight, moving only your forearms.",
+      "Let the handle rise slowly until your forearms are about level with the floor or a little higher, breathing in."
+    ],
+    "advanced": [
+      "All three heads of the triceps straighten the elbow. With the arms at your sides, the long head, which also crosses the shoulder, is not stretched, so overhead extensions train it at a longer length.",
+      "The medial head works in almost all elbow straightening, even with light loads; the lateral and long heads join in more as the load rises.",
+      "Keeping the elbows fixed at your sides isolates the elbow joint. Letting them move turns the exercise into a press-down with the lats and chest.",
+      "The cable pulls hardest when your forearms are near level with the floor and eases off near the bottom, where the cable runs almost along the forearm."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "secondary": [],
+    "stabilizers": ["latissimus-dorsi", "deltoid-posterior", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "bar",
+      "label": "Straight or angled bar",
+      "group": "Attachment",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "explanation": "Palms down on a bar: all three heads work and you can usually lift the most weight.",
+      "evidence": "limited",
+      "evidenceNote": "Differences between pushdown attachments appear small; claims that one attachment targets a specific head rest mainly on lifters' experience."
+    },
+    {
+      "id": "rope",
+      "label": "Rope",
+      "group": "Attachment",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "explanation": "Spreading the rope ends at the bottom lets the wrists turn freely. Lifters often say they feel the outer (lateral) head more, but the muscles used are about the same as with a bar.",
+      "evidence": "anecdotal",
+      "evidenceNote": "The feeling of more outer-head work comes from lifters' experience; it has not been shown to change which head grows."
+    },
+    {
+      "id": "reverse-grip",
+      "label": "Reverse grip (palms up)",
+      "group": "Attachment",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["wrist-flexors"] },
+      "explanation": "Palms up on a bar: the forearm muscles must work harder to hold on, so you will use less weight. Claims that it targets the medial head are not established.",
+      "evidence": "limited",
+      "evidenceNote": "The extra grip demand follows from the hand position; head-specific claims rest mainly on lifters' experience."
+    }
+  ],
+  "variationNote": "Attachments change comfort, grip and how much weight you can use more than which triceps head does the work; the differences between heads are small.",
+  "mistakes": [
+    {
+      "id": "elbows-drifting",
+      "title": "Letting the elbows drift forward",
+      "joint": "shoulder",
+      "whyRisky": "Letting the elbows drift forward and up brings the shoulders into the movement: the lats and chest start pressing the weight down, the triceps do less, and the shoulders swing under load on every rep.",
+      "fix": "Pin your elbows to your sides and move only your forearms. If your elbows move, lower the weight.",
+      "figureWrong": "cable-triceps-pushdown/elbows-drifting-wrong",
+      "figureRight": "cable-triceps-pushdown/elbows-drifting-right"
+    },
+    {
+      "id": "hunched-over",
+      "title": "Hunching over the bar",
+      "joint": "back",
+      "whyRisky": "Bending far forward with a rounded upper back lets you lean your body weight onto the bar, so the spine is held rounded under load and the triceps do less of the work.",
+      "fix": "Stand tall with your chest up and lean forward only slightly from the hips, with your back flat.",
+      "figureWrong": "cable-triceps-pushdown/hunched-over-wrong",
+      "figureRight": "cable-triceps-pushdown/hunched-over-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest up, slight forward lean from the hips, back flat."],
+    "shoulders": ["Elbows pinned to your sides; only your forearms move.", "Shoulders down, away from your ears."],
+    "knees": [],
+    "other": ["Straighten your arms fully without leaning on the bar.", "Let the handle rise slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
+  },
+  "detailRegion": "upper-arm"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "one-arm-dumbbell-row",
+  "name": "One-arm dumbbell row",
+  "aliases": ["dumbbell row", "single-arm dumbbell row", "one-arm row", "DB row", "bench dumbbell row"],
+  "equipment": ["dumbbell"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "A one-arm row with your hand and knee on a bench: pull a dumbbell from arm's length up toward your hip. The support lets you focus on the back muscles, one side at a time.",
+  "steps": {
+    "beginner": [
+      "Place your left knee and left hand on a flat bench, with your right foot on the floor a little out to the side.",
+      "Pick up the dumbbell in your right hand and let it hang at arm's length under your shoulder, palm facing the bench.",
+      "Flatten your back so it is about parallel to the floor, with your head in line with your spine.",
+      "Breathe out and pull the dumbbell up toward your hip, keeping your elbow close to your side.",
+      "Pause when your elbow is just past your torso, with your shoulders still level.",
+      "Lower the dumbbell slowly to a full arm's length, breathing in. Finish the set, then switch sides."
+    ],
+    "advanced": [
+      "Supporting yourself on the bench takes most of the load off the lower back, so you can focus on the pulling muscles: the lats pull the upper arm back while the middle traps and rhomboids draw the shoulder blade toward the spine.",
+      "At the bottom, let the shoulder blade reach forward and down for a full stretch; at the top, draw it back toward the spine. Moving the shoulder blade trains the mid back through its whole range.",
+      "Pulling in an arc toward the hip (shoulder extension) favors the lats; pulling straight up with the elbow out to the side (horizontal abduction) favors the rear delt and mid back.",
+      "The obliques and other trunk muscles stop the torso from twisting while one side pulls (anti-rotation), which is why the torso should stay square to the bench."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["erector-spinae", "external-oblique", "internal-oblique", "infraspinatus", "teres-minor", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "elbow-to-hip",
+      "label": "Elbow toward the hip",
+      "group": "Elbow path",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "rhomboids", "trapezius-middle", "biceps-long-head", "biceps-short-head", "brachialis"] },
+      "explanation": "Keeping the elbow close to your side and pulling it back toward your hip lines up with the lats' line of pull.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of elbow paths in rows are few."
+    },
+    {
+      "id": "elbow-flared",
+      "label": "Elbow out toward the chest",
+      "group": "Elbow path",
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
+      "explanation": "Letting the elbow travel out to the side and pulling toward the chest shifts work to the mid traps, rhomboids and rear delt.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy: with the elbow out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back",
+      "joint": "back",
+      "whyRisky": "Rounding the back while one arm pulls loads the spine in a flexed position, and a rounded upper back limits how far the shoulder blade can move, so the back muscles do less of the work.",
+      "fix": "Set your back flat, about parallel to the floor, with your supporting hand and knee on the bench and your head in line with your spine.",
+      "figureWrong": "one-arm-dumbbell-row/rounded-back-wrong",
+      "figureRight": "one-arm-dumbbell-row/rounded-back-right"
+    },
+    {
+      "id": "twisting",
+      "title": "Twisting the torso open",
+      "joint": "back",
+      "whyRisky": "Twisting the torso open to lift the dumbbell higher swings the spine into rotation under load and uses the trunk to move the weight, so the back muscles do less of the work.",
+      "fix": "Keep your shoulders level and your torso square to the bench. Stop when your elbow is just past your torso; if you have to twist, use a lighter dumbbell.",
+      "figureWrong": "one-arm-dumbbell-row/twisting-wrong",
+      "figureRight": "one-arm-dumbbell-row/twisting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back flat, about parallel to the floor.", "Shoulders level; your torso does not twist."],
+    "shoulders": ["Let the shoulder blade reach down at the bottom and draw it back at the top."],
+    "knees": [],
+    "other": ["Pull the dumbbell toward your hip, elbow close to your side.", "Head in line with your spine, eyes on the floor."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

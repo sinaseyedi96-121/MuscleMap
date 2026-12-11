@@ -1,0 +1,81 @@
+{
+  "id": "hip-abduction-machine",
+  "name": "Hip abduction machine",
+  "aliases": ["hip abduction", "abductor machine", "outer thigh machine", "seated hip abduction", "glute abduction machine"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A seated machine exercise that pushes your knees apart against padded arms. It isolates the hip abductors, mainly the gluteus medius and minimus.",
+  "steps": {
+    "beginner": [
+      "Sit in the machine with your hips all the way back and your back against the pad.",
+      "Place the outside of your knees or thighs against the pads, with your feet on the footrests.",
+      "Hold the handles and brace your abs.",
+      "Breathe out and push your knees out to the sides as far as is comfortable.",
+      "Pause briefly at the widest point.",
+      "Let your legs come back together slowly, stopping just before the weights touch. Breathe in as you return."
+    ],
+    "advanced": [
+      "The hip abductors (gluteus medius and minimus, with help from the TFL and the upper fibers of the glute max) move the thigh out to the side. In everyday movement their main job is keeping the pelvis level when you stand on one leg.",
+      "Sitting with the hips bent changes which fibers line up with the movement, which is why torso position is said to change the feel. Claims that leaning forward targets the glute max rest on lifters' experience.",
+      "Use a range you can control and keep the weight stack from crashing between reps.",
+      "The machine trains the abductors in isolation; single-leg exercises such as split squats train the same muscles in their stabilizing role."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-medius", "gluteus-minimus"],
+    "secondary": ["tensor-fasciae-latae", "gluteus-maximus"],
+    "stabilizers": []
+  },
+  "variations": [
+    {
+      "id": "upright",
+      "label": "Sitting upright",
+      "group": "Torso position",
+      "emphasis": { "primary": ["gluteus-medius", "gluteus-minimus"], "secondary": ["tensor-fasciae-latae", "gluteus-maximus"] },
+      "explanation": "Sitting upright with your back on the pad: the side glutes do most of the work, with help from the TFL.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from hip anatomy; few studies compare torso positions on this machine."
+    },
+    {
+      "id": "lean-forward",
+      "label": "Leaning forward",
+      "group": "Torso position",
+      "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["gluteus-minimus", "tensor-fasciae-latae"] },
+      "explanation": "Leaning forward bends the hips more, which many lifters say lets them feel the glute max more. This comes from gym experience, not research.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience only. There is a plausible anatomical reason (with the hip bent, the upper glute max fibers help move the thigh outward), but it has not been tested directly."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rocking",
+      "title": "Throwing the torso back",
+      "joint": "back",
+      "whyRisky": "Throwing the torso back with a big lower-back arch while the legs push out uses momentum, swings the lower back under load and takes work away from the hip muscles.",
+      "fix": "Keep your back against the pad and your torso still; only your legs move. Choose a weight you can move slowly.",
+      "figureWrong": "hip-abduction-machine/rocking-wrong",
+      "figureRight": "hip-abduction-machine/rocking-right"
+    },
+    {
+      "id": "slumped",
+      "title": "Slumping in the seat",
+      "joint": "back",
+      "whyRisky": "Slumping with the pelvis tucked under holds the lower back rounded for the whole set while you push against the load, and the hips are no longer in the position the machine is built for.",
+      "fix": "Sit tall with your hips all the way back in the seat and a natural curve in your lower back. Hold the handles to stay in place.",
+      "figureWrong": "hip-abduction-machine/slumped-wrong",
+      "figureRight": "hip-abduction-machine/slumped-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back against the pad; torso still.", "Sit tall with a natural curve in your lower back."],
+    "shoulders": [],
+    "knees": ["Pads on the outside of your knees or thighs."],
+    "other": ["Push out slowly and pause at the widest point.", "Return under control; do not let the weights crash."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "hip-abduction-machine/start", "end": "hip-abduction-machine/end" }
+  },
+  "detailRegion": "hip"
+}

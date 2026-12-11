@@ -1,0 +1,81 @@
+{
+  "id": "cable-crossover",
+  "name": "Cable crossover (fly)",
+  "aliases": ["cable fly", "cable flye", "cable chest fly", "pec fly", "standing cable fly", "crossover"],
+  "equipment": ["cable"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "A standing cable fly: sweep two handles together in front of your chest with slightly bent arms. The cables keep tension on the chest through the whole arc.",
+  "steps": {
+    "beginner": [
+      "Set both pulleys high (the standard version) and attach a single handle to each.",
+      "Take a handle in each hand and step forward into the middle with a staggered stance, so the cables are tight and your arms are out wide.",
+      "Lean forward slightly from the hips with your chest up and a soft bend in your elbows.",
+      "Breathe out and sweep your hands down and together in a wide arc until they meet in front of your lower chest.",
+      "Squeeze your chest for a moment, keeping the same bend in your elbows.",
+      "Breathe in and let your arms open slowly along the same arc until you feel a comfortable stretch across your chest."
+    ],
+    "advanced": [
+      "A fly is a single-joint movement: the elbows stay at a fixed bend while the pectoralis major brings the upper arms across the body (horizontal adduction). The front delts assist and the biceps hold the elbow angle.",
+      "Cables keep tension on the chest even when the hands are together, where a dumbbell fly loses most of its load. The pull is hardest when the cable runs at right angles to the upper arm.",
+      "The chest fibers fan out from the collarbone down to the lower breastbone. Pulling from high to low lines up with the lower fibers, and from low to high with the upper fibers. The effect is plausible but small.",
+      "Open the arms only as far as your shoulders stay comfortable and your shoulder blades stay in place. Reaching far behind the body stretches the front of the shoulder more than the chest."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior"],
+    "stabilizers": ["biceps-long-head", "biceps-short-head", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "high-to-low",
+      "label": "High to low",
+      "group": "Cable height",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "explanation": "Pulleys set high, hands sweeping down and together: the pull lines up with the lower, downward-running chest fibers.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce, so treat it as a reasonable idea, not a proven effect."
+    },
+    {
+      "id": "low-to-high",
+      "label": "Low to high",
+      "group": "Cable height",
+      "emphasis": { "primary": ["pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
+      "explanation": "Pulleys set low, hands sweeping up and together: the pull follows the upward line of the upper chest fibers, and the front delts help more.",
+      "evidence": "limited",
+      "evidenceNote": "Based on fiber direction and on the upper chest's role in raising the arm forward. Direct studies comparing cable heights are scarce."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-locked",
+      "title": "Locking the elbows straight",
+      "joint": "elbow",
+      "whyRisky": "Locked elbows turn the arm into a long lever, so the inner elbow and the front of the shoulder take a strong pull at the wide, stretched end of the movement.",
+      "fix": "Keep a slight bend in your elbows, as if hugging a large barrel, and hold that angle throughout. The movement happens at the shoulders, not the elbows.",
+      "figureWrong": "cable-crossover/elbows-locked-wrong",
+      "figureRight": "cable-crossover/elbows-locked-right"
+    },
+    {
+      "id": "shoulders-rolling-forward",
+      "title": "Rolling the shoulders forward",
+      "joint": "shoulder",
+      "whyRisky": "When the upper back rounds and the shoulders roll forward as the hands meet, the front of the shoulder works in a cramped position under load and the front delts take over from the chest.",
+      "fix": "Keep your chest up and your shoulder blades slightly back and down. Bring your hands together in front of your chest without hunching forward.",
+      "figureWrong": "cable-crossover/shoulders-rolling-forward-wrong",
+      "figureRight": "cable-crossover/shoulders-rolling-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Slight forward lean from the hips with a flat back."],
+    "shoulders": ["Chest up, shoulder blades slightly back and down.", "Open the arms only as far as your shoulders feel comfortable."],
+    "knees": [],
+    "other": ["Soft, fixed bend in the elbows, as if hugging a barrel.", "Staggered stance for balance.", "Control the way back out."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-crossover/start", "end": "cable-crossover/end" }
+  },
+  "detailRegion": "chest"
+}

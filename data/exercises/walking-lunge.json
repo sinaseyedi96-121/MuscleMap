@@ -1,0 +1,82 @@
+{
+  "id": "walking-lunge",
+  "name": "Walking lunge",
+  "aliases": ["lunges", "walking lunges", "dumbbell walking lunge", "forward lunge", "DB lunge"],
+  "equipment": ["dumbbell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Step forward into a lunge, stand up and step straight into the next one, alternating legs as you walk. It trains the quads and glutes one leg at a time and challenges your balance.",
+  "steps": {
+    "beginner": [
+      "Stand tall with a dumbbell in each hand at your sides, feet hip-width apart.",
+      "Take a long step forward with one leg and land on your whole foot.",
+      "Lower your body by bending both knees until your back knee is just above the floor and your front thigh is about parallel to it. Keep your front knee in line with your toes.",
+      "Push through your front foot to rise and bring your back foot forward, stepping straight into the next lunge with the other leg.",
+      "Keep your torso tall and your abs braced as you walk. Breathe in as you lower and out as you rise.",
+      "Use a clear, flat path, and stand up fully before you turn around."
+    ],
+    "advanced": [
+      "Each step is a single-leg squat for the front leg: its quads straighten the knee and its glute and adductor magnus straighten the hip, while the gluteus medius and minimus keep the pelvis level.",
+      "Walking adds a balance and braking demand: each landing must be absorbed by the front leg before you push off again.",
+      "Step length and torso lean set the split: shorter steps with an upright torso favor the quads, longer steps with a slight forward lean favor the glutes.",
+      "The front knee traveling past the toes is normal, especially with shorter steps; keep it in line with the foot."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "erector-spinae", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "short-upright",
+      "label": "Short step, upright torso",
+      "group": "Step and torso",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "Shorter steps with an upright torso let the front knee travel further forward, so the quads do a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+    },
+    {
+      "id": "long-lean",
+      "label": "Long step, forward lean",
+      "group": "Step and torso",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Longer steps with a slight forward lean bend the front hip more, so the glutes and adductors do a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-caving",
+      "title": "Letting the front knee cave in",
+      "joint": "knee",
+      "whyRisky": "When the front knee collapses inward past the foot, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Keep your front knee in line with your toes as you lower and rise. Squeeze the glute of your front leg and take a slightly shorter step if the knee still caves.",
+      "figureWrong": "walking-lunge/knee-caving-wrong",
+      "figureRight": "walking-lunge/knee-caving-right"
+    },
+    {
+      "id": "back-knee-slamming",
+      "title": "Dropping the back knee onto the floor",
+      "joint": "knee",
+      "whyRisky": "Dropping the back knee onto the floor sends a sharp impact through the kneecap and takes the work off the legs at the bottom of each step.",
+      "fix": "Lower under control until your back knee is just above the floor, then drive up through your front foot. Slower, slightly shorter steps help.",
+      "figureWrong": "walking-lunge/back-knee-slamming-wrong",
+      "figureRight": "walking-lunge/back-knee-slamming-right",
+      "focus": ["kneeL"]
+    }
+  ],
+  "cues": {
+    "back": ["Torso tall, abs braced."],
+    "shoulders": ["Shoulders relaxed, dumbbells hanging at your sides."],
+    "knees": ["Front knee tracks in line with your toes; it may travel past them.", "Lower the back knee to just above the floor; do not let it hit."],
+    "other": ["Land on your whole front foot.", "Push up through your front foot to step forward."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "walking-lunge/start", "end": "walking-lunge/end" }
+  },
+  "detailRegion": "thigh-front"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian split squat",
+  "aliases": ["Bulgarian squat", "rear-foot-elevated split squat", "RFESS", "split squat", "dumbbell Bulgarian split squat"],
+  "equipment": ["dumbbell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "A single-leg squat with your back foot resting on a bench behind you. It works the quads and glutes of the front leg hard and challenges your balance.",
+  "steps": {
+    "beginner": [
+      "Stand about two steps in front of a bench, facing away from it, holding a dumbbell in each hand.",
+      "Reach one foot back and rest the top of it on the bench. Your front foot should be far enough forward that your front knee can bend comfortably.",
+      "Stand tall with most of your weight on the front leg and your abs braced.",
+      "Breathe in and lower straight down by bending your front knee, letting it travel forward in line with your toes, until your back knee is close to the floor or your front thigh is about parallel to it.",
+      "Push through your whole front foot to stand back up, breathing out.",
+      "Finish all reps on one side, then switch legs."
+    ],
+    "advanced": [
+      "The front leg does most of the work: its quads straighten the knee while its glute and adductor magnus straighten the hip. The back leg mainly helps with balance, and its hip flexors are stretched.",
+      "Standing mostly on one leg makes the gluteus medius and minimus work hard to keep the pelvis level and the knee on track.",
+      "Stride length and torso angle set the split: a shorter stride with an upright torso favors the quads, a longer stride with a slight forward lean favors the glutes.",
+      "Because each leg works on its own, the split squat trains both sides evenly and needs far less load than a back squat for a similar effort in the legs."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "erector-spinae", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "short-upright",
+      "label": "Short stride, upright torso",
+      "group": "Stride and torso",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "A shorter stride with an upright torso lets the front knee travel further forward, so the quads do a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+    },
+    {
+      "id": "long-lean",
+      "label": "Long stride, forward lean",
+      "group": "Stride and torso",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "A longer stride with a slight forward lean bends the front hip more, so the glutes and adductors do a bigger share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-caving",
+      "title": "Letting the front knee cave in",
+      "joint": "knee",
+      "whyRisky": "When the front knee collapses inward past the foot, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee. On one leg this is harder to control than in a squat.",
+      "fix": "Keep your front knee in line with your toes. Squeeze the glute of your front leg and go only as deep as you can keep the knee on track.",
+      "figureWrong": "bulgarian-split-squat/knee-caving-wrong",
+      "figureRight": "bulgarian-split-squat/knee-caving-right"
+    },
+    {
+      "id": "front-heel-lifting",
+      "title": "Letting the front heel lift",
+      "joint": "knee",
+      "whyRisky": "With the front heel off the floor, your weight moves onto the ball of the foot, more of the load shifts to the front of the knee and balance gets harder.",
+      "fix": "Keep your whole front foot flat and push through your mid-foot and heel. If the heel lifts, place your front foot a little further forward.",
+      "figureWrong": "bulgarian-split-squat/front-heel-lifting-wrong",
+      "figureRight": "bulgarian-split-squat/front-heel-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Torso tall or leaning slightly forward, back flat."],
+    "shoulders": [],
+    "knees": ["Front knee tracks in line with your toes; it may travel past them.", "Lower the back knee under control; do not drop onto it."],
+    "other": ["Whole front foot flat, weight through mid-foot and heel.", "Keep most of your weight on the front leg."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "bulgarian-split-squat/start", "end": "bulgarian-split-squat/end" }
+  },
+  "detailRegion": "thigh-front"
+}

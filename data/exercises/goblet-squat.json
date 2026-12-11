@@ -1,0 +1,99 @@
+{
+  "id": "goblet-squat",
+  "name": "Goblet squat",
+  "aliases": ["dumbbell goblet squat", "kettlebell goblet squat", "goblet squats", "front-loaded squat"],
+  "equipment": ["dumbbell"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A squat holding one dumbbell against your chest. The weight in front helps you stay upright and sit deep, which makes it a good way to learn to squat.",
+  "steps": {
+    "beginner": [
+      "Hold one dumbbell vertically against your chest, cupping the top end with both hands, elbows pointing down.",
+      "Stand with your feet about shoulder-width apart, toes turned out slightly.",
+      "Brace your abs and keep your chest up.",
+      "Breathe in and sit down between your hips, letting your knees travel forward in line with your toes.",
+      "Go as deep as you can with your chest up and your back neutral; your elbows may brush the inside of your knees.",
+      "Drive up through your whole foot to stand, breathing out near the top."
+    ],
+    "advanced": [
+      "The weight in front acts as a counterbalance, so most people can sit deeper with a more upright torso than in a back squat. That makes it a good way to learn the squat pattern.",
+      "The quads (mainly the three vasti) straighten the knees and the glutes and adductor magnus straighten the hips. The upper back and front delts work to hold the weight close.",
+      "Knees traveling past the toes is normal and needed for depth; keep them in line with your toes.",
+      "The load is limited by how heavy a dumbbell you can hold, so the goblet squat suits beginners, warm-ups and higher reps."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["erector-spinae", "multifidus", "rectus-abdominis", "transversus-abdominis", "gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "deltoid-anterior"]
+  },
+  "variations": [
+    {
+      "id": "normal-stance",
+      "label": "Shoulder-width stance",
+      "group": "Stance width",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "explanation": "The standard stance: the quads and glutes share most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Back-squat EMG studies found quad activity about the same at every stance width; the goblet squat itself has not been studied this way."
+    },
+    {
+      "id": "wide-stance",
+      "label": "Wide stance",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "A wide stance with the toes turned out asks more of the glutes and probably the inner thighs; the quads still work hard.",
+      "evidence": "limited",
+      "evidenceNote": "Based on back-squat EMG studies, which found more glute activity with a wide stance and mixed results for the inner thigh; not studied in the goblet squat itself."
+    },
+    {
+      "id": "heels-flat",
+      "label": "Heels flat",
+      "group": "Heels",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "explanation": "Feet flat on the floor: the standard version, with the quads and glutes sharing the work.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles; studies comparing heel height in the goblet squat are lacking."
+    },
+    {
+      "id": "heels-raised",
+      "label": "Heels raised",
+      "group": "Heels",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "Heels on a small plate or wedge let the knees travel further forward and the torso stay more upright, which shifts more of the work to the quads.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the change in knee and hip angles; direct studies on muscle activity or growth are lacking."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees cave in",
+      "joint": "knee",
+      "whyRisky": "When the knees collapse inward past the feet, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Push your knees out so they track in line with your toes on the way down and up. Turning your toes out slightly and spreading the floor with your feet helps.",
+      "figureWrong": "goblet-squat/knees-caving-wrong",
+      "figureRight": "goblet-squat/knees-caving-right"
+    },
+    {
+      "id": "chest-dropping",
+      "title": "Letting the chest drop",
+      "joint": "back",
+      "whyRisky": "Letting the chest fall toward the thighs with a rounded back holds the spine in a flexed position while it supports the weight in front of you.",
+      "fix": "Hold the dumbbell close against your chest, keep your elbows down and your chest up, and squat only as deep as you can keep it that way. A little rounding of the lower back at the very bottom of a deep squat is common; the fault is the whole back rounding as the chest drops.",
+      "figureWrong": "goblet-squat/chest-dropping-wrong",
+      "figureRight": "goblet-squat/chest-dropping-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest up, back neutral.", "Hold the weight close against your chest."],
+    "shoulders": ["Elbows point down, under the dumbbell."],
+    "knees": ["Knees track in line with your toes; they may travel past them."],
+    "other": ["Whole foot flat, weight over mid-foot.", "Sit down between your hips."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "goblet-squat/start", "end": "goblet-squat/end" }
+  },
+  "detailRegion": "thigh-front"
+}

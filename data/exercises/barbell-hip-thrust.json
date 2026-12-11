@@ -1,0 +1,81 @@
+{
+  "id": "barbell-hip-thrust",
+  "name": "Barbell hip thrust",
+  "aliases": ["hip thrust", "hip thrusts", "barbell glute bridge", "glute bridge", "barbell hip thrusts"],
+  "equipment": ["barbell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "With your upper back on a bench and a barbell across your hips, drive your hips up until your body is straight. It targets the glutes, hardest at the top of the movement.",
+  "steps": {
+    "beginner": [
+      "Sit on the floor with your upper back against the edge of a bench and a padded barbell across your hips.",
+      "Bend your knees and plant your feet flat, about hip-width apart, where your shins will be vertical at the top.",
+      "Brace your abs, tuck your chin and hold the bar in place with your hands.",
+      "Breathe out and drive through your heels to lift your hips until they are in line with your torso and knees.",
+      "Squeeze your glutes at the top for a moment, ribs down.",
+      "Lower your hips under control until they are just above the floor, breathing in."
+    ],
+    "advanced": [
+      "The hip thrust loads the glutes most in the top position, where the hips are straight. That is the opposite of squats and deadlifts, which are hardest near the bottom.",
+      "The bench is the pivot: your upper back rolls on it while your torso and thighs move together. Keeping the chin tucked and the eyes forward lets the torso move as one unit.",
+      "Shin angle sets the split between the quads and hamstrings; vertical shins at the top are the usual target.",
+      "Use a bar pad or folded mat for comfort; the bar sits in the crease of the hips."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus"],
+    "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"],
+    "stabilizers": ["gluteus-medius", "erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "feet-closer",
+      "label": "Feet closer",
+      "group": "Foot position",
+      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Feet closer to your hips bend the knees more, so the quads help more and the hamstrings less.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+    },
+    {
+      "id": "feet-farther",
+      "label": "Feet farther away",
+      "group": "Foot position",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Feet farther away straighten the knees more, so the hamstrings help more and the quads less.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "overarching",
+      "title": "Over-arching the lower back at the top",
+      "joint": "back",
+      "whyRisky": "Pushing the hips past straight by arching the lower back and flaring the ribs makes the lower back finish the lift, loading its joints in extension, while the glutes do less at the top.",
+      "fix": "Tuck your chin, keep your ribs down and stop when your hips are straight and in line with your torso. Finish with a glute squeeze, not an arch.",
+      "figureWrong": "barbell-hip-thrust/overarching-wrong",
+      "figureRight": "barbell-hip-thrust/overarching-right"
+    },
+    {
+      "id": "neck-cranked",
+      "title": "Throwing the head back",
+      "joint": "neck",
+      "whyRisky": "Throwing the head back over the bench bends the neck backward under tension and usually pulls the lower back into an arch with it.",
+      "fix": "Keep your chin tucked and your eyes forward, toward your knees, as your hips rise. Your head and upper back move together on the bench.",
+      "figureWrong": "barbell-hip-thrust/neck-cranked-wrong",
+      "figureRight": "barbell-hip-thrust/neck-cranked-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down at the top; finish with the glutes, not the lower back."],
+    "shoulders": ["Upper back on the bench edge, just below the shoulder blades."],
+    "knees": ["Shins vertical at the top, knees in line with your toes."],
+    "other": ["Chin tucked, eyes forward.", "Drive through your heels."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-hip-thrust/start", "end": "barbell-hip-thrust/end" }
+  },
+  "detailRegion": "hip"
+}

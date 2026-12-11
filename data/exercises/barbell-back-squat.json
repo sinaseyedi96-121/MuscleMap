@@ -1,0 +1,171 @@
+{
+  "id": "barbell-back-squat",
+  "name": "Barbell back squat",
+  "aliases": ["back squat", "squat", "barbell squat", "high-bar squat", "low-bar squat", "BB squat"],
+  "equipment": ["barbell"],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "Squat down with a barbell across your upper back and stand back up. It trains the quads and glutes, while the adductors and the whole trunk work hard to keep you stable.",
+  "steps": {
+    "beginner": [
+      "Set the bar in a rack at about mid-chest height, with the safety bars just below your lowest squat position.",
+      "Step under the bar and rest it on the muscle at the top of your shoulders, not on your neck. Grip it just outside your shoulders.",
+      "Stand up to lift the bar out, take two or three steps back and set your feet about shoulder-width apart, toes turned out slightly.",
+      "Take a big breath, brace your abs and keep your chest up.",
+      "Sit down between your hips, letting your knees travel forward in line with your toes, until your thighs are at least parallel to the floor or as deep as you can go with a neutral spine.",
+      "Drive up through your whole foot, keeping your knees in line with your toes and your chest up. Breathe out near the top."
+    ],
+    "advanced": [
+      "The quads straighten the knees, with the three vasti doing most of that work, while the glutes and adductor magnus straighten the hips. The rectus femoris crosses the hip as well, so it lengthens at one end as it shortens at the other and does less than the vasti.",
+      "Balance: the bar should stay over mid-foot throughout. The knees moving forward and the hips moving back are both needed to keep it there; knees traveling past the toes is normal.",
+      "Bar position changes the torso angle: a high bar keeps you upright with more knee bend (more quads), while a low bar adds forward lean and hip bend (more glutes, adductors and back).",
+      "Depth: deeper squats train the glutes and adductors through a longer range. A little rounding of the lower back at the very bottom of a deep squat is common; heavy rounding under load is the fault to avoid.",
+      "Bracing: a deep breath held against tight abs, with a belt if you use one, raises the pressure inside the abdomen and stiffens the trunk under the bar."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["erector-spinae", "multifidus", "rectus-abdominis", "transversus-abdominis", "gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus"]
+  },
+  "variations": [
+    {
+      "id": "high-bar",
+      "label": "High bar",
+      "group": "Bar position",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "adductor-magnus", "rectus-femoris"] },
+      "explanation": "Bar on top of the upper traps: the torso stays more upright and the knees bend more, so the quads do a larger share.",
+      "evidence": "moderate",
+      "evidenceNote": "A review of biomechanics studies found more knee bend, a more upright torso and greater quad activity with a high bar. Short-term measures; no long-term growth comparison.",
+      "sources": [
+        {
+          "citation": "Glassbrook DJ, Helms ER, Brown SR, Storey AG (2017). A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res 31(9):2618-2634.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
+        }
+      ]
+    },
+    {
+      "id": "low-bar",
+      "label": "Low bar",
+      "group": "Bar position",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus", "erector-spinae"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Bar lower, across the rear delts: you lean forward more and the hips bend more, so the glutes, adductors and spinal erectors do a larger share.",
+      "evidence": "moderate",
+      "evidenceNote": "A review of biomechanics studies found more hip bend, more forward lean and greater glute, adductor and erector activity with a low bar. Short-term measures; no long-term growth comparison.",
+      "sources": [
+        {
+          "citation": "Glassbrook DJ, Helms ER, Brown SR, Storey AG (2017). A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res 31(9):2618-2634.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
+        }
+      ]
+    },
+    {
+      "id": "normal-stance",
+      "label": "Hip- to shoulder-width stance",
+      "group": "Stance width",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "explanation": "The standard stance: the quads and glutes share most of the work.",
+      "evidence": "moderate",
+      "evidenceNote": "Two small EMG studies of experienced lifters found quad activity about the same at every stance width. No long-term growth study compares stance widths.",
+      "sources": [
+        {
+          "citation": "Paoli A, Marcolin G, Petrone N (2009). The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads. J Strength Cond Res 23(1):246-250.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19130646/"
+        },
+        {
+          "citation": "McCaw ST, Melrose DR (1999). Stance width and bar load effects on leg muscle activity during the parallel squat. Med Sci Sports Exerc 31(3):428-436.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
+        }
+      ]
+    },
+    {
+      "id": "wide-stance",
+      "label": "Wide stance",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "A wide stance with the toes turned out asks more of the glutes and probably the inner thighs; the quads work about as hard as in a normal stance.",
+      "evidence": "moderate",
+      "evidenceNote": "Two small EMG studies agree that quad activity stays about the same and that glute activity rises with a wide stance. For the inner thigh they differ: one found stance width changed adductor activity, the other found no difference.",
+      "sources": [
+        {
+          "citation": "Paoli A, Marcolin G, Petrone N (2009). The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads. J Strength Cond Res 23(1):246-250.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19130646/"
+        },
+        {
+          "citation": "McCaw ST, Melrose DR (1999). Stance width and bar load effects on leg muscle activity during the parallel squat. Med Sci Sports Exerc 31(3):428-436.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
+        }
+      ]
+    },
+    {
+      "id": "half-squat",
+      "label": "Half squat (knees about 90°)",
+      "group": "Depth",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "adductor-magnus"] },
+      "explanation": "Stopping with the knees bent about 90 degrees trained the quads about as well as deeper squats in a 10-week study, but the glutes and adductors grew less.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week MRI study in 17 men compared full and half squats. A single small study, but it fits the longer range the hips work through in deep squats.",
+      "sources": [
+        {
+          "citation": "Kubo K, Ikebukuro T, Yata H (2019). Effects of squat training with different depths on lower limb muscle volumes. Eur J Appl Physiol 119(9):1933-1942.",
+          "url": "https://doi.org/10.1007/s00421-019-04181-y"
+        }
+      ]
+    },
+    {
+      "id": "full-squat",
+      "label": "Full depth",
+      "group": "Depth",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "adductor-magnus"], "secondary": ["rectus-femoris"] },
+      "explanation": "Squatting until the thighs are below parallel trains the glutes and adductors through a longer range; in a 10-week study they grew more than twice as much as with half squats.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week MRI study in 17 men: full squats grew the glutes and adductors more than half squats, quad growth was similar, and the rectus femoris and hamstrings did not grow in either group.",
+      "sources": [
+        {
+          "citation": "Kubo K, Ikebukuro T, Yata H (2019). Effects of squat training with different depths on lower limb muscle volumes. Eur J Appl Physiol 119(9):1933-1942.",
+          "url": "https://doi.org/10.1007/s00421-019-04181-y"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees cave in",
+      "joint": "knee",
+      "whyRisky": "When the knees collapse inward past the feet, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Push your knees out so they track in line with your toes all the way down and up. Turning your toes out slightly and spreading the floor with your feet helps; use a lighter load if your knees still cave.",
+      "figureWrong": "barbell-back-squat/knees-caving-wrong",
+      "figureRight": "barbell-back-squat/knees-caving-right"
+    },
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back at the bottom",
+      "joint": "back",
+      "whyRisky": "A clearly rounded lower back with the chest dropping loads the spine in a flexed position under the bar. A little rounding at the very bottom of a deep squat is common; heavy rounding under load is the problem.",
+      "fix": "Squat to a depth where you can keep a neutral spine and your chest up. Brace before each rep, and build depth gradually with lighter loads.",
+      "figureWrong": "barbell-back-squat/rounded-back-wrong",
+      "figureRight": "barbell-back-squat/rounded-back-right"
+    },
+    {
+      "id": "heels-lifting",
+      "title": "Letting the heels lift",
+      "joint": "knee",
+      "whyRisky": "With the heels off the floor, your weight moves onto the balls of the feet, more of the load shifts to the front of the knees and your balance under the bar suffers.",
+      "fix": "Keep your whole foot flat with your weight over mid-foot; your knees may travel past your toes. If your heels still lift, widen your stance a little, turn your toes out slightly or use a small heel raise.",
+      "figureWrong": "barbell-back-squat/heels-lifting-wrong",
+      "figureRight": "barbell-back-squat/heels-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Brace before each rep and keep your chest up.", "Neutral spine; squat as deep as you can keep it."],
+    "shoulders": ["Bar on your upper back, not your neck; squeeze the bar and pull your shoulder blades together."],
+    "knees": ["Knees track in line with your toes; they may travel past them.", "Push your knees out as you stand up."],
+    "other": ["Whole foot flat, weight over mid-foot.", "Squat in a rack with the safety bars set just below your lowest point."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" }
+  },
+  "detailRegion": "thigh-front"
+}

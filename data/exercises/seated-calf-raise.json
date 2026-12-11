@@ -1,0 +1,111 @@
+{
+  "id": "seated-calf-raise",
+  "name": "Seated calf raise",
+  "aliases": ["seated calf raises", "seated calf machine", "bent-knee calf raise", "soleus raise"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Rise onto the balls of your feet while seated, with a pad on your lower thighs. With the knees bent, the soleus does most of the work.",
+  "steps": {
+    "beginner": [
+      "Sit on the machine and place the balls of your feet on the footplate, heels hanging off, feet about hip-width apart.",
+      "Set the knee pad snugly on your lower thighs, just above your knees.",
+      "Raise your heels slightly and release the safety lever.",
+      "Lower your heels slowly until you feel a stretch in your calves, and pause briefly.",
+      "Breathe out and push up onto the balls of your feet as high as you can.",
+      "Pause at the top, then lower slowly. Put the safety lever back when you finish."
+    ],
+    "advanced": [
+      "With the knees bent about 90 degrees, the gastrocnemius, which crosses the knee, is slack and contributes less. The soleus, which crosses only the ankle, does most of the work.",
+      "In a 12-week study, the soleus grew about the same with seated and standing raises, while the gastrocnemius barely grew with seated raises. Seated raises are a good partner to a straight-knee calf exercise, not a replacement.",
+      "Use a full range with a pause in the deep stretch; the long Achilles tendon stores energy and makes bouncing easy, which takes work away from the muscle.",
+      "Toe direction matters even less here than in standing raises, because the gastrocnemius heads do little with the knees bent."
+    ]
+  },
+  "muscles": {
+    "primary": ["soleus"],
+    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"],
+    "stabilizers": []
+  },
+  "variations": [
+    {
+      "id": "knees-bent",
+      "label": "Knees bent (this exercise)",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "With the knees bent the gastrocnemius is slack and contributes less, so the soleus does a bigger share of the work.",
+      "evidence": "strong",
+      "evidenceNote": "Basic two-joint muscle mechanics. A bigger share does not mean more growth: in a 12-week study the soleus grew about the same with seated and standing raises.",
+      "sources": [
+        {
+          "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
+          "url": "https://doi.org/10.3389/fphys.2023.1272106"
+        }
+      ]
+    },
+    {
+      "id": "knees-straight",
+      "label": "Knees straight (standing raise)",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral"], "secondary": ["soleus"] },
+      "explanation": "With straight knees, as in a standing raise, the gastrocnemius is stretched and does a large share; in a 12-week study it grew far more than with seated raises.",
+      "evidence": "strong",
+      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both.",
+      "sources": [
+        {
+          "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
+          "url": "https://doi.org/10.3389/fphys.2023.1272106"
+        }
+      ]
+    },
+    {
+      "id": "toes-out",
+      "label": "Toes turned out",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-medial"] },
+      "explanation": "Turning the toes out may shift a little of the remaining calf work to the inner gastrocnemius head; the soleus still does most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller."
+    },
+    {
+      "id": "toes-in",
+      "label": "Toes turned in",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-lateral"] },
+      "explanation": "Turning the toes in may shift a little of the remaining calf work to the outer gastrocnemius head; the soleus still does most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "pad-on-kneecaps",
+      "title": "Resting the pad on the kneecaps",
+      "joint": "knee",
+      "whyRisky": "With the pad resting on the kneecaps, the whole load presses down on the front of the knee joints instead of on the thighs.",
+      "fix": "Set the pad on your lower thighs, just above your knees, snug but comfortable.",
+      "figureWrong": "seated-calf-raise/pad-on-kneecaps-wrong",
+      "figureRight": "seated-calf-raise/pad-on-kneecaps-right"
+    },
+    {
+      "id": "rocking-torso",
+      "title": "Rocking the torso to lift the weight",
+      "joint": "back",
+      "whyRisky": "Leaning far back and rocking the torso to heave the pad up uses body weight and the lower back to move the load, and the calves do less of the work.",
+      "fix": "Sit tall with your hands on the pad or the handles and let only your ankles move. Lower the weight if you have to rock.",
+      "figureWrong": "seated-calf-raise/rocking-torso-wrong",
+      "figureRight": "seated-calf-raise/rocking-torso-right"
+    }
+  ],
+  "cues": {
+    "back": ["Sit tall; only your ankles move."],
+    "shoulders": [],
+    "knees": ["Pad on your lower thighs, just above the knees, not on the kneecaps."],
+    "other": ["Full range: deep stretch at the bottom, full rise at the top.", "Pause at the bottom; no bouncing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "seated-calf-raise/start", "end": "seated-calf-raise/end" }
+  },
+  "detailRegion": "lower-leg"
+}

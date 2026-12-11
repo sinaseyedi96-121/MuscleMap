@@ -1,0 +1,109 @@
+{
+  "id": "leg-press",
+  "name": "Leg press",
+  "aliases": ["leg press machine", "45-degree leg press", "sled leg press", "seated leg press", "machine leg press"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A machine press for the legs: lower a weighted platform toward you by bending your knees, then push it away. It trains the quads and glutes with your back supported.",
+  "steps": {
+    "beginner": [
+      "Sit in the machine with your back and hips flat against the pad.",
+      "Place your feet in the middle of the platform about shoulder-width apart, toes turned out slightly.",
+      "Press the platform up a little, release the safety handles and hold the side handles.",
+      "Breathe in and lower the platform slowly by bending your knees, keeping them in line with your toes.",
+      "Stop when your knees are bent about 90 degrees or a little more, and before your hips start to lift off the seat.",
+      "Push through your whole foot to straighten your legs, stopping just short of locking your knees. Breathe out as you push.",
+      "Lock the safety handles before you take your feet off the platform."
+    ],
+    "advanced": [
+      "The leg press trains the same leg muscles as the squat (quads, glutes, adductor magnus) with the back supported, so the trunk does far less work and leg fatigue, not the back, usually ends the set.",
+      "Depth is limited by the hips: once they start to roll off the seat, the lower back rounds. Go only as deep as your pelvis stays down.",
+      "Foot position changes the hip and knee angles: higher and wider shifts a little more work to the glutes and adductors, lower and narrower to the quads. The quads do most of the work in every position.",
+      "Push through the whole foot; pushing only through the toes shifts the load toward the front of the knee and the calves."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "rectus-abdominis", "soleus"]
+  },
+  "variations": [
+    {
+      "id": "feet-high",
+      "label": "Feet high",
+      "group": "Foot height",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Feet high on the platform bend the hips more and the knees less, so the glutes do a bigger share; the quads still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position."
+    },
+    {
+      "id": "feet-low",
+      "label": "Feet low",
+      "group": "Foot height",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "explanation": "Feet low on the platform let the knees bend and travel further forward, so the quads do a bigger share. Keep your heels down.",
+      "evidence": "limited",
+      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position."
+    },
+    {
+      "id": "narrow-stance",
+      "label": "Feet narrow",
+      "group": "Stance width",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus"] },
+      "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles; studies on leg-press stance width are few and show the quads doing most of the work at any width."
+    },
+    {
+      "id": "wide-stance",
+      "label": "Feet wide",
+      "group": "Stance width",
+      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Feet wide with the toes turned out bring in more of the inner thighs and glutes; the quads still do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-curling",
+      "title": "Letting the hips curl off the seat",
+      "joint": "back",
+      "whyRisky": "Lowering the platform so far that the hips roll up off the seat rounds the lower back while the legs hold a heavy load, so the spine takes part of that load in a flexed position.",
+      "fix": "Lower the platform only as far as your hips and lower back stay flat on the pad. Move the seat back or place your feet a little higher if your hips start to lift.",
+      "figureWrong": "leg-press/hips-curling-wrong",
+      "figureRight": "leg-press/hips-curling-right"
+    },
+    {
+      "id": "locking-knees",
+      "title": "Locking the knees hard",
+      "joint": "knee",
+      "whyRisky": "Snapping the knees fully straight under a heavy platform rests the load on the locked knee joints instead of the muscles, and a knee pushed slightly backward is held at the end of its range.",
+      "fix": "Stop just short of locking out, with your knees straight but soft, then lower the platform under control.",
+      "figureWrong": "leg-press/locking-knees-wrong",
+      "figureRight": "leg-press/locking-knees-right"
+    },
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees cave in",
+      "joint": "knee",
+      "whyRisky": "When the knees collapse toward each other, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "fix": "Keep your knees in line with your toes as you lower and press. Set your feet about shoulder-width apart with your toes turned out slightly and push through your whole foot.",
+      "figureWrong": "leg-press/knees-caving-wrong",
+      "figureRight": "leg-press/knees-caving-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips and lower back stay flat on the pad."],
+    "shoulders": [],
+    "knees": ["Knees track in line with your toes.", "Stop just short of locking your knees."],
+    "other": ["Push through your whole foot.", "Lock the safety handles before you get out."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "leg-press/start", "end": "leg-press/end" }
+  },
+  "detailRegion": "thigh-front"
+}

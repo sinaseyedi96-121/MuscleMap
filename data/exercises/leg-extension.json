@@ -1,0 +1,100 @@
+{
+  "id": "leg-extension",
+  "name": "Leg extension",
+  "aliases": ["leg extensions", "knee extension", "quad extension", "machine leg extension"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A seated machine exercise that straightens your knees against a pad on your shins. It isolates the quadriceps, including the rectus femoris, which squats train less.",
+  "steps": {
+    "beginner": [
+      "Adjust the backrest so your knees line up with the machine's pivot point when you sit back.",
+      "Set the lower pad so it rests on your shins just above your ankles.",
+      "Sit back with your hips against the seat and hold the handles.",
+      "Breathe out and straighten your knees to lift the pad until your legs are straight or nearly straight.",
+      "Pause briefly at the top, squeezing your thighs.",
+      "Lower the pad slowly until your knees are bent about 90 degrees or a little more, breathing in."
+    ],
+    "advanced": [
+      "The leg extension isolates the quadriceps: all four parts straighten the knee while nothing else moves.",
+      "It works the rectus femoris hard. In squats the hip straightens at the same time as the knee, so this two-joint muscle barely changes length; here the hip stays still and the rectus femoris shortens fully at the knee.",
+      "Lining the knee up with the pivot makes the machine's arc match the knee's natural movement.",
+      "Reclining the seat straightens the hip and lengthens the rectus femoris, so it works at a longer length; sitting upright leaves more of the work to the three vasti.",
+      "Lower slowly: controlling the weight down keeps tension on the quads through the whole range."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"],
+    "secondary": [],
+    "stabilizers": []
+  },
+  "variations": [
+    {
+      "id": "seat-upright",
+      "label": "Seat upright",
+      "group": "Seat back angle",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["rectus-femoris"] },
+      "explanation": "With the seat upright the hip is bent, so the rectus femoris is slack at the hip and the three vasti do most of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research."
+    },
+    {
+      "id": "seat-reclined",
+      "label": "Seat reclined",
+      "group": "Seat back angle",
+      "emphasis": { "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": [] },
+      "explanation": "Reclining the seat straightens the hip, which lengthens the rectus femoris so it works at a longer length.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research."
+    },
+    {
+      "id": "toes-in",
+      "label": "Toes turned in",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["vastus-lateralis"], "secondary": ["vastus-medialis", "vastus-intermedius", "rectus-femoris"] },
+      "explanation": "Turning the toes in is often said to shift work to the outer quad. Any effect is small.",
+      "evidence": "limited",
+      "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown."
+    },
+    {
+      "id": "toes-out",
+      "label": "Toes turned out",
+      "group": "Toe direction",
+      "emphasis": { "primary": ["vastus-medialis"], "secondary": ["vastus-lateralis", "vastus-intermedius", "rectus-femoris"] },
+      "explanation": "Turning the toes out is often said to shift work to the inner \"teardrop\" quad. Any effect is small.",
+      "evidence": "limited",
+      "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-off-pivot",
+      "title": "Not lining the knee up with the pivot",
+      "joint": "knee",
+      "whyRisky": "When the knee sits well in front of the machine's pivot, the pad slides along the shin as you lift and the knee is pushed and pulled at an angle instead of turning smoothly with the machine.",
+      "fix": "Adjust the backrest so your knee joint lines up with the machine's pivot, and set the pad on your lower shin, just above your ankle.",
+      "figureWrong": "leg-extension/knee-off-pivot-wrong",
+      "figureRight": "leg-extension/knee-off-pivot-right"
+    },
+    {
+      "id": "hips-lifting",
+      "title": "Lifting the hips off the seat",
+      "joint": "back",
+      "whyRisky": "Letting the hips rise off the seat and leaning back at the top uses momentum and arches the lower back, and the quads do less of the work.",
+      "fix": "Hold the handles and keep your hips down on the seat. Use a weight you can lift with your thighs staying still.",
+      "figureWrong": "leg-extension/hips-lifting-wrong",
+      "figureRight": "leg-extension/hips-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips down on the seat, back against the pad."],
+    "shoulders": [],
+    "knees": ["Knee joint lined up with the machine's pivot.", "Pad on the lower shin, just above the ankle."],
+    "other": ["Hold the handles.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "leg-extension/start", "end": "leg-extension/end" }
+  },
+  "detailRegion": "thigh-front"
+}

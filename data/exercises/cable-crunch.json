@@ -1,0 +1,83 @@
+{
+  "id": "cable-crunch",
+  "name": "Cable crunch",
+  "aliases": ["kneeling cable crunch", "rope crunch", "kneeling rope crunch", "cable ab crunch", "cable crunches"],
+  "equipment": ["cable"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Kneel facing a high cable, hold a rope beside your head and curl your ribs down toward your hips. The rectus abdominis does the curling, and the weight stack lets you add load in small steps.",
+  "steps": {
+    "beginner": [
+      "Attach a rope to a high pulley and kneel facing the machine, about an arm's length away.",
+      "Hold the rope ends beside your head, at about ear height.",
+      "Set your hips above or slightly behind your knees and keep them there for the whole set.",
+      "Breathe out and curl your torso down, bringing your ribs toward your pelvis and your elbows toward your thighs.",
+      "Keep your hands fixed beside your head; your spine does the moving, not your arms.",
+      "Pause briefly at the bottom, then uncurl slowly until your back is straight again.",
+      "Pick a weight light enough that your hips stay still on every rep."
+    ],
+    "advanced": [
+      "The rectus abdominis flexes the spine: it pulls the ribs toward the pelvis. If the hips move instead, the hip muscles and your body weight do the work.",
+      "Think of rolling your spine down from the top, one section at a time. The range is shorter than it feels; that is normal for spinal flexion.",
+      "At the top of each rep, let your back return to straight so the abs work through their full range, without leaning back into an arch.",
+      "Turning so one elbow travels toward the opposite knee adds rotation and shifts more of the work to the obliques.",
+      "Because the weight is easy to adjust in small steps, the cable crunch suits steady progression like any other weighted exercise."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis"],
+    "secondary": ["external-oblique", "internal-oblique"],
+    "stabilizers": ["transversus-abdominis", "latissimus-dorsi"]
+  },
+  "variations": [
+    {
+      "id": "straight",
+      "label": "Straight down",
+      "group": "Direction",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
+      "explanation": "Curling straight down toward your thighs is pure spinal flexion, the main job of the rectus abdominis; the obliques on both sides help.",
+      "evidence": "limited",
+      "evidenceNote": "Based on functional anatomy rather than direct comparisons of straight and twisting cable crunches."
+    },
+    {
+      "id": "twisting",
+      "label": "Twisting (elbow toward the opposite knee)",
+      "group": "Direction",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["rectus-abdominis"] },
+      "explanation": "Turning as you curl adds trunk rotation, which is the obliques' job: the external oblique on one side works with the internal oblique on the other. Do all reps to one side, then switch.",
+      "evidence": "limited",
+      "evidenceNote": "Based on functional anatomy rather than direct comparisons with the straight cable crunch; the rectus abdominis still does much of the curling."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "neck-yanking",
+      "title": "Pulling with the arms and neck",
+      "joint": "neck",
+      "whyRisky": "Pulling the rope down with your arms and jamming your chin into your chest strains the neck, and the arms take over work meant for the abs.",
+      "fix": "Keep your hands fixed beside your head and your chin slightly tucked, about a fist's width from your chest. Let your ribs curl toward your pelvis; the arms only hold the rope.",
+      "figureWrong": "cable-crunch/neck-yanking-wrong",
+      "figureRight": "cable-crunch/neck-yanking-right"
+    },
+    {
+      "id": "hips-hinging",
+      "title": "Hinging at the hips instead of curling",
+      "joint": "back",
+      "whyRisky": "Tipping forward from the hips with a straight spine lets your body weight and hip muscles pull the cable down, so the abs, the muscles you are trying to train, do little of the work. The weight you can move this way is usually more than your abs can control.",
+      "fix": "Keep your hips still above or slightly behind your knees and move only your spine: roll your ribs down toward your pelvis, then uncurl. Use less weight if your hips start to move.",
+      "figureWrong": "cable-crunch/hips-hinging-wrong",
+      "figureRight": "cable-crunch/hips-hinging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Round your spine down; your hips stay still.", "Uncurl until your back is straight, without arching."],
+    "shoulders": [],
+    "knees": [],
+    "other": ["Hands fixed beside your head; the arms only hold the rope.", "Chin slightly tucked, about a fist's width from your chest.", "Breathe out as you curl down."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-crunch/start", "end": "cable-crunch/end" }
+  },
+  "detailRegion": "core"
+}

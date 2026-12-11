@@ -1,0 +1,82 @@
+{
+  "id": "parallel-bar-dip",
+  "name": "Parallel-bar dip",
+  "aliases": ["dip", "dips", "chest dip", "triceps dip", "bar dip"],
+  "equipment": ["bodyweight"],
+  "region": "chest",
+  "difficulty": 3,
+  "summary": "A bodyweight press on parallel bars: lower your body by bending your elbows, then push back up. It trains the lower chest and triceps hard and needs good shoulder control.",
+  "steps": {
+    "beginner": [
+      "Grip the parallel bars with your palms facing in, and jump or step up until your arms are straight and you are supported above the bars.",
+      "Press your shoulders down away from your ears and brace your abs. Bend your knees and cross your ankles if that helps you stay still.",
+      "Breathe in and bend your elbows to lower your body slowly, leaning your torso slightly forward.",
+      "Stop when your upper arms are about parallel to the floor, or earlier if your shoulders feel strained.",
+      "Push through your hands to straighten your arms and return to the top. Breathe out as you push.",
+      "If you cannot do full dips yet, use an assisted dip machine or a resistance band, or practice slow lowering."
+    ],
+    "advanced": [
+      "The dip combines straightening the elbows (triceps) with bringing the upper arms from behind the body back down beside it, driven by the lower (sternocostal) chest and the front delts. Your whole body weight is the load.",
+      "The shoulder blades must stay pressed down (depressed). The lower traps, lats and pec minor hold them there; when they shrug up, more of the strain moves onto the shoulder joint.",
+      "Depth: going below upper arms parallel to the floor greatly increases the stretch on the front of the shoulder (shoulder extension) without adding much work for the chest or triceps.",
+      "Torso angle sets the split: a forward lean lines the press up with the lower chest fibers, while an upright torso with the elbows in makes it more of a triceps exercise.",
+      "Add weight with a dip belt only once you can do clean sets of bodyweight dips through a comfortable range."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "secondary": ["deltoid-anterior", "pectoralis-major-clavicular"],
+    "stabilizers": ["pectoralis-minor", "trapezius-lower", "latissimus-dorsi", "rhomboids", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "forward-lean",
+      "label": "Forward lean",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-anterior"] },
+      "explanation": "Leaning your torso forward, with the elbows drifting slightly out, shifts more of the work to the chest.",
+      "evidence": "limited",
+      "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly."
+    },
+    {
+      "id": "upright",
+      "label": "Upright torso",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "deltoid-anterior"] },
+      "explanation": "Keeping your torso upright and your elbows close to your sides puts more of the work on the triceps.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "too-deep",
+      "title": "Sinking too deep",
+      "joint": "shoulder",
+      "whyRisky": "Sinking until the shoulders are far below the elbows pulls the upper arms far behind the body and rolls the shoulders forward, which puts a large stretch on the front of the shoulder while it carries your full body weight.",
+      "fix": "Lower until your upper arms are about parallel to the floor, or only as deep as your shoulders stay comfortable, with your chest up and shoulders back.",
+      "figureWrong": "parallel-bar-dip/too-deep-wrong",
+      "figureRight": "parallel-bar-dip/too-deep-right"
+    },
+    {
+      "id": "shoulders-shrugged",
+      "title": "Shrugging the shoulders up to the ears",
+      "joint": "shoulder",
+      "whyRisky": "When the shoulders hike up toward the ears, you hang on the shoulder joints instead of holding the shoulder blades in place, so the shoulders are less stable under your body weight.",
+      "fix": "Press your shoulders down, away from your ears, and keep your neck long. Start every rep from this firm support position.",
+      "figureWrong": "parallel-bar-dip/shoulders-shrugged-wrong",
+      "figureRight": "parallel-bar-dip/shoulders-shrugged-right"
+    }
+  ],
+  "cues": {
+    "back": ["Brace your abs so your legs do not swing."],
+    "shoulders": ["Shoulders down, away from your ears.", "Stop at about upper arms parallel to the floor.", "Chest up; do not let your shoulders roll forward at the bottom."],
+    "knees": [],
+    "other": ["Lower slowly; do not drop into the bottom.", "Lean forward for more chest, stay upright for more triceps."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "parallel-bar-dip/start", "end": "parallel-bar-dip/end" }
+  },
+  "detailRegion": "chest"
+}

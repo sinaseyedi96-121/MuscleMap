@@ -1,0 +1,81 @@
+{
+  "id": "face-pull",
+  "name": "Face pull",
+  "aliases": ["rope face pull", "cable face pull", "face pulls", "rear delt rope pull"],
+  "equipment": ["cable"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "A cable pull toward your face with a rope set at about head height. It trains the rear delts, the muscles between the shoulder blades and the outward rotators of the shoulder.",
+  "steps": {
+    "beginner": [
+      "Set a cable pulley at about face height and attach a rope.",
+      "Hold the rope ends with your palms facing down or toward each other, and step back until your arms are straight in front of you.",
+      "Stand tall with your feet hip-width apart or staggered, abs lightly braced.",
+      "Breathe out and pull the rope toward your face, leading with your elbows at about shoulder height.",
+      "As the rope reaches your face, pull the ends apart and turn your arms back until your hands are beside your ears, like a double-biceps pose.",
+      "Pause, then let your arms straighten slowly. Breathe in as you return."
+    ],
+    "advanced": [
+      "The face pull combines three actions: a backward sweep of the arms at shoulder height (horizontal abduction) for the rear delts, pulling the shoulder blades together (retraction) for the middle traps and rhomboids, and, at the end, turning the upper arms outward (external rotation) for the infraspinatus and teres minor.",
+      "Keep the elbows high, at about shoulder height. Elbows that drop turn the movement into a row and shift the work to the lats and biceps.",
+      "Use a light to moderate weight: the rear delts and rotator cuff are small muscles, and heavy loads usually make lifters lean back and lose the end position.",
+      "Pulling the rope apart at the end lets the hands pass beside the head and allows a fuller outward rotation of the shoulder."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-posterior", "trapezius-middle"],
+    "secondary": ["rhomboids", "trapezius-lower", "infraspinatus", "teres-minor", "deltoid-lateral", "brachialis"],
+    "stabilizers": ["supraspinatus", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "with-rotation",
+      "label": "With outward rotation",
+      "group": "Finish",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor", "deltoid-posterior"], "secondary": ["trapezius-middle", "trapezius-lower", "rhomboids"] },
+      "explanation": "Pulling the rope apart and turning your arms back until your hands are beside your ears adds work for the outward rotators of the shoulder.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what these muscles do (the infraspinatus and teres minor turn the arm outward); EMG comparisons of face-pull styles are scarce."
+    },
+    {
+      "id": "without-rotation",
+      "label": "Without rotation (high row)",
+      "group": "Finish",
+      "emphasis": { "primary": ["deltoid-posterior", "trapezius-middle", "rhomboids"], "secondary": ["infraspinatus", "teres-minor", "trapezius-lower"] },
+      "explanation": "Pulling the rope straight toward your face with the elbows high, like a high row, keeps the focus on the rear delts, mid traps and rhomboids.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what these muscles do; EMG comparisons of face-pull styles are scarce."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back to move the weight",
+      "joint": "back",
+      "whyRisky": "Leaning back to move the weight uses body weight instead of the shoulder muscles and arches the lower back as the torso swings.",
+      "fix": "Stand tall, with a staggered stance if you like, brace your abs and keep your torso still. Use a weight you can pull with only your arms and shoulder blades moving.",
+      "figureWrong": "face-pull/leaning-back-wrong",
+      "figureRight": "face-pull/leaning-back-right"
+    },
+    {
+      "id": "elbows-low",
+      "title": "Dropping the elbows",
+      "joint": "shoulder",
+      "whyRisky": "Dropping the elbows and pulling the rope to your chest rolls the shoulders forward under load and turns the face pull into a low row, so the rear delts and outward rotators the exercise is meant for do less.",
+      "fix": "Set the pulley at about face height and keep your elbows at about shoulder height. Pull the rope toward your face, finishing with your hands beside your ears.",
+      "figureWrong": "face-pull/elbows-low-wrong",
+      "figureRight": "face-pull/elbows-low-right"
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall and keep your torso still; no leaning back."],
+    "shoulders": ["Elbows at about shoulder height.", "Finish with your hands beside your ears, like a double-biceps pose.", "Shoulders down, away from your ears."],
+    "knees": [],
+    "other": ["Pull the rope ends apart as they reach your face.", "Use a light weight and a slow return."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "face-pull/start", "end": "face-pull/end" }
+  },
+  "detailRegion": "shoulder"
+}

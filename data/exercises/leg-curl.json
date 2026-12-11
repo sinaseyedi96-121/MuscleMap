@@ -1,0 +1,111 @@
+{
+  "id": "leg-curl",
+  "name": "Lying or seated leg curl",
+  "aliases": ["leg curl", "lying leg curl", "seated leg curl", "hamstring curl", "prone leg curl", "leg curls", "machine leg curl"],
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A machine exercise that bends your knees against a padded roller, lying face down or seated. It isolates the hamstrings, including the short head that hip hinges barely train.",
+  "steps": {
+    "beginner": [
+      "Adjust the machine so your knees line up with its pivot point when you lie face down, with your knees just off the edge of the bench.",
+      "Set the roller pad on the back of your lower legs, just above your heels.",
+      "Lie face down with your hips pressed into the bench and hold the handles.",
+      "Breathe out and bend your knees to curl the pad up toward your glutes as far as you can without lifting your hips.",
+      "Pause briefly, then lower the pad slowly until your legs are almost straight, breathing in."
+    ],
+    "advanced": [
+      "The leg curl isolates the hamstrings as knee flexors. Unlike the Romanian deadlift, it trains the short head of the biceps femoris, which crosses only the knee.",
+      "Three of the four hamstring parts also cross the hip. Bending the hip, as on a seated machine, stretches them, and a 12-week study found more hamstring growth with seated than with lying curls.",
+      "The calf muscle (gastrocnemius) also crosses the knee and helps bend it. Pointing the toes reduces its help; pulling them toward your shins increases it.",
+      "Keeping the hips pressed down keeps the movement at the knee; when the hips lift, the hip joins in and the lower back arches.",
+      "On a seated machine, lock the thigh pad firmly above your knees and line your knees up with the pivot in the same way."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"],
+    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"],
+    "stabilizers": []
+  },
+  "variations": [
+    {
+      "id": "lying",
+      "label": "Lying (hips straight)",
+      "group": "Machine",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "Lying face down keeps the hips straight, so the two-joint hamstrings work at a shorter length. In a 12-week study they grew less than with seated curls.",
+      "evidence": "moderate",
+      "evidenceNote": "One 12-week MRI study of 20 adults trained one leg seated and the other lying. A single study, but it fits other findings on training at longer muscle lengths.",
+      "sources": [
+        {
+          "citation": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2021). Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. Med Sci Sports Exerc 53(4):825-837.",
+          "url": "https://doi.org/10.1249/MSS.0000000000002523"
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "label": "Seated (hips bent)",
+      "group": "Machine",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["biceps-femoris-short-head", "gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "Sitting bends the hips, which stretches the two-joint hamstrings. In a 12-week study, seated curls grew them more than lying curls; the short head grew about the same.",
+      "evidence": "moderate",
+      "evidenceNote": "One 12-week MRI study of 20 adults: whole-hamstring growth was about 14% seated versus 9% lying, with more growth in each two-joint hamstring and similar growth in the short head. A single study, so not yet a settled finding.",
+      "sources": [
+        {
+          "citation": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2021). Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. Med Sci Sports Exerc 53(4):825-837.",
+          "url": "https://doi.org/10.1249/MSS.0000000000002523"
+        }
+      ]
+    },
+    {
+      "id": "feet-flexed",
+      "label": "Feet flexed (toes toward shins)",
+      "group": "Feet",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "Pulling your toes toward your shins lets the calf muscle, which also crosses the knee, help bend the knee, so you can usually lift more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small."
+    },
+    {
+      "id": "feet-pointed",
+      "label": "Feet pointed",
+      "group": "Feet",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": [] },
+      "explanation": "Pointing your toes shortens the calf muscle at the ankle, so it helps less and the hamstrings do more of the work; you will usually lift less.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-lifting",
+      "title": "Lifting the hips off the pad",
+      "joint": "back",
+      "whyRisky": "Raising the hips off the bench near the top arches the lower back and lets the hips help swing the weight, so the hamstrings do less of the work.",
+      "fix": "Press your hips into the pad throughout and curl only as far as you can with your hips down. Holding the handles helps.",
+      "figureWrong": "leg-curl/hips-lifting-wrong",
+      "figureRight": "leg-curl/hips-lifting-right"
+    },
+    {
+      "id": "knee-off-pivot",
+      "title": "Not lining the knee up with the pivot",
+      "joint": "knee",
+      "whyRisky": "When the knee sits well away from the machine's pivot, the pad slides along the lower leg and the knee is pushed and pulled at an angle instead of turning smoothly with the machine.",
+      "fix": "Line up your knee joint with the machine's pivot and set the pad on the back of your lower legs, just above your heels.",
+      "figureWrong": "leg-curl/knee-off-pivot-wrong",
+      "figureRight": "leg-curl/knee-off-pivot-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips pressed into the pad; no arching."],
+    "shoulders": [],
+    "knees": ["Knee joint lined up with the machine's pivot.", "Pad just above your heels."],
+    "other": ["Curl as far as you can with your hips down.", "Lower slowly to almost straight legs."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "leg-curl/start", "end": "leg-curl/end" }
+  },
+  "detailRegion": "thigh-back"
+}

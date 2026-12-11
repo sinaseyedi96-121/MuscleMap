@@ -1,0 +1,94 @@
+{
+  "id": "overhead-cable-triceps-extension",
+  "name": "Overhead cable triceps extension",
+  "aliases": ["overhead triceps extension", "overhead tricep extension", "cable overhead extension", "rope overhead extension", "French press"],
+  "equipment": ["cable"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Straighten your arms overhead against a cable, with your elbows pointing forward. The overhead position stretches the long head of the triceps, which pushdowns cannot do.",
+  "steps": {
+    "beginner": [
+      "Attach a rope to a cable pulley set low, at about knee height.",
+      "Hold the rope ends with your palms facing each other, turn away from the machine and lift the rope up behind your head, elbows bent and pointing up.",
+      "Step forward into a staggered stance until the cable is tight. Brace your abs and keep your ribs down.",
+      "Keep your elbows pointing forward and close to your head, about shoulder-width apart.",
+      "Breathe out and straighten your arms overhead, moving only your forearms.",
+      "Lower the rope slowly behind your head until you feel a stretch in the back of your arms, breathing in."
+    ],
+    "advanced": [
+      "The long head of the triceps starts on the shoulder blade, so raising the arm overhead stretches it. Straightening the elbow from this position trains the long head at a longer length than pushdowns do.",
+      "In a 12-week study, cable elbow extensions with the arm overhead grew the triceps more than the same exercise with the arm at the side, even though lighter loads were used.",
+      "Keep the upper arms still beside your head. Letting them drift forward reduces the stretch and brings the lats into the movement.",
+      "The stretched position is demanding for the elbow: start light and lower under control rather than bouncing out of the bottom."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"],
+    "secondary": [],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "serratus-anterior", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variationNote": "No grip or stance change meaningfully shifts the work within this exercise: a rope or a bar, standing, kneeling or a staggered stance all train the triceps in the same overhead position. What does matter is the arm position, compared below with the pushdown.",
+  "variations": [
+    {
+      "id": "arms-overhead",
+      "label": "Arms overhead (this exercise)",
+      "group": "Arm position (compared with pushdowns)",
+      "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
+      "explanation": "Overhead, the long head, which crosses the shoulder, is stretched and works at a longer length. In a 12-week study the triceps grew more this way, the long head most of all.",
+      "evidence": "moderate",
+      "evidenceNote": "One well-controlled 12-week MRI study of 21 adults (each arm trained one way) found about 1.5 times more long-head growth overhead, and more growth in the other heads too. A single study, so not yet a settled finding.",
+      "sources": [
+        {
+          "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
+          "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        }
+      ]
+    },
+    {
+      "id": "arms-at-sides",
+      "label": "Arms at your sides (pushdown)",
+      "group": "Arm position (compared with pushdowns)",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head"], "secondary": ["triceps-long-head"] },
+      "explanation": "With the arms at your sides the long head is not stretched. All three heads still work and you can lift more weight, but the same study found less growth than overhead.",
+      "evidence": "moderate",
+      "evidenceNote": "Same 12-week MRI study: the arm trained at the side used heavier loads but grew less in every head. A single study, so not yet a settled finding.",
+      "sources": [
+        {
+          "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
+          "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arching-back",
+      "title": "Over-arching the lower back",
+      "joint": "back",
+      "whyRisky": "With the arms overhead, the ribs tend to flare and the lower back arches, especially as the weight gets heavy. The lower back then holds an arched position under load and the triceps get less of a stretch.",
+      "fix": "Use a staggered stance, brace your abs and keep your ribs down so your torso stays upright. Lower the weight if your back starts to arch.",
+      "figureWrong": "overhead-cable-triceps-extension/arching-back-wrong",
+      "figureRight": "overhead-cable-triceps-extension/arching-back-right"
+    },
+    {
+      "id": "elbows-flaring",
+      "title": "Letting the elbows flare out",
+      "joint": "elbow",
+      "whyRisky": "When the elbows flare wide, the forearms no longer move in line with the pull, so the elbow is loaded at an angle and the shoulders start to help push the weight.",
+      "fix": "Keep your elbows pointing forward, about shoulder-width apart, and move only your forearms.",
+      "figureWrong": "overhead-cable-triceps-extension/elbows-flaring-wrong",
+      "figureRight": "overhead-cable-triceps-extension/elbows-flaring-right"
+    }
+  ],
+  "cues": {
+    "back": ["Staggered stance, ribs down, abs braced."],
+    "shoulders": ["Upper arms stay still beside your head."],
+    "knees": [],
+    "other": ["Elbows point forward, about shoulder-width apart.", "Lower slowly into the stretch; do not bounce."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "overhead-cable-triceps-extension/start", "end": "overhead-cable-triceps-extension/end" }
+  },
+  "detailRegion": "upper-arm"
+}

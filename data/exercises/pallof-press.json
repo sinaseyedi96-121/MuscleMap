@@ -1,0 +1,65 @@
+{
+  "id": "pallof-press",
+  "name": "Pallof press",
+  "aliases": ["Pallof", "Paloff press", "anti-rotation press", "cable anti-rotation press", "half-kneeling Pallof press"],
+  "equipment": ["cable"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Stand side-on to a cable, hold the handle at your chest and press it straight out. The cable tries to twist you toward it, and your obliques and deep abs work to keep your torso still.",
+  "steps": {
+    "beginner": [
+      "Set a cable handle at about chest height and stand side-on to the machine, far enough away that the cable is under tension.",
+      "Hold the handle with both hands against the middle of your chest.",
+      "Stand with your feet about shoulder-width apart, knees soft, glutes tight and ribs down.",
+      "Press the handle straight out from your chest until your arms are straight.",
+      "Hold for 2 to 3 seconds without letting your torso turn, lean or arch.",
+      "Bring the handle back to your chest under control and repeat.",
+      "Finish your reps, then turn around and do the same number facing the other way."
+    ],
+    "advanced": [
+      "The Pallof press is an anti-rotation exercise: the cable pulls your hands, and with them your torso, toward the anchor, and the obliques and transversus abdominis stop the turn.",
+      "The twisting pull is greatest with your arms straight, because the handle is then farthest from your body, so the hold at full reach is the hardest part.",
+      "Make it harder by adding weight, holding longer at full reach or narrowing your stance, not by leaning.",
+      "Half-kneeling or tall-kneeling takes the legs out of the balance job and changes how the exercise feels, but the same trunk muscles do the work.",
+      "Keep your ribs down and glutes tight so your lower back stays neutral; arching takes the abs out of position."
+    ]
+  },
+  "muscles": {
+    "primary": ["external-oblique", "internal-oblique", "transversus-abdominis"],
+    "secondary": ["rectus-abdominis"],
+    "stabilizers": ["quadratus-lumborum", "multifidus", "gluteus-medius", "gluteus-maximus", "deltoid-anterior"]
+  },
+  "variations": [],
+  "variationNote": "No meaningful variation: standing, half-kneeling or tall-kneeling, and a wider or narrower stance, change how hard the exercise is and how much balance it takes, not which muscles do the work. To progress, add weight, hold longer at full reach or narrow your stance.",
+  "mistakes": [
+    {
+      "id": "leaning-away",
+      "title": "Leaning away from the cable",
+      "joint": "back",
+      "whyRisky": "Tilting your torso away from the anchor uses your body weight as a counterweight, so the obliques do less of the job the exercise is meant to train, and your spine ends up bent sideways while it is under load.",
+      "fix": "Stand tall with your hips and shoulders level and facing straight ahead. If you have to lean to hold the handle still, use less weight.",
+      "figureWrong": "pallof-press/leaning-away-wrong",
+      "figureRight": "pallof-press/leaning-away-right"
+    },
+    {
+      "id": "ribs-flaring",
+      "title": "Arching the lower back as you press",
+      "joint": "back",
+      "whyRisky": "When the ribs flare and the hips push forward, the lower back arches and the abs lose their hold on the pelvis, so the trunk is least stable just when the twisting pull is greatest.",
+      "fix": "Before each press, pull your ribs down and squeeze your glutes so your pelvis stays level. Press only as far as you can without your lower back arching.",
+      "figureWrong": "pallof-press/ribs-flaring-wrong",
+      "figureRight": "pallof-press/ribs-flaring-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down, glutes tight, lower back neutral.", "Torso stays square to the front: no turning, no leaning."],
+    "shoulders": ["Shoulders level; press straight out from the middle of your chest."],
+    "knees": ["Knees soft, feet about shoulder-width apart."],
+    "other": ["Pause at full reach, where the twisting pull is strongest.", "Breathe steadily during each hold."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "pallof-press/start", "end": "pallof-press/end" }
+  },
+  "detailRegion": "core"
+}

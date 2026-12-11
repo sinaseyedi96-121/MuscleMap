@@ -1,0 +1,101 @@
+{
+  "id": "barbell-bent-over-row",
+  "name": "Barbell bent-over row",
+  "aliases": ["bent-over row", "barbell row", "bent over barbell row", "BB row", "Pendlay row", "Yates row"],
+  "equipment": ["barbell"],
+  "region": "back",
+  "difficulty": 3,
+  "summary": "A standing row in a hinged position: pull a barbell from arm's length to your lower ribs while your back stays flat. It trains the whole upper back and asks a lot of the lower back and hips.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet about hip-width apart and the bar over the middle of your feet.",
+      "Hinge at the hips, bend your knees slightly and grip the bar just outside your legs, palms facing you.",
+      "Lift the bar by standing up with a flat back, then hinge forward again until your torso is at about 45 degrees or lower, with the bar hanging under your shoulders.",
+      "Brace your abs and keep your back flat and your neck in line with your spine.",
+      "Breathe out and pull the bar to your lower ribs or upper stomach, driving your elbows back and squeezing your shoulder blades together.",
+      "Lower the bar under control to straight arms without changing your torso angle. Breathe in as you lower.",
+      "To finish, set the bar down by bending at the hips and knees with your back flat."
+    ],
+    "advanced": [
+      "The bent-over row is a row and a hinge at once: the lats, middle traps and rhomboids pull the bar while the hamstrings, glutes and spinal erectors hold the torso still in the hinged position (isometric work).",
+      "Torso angle matters: the closer to parallel with the floor, the longer the pull for the back muscles, but the harder the lower back and hamstrings must work to hold the position.",
+      "Pulling toward the lower ribs keeps the bar close to your center of mass. Pulling high to the chest turns the elbows out and moves work to the rear delts.",
+      "Bracing (a deep breath held against tight abs) raises the pressure inside the abdomen and helps the spine stay neutral under load.",
+      "Grip: an overhand grip tends to let the elbows drift out (more upper back), while an underhand grip keeps them in and brings in more biceps."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
+    "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
+    "stabilizers": ["erector-spinae", "multifidus", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "rectus-abdominis", "trapezius-upper", "infraspinatus", "teres-minor", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "overhand",
+      "label": "Overhand grip",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "brachioradialis", "brachialis", "teres-major"] },
+      "explanation": "Palms facing your legs, hands a little wider than shoulder-width: the elbows tend to travel out a bit, bringing in more upper-back and rear-delt work.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy and the usual elbow path; few studies compare row grips directly."
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand grip",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["trapezius-middle", "rhomboids", "brachialis", "teres-major"] },
+      "explanation": "Palms facing forward, about shoulder-width: the elbows stay closer to your sides and the biceps help more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy (the biceps has better leverage with the palms up) and the closer elbow path; few studies compare row grips directly."
+    },
+    {
+      "id": "torso-flat",
+      "label": "Torso near parallel",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "erector-spinae", "biceps-femoris-long-head"] },
+      "explanation": "A torso nearly parallel to the floor gives the back muscles the longest pull, but the lower back and hamstrings work harder to hold the position.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles and lever lengths; the effect of torso angle on muscle growth has not been studied directly."
+    },
+    {
+      "id": "torso-45",
+      "label": "Torso at about 45°",
+      "group": "Torso angle",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["trapezius-upper", "teres-major", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "A more upright torso shortens the pull and usually lets you lift more; the upper traps help more and the lower back works less hard.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles and coaching experience; the effect of torso angle has not been studied directly."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Rounding the lower back while bent over holds the spine in a flexed position while the bar hangs far from the hips, which raises the load on the lower back on every rep.",
+      "fix": "Hinge at the hips with a flat back and your chest up, torso at about 45 degrees or lower, and keep the bar hanging under your shoulders. Use a weight you can hold in this position.",
+      "figureWrong": "barbell-bent-over-row/rounded-back-wrong",
+      "figureRight": "barbell-bent-over-row/rounded-back-right"
+    },
+    {
+      "id": "standing-up",
+      "title": "Standing up to heave the bar",
+      "joint": "back",
+      "whyRisky": "Swinging the torso up to heave the bar uses the hips and lower back to move the weight: the back straightens quickly under load and the upper back gets less of the work.",
+      "fix": "Keep your torso at the same angle from the first rep to the last; only your arms and shoulder blades move. If you have to stand up to finish a rep, lower the weight.",
+      "figureWrong": "barbell-bent-over-row/standing-up-wrong",
+      "figureRight": "barbell-bent-over-row/standing-up-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back, hinged at the hips, torso at about 45 degrees or lower.", "Brace your abs before each rep."],
+    "shoulders": ["Squeeze your shoulder blades together at the top.", "Keep your shoulders away from your ears."],
+    "knees": ["Soft, slightly bent knees."],
+    "other": ["Pull to your lower ribs or upper stomach.", "Your torso angle stays the same on every rep."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-bent-over-row/start", "end": "barbell-bent-over-row/end" }
+  },
+  "detailRegion": "upper-back"
+}

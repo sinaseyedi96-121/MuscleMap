@@ -1,0 +1,81 @@
+{
+  "id": "lying-triceps-extension",
+  "name": "Lying triceps extension (skull crusher)",
+  "aliases": ["skull crusher", "skullcrusher", "skull crushers", "lying French press", "EZ-bar skull crusher", "lying tricep extension"],
+  "equipment": ["barbell"],
+  "region": "arms",
+  "difficulty": 2,
+  "summary": "Lie on a bench and lower a barbell toward your forehead by bending only your elbows, then press it back up. It trains all three heads of the triceps, with extra stretch on the long head.",
+  "steps": {
+    "beginner": [
+      "Lie on a flat bench with your feet flat on the floor and hold a barbell or EZ bar above your chest with straight arms, hands about shoulder-width apart, palms facing your feet.",
+      "Tilt your upper arms back slightly so the bar is above your forehead.",
+      "Keep your upper arms still and your elbows pointing up.",
+      "Breathe in and bend your elbows to lower the bar slowly toward your forehead, or just behind your head.",
+      "Stop when the bar is a few centimeters from your head, then straighten your arms to raise it again. Breathe out as you push.",
+      "Start light: the bar comes close to your head, so use a spotter or dumbbells if you are unsure."
+    ],
+    "advanced": [
+      "All three heads of the triceps straighten the elbow. Because the upper arms point up or slightly back, the long head, which crosses the shoulder, is lengthened more than in a pushdown.",
+      "Tilting the upper arms back toward overhead increases the long head's stretch and keeps tension on the triceps at the top, where the bar would otherwise balance over the elbows.",
+      "An EZ bar angles the palms slightly inward, which many lifters find easier on the wrists and elbows.",
+      "Elbows that flare out or drift toward your feet shift work to the chest and shoulders; keep them about shoulder-width apart and still."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"],
+    "secondary": [],
+    "stabilizers": ["latissimus-dorsi", "teres-major", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "to-forehead",
+      "label": "Bar to the forehead",
+      "group": "Bar path",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "explanation": "Lowering the bar to your forehead with the upper arms near vertical works all three heads, and you can usually handle a bit more weight.",
+      "evidence": "limited",
+      "evidenceNote": "Based on anatomy; no study has compared the two bar paths directly."
+    },
+    {
+      "id": "behind-head",
+      "label": "Bar behind the head",
+      "group": "Bar path",
+      "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
+      "explanation": "Letting the upper arms tilt back so the bar lowers behind your head moves the arm toward overhead, which stretches the long head more.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the long head crossing the shoulder and fits a cable study that found more triceps growth with the arms overhead, but no study has compared these two bar paths directly."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-flaring",
+      "title": "Letting the elbows flare out",
+      "joint": "elbow",
+      "whyRisky": "When the elbows flare wide, the forearms no longer move in a straight line, so the elbow is loaded at an angle and the chest and shoulders start to help.",
+      "fix": "Keep your elbows about shoulder-width apart and pointing up toward the ceiling. An EZ bar makes this easier for many lifters.",
+      "figureWrong": "lying-triceps-extension/elbows-flaring-wrong",
+      "figureRight": "lying-triceps-extension/elbows-flaring-right"
+    },
+    {
+      "id": "back-arching",
+      "title": "Arching the back off the bench",
+      "joint": "back",
+      "whyRisky": "Lifting the hips and arching the lower back off the bench to move the bar shifts effort to the lower back and holds it in a steep arch under load.",
+      "fix": "Keep your hips and back on the bench and your feet flat on the floor. Use a weight you can move with only your forearms.",
+      "figureWrong": "lying-triceps-extension/back-arching-wrong",
+      "figureRight": "lying-triceps-extension/back-arching-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips and back on the bench, feet flat."],
+    "shoulders": ["Upper arms still, tilted slightly back."],
+    "knees": [],
+    "other": ["Elbows about shoulder-width apart, pointing up.", "Lower slowly and stop short of your head."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "lying-triceps-extension/start", "end": "lying-triceps-extension/end" }
+  },
+  "detailRegion": "upper-arm"
+}

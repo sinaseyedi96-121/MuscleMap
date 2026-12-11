@@ -1,0 +1,127 @@
+{
+  "id": "conventional-deadlift",
+  "name": "Conventional deadlift",
+  "aliases": ["deadlift", "barbell deadlift", "DL", "sumo deadlift", "trap bar deadlift", "hex bar deadlift"],
+  "equipment": ["barbell"],
+  "region": "back",
+  "difficulty": 3,
+  "summary": "Lift a loaded barbell from the floor to standing by straightening your hips and knees. It trains the glutes, hamstrings, spinal erectors and grip, and rewards careful technique.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet about hip-width apart and the bar over the middle of your feet, close to your shins.",
+      "Hinge at the hips and bend your knees until you can grip the bar just outside your legs, arms straight.",
+      "Bring your shins to the bar, lift your chest and set a flat back, with your shoulders slightly in front of the bar.",
+      "Take a big breath, brace your abs and tighten your back to pull the slack out of the bar.",
+      "Push the floor away with your legs and stand up, keeping the bar against your legs. Your hips and shoulders rise together.",
+      "Finish standing tall with your hips and knees straight and your glutes squeezed. Do not lean back.",
+      "Lower the bar by pushing your hips back first, then bending your knees once the bar passes them, with your back flat. Reset and breathe before the next rep."
+    ],
+    "advanced": [
+      "The deadlift is a hip hinge: the glutes, hamstrings and the hamstring-like part of the adductor magnus straighten the hips, the quads straighten the knees off the floor, and the spinal erectors hold the back neutral (isometric work).",
+      "Start position: bar over mid-foot with the shoulders just in front of the bar. This lines the bar up with your balance point so it can travel in a straight vertical line.",
+      "Keeping the bar close keeps the lever arm on the hips and lower back short. A bar a few centimeters forward greatly raises the load on them.",
+      "Bracing: a deep breath held against tight abs raises intra-abdominal pressure (the pressure inside the belly), which stiffens the trunk. A lifting belt gives the abs something to push against.",
+      "The lats and upper back keep the bar close and stop the shoulders from rounding forward. Grip (the finger flexors) often fails first, which is why lifters use a mixed grip, hook grip or straps for heavy sets."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"],
+    "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"],
+    "stabilizers": ["latissimus-dorsi", "trapezius-upper", "trapezius-middle", "rhomboids", "wrist-flexors", "multifidus", "quadratus-lumborum", "rectus-abdominis", "transversus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "conventional",
+      "label": "Conventional",
+      "group": "Style",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "explanation": "Feet about hip-width, hands outside the legs: the torso leans further forward, so the hips, hamstrings and lower back do a large share of the work.",
+      "evidence": "moderate",
+      "evidenceNote": "Biomechanics and EMG studies comparing it with the sumo style found a more forward-leaning torso, a longer bar path and more calf activity, but similar hip demands. Short-term measures, small samples.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Francisco AC, Fleisig GS, Barrentine SW, Welch CM, Kayes AV, Speer KP, Andrews JR (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10912892/"
+        },
+        {
+          "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        }
+      ]
+    },
+    {
+      "id": "sumo",
+      "label": "Sumo",
+      "group": "Style",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "adductor-magnus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
+      "explanation": "A wide stance with the toes turned out and the hands inside the legs keeps the torso more upright and the bar path shorter, and the quads work harder.",
+      "evidence": "moderate",
+      "evidenceNote": "An EMG study found more quad activity in the sumo style but similar back-muscle activity; a study of competition lifters found a torso 5 to 10 degrees more upright and a shorter bar path. A more upright torso shortens the lever on the lower back, though hip demands were similar.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        },
+        {
+          "citation": "Escamilla RF, Francisco AC, Fleisig GS, Barrentine SW, Welch CM, Kayes AV, Speer KP, Andrews JR (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10912892/"
+        }
+      ]
+    },
+    {
+      "id": "trap-bar",
+      "label": "Trap bar",
+      "group": "Style",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
+      "explanation": "Standing inside a hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
+      "evidence": "moderate",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar, and a heavier one-rep max. One study; no long-term comparison.",
+      "sources": [
+        {
+          "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Pulling with a rounded lower back loads the spine in a flexed position, and the heavier the bar, the greater that load. The hips and legs also do less of the work they are best at.",
+      "fix": "Before the bar leaves the floor, set a neutral spine: chest up, hips between your knees and shoulders, shoulders just in front of the bar. Take a big breath, brace and pull the slack out of the bar first.",
+      "figureWrong": "conventional-deadlift/rounded-back-wrong",
+      "figureRight": "conventional-deadlift/rounded-back-right"
+    },
+    {
+      "id": "bar-away",
+      "title": "Letting the bar drift away from the legs",
+      "joint": "back",
+      "whyRisky": "Every centimeter the bar drifts forward lengthens the lever on your lower back and hips, so the same weight puts a much larger load on them and tends to pull you forward.",
+      "fix": "Keep the bar touching your legs all the way up, over the middle of your feet. Tighten your lats, as if squeezing something under your armpits, to hold it close.",
+      "figureWrong": "conventional-deadlift/bar-away-wrong",
+      "figureRight": "conventional-deadlift/bar-away-right"
+    },
+    {
+      "id": "leaning-back-at-top",
+      "title": "Leaning back at the top",
+      "joint": "back",
+      "whyRisky": "Pushing the hips forward and leaning back at the top arches the lower back while it still holds the full weight, without making the lift any more complete.",
+      "fix": "Finish by standing tall: hips and knees straight, glutes squeezed, ribs down, shoulders over the bar. There is no need to lean back.",
+      "figureWrong": "conventional-deadlift/leaning-back-at-top-wrong",
+      "figureRight": "conventional-deadlift/leaning-back-at-top-right"
+    }
+  ],
+  "cues": {
+    "back": ["Neutral spine from start to finish: chest up, back flat.", "Brace before every rep and reset between reps."],
+    "shoulders": ["Shoulders slightly in front of the bar at the start.", "Tighten your lats to keep the bar close."],
+    "knees": ["Push the floor away with your legs; knees follow the direction of your toes."],
+    "other": ["Bar over mid-foot and touching your legs the whole way.", "Stand tall at the top; do not lean back."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "conventional-deadlift/start", "end": "conventional-deadlift/end" }
+  },
+  "detailRegion": "lower-back"
+}

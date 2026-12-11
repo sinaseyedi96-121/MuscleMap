@@ -1,0 +1,119 @@
+{
+  "id": "barbell-bench-press",
+  "name": "Barbell bench press",
+  "aliases": ["bench press", "flat bench press", "flat bench", "BB bench press", "barbell chest press"],
+  "equipment": ["barbell"],
+  "region": "chest",
+  "difficulty": 2,
+  "summary": "The main barbell chest exercise: lie on a flat bench and press the bar from your lower chest to straight arms. It trains the chest, front delts and triceps together.",
+  "steps": {
+    "beginner": [
+      "Lie on the bench with your eyes under the bar and your feet flat on the floor.",
+      "Grip the bar a little wider than shoulder-width, with the bar low in your palms and your wrists straight.",
+      "Pull your shoulder blades back and down and press your upper back into the bench.",
+      "Lift the bar out of the rack and hold it over your shoulders with straight arms.",
+      "Breathe in and lower the bar under control to your lower chest, elbows angled about 45 to 60 degrees from your body.",
+      "Touch your chest lightly, then press the bar up and slightly back until your arms are straight over your shoulders. Breathe out near the top.",
+      "Use a spotter or the rack's safety arms when you lift heavy."
+    ],
+    "advanced": [
+      "The prime movers are both heads of the pectoralis major, which bring the upper arms toward each other across the body (horizontal adduction). The front delts help raise the arms forward and the triceps straighten the elbows.",
+      "Holding the shoulder blades back and down gives a stable base and keeps the ball of the shoulder centered in its socket; the rotator cuff works as a stabilizer the whole time.",
+      "Bar path: the bar touches the lower chest with the forearms close to vertical, then travels up and slightly back to finish over the shoulders. Vertical forearms let the chest and triceps push straight against the load.",
+      "Leg drive (pressing your feet into the floor) tightens the whole body and helps you stay planted. It should not lift your hips off the bench.",
+      "Grip width changes how far the elbows bend: a closer grip bends them more, so the triceps do more work; a wider grip shortens the distance the bar travels."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-middle", "rhomboids", "latissimus-dorsi", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "wide-grip",
+      "label": "Wide grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "Hands well outside shoulder-width bend the elbows less, so the chest does a slightly bigger share of the work; the difference is small.",
+      "evidence": "limited",
+      "evidenceNote": "In one EMG study (isometric holds) the mid chest was a little more active with a wide grip than a narrow one, but the changes were small and no long-term muscle-growth study shows that a wide grip builds more chest.",
+      "sources": [
+        {
+          "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        }
+      ]
+    },
+    {
+      "id": "medium-grip",
+      "label": "Medium grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "About one and a half times shoulder-width: the chest leads while the front delts and triceps assist. A good default grip.",
+      "evidence": "moderate",
+      "evidenceNote": "Most bench press studies use a grip close to this width, and they consistently show the chest as the main mover with the front delts and triceps assisting.",
+      "sources": [
+        {
+          "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        }
+      ]
+    },
+    {
+      "id": "close-grip",
+      "label": "Close grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular", "deltoid-anterior"] },
+      "explanation": "Hands about shoulder-width apart bend the elbows more, so the triceps do more of the work and the mid chest a little less.",
+      "evidence": "moderate",
+      "evidenceNote": "EMG studies, including Lehman (2005), find more triceps activity and slightly less mid-chest activity as the grip narrows. The changes are modest, and growth studies comparing grips are scarce.",
+      "sources": [
+        {
+          "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-flared",
+      "title": "Flaring the elbows out to 90°",
+      "joint": "shoulder",
+      "whyRisky": "With the upper arms straight out to the sides, the bar tends to come down high on the chest and the front of the shoulder is pushed into a strained position at the bottom of each rep, with less help from the chest.",
+      "fix": "Angle your elbows about 45 to 60 degrees from your torso, pointing toward your hips, and lower the bar to your lower chest.",
+      "figureWrong": "barbell-bench-press/elbows-flared-wrong",
+      "figureRight": "barbell-bench-press/elbows-flared-right"
+    },
+    {
+      "id": "wrists-bent-back",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "When the wrists bend far back, the bar sits behind the forearms and levers the wrist backward under the full load instead of pressing straight down through the forearm bones.",
+      "fix": "Set the bar low in your palms, right over your forearms, and keep your wrists nearly straight. Squeezing the bar hard helps.",
+      "figureWrong": "barbell-bench-press/wrists-bent-back-wrong",
+      "figureRight": "barbell-bench-press/wrists-bent-back-right"
+    },
+    {
+      "id": "hips-off-bench",
+      "title": "Lifting the hips off the bench",
+      "joint": "back",
+      "whyRisky": "Bridging the hips up forces the lower back into a steep arch while it carries the load, and it changes the bar path, so the press becomes harder to control.",
+      "fix": "Keep your glutes on the bench and your feet flat. A moderate arch with your upper back pressed into the bench is fine; push through your feet without lifting your hips.",
+      "figureWrong": "barbell-bench-press/hips-off-bench-wrong",
+      "figureRight": "barbell-bench-press/hips-off-bench-right"
+    }
+  ],
+  "cues": {
+    "back": ["Glutes stay on the bench; keep a moderate, comfortable arch.", "Feet flat; push through them without lifting your hips."],
+    "shoulders": ["Shoulder blades back and down before you unrack, and keep them there.", "Elbows about 45 to 60 degrees from your sides, not straight out."],
+    "knees": [],
+    "other": ["Bar low in your palms, wrists stacked over your elbows.", "Lower to the lower chest under control, then press up and slightly back."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
+  },
+  "detailRegion": "chest"
+}

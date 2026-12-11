@@ -1,0 +1,80 @@
+{
+  "id": "incline-dumbbell-curl",
+  "name": "Incline dumbbell curl",
+  "aliases": ["incline curl", "incline bench curl", "seated incline curl", "incline biceps curl"],
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "A dumbbell curl done sitting back on an incline bench with your arms hanging behind your body. It trains the biceps, especially the long head, in a stretched position.",
+  "steps": {
+    "beginner": [
+      "Set an adjustable bench to about 45 to 60 degrees and sit back against it with a dumbbell in each hand.",
+      "Let your arms hang straight down from your shoulders, palms facing forward.",
+      "Keep your back and shoulders against the pad.",
+      "Breathe out and curl the dumbbells up toward your shoulders without moving your upper arms.",
+      "Squeeze briefly at the top, then lower the dumbbells slowly until your arms are straight again. Breathe in as you lower."
+    ],
+    "advanced": [
+      "The long head of the biceps starts above the shoulder joint, so it is stretched when the arm is behind the body. On an incline bench the arm hangs behind the torso, which trains the long head at a longer length than a standing curl.",
+      "The stretch is greatest at the bottom. Lowering slowly and starting each rep from straight arms makes the most of it.",
+      "You will lift less than in a standing curl. Keep the upper arms still: letting the elbows drift forward removes the stretch.",
+      "Keeping the palms turned up the whole time uses the biceps' role in turning the forearm (supination) as well as bending the elbow."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["deltoid-anterior", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "incline",
+      "label": "Incline (arms behind the body)",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head"], "secondary": ["biceps-short-head", "brachialis", "brachioradialis"] },
+      "explanation": "With the arms hanging behind your body, the long head of the biceps, which crosses the shoulder, is stretched more and works at a longer length.",
+      "evidence": "limited",
+      "evidenceNote": "That the long head is lengthened with the arm behind the body is basic anatomy. Whether this builds more long-head muscle than a standing curl has little direct research."
+    },
+    {
+      "id": "standing",
+      "label": "Standing (arms at your sides)",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "With the arms at your sides, both heads share the work in the usual way and you can lift more weight.",
+      "evidence": "limited",
+      "evidenceNote": "Based on anatomy; studies comparing muscle growth between incline and standing curls are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "shoulders-off-bench",
+      "title": "Rolling the shoulders off the bench",
+      "joint": "shoulder",
+      "whyRisky": "Lifting the shoulders off the pad and swinging the elbows forward lets the shoulder joint rock forward under the load and turns the curl into a partial front raise; the biceps lose the stretch that makes this exercise useful.",
+      "fix": "Keep your back and shoulders against the pad and let your upper arms hang straight down. Only your forearms move.",
+      "figureWrong": "incline-dumbbell-curl/shoulders-off-bench-wrong",
+      "figureRight": "incline-dumbbell-curl/shoulders-off-bench-right"
+    },
+    {
+      "id": "bench-too-low",
+      "title": "Setting the bench too low",
+      "joint": "shoulder",
+      "whyRisky": "With the bench nearly flat, the arms hang far behind the body and the front of the shoulder is pulled into a deep stretch while it holds the dumbbells.",
+      "fix": "Set the bench to about 45 to 60 degrees so your arms hang comfortably below your shoulders. Go lower only if your shoulders stay comfortable.",
+      "figureWrong": "incline-dumbbell-curl/bench-too-low-wrong",
+      "figureRight": "incline-dumbbell-curl/bench-too-low-right"
+    }
+  ],
+  "cues": {
+    "back": ["Back and shoulders stay against the pad."],
+    "shoulders": ["Upper arms hang straight down and stay still.", "Bench at about 45 to 60 degrees, no lower than your shoulders find comfortable."],
+    "knees": [],
+    "other": ["Start each rep from straight arms.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "incline-dumbbell-curl/start", "end": "incline-dumbbell-curl/end" }
+  },
+  "detailRegion": "upper-arm"
+}

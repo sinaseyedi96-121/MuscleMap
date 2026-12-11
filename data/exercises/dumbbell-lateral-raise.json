@@ -1,0 +1,100 @@
+{
+  "id": "dumbbell-lateral-raise",
+  "name": "Dumbbell lateral raise",
+  "aliases": ["lateral raise", "side raise", "side lateral raise", "dumbbell side raise", "lat raise"],
+  "equipment": ["dumbbell"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Raise two dumbbells out to your sides to shoulder height. It isolates the side delts, the muscles that give the shoulders their width.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet hip-width apart and a dumbbell in each hand at your sides, palms facing in.",
+      "Bend your elbows slightly, lean forward a little from the hips and brace your abs.",
+      "Breathe out and raise your arms out to the sides, slightly in front of your body, leading with your elbows.",
+      "Stop when your arms are about level with your shoulders, thumbs level or slightly up.",
+      "Lower the dumbbells slowly back to your sides, breathing in.",
+      "Choose a weight you can lift without swinging; lateral raises need much less weight than presses."
+    ],
+    "advanced": [
+      "The side delt lifts the arm out to the side (abduction). The supraspinatus helps, especially early in the lift, and keeps the ball of the shoulder centered in its socket.",
+      "Raising the arms about 30 degrees in front of straight out (the scapular plane) follows the shoulder's natural line of movement and is comfortable for most people.",
+      "The dumbbell is hardest to hold when the arm is level with the floor, where it is farthest from the shoulder. Near the bottom the load is small, so slow, controlled reps matter.",
+      "Above shoulder height the shoulder blade must rotate upward, so the upper traps and serratus anterior join in. Going higher is fine if it feels comfortable, but it shifts work away from the side delts.",
+      "Keep a slight, fixed bend in the elbows. Bending them more as you lift shortens the lever and makes the exercise easier."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-lateral"],
+    "secondary": ["supraspinatus", "deltoid-anterior", "deltoid-posterior", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["infraspinatus", "teres-minor", "trapezius-lower", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "side-plane",
+      "label": "Straight out to the side",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-posterior", "supraspinatus"] },
+      "explanation": "Raising the arms straight out to the sides works the side delts with a little help from the rear delts; some lifters find the top position less comfortable.",
+      "evidence": "limited",
+      "evidenceNote": "Based on the direction of the delt fibers and on coaching experience; studies comparing the two arm paths are few and small."
+    },
+    {
+      "id": "scapular-plane",
+      "label": "Scapular plane (about 30° forward)",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-anterior", "supraspinatus"] },
+      "explanation": "Raising the arms about 30 degrees forward of straight out follows the shoulder's natural line: the side delts still lead, the front delts help a bit more, and most lifters find it more comfortable.",
+      "evidence": "limited",
+      "evidenceNote": "The scapular plane is well described in shoulder anatomy, but whether it changes muscle growth compared with raising straight out has not been tested."
+    },
+    {
+      "id": "to-shoulder-height",
+      "label": "Up to shoulder height",
+      "group": "Height",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior"] },
+      "explanation": "Stopping when the arms are level with the shoulders keeps the work on the side delts.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from basic shoulder mechanics: below about shoulder height the arm moves mainly at the shoulder joint, where the delts do the lifting."
+    },
+    {
+      "id": "above-shoulder-height",
+      "label": "Above shoulder height",
+      "group": "Height",
+      "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["serratus-anterior", "supraspinatus"] },
+      "explanation": "Raising the arms higher brings in the upper traps and serratus, which rotate the shoulder blades upward to let the arms rise.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from how the shoulder blade moves when the arm rises overhead (it rotates upward, driven by the upper traps and serratus). Whether this builds more trap muscle has not been tested."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "swinging",
+      "title": "Swinging the weights up",
+      "joint": "back",
+      "whyRisky": "Leaning back and bending the knees to heave the dumbbells up uses momentum from the hips and lower back, which jerks the lower back into an arch and takes work away from the side delts.",
+      "fix": "Stand tall with soft knees and a slight forward lean, and raise the dumbbells slowly with only your arms moving. Use lighter dumbbells if you have to swing.",
+      "figureWrong": "dumbbell-lateral-raise/swinging-wrong",
+      "figureRight": "dumbbell-lateral-raise/swinging-right"
+    },
+    {
+      "id": "thumbs-down",
+      "title": "Turning the thumbs down",
+      "joint": "shoulder",
+      "whyRisky": "Turning the thumbs down turns the upper arm inward while it is raised, which narrows the space under the bony tip of the shoulder where the rotator cuff tendons run.",
+      "fix": "Keep your thumbs level or slightly up and your arms a little in front of your body. Lead with your elbows and stop at about shoulder height.",
+      "figureWrong": "dumbbell-lateral-raise/thumbs-down-wrong",
+      "figureRight": "dumbbell-lateral-raise/thumbs-down-right"
+    }
+  ],
+  "cues": {
+    "back": ["Torso still with a slight forward lean; no swinging."],
+    "shoulders": ["Lead with your elbows and stop at about shoulder height.", "Thumbs level or slightly up, not pointing down.", "Keep your shoulders down; do not shrug the weights up."],
+    "knees": ["Soft knees."],
+    "other": ["Slight, fixed bend in the elbows.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }
+  },
+  "detailRegion": "shoulder"
+}

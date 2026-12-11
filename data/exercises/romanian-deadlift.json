@@ -1,0 +1,81 @@
+{
+  "id": "romanian-deadlift",
+  "name": "Romanian deadlift",
+  "aliases": ["RDL", "Romanian deadlifts", "barbell RDL", "stiff-leg deadlift", "single-leg RDL"],
+  "equipment": ["barbell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "A hip hinge that lowers a barbell along your thighs as you push your hips back with nearly straight legs. It trains the hamstrings and glutes through a long stretch.",
+  "steps": {
+    "beginner": [
+      "Stand tall holding the bar in front of your thighs with an overhand grip, hands just outside your legs, feet hip-width apart.",
+      "Unlock your knees slightly and keep that small bend throughout.",
+      "Brace your abs and pull your shoulders back slightly.",
+      "Breathe in and push your hips back, letting your torso tip forward with a flat back as the bar slides down your thighs.",
+      "Stop when you feel a strong stretch in your hamstrings, usually with the bar just below your knees.",
+      "Drive your hips forward to stand up tall, squeezing your glutes at the top. Breathe out as you rise."
+    ],
+    "advanced": [
+      "The Romanian deadlift is a hip hinge with almost no knee movement: the hamstrings and glutes straighten the hips while the spinal erectors hold the back neutral (isometric work).",
+      "Because the knees stay nearly still, the two-joint hamstrings (long head of the biceps femoris, semitendinosus and semimembranosus) are stretched at the hip under load. The short head, which crosses only the knee, does little.",
+      "The range ends where your hamstring flexibility ends, not at the floor. Pushing the hips back, rather than bending forward, is what loads the hamstrings.",
+      "Unlike the conventional deadlift, each rep starts from the top and the bar does not rest on the floor, so the muscles stay under tension for the whole set."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "erector-spinae"],
+    "stabilizers": ["multifidus", "latissimus-dorsi", "trapezius-upper", "wrist-flexors", "rectus-abdominis", "transversus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "two-legs",
+      "label": "Two legs",
+      "group": "Stance",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["adductor-magnus", "erector-spinae"] },
+      "explanation": "Both feet on the floor: the hamstrings and glutes do the work while the back holds still, and you can load it heavily.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what the hip extensors do; studies comparing the two-leg and single-leg versions directly are few."
+    },
+    {
+      "id": "single-leg",
+      "label": "Single leg",
+      "group": "Stance",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["gluteus-medius", "adductor-magnus"] },
+      "explanation": "Standing on one leg makes the side glute (gluteus medius) work hard to keep the pelvis level, and each leg works on its own. You will use much less weight.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from single-leg balance mechanics (the gluteus medius keeps the pelvis level when you stand on one leg); direct comparisons with the two-leg version are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Rounding the back to reach the bar lower turns the hinge into a spine bend: the spine takes the load in a flexed position and the hamstrings get less of the stretch that makes the exercise work.",
+      "fix": "Push your hips back and keep your back flat. Stop when your hamstrings are fully stretched, usually with the bar just below your knees; depth comes from your hips, not from rounding.",
+      "figureWrong": "romanian-deadlift/rounded-back-wrong",
+      "figureRight": "romanian-deadlift/rounded-back-right"
+    },
+    {
+      "id": "bar-away",
+      "title": "Letting the bar drift away from the legs",
+      "joint": "back",
+      "whyRisky": "When the bar hangs in front of your legs, the lever on your lower back and hips gets longer, so the same weight loads them much more and pulls you forward.",
+      "fix": "Keep the bar sliding down the front of your thighs, close enough to brush them. Tighten your lats to hold it in.",
+      "figureWrong": "romanian-deadlift/bar-away-wrong",
+      "figureRight": "romanian-deadlift/bar-away-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back from top to bottom.", "Brace before each rep."],
+    "shoulders": ["Shoulders back, lats tight to keep the bar close."],
+    "knees": ["Soft knees, bent slightly and held still."],
+    "other": ["Push your hips back; stop when your hamstrings are fully stretched.", "The bar slides down your thighs."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end" }
+  },
+  "detailRegion": "thigh-back"
+}

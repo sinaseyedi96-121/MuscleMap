@@ -1,0 +1,81 @@
+{
+  "id": "reverse-pec-deck",
+  "name": "Reverse pec deck",
+  "aliases": ["rear delt fly", "reverse fly", "reverse machine fly", "rear delt machine", "reverse pec fly"],
+  "equipment": ["machine"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "A machine fly done in reverse: sit facing the pad and sweep the handles out and back at shoulder height. It isolates the rear delts and the muscles between the shoulder blades.",
+  "steps": {
+    "beginner": [
+      "Set the pec deck handles to the rear position and adjust the seat so the handles are at shoulder height.",
+      "Sit facing the pad with your chest against it and your feet on the floor or the footrests.",
+      "Grip the handles with your arms straight out in front, palms facing each other or down, elbows slightly bent.",
+      "Breathe out and sweep your arms out and back in a wide arc until they are in line with your shoulders.",
+      "Pause briefly, keeping your chest on the pad and your shoulders down.",
+      "Return slowly until your hands are in front of you again, breathing in."
+    ],
+    "advanced": [
+      "The rear delt sweeps the upper arm backward at shoulder height (horizontal abduction). The infraspinatus and teres minor assist, and the middle traps and rhomboids hold or move the shoulder blades.",
+      "Stopping when the arms are in line with the body is enough: going further back mostly squeezes the shoulder blades together and moves the work to the mid back.",
+      "A palms-down grip tends to keep the elbows high, which many lifters feel more in the rear delts; a palms-facing grip is often more comfortable. Both work.",
+      "Light weights and slow reps suit this small muscle; heavy loads usually make lifters shrug or lean back."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-posterior"],
+    "secondary": ["trapezius-middle", "rhomboids", "infraspinatus", "teres-minor", "deltoid-lateral"],
+    "stabilizers": ["trapezius-lower", "supraspinatus", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "blades-still",
+      "label": "Shoulder blades still",
+      "group": "Shoulder blades",
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["infraspinatus", "teres-minor", "deltoid-lateral"] },
+      "explanation": "Keeping the shoulder blades still and moving only the arms keeps the focus on the rear delts.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what the muscles do (the rear delt moves the arm, the mid back moves the shoulder blades); EMG comparisons of the two styles are few."
+    },
+    {
+      "id": "blades-squeezed",
+      "label": "Shoulder blades squeezed",
+      "group": "Shoulder blades",
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["trapezius-lower", "infraspinatus", "teres-minor"] },
+      "explanation": "Letting the shoulder blades spread apart at the start and squeezing them together at the end adds work for the mid traps and rhomboids.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what the muscles do; EMG comparisons of the two styles are few."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "chest-off-pad",
+      "title": "Pulling the chest off the pad",
+      "joint": "back",
+      "whyRisky": "Pulling the chest off the pad and leaning back uses body weight to move the handles and arches the lower back, and the rear delts do less of the work.",
+      "fix": "Keep your chest against the pad and your torso still; only your arms move. Lower the weight if you have to lean back.",
+      "figureWrong": "reverse-pec-deck/chest-off-pad-wrong",
+      "figureRight": "reverse-pec-deck/chest-off-pad-right"
+    },
+    {
+      "id": "shrugging",
+      "title": "Shrugging the shoulders",
+      "joint": "neck",
+      "whyRisky": "Shrugging the shoulders toward the ears lets the upper traps and neck muscles take over and holds the neck in a tense, shortened position for the whole set.",
+      "fix": "Keep your shoulders down and your neck long. Think of pushing the handles out wide rather than pulling them back.",
+      "figureWrong": "reverse-pec-deck/shrugging-wrong",
+      "figureRight": "reverse-pec-deck/shrugging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest stays against the pad; torso still."],
+    "shoulders": ["Shoulders down, neck long; no shrugging.", "Stop when your arms are in line with your shoulders."],
+    "knees": [],
+    "other": ["Soft, fixed bend in the elbows.", "Push the handles out wide, then return slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "reverse-pec-deck/start", "end": "reverse-pec-deck/end" }
+  },
+  "detailRegion": "shoulder"
+}

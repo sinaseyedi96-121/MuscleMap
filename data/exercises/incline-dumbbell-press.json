@@ -1,0 +1,102 @@
+{
+  "id": "incline-dumbbell-press",
+  "name": "Incline dumbbell press",
+  "aliases": ["incline dumbbell bench press", "incline DB press", "incline press", "incline dumbbell chest press"],
+  "equipment": ["dumbbell"],
+  "region": "chest",
+  "difficulty": 2,
+  "summary": "A press on an inclined bench that moves more of the work to the upper chest and front delts than a flat press. Dumbbells let each arm move on its own path.",
+  "steps": {
+    "beginner": [
+      "Set an adjustable bench to about 30 to 45 degrees.",
+      "Sit with a dumbbell on each thigh. Lie back and bring the dumbbells up beside your chest, using your knees to help lift them one at a time.",
+      "Plant your feet flat, press your back into the pad and pull your shoulder blades back and down.",
+      "Press the dumbbells up over your upper chest until your arms are straight, palms facing forward or slightly inward.",
+      "Breathe in and lower the dumbbells slowly to the sides of your upper chest, elbows about 45 to 60 degrees from your body and slightly in front of it.",
+      "Press back up, letting the dumbbells come a little closer together at the top. Breathe out as you press.",
+      "To finish, bring the dumbbells to your chest, then sit up with them resting on your thighs."
+    ],
+    "advanced": [
+      "On an incline, the press combines raising the arm forward (shoulder flexion) with bringing it across the body (horizontal adduction). The upper (clavicular) head of the pectoralis major and the front delt both do this, so they work harder than on a flat bench.",
+      "A steeper bench moves the press toward an overhead press: the front delts do more and the mid and lower chest do less. About 30 degrees is a common choice for upper-chest work.",
+      "Dumbbells let each arm move freely, so the hands can drift slightly inward at the top and the shoulders can find a comfortable path. The rotator cuff works harder to steady each arm than with a barbell.",
+      "Dumbbells can go a little deeper than a barbell because no bar stops at the chest. Go only as deep as your shoulders stay comfortable and your shoulder blades stay back."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"],
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-middle", "rhomboids", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "low-incline",
+      "label": "Low incline (about 30°)",
+      "group": "Bench angle",
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Around 30 degrees works the upper chest hard while the mid chest still helps a good deal.",
+      "evidence": "moderate",
+      "evidenceNote": "EMG studies with a barbell: one found upper-chest activity highest at 30 degrees, another found it highest near 44 degrees. Both found the mid chest working less as the bench gets steeper. These are short-term measures; growth studies comparing angles are few.",
+      "sources": [
+        {
+          "citation": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM (2020). Effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid, and triceps brachii during the bench press exercise. Int J Environ Res Public Health 17(19):7339.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/"
+        },
+        {
+          "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
+        }
+      ]
+    },
+    {
+      "id": "steep-incline",
+      "label": "Steep incline (45–60°)",
+      "group": "Bench angle",
+      "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "A steeper bench makes the front delts take over more of the work while the mid chest does less.",
+      "evidence": "moderate",
+      "evidenceNote": "Two EMG studies agree that front-delt activity rises and mid-chest activity falls as the bench gets steeper; one found front-delt activity highest at 60 degrees. Short-term measures with a barbell, not long-term growth data.",
+      "sources": [
+        {
+          "citation": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM (2020). Effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid, and triceps brachii during the bench press exercise. Int J Environ Res Public Health 17(19):7339.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33049982/"
+        },
+        {
+          "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-flared",
+      "title": "Flaring the elbows out to 90°",
+      "joint": "shoulder",
+      "whyRisky": "With the upper arms straight out to the sides at the bottom, the front of the shoulder is pushed into a strained position under load and the chest loses some of its leverage.",
+      "fix": "Keep your elbows about 45 to 60 degrees from your torso and slightly in front of your body, with your forearms vertical under the dumbbells.",
+      "figureWrong": "incline-dumbbell-press/elbows-flared-wrong",
+      "figureRight": "incline-dumbbell-press/elbows-flared-right"
+    },
+    {
+      "id": "arching-off-bench",
+      "title": "Arching the back off the bench",
+      "joint": "back",
+      "whyRisky": "Lifting the hips and lower back off the bench turns the incline into a flatter press and puts the lower back into a steep arch while it carries the load.",
+      "fix": "Keep your hips on the seat and your back against the pad with its natural curve. If you need to arch to finish a rep, the dumbbells are too heavy.",
+      "figureWrong": "incline-dumbbell-press/arching-off-bench-wrong",
+      "figureRight": "incline-dumbbell-press/arching-off-bench-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips on the seat, back against the pad with its natural curve."],
+    "shoulders": ["Shoulder blades back and down against the bench.", "Elbows slightly in front of your body, about 45 to 60 degrees from your sides."],
+    "knees": [],
+    "other": ["Feet flat on the floor.", "Wrists straight, stacked over your elbows.", "Lower slowly to the sides of your upper chest."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "incline-dumbbell-press/start", "end": "incline-dumbbell-press/end" }
+  },
+  "detailRegion": "chest"
+}

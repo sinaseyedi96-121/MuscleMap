@@ -1,0 +1,91 @@
+{
+  "id": "barbell-overhead-press",
+  "name": "Standing barbell overhead press",
+  "aliases": ["overhead press", "OHP", "military press", "standing press", "shoulder press", "barbell shoulder press"],
+  "equipment": ["barbell"],
+  "region": "shoulders",
+  "difficulty": 2,
+  "summary": "A standing press that drives a barbell from your upper chest to straight arms overhead. It trains the front and side delts and the triceps while your whole body holds you steady.",
+  "steps": {
+    "beginner": [
+      "Set the bar in a rack at about upper-chest height.",
+      "Grip it just outside shoulder-width with the bar low in your palms, and step under it so it rests on your upper chest and front shoulders, elbows slightly in front of the bar.",
+      "Step back, set your feet about hip-width apart, squeeze your glutes and brace your abs.",
+      "Breathe in, then press the bar straight up, moving your head back slightly so the bar can pass your face.",
+      "Once the bar passes your forehead, bring your head forward through your arms and straighten your arms with the bar over your shoulders and mid-foot. Breathe out near the top.",
+      "Lower the bar under control to your upper chest, moving your head back again to make room."
+    ],
+    "advanced": [
+      "The press raises the arms overhead (shoulder flexion and abduction) with the front and side delts while the triceps straighten the elbows. The upper traps, lower traps and serratus anterior rotate the shoulder blades upward so the arms can get fully overhead.",
+      "A vertical bar path over mid-foot keeps the load over your balance point. Moving the head back and then forward lets the bar travel in a near-straight line instead of curving around your face.",
+      "Standing makes it a whole-body lift: the abs, glutes and spinal erectors keep the torso upright, which is why leaning back is the most common fault as the weight gets heavy.",
+      "At the top, the shoulder blades should rotate upward and rise slightly with the arms; forcing them down overhead works against this natural movement.",
+      "A grip just outside the shoulders with vertical forearms is a good default for most people."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior"],
+    "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-lower", "rectus-abdominis", "external-oblique", "transversus-abdominis", "erector-spinae", "gluteus-maximus", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "shoulder-width",
+      "label": "Shoulder-width grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular"] },
+      "explanation": "Hands just outside the shoulders with vertical forearms: the elbows stay in front of the bar and the triceps contribute a lot.",
+      "evidence": "limited",
+      "evidenceNote": "Based on joint angles and coaching experience; studies comparing grip widths in the overhead press are few and small."
+    },
+    {
+      "id": "wide-grip",
+      "label": "Wider grip",
+      "group": "Grip width",
+      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "explanation": "Hands well outside the shoulders shorten the press and let the elbows point more to the sides, which may bring in more side delt while the triceps do a little less.",
+      "evidence": "limited",
+      "evidenceNote": "A plausible idea based on joint angles; studies comparing grip widths in the overhead press are few and small. Very wide grips can be uncomfortable for the shoulders."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back with an arched lower back",
+      "joint": "back",
+      "whyRisky": "Pushing the hips forward and leaning back turns the press into a steep incline press and puts the lower back into a deep arch while it holds the bar overhead.",
+      "fix": "Squeeze your glutes, brace your abs and keep your ribs down so your torso stays nearly upright. Move only your head back to let the bar pass.",
+      "figureWrong": "barbell-overhead-press/leaning-back-wrong",
+      "figureRight": "barbell-overhead-press/leaning-back-right"
+    },
+    {
+      "id": "bar-out-front",
+      "title": "Pressing the bar out in front",
+      "joint": "shoulder",
+      "whyRisky": "Finishing with the bar in front of your head leaves it hanging forward of your shoulders and mid-foot, so the shoulders and lower back hold it on a long lever.",
+      "fix": "Press the bar close to your face, then bring your head forward through your arms at the top so the bar ends over your shoulders and the middle of your feet.",
+      "figureWrong": "barbell-overhead-press/bar-out-front-wrong",
+      "figureRight": "barbell-overhead-press/bar-out-front-right"
+    },
+    {
+      "id": "wrists-bent-back",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "With the bar in the fingers and the wrists bent far back, the load levers the wrists backward instead of resting on the forearm bones, and the press loses power.",
+      "fix": "Hold the bar low in your palms, close to your wrists, with your wrists stacked over your forearms and your forearms vertical.",
+      "figureWrong": "barbell-overhead-press/wrists-bent-back-wrong",
+      "figureRight": "barbell-overhead-press/wrists-bent-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Glutes squeezed and ribs down; your torso stays nearly upright."],
+    "shoulders": ["Elbows slightly in front of the bar at the start.", "Head back to let the bar pass, then head through at the top."],
+    "knees": [],
+    "other": ["Bar low in your palms, wrists stacked over your forearms.", "Press in a straight line over the middle of your feet."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "barbell-overhead-press/start", "end": "barbell-overhead-press/end" }
+  },
+  "detailRegion": "shoulder"
+}

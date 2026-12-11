@@ -1,0 +1,112 @@
+{
+  "id": "pull-up",
+  "name": "Pull-up / chin-up",
+  "aliases": ["pull-up", "chin-up", "pullup", "chinup", "pull up", "chin up", "wide-grip pull-up", "neutral-grip pull-up"],
+  "equipment": ["bodyweight"],
+  "region": "back",
+  "difficulty": 3,
+  "summary": "The classic bodyweight back exercise: hang from a bar and pull yourself up until your chin clears it. Palms facing away is a pull-up; palms facing you is a chin-up.",
+  "steps": {
+    "beginner": [
+      "Grip the bar with your palms facing away, hands slightly wider than your shoulders.",
+      "Hang with your arms straight, legs together and abs lightly braced.",
+      "Pull your shoulder blades down and slightly back to start the pull.",
+      "Breathe out and pull yourself up by driving your elbows down toward your ribs until your chin is over the bar.",
+      "Lower yourself slowly until your arms are straight again, breathing in on the way down.",
+      "If you cannot do a full pull-up yet, use an assisted machine or a band, or practice slow lowering from the top."
+    ],
+    "advanced": [
+      "The main movement is pulling the upper arms down toward the body (shoulder adduction and extension), done by the lats and teres major. At the same time the biceps, brachialis and brachioradialis bend the elbows.",
+      "As you pull, the shoulder blades move down and rotate downward; the lower traps and rhomboids control this. Setting the shoulder blades at the start of each rep keeps the shoulder stable at the bottom.",
+      "Grip changes the arm muscles more than the back: palms toward you (chin-up) gives the biceps better leverage, while the lats work hard with every grip.",
+      "Use the full range: arms straight at the bottom, chin over the bar at the top. A slow lowering phase builds strength for beginners who cannot yet pull themselves up.",
+      "Keeping the legs together and the body slightly hollow (ribs down, abs braced) stops the swing and keeps the work on the back."
+    ]
+  },
+  "muscles": {
+    "primary": ["latissimus-dorsi"],
+    "secondary": ["teres-major", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis", "trapezius-lower", "rhomboids", "deltoid-posterior", "pectoralis-major-sternocostal"],
+    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors", "rectus-abdominis", "external-oblique"]
+  },
+  "variations": [
+    {
+      "id": "overhand",
+      "label": "Overhand (pull-up)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["trapezius-lower", "teres-major", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "Palms facing away, hands slightly wider than the shoulders: the lats lead, and the lower traps work harder than in the chin-up.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 25 people found similar lat activity in the pull-up and chin-up, with more lower-trap activity in the pull-up. Short-term measures, not growth data.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        }
+      ]
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand (chin-up)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["pectoralis-major-sternocostal", "brachialis", "teres-major"] },
+      "explanation": "Palms facing you, hands about shoulder-width: the biceps get better leverage and work harder, while the lats work about as hard as in the pull-up.",
+      "evidence": "moderate",
+      "evidenceNote": "Fits forearm anatomy, and one EMG study found more biceps and chest activity in the chin-up than the pull-up, with similar lat activity. No long-term growth comparison.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        }
+      ]
+    },
+    {
+      "id": "neutral",
+      "label": "Neutral (palms facing)",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["brachioradialis", "brachialis", "biceps-long-head", "biceps-short-head", "teres-major"] },
+      "explanation": "Palms facing each other on parallel handles: a middle ground that many lifters find easier on the shoulders and elbows, with more help from the brachioradialis.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few."
+    },
+    {
+      "id": "wide-overhand",
+      "label": "Wide overhand",
+      "group": "Grip",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "deltoid-posterior"] },
+      "explanation": "Hands well outside the shoulders shorten the pull and reduce help from the arms. The popular claim that it builds wider lats is not established.",
+      "evidence": "limited",
+      "evidenceNote": "EMG studies show the lats working hard with every grip width; no study shows that a wide grip builds more lat width than other grips."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "swinging",
+      "title": "Swinging and kicking the legs",
+      "joint": "back",
+      "whyRisky": "Kicking the legs and arching the lower back to swing up uses momentum: the lower back arches sharply on each rep and the lats get less of the work.",
+      "fix": "Start every rep from a still hang with your legs together and your abs lightly braced, body slightly hollow. If you can only finish reps by swinging, end the set or use assistance.",
+      "figureWrong": "pull-up/swinging-wrong",
+      "figureRight": "pull-up/swinging-right"
+    },
+    {
+      "id": "neck-craning",
+      "title": "Craning the chin over the bar",
+      "joint": "neck",
+      "whyRisky": "Jutting the head forward and up to get the chin over the bar bends the neck back hard at the top of every rep, while the back muscles stop short of a full pull.",
+      "fix": "Keep your neck long and your eyes forward or slightly up. Think of pulling your chest toward the bar, and count the rep when your chin clears the bar without reaching for it.",
+      "figureWrong": "pull-up/neck-craning-wrong",
+      "figureRight": "pull-up/neck-craning-right"
+    }
+  ],
+  "cues": {
+    "back": ["Body still and slightly hollow: ribs down, legs together."],
+    "shoulders": ["Start each rep by pulling your shoulder blades down.", "Drive your elbows down toward your ribs."],
+    "knees": [],
+    "other": ["Pull your chest toward the bar and keep your neck long.", "Lower slowly to straight arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "pull-up/start", "end": "pull-up/end" }
+  },
+  "detailRegion": "upper-back"
+}

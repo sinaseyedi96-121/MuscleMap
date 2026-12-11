@@ -1,0 +1,81 @@
+{
+  "id": "back-extension-45",
+  "name": "45° back extension",
+  "aliases": ["back extension", "hyperextension", "45-degree back extension", "Roman chair back extension", "hip extension"],
+  "equipment": ["bodyweight"],
+  "region": "back",
+  "difficulty": 1,
+  "summary": "Lie face down on a 45-degree bench with your feet anchored and raise your torso by straightening your hips. It trains the glutes, hamstrings and spinal erectors with your body weight.",
+  "steps": {
+    "beginner": [
+      "Adjust the pad so its top edge sits just below the crease of your hips, so you can bend freely at the hips.",
+      "Hook your heels under the foot pads with your legs straight and your body in a straight line.",
+      "Cross your arms over your chest or hold your hands lightly beside your head.",
+      "Breathe in and lower your upper body slowly by bending at the hips until you feel a stretch in your hamstrings.",
+      "Breathe out and squeeze your glutes to raise your body until it forms a straight line with your legs.",
+      "Pause briefly, then lower again under control."
+    ],
+    "advanced": [
+      "With a flat back, the movement is a hip hinge: the glutes and hamstrings straighten the hips while the spinal erectors and multifidus hold the spine still (isometric work).",
+      "The pad position decides where you bend. Set it below the hip crease so the hips can move; with the pad too high, the spine has to bend instead.",
+      "The top position is a straight line, not an arch. Going past it adds little for the hip muscles and loads the joints of the lower back in extension.",
+      "To make it harder, hold a weight plate against your chest, but only once bodyweight reps feel easy and controlled."
+    ]
+  },
+  "muscles": {
+    "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"],
+    "secondary": ["adductor-magnus", "multifidus"],
+    "stabilizers": ["quadratus-lumborum"]
+  },
+  "variations": [
+    {
+      "id": "flat-back-hinge",
+      "label": "Flat-back hip hinge",
+      "group": "Technique",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["erector-spinae", "adductor-magnus", "multifidus"] },
+      "explanation": "Keeping the spine straight and bending only at the hips makes the glutes and hamstrings do the moving while the back muscles hold the spine still.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small."
+    },
+    {
+      "id": "spine-curl",
+      "label": "Controlled spine curl",
+      "group": "Technique",
+      "emphasis": { "primary": ["erector-spinae", "multifidus"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "explanation": "Rounding the spine slowly at the bottom and uncurling it on the way up makes the spinal erectors move the spine through its range.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small. Use a light load and a slow, controlled curl."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "overextending",
+      "title": "Swinging up past a straight line",
+      "joint": "back",
+      "whyRisky": "Swinging up past a straight line arches the lower back at the top of every rep, which compresses the joints of the lower spine without adding useful work for the glutes or hamstrings.",
+      "fix": "Rise until your body forms one straight line from head to heels, then stop. Squeeze your glutes at the top instead of arching.",
+      "figureWrong": "back-extension-45/overextending-wrong",
+      "figureRight": "back-extension-45/overextending-right"
+    },
+    {
+      "id": "neck-cranked",
+      "title": "Cranking the head up",
+      "joint": "neck",
+      "whyRisky": "Tipping the head back to look forward or up bends the neck backward at the top of every rep while it holds up the weight of the head.",
+      "fix": "Keep your head in line with your spine and look at the floor a little ahead of the bench throughout each rep.",
+      "figureWrong": "back-extension-45/neck-cranked-wrong",
+      "figureRight": "back-extension-45/neck-cranked-right"
+    }
+  ],
+  "cues": {
+    "back": ["Rise to a straight line from head to heels, no higher.", "Keep your back flat unless you are doing the spine-curl version on purpose."],
+    "shoulders": [],
+    "knees": ["Legs straight but not locked hard."],
+    "other": ["Pad just below your hip crease.", "Squeeze your glutes to lift.", "Head in line with your spine, eyes on the floor."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "back-extension-45/start", "end": "back-extension-45/end" }
+  },
+  "detailRegion": "lower-back"
+}
