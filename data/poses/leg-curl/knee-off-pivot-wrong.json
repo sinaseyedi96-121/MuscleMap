@@ -1,24 +1,28 @@
 {
   "view": "side",
-  "note": "auto-converted | Knee joint well away from the machine's pivot.",
+  "note": "Knee joint well away from the machine’s pivot.",
   "joints": {
-    "head": [0, 72.4, 82.9], "neck": [0, 74.3, 65], "thorax": [0, 75.1, 42], "lumbar": [0, 74.5, 25], "pelvis": [0, 75, 10],
-    "shoulderR": [-18.8, 73.4, 59.9], "elbowR": [-49.2, 60.9, 57.3], "wristR": [-70.6, 57.2, 71.7], "handR": [-71.5, 51.2, 76.1],
-    "hipR": [-9, 75, 10], "kneeR": [-10.1, 70, -33.7], "ankleR": [-9.6, 74.1, -76.5], "toeR": [-11.6, 55.6, -82.3],
-    "shoulderL": [18.8, 73.4, 59.9], "elbowL": [49.2, 60.9, 57.3], "wristL": [70.6, 57.2, 71.7], "handL": [71.5, 51.2, 76.1],
-    "hipL": [9, 75, 10], "kneeL": [10.1, 70, -33.7], "ankleL": [10.7, 74.1, -76.5], "toeL": [12.8, 55.6, -82.3]
+    "head": [0, 72.4, 85.7], "neck": [0, 74.7, 67.8], "thorax": [0, 72.9, 44.9], "lumbar": [0, 74.5, 28], "pelvis": [0, 75, 13],
+    "shoulderR": [-18.8, 73.3, 62.9], "elbowR": [-40.3, 49.6, 54.7], "wristR": [-24, 56, 74], "handR": [-24, 48.6, 75.5],
+    "hipR": [-9, 75, 13], "kneeR": [-9, 70, -30.7], "ankleR": [-9, 104.6, -56.3], "toeR": [-10.3, 99.8, -75.1],
+    "shoulderL": [18.8, 73.3, 62.9], "elbowL": [40.3, 49.6, 54.7], "wristL": [24, 56, 74], "handL": [24, 48.6, 75.5],
+    "hipL": [9, 75, 13], "kneeL": [9, 70, -30.7], "ankleL": [9, 104.6, -56.3], "toeL": [10.3, 99.8, -75.1]
   },
   "props": [
-    { "type": "frame", "from": [0, 58, -24], "to": [0, 0, -24], "width": 4 },
-    { "type": "frame", "from": [0, 58, 62], "to": [0, 0, 62], "width": 4 },
-    { "type": "frame", "from": [0, 54, 62], "to": [0, 54, 74], "width": 3 },
-    { "type": "pad", "from": [0, 58, -36], "to": [0, 58, 70], "thickness": 8 },
-    { "type": "frame", "from": [0, 70, -43.7], "to": { "along": ["kneeR", "ankleR"], "t": 0.9, "off": -12.3 }, "width": 4 },
-    { "type": "roller", "at": { "along": ["kneeR", "ankleR"], "t": 0.9, "off": -12.3 }, "r": 6.5 },
-    { "type": "bar", "at": [0, 70, -43.7] },
-    { "type": "bar", "at": [0, 54, 74] }
+    { "type": "pad", "from": [0, 58, -36], "to": [0, 58, 70], "thickness": 8, "width": 36 },
+    { "type": "frame", "from": [0, 54, -24], "to": [0, 0, -24], "width": 5 },
+    { "type": "frame", "from": [0, 54, 60], "to": [0, 0, 60], "width": 5 },
+    { "type": "frame", "from": [0, 0, -70], "to": [0, 0, 80], "width": 5 },
+    { "type": "frame", "from": [-32, 0, -50], "to": [-32, 70, -44], "width": 5 },
+    { "type": "frame", "from": [-36, 70, -44], "to": [-27, 70, -44], "width": 8 },
+    { "type": "frame", "from": [-32, 70, -44], "to": [-32, 107.2, -42.7], "width": 4 },
+    { "type": "frame", "from": [-32, 107.2, -42.7], "to": [-22, 107.2, -42.7], "width": 3 },
+    { "type": "roller", "at": [0, 107.2, -42.7], "r": 6, "length": 44 },
+    { "type": "frame", "from": [-24, 46, 74], "to": [-24, 58, 74], "width": 3.5 },
+    { "type": "frame", "from": [24, 46, 74], "to": [24, 58, 74], "width": 3.5 },
+    { "type": "frame", "from": [-24, 46, 74], "to": [24, 46, 74], "width": 3 }
   ],
   "marks": [
-    { "type": "line", "from": [0, 86, -43.7], "to": [0, 54, -43.7], "dashed": true }
+    { "type": "label", "at": [-32, 54, -44], "text": "pivot", "anchor": "middle" }
   ]
 }

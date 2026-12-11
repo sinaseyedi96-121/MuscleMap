@@ -132,7 +132,8 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
+    "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" },
+    "cover": { "pose": "trap-bar-deadlift/start", "view": "three-quarter" }
   },
   "detailRegion": "thigh-front"
 }

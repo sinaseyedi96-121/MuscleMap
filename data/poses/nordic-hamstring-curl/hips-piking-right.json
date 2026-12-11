@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Mid-lowering: a straight line from knees to head.",
+  "joints": {
+    "head": [0, 99, 76.8], "neck": [0, 86.8, 63.6], "thorax": [0, 68.5, 49.6], "lumbar": [0, 56.2, 37.9], "pelvis": [0, 44.7, 28.3],
+    "shoulderR": [-18.8, 82.2, 61.4], "elbowR": [-20.4, 49.3, 59.9], "wristR": [-15.4, 59, 83.5], "handR": [-14, 61.8, 90.3],
+    "hipR": [-9, 44.7, 28.3], "kneeR": [-9.4, 11, 0], "ankleR": [-10, 10, -43], "toeR": [-10, 5.8, -62],
+    "shoulderL": [18.8, 82.2, 61.4], "elbowL": [20.4, 49.3, 59.9], "wristL": [15.4, 59, 83.5], "handL": [14, 61.8, 90.3],
+    "hipL": [9, 44.7, 28.3], "kneeL": [9.4, 11, 0], "ankleL": [10, 10, -43], "toeL": [10, 5.8, -62]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 2.5, -58], "to": [0, 2.5, 16], "thickness": 5, "width": 44 },
+    { "type": "roller", "at": [0, 20, -46], "r": 5, "length": 40 },
+    { "type": "frame", "from": [-21, 0, -46], "to": [-21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [21, 0, -46], "to": [21, 20, -46], "width": 4 }
+  ]
+}

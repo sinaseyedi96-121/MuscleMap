@@ -1,20 +1,24 @@
 {
   "view": "side",
-  "note": "auto-converted | Top: knees bent slightly backward.",
+  "note": "Knees pushed back past straight into a hard lock.",
   "joints": {
-    "head": [0, 188.6, 12.4], "neck": [0, 170.7, 11.1], "thorax": [0, 147.7, 9.9], "lumbar": [0, 130.8, 8.1], "pelvis": [0, 115.8, 7.3],
-    "shoulderR": [-18.8, 165.7, 10.8], "elbowR": [-34.3, 147.5, 33.6], "wristR": [-44.5, 167.7, 20.8], "handR": [-45.3, 175, 22.3],
-    "hipR": [-9, 115.8, 7.3], "kneeR": [-11.3, 72.1, 2.7], "ankleR": [-11.3, 29.2, 5.7], "toeR": [-12.6, 15, 19],
-    "shoulderL": [18.8, 165.7, 10.8], "elbowL": [34.3, 147.5, 33.6], "wristL": [44.5, 167.7, 20.8], "handL": [45.3, 175, 22.3],
-    "hipL": [9, 115.8, 7.3], "kneeL": [11.3, 72.1, 2.7], "ankleL": [11.3, 29.2, 5.7], "toeL": [12.6, 15, 19]
+    "head": [0, 180.5, 17.3], "neck": [0, 162.6, 15.4], "thorax": [0, 139.6, 15.2], "lumbar": [0, 122.7, 13.3], "pelvis": [0, 107.7, 12.5],
+    "shoulderR": [-19.1, 158.9, 16.3], "elbowR": [-36.5, 141.2, 38.1], "wristR": [-25, 161.9, 27.3], "handR": [-25, 169.1, 29.5],
+    "hipR": [-9, 107.7, 12.5], "kneeR": [-9.5, 64.7, 3.1], "ankleR": [-10, 21.8, 1.1], "toeR": [-12.5, 14.5, 19],
+    "shoulderL": [19.1, 158.9, 16.3], "elbowL": [36.5, 141.2, 38.1], "wristL": [25, 161.9, 27.3], "handL": [25, 169.1, 29.5],
+    "hipL": [9, 107.7, 12.5], "kneeL": [9.5, 64.7, 3.1], "ankleL": [10, 21.8, 1.1], "toeL": [12.5, 14.5, 19]
   },
   "props": [
-    { "type": "box", "at": [0, 0, 32], "size": [40, 12, 36] },
-    { "type": "frame", "from": [0, 0, -46], "to": [0, 168, -46], "width": 5 },
-    { "type": "frame", "from": [0, 150, -46], "to": { "joint": "shoulderR", "dz": -10, "dy": 10 }, "width": 4 },
-    { "type": "pad", "from": { "joint": "shoulderR", "dz": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dz": 9, "dy": 10 }, "thickness": 8 }
+    { "type": "box", "at": [0, 0, 14], "size": [64, 12, 36] },
+    { "type": "frame", "from": [0, 0, -50], "to": [0, 172, -50], "width": 7 },
+    { "type": "frame", "from": [-30, 0, -54], "to": [30, 0, -54], "width": 5 },
+    { "type": "stack", "at": [0, 0, -64], "h": 80 },
+    { "type": "roller", "at": [-19.1, 167.9, 16.3], "axis": [0, 0, 1], "r": 5.5, "length": 24 },
+    { "type": "roller", "at": [19.1, 167.9, 16.3], "axis": [0, 0, 1], "r": 5.5, "length": 24 },
+    { "type": "frame", "from": [-19.1, 167.9, 4.3], "to": [19.1, 167.9, 4.3], "width": 4 },
+    { "type": "frame", "from": [0, 169.9, 4.3], "to": [0, 150, -50], "width": 5 }
   ],
   "marks": [
-    { "type": "line", "from": "hipR", "to": "ankleR", "dashed": true }
+    { "type": "angle", "at": "kneeR", "a": "hipR", "b": "ankleR", "label": "locked" }
   ]
 }

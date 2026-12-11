@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Start: only the ball of the right foot on the box edge, heel hanging off, knee pushed far forward.",
+  "joints": {
+    "head": [0, 165.1, 14.6], "neck": [0, 147.1, 13.5], "thorax": [0, 124.3, 10.5], "lumbar": [0, 107.8, 6.6], "pelvis": [0, 93, 4],
+    "shoulderR": [-18.8, 142, 13.9], "elbowR": [-21.6, 109.4, 10.1], "wristR": [-23.9, 83.5, 9.8], "handR": [-24.5, 76, 9.7],
+    "hipR": [-9, 93, 4], "kneeR": [-12.5, 75.2, 44.1], "ankleR": [-10, 51, 8.6], "toeR": [-10, 44.5, 27],
+    "shoulderL": [18.8, 142, 13.9], "elbowL": [21.6, 109.4, 10.1], "wristL": [23.9, 83.5, 9.8], "handL": [24.5, 76, 9.7],
+    "hipL": [9, 93, 4], "kneeL": [11, 49.2, 8], "ankleL": [10, 7, 0], "toeL": [11.7, 3, 19]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 42, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

@@ -1,15 +1,14 @@
 {
   "view": "side",
-  "note": "auto-converted | Standing tall, dumbbell held vertically against the chest, elbows down.",
+  "note": "Standing tall, dumbbell held vertically against the chest, elbows down.",
   "joints": {
-    "head": [0, 166.4, -4.1], "neck": [0, 148.5, -1.9], "thorax": [0, 125.7, 0.8], "lumbar": [0, 108.7, 2], "pelvis": [0, 93.8, 3.7],
-    "shoulderR": [-18.9, 143.6, -1.3], "elbowR": [-26.2, 113.4, 9.8], "wristR": [-20.3, 138, 15.8], "handR": [-19.6, 144.7, 19.1],
-    "hipR": [-9, 93.8, 3.7], "kneeR": [-9, 49.8, 3.7], "ankleR": [-7.1, 7, 0], "toeR": [-8.9, 3, 19],
-    "shoulderL": [18.9, 143.6, -1.3], "elbowL": [26.2, 113.4, 9.8], "wristL": [20.3, 138, 15.8], "handL": [19.6, 144.7, 19.1],
-    "hipL": [9, 93.8, 3.7], "kneeL": [9, 49.8, 3.7], "ankleL": [7.1, 7, 0], "toeL": [8.9, 3, 19]
+    "head": [0, 166.4, 3], "neck": [0, 148.5, 1.1], "thorax": [0, 125.5, 1], "lumbar": [0, 108.6, -0.8], "pelvis": [0, 93.6, -1],
+    "shoulderR": [-18.8, 143.5, 2.1], "elbowR": [-20.1, 113.1, 15], "wristR": [-6.5, 134.9, 19.1], "handR": [-3.1, 141.3, 21],
+    "hipR": [-9, 93.6, -1], "kneeR": [-13.4, 49.8, 0.5], "ankleR": [-17, 7, 0], "toeR": [-23.5, 3, 17.9],
+    "shoulderL": [18.8, 143.5, 2.1], "elbowL": [20.1, 113.1, 15], "wristL": [6.5, 134.9, 19.1], "handL": [3.1, 141.3, 21],
+    "hipL": [9, 93.6, -1], "kneeL": [13.4, 49.8, 0.5], "ankleL": [17, 7, 0], "toeL": [23.5, 3, 17.9]
   },
   "props": [
-    { "type": "dumbbell", "at": { "joint": "handR", "dz": 1, "dy": -6 }, "axis": [0, 1, 0] },
-    { "type": "dumbbell", "at": { "joint": "handL", "dz": 1, "dy": -6 }, "axis": [0, 1, 0] }
+    { "type": "dumbbell", "at": [0, 133.4, 22.1], "axis": [0, 1, 0] }
   ]
 }

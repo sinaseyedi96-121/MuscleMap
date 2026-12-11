@@ -1,17 +1,18 @@
 {
   "view": "side",
-  "note": "auto-converted | Top: standing tall on the front (near) leg, back foot on the bench, dumbbells at the sides.",
+  "note": "Top: standing tall on the front (near) leg, back foot on the bench, dumbbells at the sides.",
   "joints": {
-    "head": [0, 165.3, -0.6], "neck": [0, 147.3, -1.8], "thorax": [0, 124.3, -3], "lumbar": [0, 107.5, -5.1], "pelvis": [0, 92.5, -6.1],
-    "shoulderR": [-18.8, 142.3, -2.1], "elbowR": [-18.8, 109.3, -0.4], "wristR": [-20.1, 83.4, 1.5], "handR": [-20.1, 76, 2],
-    "hipR": [-9, 92.5, -6.1], "kneeR": [-9.6, 49.8, 4.5], "ankleR": [-9.6, 7, 0], "toeR": [-11.4, 3, 19],
-    "shoulderL": [18.6, 142.3, -4.6], "elbowL": [18.6, 109.3, -2.9], "wristL": [19.9, 83.4, -1], "handL": [19.9, 76, -0.5],
-    "hipL": [8.6, 92.5, -8.6], "kneeL": [8.6, 54.9, -31.4], "ankleL": [10.4, 48.6, -73.9], "toeL": [13.6, 45.6, -92.9]
+    "head": [0, 160.8, -9.2], "neck": [0, 142.9, -11.1], "thorax": [0, 119.9, -11.3], "lumbar": [0, 103, -13.2], "pelvis": [0, 88, -14],
+    "shoulderR": [-18.8, 137.9, -10.2], "elbowR": [-21.6, 105, -10], "wristR": [-23.9, 79.2, -7.1], "handR": [-24.5, 71.8, -6.2],
+    "hipR": [-9, 88, -14], "kneeR": [-10.6, 49.4, 7.1], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 137.9, -10.2], "elbowL": [21.6, 105, -10], "wristL": [23.9, 79.2, -7.1], "handL": [24.5, 71.8, -6.2],
+    "hipL": [9, 88, -14], "kneeL": [10.1, 50.5, -37], "ankleL": [9, 50, -80], "toeL": [9, 46.2, -99.1]
   },
   "props": [
-    { "type": "frame", "from": [0, 40, -112], "to": [0, 0, -112], "width": 3 },
-    { "type": "frame", "from": [0, 40, -84], "to": [0, 0, -84], "width": 3 },
-    { "type": "pad", "from": [0, 40, -124], "to": [0, 40, -72], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
+    { "type": "pad", "from": [0, 40, -128], "to": [0, 40, -72], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 36, -118], "to": [0, 0, -118], "width": 3 },
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
   ]
 }

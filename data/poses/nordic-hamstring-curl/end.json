@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Lowered forward as one straight line to about 35° above the floor, knees the pivot, hands ready in front of the chest.",
+  "joints": {
+    "head": [0, 76.1, 97], "neck": [0, 67.8, 81.1], "thorax": [0, 53.7, 62.8], "lumbar": [0, 44.8, 48.3], "pelvis": [0, 36.2, 36],
+    "shoulderR": [-18.8, 63.9, 77.7], "elbowR": [-20.4, 32.5, 67.7], "wristR": [-15.4, 35.7, 93], "handR": [-14, 36.7, 100.3],
+    "hipR": [-9, 36.2, 36], "kneeR": [-9.5, 11, 0], "ankleR": [-10, 10, -43], "toeR": [-10, 5.8, -62],
+    "shoulderL": [18.8, 63.9, 77.7], "elbowL": [20.4, 32.5, 67.7], "wristL": [15.4, 35.7, 93], "handL": [14, 36.7, 100.3],
+    "hipL": [9, 36.2, 36], "kneeL": [9.5, 11, 0], "ankleL": [10, 10, -43], "toeL": [10, 5.8, -62]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 2.5, -58], "to": [0, 2.5, 16], "thickness": 5, "width": 44 },
+    { "type": "roller", "at": [0, 20, -46], "r": 5, "length": 40 },
+    { "type": "frame", "from": [-21, 0, -46], "to": [-21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [21, 0, -46], "to": [21, 20, -46], "width": 4 }
+  ]
+}

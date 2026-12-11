@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Top: hips pushed past straight, torso leaning back about 15°, lower back arched.",
+  "joints": {
+    "head": [0, 156.7, -8.5], "neck": [0, 139.6, -3], "thorax": [0, 120, 9], "lumbar": [0, 104.7, 16.4], "pelvis": [0, 90.8, 22.2],
+    "shoulderR": [-18.7, 136.5, 1.6], "elbowR": [-10.8, 104.6, 3.5], "wristR": [-3.5, 80.2, 9.1], "handR": [-3.5, 73.5, 5.8],
+    "hipR": [-9, 90.8, 22.2], "kneeR": [-12.4, 48.1, 12.3], "ankleR": [-15, 7, 0], "toeR": [-19, 3, 18.7],
+    "shoulderL": [18.7, 136.5, 1.6], "elbowL": [10.8, 104.6, 3.5], "wristL": [3.5, 80.2, 9.1], "handL": [3.5, 73.5, 5.8],
+    "hipL": [9, 90.8, 22.2], "kneeL": [12.4, 48.1, 12.3], "ankleL": [15, 7, 0], "toeL": [19, 3, 18.7]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 0, -98], "to": [0, 205, -98], "width": 7 },
+    { "type": "frame", "from": [-28, 0, -105], "to": [28, 0, -105], "width": 5 },
+    { "type": "frame", "from": [0, 205, -98], "to": [0, 205, -85], "width": 5 },
+    { "type": "stack", "at": [0, 2, -115], "h": 70 },
+    { "type": "frame", "from": [0, 14, -98], "to": [0, 14, -91], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 14, -90], "handle": "rope" }
+  ]
+}

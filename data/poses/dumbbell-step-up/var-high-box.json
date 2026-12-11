@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "High box (about knee height), start: right thigh above level, hip bent more than 90°.",
+  "joints": {
+    "head": [0, 157.2, 8.9], "neck": [0, 139.3, 7.3], "thorax": [0, 116.8, 2.7], "lumbar": [0, 100.6, -2.4], "pelvis": [0, 86, -6],
+    "shoulderR": [-18.8, 134.2, 7.3], "elbowR": [-21.6, 101.9, 1.2], "wristR": [-23.9, 76.1, -0.9], "handR": [-24.5, 68.6, -1.5],
+    "hipR": [-9, 86, -6], "kneeR": [-13.4, 99.9, 35.5], "ankleR": [-10, 57, 36], "toeR": [-11.7, 53, 55],
+    "shoulderL": [18.8, 134.2, 7.3], "elbowL": [21.6, 101.9, 1.2], "wristL": [23.9, 76.1, -0.9], "handL": [24.5, 68.6, -1.5],
+    "hipL": [9, 86, -6], "kneeL": [9.5, 48.3, 16.6], "ankleL": [10, 10, -3], "toeL": [10, 2.5, 15]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 50, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

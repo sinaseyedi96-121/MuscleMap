@@ -1,0 +1,14 @@
+{
+  "view": "front",
+  "note": "Rising from the bottom, knees tracking over the toes.",
+  "joints": {
+    "head": [0, 136.8, -6.7], "neck": [0, 118.9, -6], "thorax": [0, 95.9, -6], "lumbar": [0, 79, -7.8], "pelvis": [0, 64, -9],
+    "shoulderR": [-18.9, 115.2, -3], "elbowR": [-14.5, 105.1, 28.1], "wristR": [-29, 118.3, 11], "handR": [-29, 117.2, 3.6],
+    "hipR": [-9, 64, -9], "kneeR": [-23.5, 41, 25.6], "ankleR": [-17, 7, 0], "toeR": [-23.5, 3, 17.9],
+    "shoulderL": [18.9, 115.2, -3], "elbowL": [14.5, 105.1, 28.1], "wristL": [29, 118.3, 11], "handL": [29, 117.2, 3.6],
+    "hipL": [9, 64, -9], "kneeL": [23.5, 41, 25.6], "ankleL": [17, 7, 0], "toeL": [23.5, 3, 17.9]
+  },
+  "props": [
+    { "type": "barbell", "at": [0, 114.8, 6], "plates": "large" }
+  ]
+}

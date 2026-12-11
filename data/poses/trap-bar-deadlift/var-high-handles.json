@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "High handles, start: hands on the raised handles (about 6 cm higher), hips and knees bent less, torso a little more upright.",
+  "joints": {
+    "head": [0, 105.4, 23.5], "neck": [0, 94.8, 9], "thorax": [0, 83.3, -11], "lumbar": [0, 76.4, -26.5], "pelvis": [0, 70, -40],
+    "shoulderR": [-17.5, 88.7, 3], "elbowR": [-26.6, 57.1, 0.8], "wristR": [-31, 32, 6], "handR": [-31, 24.5, 6],
+    "hipR": [-9, 70, -40], "kneeR": [-14.5, 49.9, -1.3], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [17.5, 88.7, 3], "elbowL": [26.6, 57.1, 0.8], "wristL": [31, 32, 6], "handL": [31, 24.5, 6],
+    "hipL": [9, 70, -40], "kneeL": [14.5, 49.9, -1.3], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "props": [
+    { "type": "trapbar", "at": [0, 22.5, 6], "plates": "large" },
+    { "type": "frame", "from": [-31, 28.5, -4], "to": [-31, 28.5, 16], "width": 3.2 },
+    { "type": "frame", "from": [-31, 22.5, -4], "to": [-31, 28.5, -4], "width": 3 },
+    { "type": "frame", "from": [-31, 22.5, 16], "to": [-31, 28.5, 16], "width": 3 },
+    { "type": "frame", "from": [31, 28.5, -4], "to": [31, 28.5, 16], "width": 3.2 },
+    { "type": "frame", "from": [31, 22.5, -4], "to": [31, 28.5, -4], "width": 3 },
+    { "type": "frame", "from": [31, 22.5, 16], "to": [31, 28.5, 16], "width": 3 }
+  ]
+}

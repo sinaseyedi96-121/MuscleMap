@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Forward lean, start: torso leaning about 30° forward, chest over the right knee.",
+  "joints": {
+    "head": [0, 154.8, 36.8], "neck": [0, 137.6, 31.5], "thorax": [0, 117.2, 20.9], "lumbar": [0, 103, 11.5], "pelvis": [0, 90, 4],
+    "shoulderR": [-18.8, 132.7, 30.1], "elbowR": [-21.6, 103.3, 15.3], "wristR": [-23.9, 79, 6.2], "handR": [-24.5, 72.1, 3.6],
+    "hipR": [-9, 90, 4], "kneeR": [-12.5, 90.3, 47.9], "ankleR": [-10, 49, 36], "toeR": [-11.7, 45, 55],
+    "shoulderL": [18.8, 132.7, 30.1], "elbowL": [21.6, 103.3, 15.3], "wristL": [23.9, 79, 6.2], "handL": [24.5, 72.1, 3.6],
+    "hipL": [9, 90, 4], "kneeL": [12.9, 47.4, 14.4], "ankleL": [10, 7, 0], "toeL": [11.7, 3, 19]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 42, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

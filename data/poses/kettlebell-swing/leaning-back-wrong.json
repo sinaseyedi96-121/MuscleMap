@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Top: shoulders behind the hips, torso leaning back about 15°, lower back arched.",
+  "joints": {
+    "head": [0, 160.1, -26.4], "neck": [0, 142.8, -21.2], "thorax": [0, 123, -9.5], "lumbar": [0, 107.6, -2.5], "pelvis": [0, 93.6, 3.1],
+    "shoulderR": [-18.7, 139.7, -16.7], "elbowR": [-10.9, 134.6, 15], "wristR": [-3.5, 134.7, 39.9], "handR": [-3.5, 132.6, 47.1],
+    "hipR": [-9, 93.6, 3.1], "kneeR": [-12.7, 49.8, 2.3], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [18.7, 139.7, -16.7], "elbowL": [10.9, 134.6, 15], "wristL": [3.5, 134.7, 39.9], "handL": [3.5, 132.6, 47.1],
+    "hipL": [9, 93.6, 3.1], "kneeL": [12.7, 49.8, 2.3], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "props": [
+    { "type": "kettlebell", "at": [0, 133.7, 43.5], "down": [0.3, -0.1, 1] }
+  ]
+}

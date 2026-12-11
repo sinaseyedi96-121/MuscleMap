@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Backswing: back rounded, head down, the bell low between the knees.",
+  "joints": {
+    "head": [0, 76.2, 53.3], "neck": [0, 87.1, 39], "thorax": [0, 94, 17], "lumbar": [0, 95.6, 0.1], "pelvis": [0, 90.5, -14],
+    "shoulderR": [-18.7, 86.4, 33.5], "elbowR": [-11.1, 65.1, 9.5], "wristR": [-3.5, 45.9, -6.3], "handR": [-3.5, 39.5, -10.2],
+    "hipR": [-9, 90.5, -14], "kneeR": [-14.4, 49.9, 2.2], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [18.7, 86.4, 33.5], "elbowL": [11.1, 65.1, 9.5], "wristL": [3.5, 45.9, -6.3], "handL": [3.5, 39.5, -10.2],
+    "hipL": [9, 90.5, -14], "kneeL": [14.4, 49.9, 2.2], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "props": [
+    { "type": "kettlebell", "at": [0, 42.7, -8.2], "down": [0.3, -0.7, -0.7] }
+  ]
+}

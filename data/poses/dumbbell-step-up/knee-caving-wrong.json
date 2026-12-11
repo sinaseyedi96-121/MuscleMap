@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "Mid-step: right knee collapsed inward, well inside the right foot.",
+  "joints": {
+    "head": [0, 182, 17.2], "neck": [0, 164.1, 15.5], "thorax": [0, 141.3, 12.5], "lumbar": [0, 124.8, 8.6], "pelvis": [0, 110, 6],
+    "shoulderR": [-18.8, 159, 15.9], "elbowR": [-21.6, 126.4, 12.1], "wristR": [-23.9, 100.5, 11.8], "handR": [-24.5, 93, 11.7],
+    "hipR": [-9, 110, 6], "kneeR": [3.8, 89.2, 42.6], "ankleR": [-10, 49, 36], "toeR": [-11.7, 45, 55],
+    "shoulderL": [18.8, 159, 15.9], "elbowL": [21.6, 126.4, 12.1], "wristL": [23.9, 100.5, 11.8], "handL": [24.5, 93, 11.7],
+    "hipL": [9, 110, 6], "kneeL": [9, 68.2, -7.6], "ankleL": [9, 39.4, -39.6], "toeL": [11.3, 20.3, -36.3]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 42, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ],
+  "marks": [
+    { "type": "arrow", "from": { "joint": "kneeR", "dx": -22 }, "to": { "joint": "kneeR", "dx": -7 } }
+  ]
+}

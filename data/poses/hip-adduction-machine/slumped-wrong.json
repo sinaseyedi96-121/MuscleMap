@@ -1,0 +1,26 @@
+{
+  "view": "side",
+  "note": "Hips slid forward on the seat, lower back rounded, torso slouched.",
+  "joints": {
+    "head": [0, 125.4, 13.6], "neck": [0, 109.2, 6], "thorax": [0, 86.3, 3.8], "lumbar": [0, 69.3, 3.4], "pelvis": [0, 55, 8],
+    "shoulderR": [-18.8, 104.1, 6.5], "elbowR": [-43.6, 88.8, -9], "wristR": [-27, 70, -2], "handR": [-27, 68.5, 5.4],
+    "hipR": [-9, 55, 8], "kneeR": [-22.6, 52.1, 49.7], "ankleR": [-23.5, 9.2, 49.6], "toeR": [-30.7, 5.2, 67.3],
+    "shoulderL": [18.8, 104.1, 6.5], "elbowL": [43.6, 88.8, -9], "wristL": [27, 70, -2], "handL": [27, 68.5, 5.4],
+    "hipL": [9, 55, 8], "kneeL": [22.6, 52.1, 49.7], "ankleL": [23.5, 9.2, 49.6], "toeL": [30.7, 5.2, 67.3]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 46, -22], "to": [0, 46, 30], "thickness": 8, "width": 46 },
+    { "type": "pad", "from": [0, 50, -18], "to": [0, 112, -24.5], "thickness": 8, "width": 42 },
+    { "type": "frame", "from": [0, 42, 0], "to": [0, 0, 0], "width": 6 },
+    { "type": "frame", "from": [0, 0, -45], "to": [0, 0, 60], "width": 5 },
+    { "type": "stack", "at": [0, 0, -50], "h": 80 },
+    { "type": "frame", "from": [-27, 56, -2], "to": [-27, 72, -2], "width": 3.5 },
+    { "type": "frame", "from": [27, 56, -2], "to": [27, 72, -2], "width": 3.5 },
+    { "type": "pad", "from": [-8.4, 53.2, 36.8], "to": [-13.6, 52.1, 52.7], "thickness": 5, "width": 18, "widthAxis": [0, 1, 0] },
+    { "type": "frame", "from": [-6, 40, 34], "to": [-13.6, 44.1, 52.7], "width": 3.5 },
+    { "type": "pad", "from": [-23.5, 0.2, 49.6], "to": [-30.7, 0.2, 67.3], "thickness": 3, "width": 12 },
+    { "type": "pad", "from": [8.4, 53.2, 36.8], "to": [13.6, 52.1, 52.7], "thickness": 5, "width": 18, "widthAxis": [0, 1, 0] },
+    { "type": "frame", "from": [6, 40, 34], "to": [13.6, 44.1, 52.7], "width": 3.5 },
+    { "type": "pad", "from": [23.5, 0.2, 49.6], "to": [30.7, 0.2, 67.3], "thickness": 3, "width": 12 }
+  ]
+}

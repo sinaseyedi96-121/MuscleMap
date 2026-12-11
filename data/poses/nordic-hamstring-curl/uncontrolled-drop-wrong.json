@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Near the floor: landing on straight, locked arms.",
+  "joints": {
+    "head": [0, 59.4, 106.5], "neck": [0, 51.2, 90.4], "thorax": [0, 41, 69.8], "lumbar": [0, 35, 53.9], "pelvis": [0, 28.9, 40.2],
+    "shoulderR": [-18.8, 48.1, 86.4], "elbowR": [-22.4, 21.4, 105.5], "wristR": [-22.8, 4, 124.7], "handR": [-22.8, 3.3, 132.2],
+    "hipR": [-9, 28.9, 40.2], "kneeR": [-9.5, 11, 0], "ankleR": [-10, 10, -43], "toeR": [-10, 5.8, -62],
+    "shoulderL": [18.8, 48.1, 86.4], "elbowL": [22.4, 21.4, 105.5], "wristL": [22.8, 4, 124.7], "handL": [22.8, 3.3, 132.2],
+    "hipL": [9, 28.9, 40.2], "kneeL": [9.5, 11, 0], "ankleL": [10, 10, -43], "toeL": [10, 5.8, -62]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 2.5, -58], "to": [0, 2.5, 16], "thickness": 5, "width": 44 },
+    { "type": "roller", "at": [0, 20, -46], "r": 5, "length": 40 },
+    { "type": "frame", "from": [-21, 0, -46], "to": [-21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [21, 0, -46], "to": [21, 20, -46], "width": 4 }
+  ]
+}

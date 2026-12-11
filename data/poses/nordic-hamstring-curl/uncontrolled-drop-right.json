@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Catching low with bent elbows, as in the bottom of a push-up.",
+  "joints": {
+    "head": [0, 41.3, 112.8], "neck": [0, 34.9, 96], "thorax": [0, 28.4, 74], "lumbar": [0, 25.3, 57.2], "pelvis": [0, 21.6, 42.7],
+    "shoulderR": [-18.8, 32.6, 91.5], "elbowR": [-34.3, 9.7, 73.4], "wristR": [-21.8, 4, 95.5], "handR": [-21.8, 3.3, 103],
+    "hipR": [-9, 21.6, 42.7], "kneeR": [-9.5, 11.1, 0], "ankleR": [-10, 10, -43], "toeR": [-10, 5.8, -62],
+    "shoulderL": [18.8, 32.6, 91.5], "elbowL": [34.3, 9.7, 73.4], "wristL": [21.8, 4, 95.5], "handL": [21.8, 3.3, 103],
+    "hipL": [9, 21.6, 42.7], "kneeL": [9.5, 11.1, 0], "ankleL": [10, 10, -43], "toeL": [10, 5.8, -62]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 2.5, -58], "to": [0, 2.5, 16], "thickness": 5, "width": 44 },
+    { "type": "roller", "at": [0, 20, -46], "r": 5, "length": 40 },
+    { "type": "frame", "from": [-21, 0, -46], "to": [-21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [21, 0, -46], "to": [21, 20, -46], "width": 4 }
+  ]
+}

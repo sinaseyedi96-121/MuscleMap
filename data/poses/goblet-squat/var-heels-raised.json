@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Heels raised on small plates (about 4 cm), bottom: knees further forward, torso more upright.",
+  "joints": {
+    "head": [0, 118.4, -0.7], "neck": [0, 100.4, -0.3], "thorax": [0, 77.6, -3.1], "lumbar": [0, 60.9, -6.3], "pelvis": [0, 46, -8],
+    "shoulderR": [-18.8, 95.3, 0.1], "elbowR": [-21.8, 64.1, 10.4], "wristR": [-6.5, 84.5, 15.7], "handR": [-3.1, 90.9, 17.6],
+    "hipR": [-9, 46, -8], "kneeR": [-24.8, 38.3, 32.3], "ankleR": [-17, 11, 0], "toeR": [-23, 2.5, 16.5],
+    "shoulderL": [18.8, 95.3, 0.1], "elbowL": [21.8, 64.1, 10.4], "wristL": [6.5, 84.5, 15.7], "handL": [3.1, 90.9, 17.6],
+    "hipL": [9, 46, -8], "kneeL": [24.8, 38.3, 32.3], "ankleL": [17, 11, 0], "toeL": [23, 2.5, 16.5]
+  },
+  "props": [
+    { "type": "dumbbell", "at": [0, 83, 18.7], "axis": [0, 1, 0] },
+    { "type": "box", "at": [-18, 0, -3], "size": [12, 4, 11] },
+    { "type": "box", "at": [18, 0, -3], "size": [12, 4, 11] }
+  ]
+}

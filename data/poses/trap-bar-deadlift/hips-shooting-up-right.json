@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Just after lift-off: hips and shoulders rising together, torso angle as at the start.",
+  "joints": {
+    "head": [0, 102.4, 23.5], "neck": [0, 91.8, 9], "thorax": [0, 80.3, -11], "lumbar": [0, 73.4, -26.5], "pelvis": [0, 67, -40],
+    "shoulderR": [-17.5, 85.7, 3], "elbowR": [-26.6, 54.1, 0.8], "wristR": [-31, 29, 6], "handR": [-31, 21.5, 6],
+    "hipR": [-9, 67, -40], "kneeR": [-14.9, 49.9, 0.1], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [17.5, 85.7, 3], "elbowL": [26.6, 54.1, 0.8], "wristL": [31, 29, 6], "handL": [31, 21.5, 6],
+    "hipL": [9, 67, -40], "kneeL": [14.9, 49.9, 0.1], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "props": [
+    { "type": "trapbar", "at": [0, 25.5, 6], "plates": "large" }
+  ]
+}

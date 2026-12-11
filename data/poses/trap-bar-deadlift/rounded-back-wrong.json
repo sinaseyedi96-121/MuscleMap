@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Start: lower back rounded, hips low and tucked under, head down.",
+  "joints": {
+    "head": [0, 89.9, 29.9], "neck": [0, 88.3, 12], "thorax": [0, 78.6, -8.9], "lumbar": [0, 69.9, -23.4], "pelvis": [0, 58, -32.6],
+    "shoulderR": [-17.5, 82.8, 5.5], "elbowR": [-26.6, 51.3, 1.9], "wristR": [-31, 26, 6], "handR": [-31, 18.5, 6],
+    "hipR": [-9, 58, -32.6], "kneeR": [-16, 48.7, 9.8], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [17.5, 82.8, 5.5], "elbowL": [26.6, 51.3, 1.9], "wristL": [31, 26, 6], "handL": [31, 18.5, 6],
+    "hipL": [9, 58, -32.6], "kneeL": [16, 48.7, 9.8], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "props": [
+    { "type": "trapbar", "at": [0, 22.5, 6], "plates": "large" }
+  ]
+}

@@ -107,7 +107,8 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "leg-press/start", "end": "leg-press/end" }
+    "animation": { "start": "leg-press/start", "end": "leg-press/end" },
+    "cover": { "pose": "leg-press/end", "view": "side" }
   },
   "detailRegion": "thigh-front"
 }

@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Top, seen from the feet: knees fallen inward toward each other.",
+  "joints": {
+    "head": [0, 11.5, -73.9], "neck": [0, 10, -56], "thorax": [0, 14, -33.4], "lumbar": [0, 21.6, -18.1], "pelvis": [0, 29.1, -5.2],
+    "shoulderR": [-18.8, 11.9, -51.3], "elbowR": [-28.3, 4.4, -20.5], "wristR": [-25.8, 4.5, 5.3], "handR": [-25.8, 3.4, 12.8],
+    "hipR": [-9, 29.1, -5.2], "kneeR": [-4.7, 46.6, 35], "ankleR": [-12, 7, 50], "toeR": [-15.3, 3, 68.8],
+    "shoulderL": [18.8, 11.9, -51.3], "elbowL": [28.3, 4.4, -20.5], "wristL": [25.8, 4.5, 5.3], "handL": [25.8, 3.4, 12.8],
+    "hipL": [9, 29.1, -5.2], "kneeL": [4.7, 46.6, 35], "ankleL": [12, 7, 50], "toeL": [15.3, 3, 68.8]
+  },
+  "marks": [
+    { "type": "arrow", "from": { "joint": "kneeR", "dx": -20 }, "to": { "joint": "kneeR", "dx": -6 } },
+    { "type": "arrow", "from": { "joint": "kneeL", "dx": 20 }, "to": { "joint": "kneeL", "dx": 6 } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Just after lift-off: knees almost straight, hips high, torso tipped forward near horizontal.",
+  "joints": {
+    "head": [0, 96.1, 30.6], "neck": [0, 89.2, 14], "thorax": [0, 85.9, -8.8], "lumbar": [0, 84.6, -25.7], "pelvis": [0, 82, -40.5],
+    "shoulderR": [-17.5, 85.8, 6.2], "elbowR": [-26.5, 54.3, 2.2], "wristR": [-31, 29, 6], "handR": [-31, 21.5, 6],
+    "hipR": [-9, 82, -40.5], "kneeR": [-12.1, 48.1, -12.6], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [17.5, 85.8, 6.2], "elbowL": [26.5, 54.3, 2.2], "wristL": [31, 29, 6], "handL": [31, 21.5, 6],
+    "hipL": [9, 82, -40.5], "kneeL": [12.1, 48.1, -12.6], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "props": [
+    { "type": "trapbar", "at": [0, 25.5, 6], "plates": "large" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Top: hips still bent, shoulders shrugged, arms lifting the bell to eye height.",
+  "joints": {
+    "head": [0, 160.1, -0.1], "neck": [0, 142.2, -2.4], "thorax": [0, 120.3, -9.3], "lumbar": [0, 104.7, -16.1], "pelvis": [0, 90.6, -21.2],
+    "shoulderR": [-19.3, 141.2, -0.2], "elbowR": [-10.9, 154.1, 29], "wristR": [-3.5, 167.8, 49.8], "handR": [-3.5, 165.7, 56.9],
+    "hipR": [-9, 90.6, -21.2], "kneeR": [-13.4, 49.5, -6.2], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [19.3, 141.2, -0.2], "elbowL": [10.9, 154.1, 29], "wristL": [3.5, 167.8, 49.8], "handL": [3.5, 165.7, 56.9],
+    "hipL": [9, 90.6, -21.2], "kneeL": [13.4, 49.5, -6.2], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "props": [
+    { "type": "kettlebell", "at": [0, 166.7, 53.3], "down": [0.3, 0.5, 0.9] }
+  ]
+}

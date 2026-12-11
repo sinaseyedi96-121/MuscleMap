@@ -1,16 +1,18 @@
 {
   "view": "side",
-  "note": "auto-converted | Top: ribs down, chin tucked, hips straight in line with the torso.",
+  "note": "Top: ribs down, chin tucked, hips straight in line with the torso.",
   "joints": {
-    "head": [0, 65.8, -19.1], "neck": [0, 54.2, -5.3], "thorax": [0, 55, 17.7], "lumbar": [0, 55, 34.7], "pelvis": [0, 55, 49.7],
-    "shoulderR": [-18.8, 55.4, -0.3], "elbowR": [-39.4, 67.3, 22.6], "wristR": [-28.1, 69.8, 45.9], "handR": [-27.1, 72, 53],
-    "hipR": [-9, 55, 49.7], "kneeR": [-10.1, 50, 93.4], "ankleR": [-10.1, 7, 93.4], "toeR": [-11.9, 3, 112.4],
-    "shoulderL": [18.8, 55.4, -0.3], "elbowL": [39.4, 67.3, 22.6], "wristL": [28.1, 69.8, 45.9], "handL": [27.1, 72, 53],
-    "hipL": [9, 55, 49.7], "kneeL": [10.1, 50, 93.4], "ankleL": [10.1, 7, 93.4], "toeL": [11.9, 3, 112.4]
+    "head": [0, 64.1, -69.8], "neck": [0, 54, -54.9], "thorax": [0, 55.4, -31.9], "lumbar": [0, 54.7, -14.9], "pelvis": [0, 55, 0.1],
+    "shoulderR": [-18.8, 55.3, -50], "elbowR": [-36, 59.9, -22.2], "wristR": [-25, 72.5, -2.3], "handR": [-25, 67.3, 3.1],
+    "hipR": [-9, 55, 0.1], "kneeR": [-16.2, 49.8, 43.2], "ankleR": [-12, 7, 43], "toeR": [-15.3, 3, 61.8],
+    "shoulderL": [18.8, 55.3, -50], "elbowL": [36, 59.9, -22.2], "wristL": [25, 72.5, -2.3], "handL": [25, 67.3, 3.1],
+    "hipL": [9, 55, 0.1], "kneeL": [16.2, 49.8, 43.2], "ankleL": [12, 7, 43], "toeL": [15.3, 3, 61.8]
   },
   "props": [
-    { "type": "frame", "from": [0, 34, -15], "to": [0, 0, -15], "width": 6 },
-    { "type": "pad", "from": [0, 38, -30], "to": [0, 38, 0], "thickness": 8 },
-    { "type": "barbell", "at": { "along": ["pelvis", "lumbar"], "t": 0, "off": -16 }, "plates": "large" }
+    { "type": "pad", "from": [-62, 38, -53], "to": [62, 38, -53], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [-48, 34, -53], "to": [-48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [48, 34, -53], "to": [48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [-48, 12, -53], "to": [48, 12, -53], "width": 3 },
+    { "type": "barbell", "at": [0, 70.1, 2.8], "plates": "large" }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "view": "front",
+  "note": "Top of the raise: feet turned in about 30°.",
+  "joints": {
+    "head": [0, 187.5, 10.6], "neck": [0, 169.6, 8.7], "thorax": [0, 146.6, 8.5], "lumbar": [0, 129.7, 6.6], "pelvis": [0, 114.7, 5.8],
+    "shoulderR": [-19.1, 165.9, 9.6], "elbowR": [-36.5, 148.2, 31.4], "wristR": [-25, 168.9, 20.6], "handR": [-25, 176.1, 22.8],
+    "hipR": [-9, 114.7, 5.8], "kneeR": [-7.8, 70.9, 9.4], "ankleR": [-10, 28, 6.6], "toeR": [-3.4, 14.5, 19],
+    "shoulderL": [19.1, 165.9, 9.6], "elbowL": [36.5, 148.2, 31.4], "wristL": [25, 168.9, 20.6], "handL": [25, 176.1, 22.8],
+    "hipL": [9, 114.7, 5.8], "kneeL": [7.8, 70.9, 9.4], "ankleL": [10, 28, 6.6], "toeL": [3.4, 14.5, 19]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, 14], "size": [64, 12, 36] },
+    { "type": "frame", "from": [0, 0, -50], "to": [0, 172, -50], "width": 7 },
+    { "type": "frame", "from": [-30, 0, -54], "to": [30, 0, -54], "width": 5 },
+    { "type": "stack", "at": [0, 0, -64], "h": 80 },
+    { "type": "roller", "at": [-19.1, 174.9, 9.6], "axis": [0, 0, 1], "r": 5.5, "length": 24 },
+    { "type": "roller", "at": [19.1, 174.9, 9.6], "axis": [0, 0, 1], "r": 5.5, "length": 24 },
+    { "type": "frame", "from": [-19.1, 174.9, -2.4], "to": [19.1, 174.9, -2.4], "width": 4 },
+    { "type": "frame", "from": [0, 176.9, -2.4], "to": [0, 150, -50], "width": 5 }
+  ],
+  "marks": [
+    { "type": "label", "at": { "mid": ["toeR", "toeL"], "dy": -12 }, "text": "toes in", "anchor": "middle" }
+  ]
+}

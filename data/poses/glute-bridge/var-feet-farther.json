@@ -1,0 +1,11 @@
+{
+  "view": "side",
+  "note": "Feet farther from the glutes, top: knees bent less (about 125°), shins angled forward.",
+  "joints": {
+    "head": [0, 11.5, -73.9], "neck": [0, 10, -56], "thorax": [0, 14, -33.4], "lumbar": [0, 18.4, -16.9], "pelvis": [0, 23.2, -2.7],
+    "shoulderR": [-18.8, 11.9, -51.3], "elbowR": [-28.3, 4.4, -20.5], "wristR": [-25.8, 4.5, 5.3], "handR": [-25.8, 3.4, 12.8],
+    "hipR": [-9, 23.2, -2.7], "kneeR": [-12.6, 33.3, 40], "ankleR": [-12, 7, 74], "toeR": [-15.3, 3, 92.8],
+    "shoulderL": [18.8, 11.9, -51.3], "elbowL": [28.3, 4.4, -20.5], "wristL": [25.8, 4.5, 5.3], "handL": [25.8, 3.4, 12.8],
+    "hipL": [9, 23.2, -2.7], "kneeL": [12.6, 33.3, 40], "ankleL": [12, 7, 74], "toeL": [15.3, 3, 92.8]
+  }
+}

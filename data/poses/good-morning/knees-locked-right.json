@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Bottom: soft, fixed knee bend, back flat.",
+  "joints": {
+    "head": [0, 120.5, 39.5], "neck": [0, 110, 24.9], "thorax": [0, 100.1, 4.2], "lumbar": [0, 94.4, -11.8], "pelvis": [0, 89.2, -25.9],
+    "shoulderR": [-18.8, 109.3, 19.7], "elbowR": [-38.9, 102.1, -5.4], "wristR": [-40, 116, 16.6], "handR": [-40, 119.2, 23.3],
+    "hipR": [-9, 89.2, -25.9], "kneeR": [-10.8, 49.3, -7.5], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 109.3, 19.7], "elbowL": [38.9, 102.1, -5.4], "wristL": [40, 116, 16.6], "handL": [40, 119.2, 23.3],
+    "hipL": [9, 89.2, -25.9], "kneeL": [10.8, 49.3, -7.5], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "kneeR", "a": "hipR", "b": "ankleR", "label": "165°" }
+  ]
+}

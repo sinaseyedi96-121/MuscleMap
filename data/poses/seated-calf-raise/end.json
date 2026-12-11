@@ -1,19 +1,23 @@
 {
   "view": "side",
-  "note": "auto-converted | Top: risen onto the balls of the feet, sitting tall; only the ankles move.",
+  "note": "Top: up on the balls of the feet as high as possible, sitting tall.",
   "joints": {
-    "head": [0, 131, -44.1], "neck": [0, 113, -44.7], "thorax": [0, 90, -43.9], "lumbar": [0, 73, -44.5], "pelvis": [0, 58, -44],
-    "shoulderR": [-18.8, 108, -44.6], "elbowR": [-26.9, 76, -44.7], "wristR": [-38.9, 86, -23.9], "handR": [-38.9, 83.8, -16.7],
-    "hipR": [-9, 58, -44], "kneeR": [-9, 70.5, -1.8], "ankleR": [-7.7, 28, 4.6], "toeR": [-9.6, 15, 19],
-    "shoulderL": [18.8, 108, -44.6], "elbowL": [26.9, 76, -44.7], "wristL": [38.9, 86, -23.9], "handL": [38.9, 83.8, -16.7],
-    "hipL": [9, 58, -44], "kneeL": [9, 70.5, -1.8], "ankleL": [10.3, 28, 4.6], "toeL": [12.3, 15, 19]
+    "head": [0, 130.8, -40.4], "neck": [0, 112.9, -42.1], "thorax": [0, 89.9, -41.9], "lumbar": [0, 73, -43.5], "pelvis": [0, 58, -44],
+    "shoulderR": [-18.8, 107.9, -41], "elbowR": [-44.8, 88.3, -35.6], "wristR": [-25, 93.1, -19.4], "handR": [-25, 91.6, -12.1],
+    "hipR": [-9, 58, -44], "kneeR": [-11.7, 70, -1.8], "ankleR": [-10, 27.5, 4.6], "toeR": [-12, 14.5, 19],
+    "shoulderL": [18.8, 107.9, -41], "elbowL": [44.8, 88.3, -35.6], "wristL": [25, 93.1, -19.4], "handL": [25, 91.6, -12.1],
+    "hipL": [9, 58, -44], "kneeL": [11.7, 70, -1.8], "ankleL": [10, 27.5, 4.6], "toeL": [12, 14.5, 19]
   },
   "props": [
-    { "type": "box", "at": [0, 0, 27], "size": [40, 12, 30] },
-    { "type": "frame", "from": [0, 46, -50], "to": [0, 0, -50], "width": 5 },
-    { "type": "pad", "from": [0, 46, -72], "to": [0, 46, -24], "thickness": 8 },
-    { "type": "frame", "from": [0, 0, 46], "to": [0, 44, 46], "width": 5 },
-    { "type": "frame", "from": { "along": ["kneeR", "hipR"], "t": 0.1, "off": -14 }, "to": [0, 44, 46], "width": 4 },
-    { "type": "pad", "from": { "along": ["kneeR", "hipR"], "t": 0.1, "off": -14 }, "to": { "along": ["kneeR", "hipR"], "t": 0.4, "off": -14 }, "thickness": 12 }
+    { "type": "box", "at": [0, 0, 12], "size": [64, 12, 30] },
+    { "type": "pad", "from": [0, 46, -70], "to": [0, 46, -20], "thickness": 8, "width": 40 },
+    { "type": "frame", "from": [0, 42, -46], "to": [0, 0, -46], "width": 5 },
+    { "type": "frame", "from": [0, 0, -70], "to": [0, 0, 50], "width": 5 },
+    { "type": "frame", "from": [0, 0, 46], "to": [0, 64, 46], "width": 6 },
+    { "type": "pad", "from": [0, 82.3, -9.8], "to": [0, 78, -25], "thickness": 12, "width": 46 },
+    { "type": "frame", "from": [0, 86.1, -17.4], "to": [0, 64, 46], "width": 4 },
+    { "type": "frame", "from": [-25, 84.1, -19.4], "to": [-25, 95.1, -19.4], "width": 3.5 },
+    { "type": "frame", "from": [25, 84.1, -19.4], "to": [25, 95.1, -19.4], "width": 3.5 },
+    { "type": "plates", "at": [-30, 66, 40], "plates": "medium" }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "view": "front",
+  "note": "Mid-lift: knees in line with the toes.",
+  "joints": {
+    "head": [0, 128.4, 20.6], "neck": [0, 115.5, 8], "thorax": [0, 99.7, -8.7], "lumbar": [0, 89.4, -22.2], "pelvis": [0, 80, -33.9],
+    "shoulderR": [-17.5, 108.3, 3.6], "elbowR": [-26.6, 76.6, 1.1], "wristR": [-31, 51.5, 6], "handR": [-31, 44, 6],
+    "hipR": [-9, 80, -33.9], "kneeR": [-13.4, 49.9, -2.1], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [17.5, 108.3, 3.6], "elbowL": [26.6, 76.6, 1.1], "wristL": [31, 51.5, 6], "handL": [31, 44, 6],
+    "hipL": [9, 80, -33.9], "kneeL": [13.4, 49.9, -2.1], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "props": [
+    { "type": "trapbar", "at": [0, 48, 6], "plates": "large" }
+  ]
+}
