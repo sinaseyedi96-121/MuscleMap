@@ -84,3 +84,55 @@ test('muscle and list pages', async ({ page }, info) => {
   await settle(page);
   await page.screenshot({ path: shot(p, 'about') });
 });
+
+/**
+ * The README image (docs/screenshot.png): three phone screens side by side.
+ *   MM_SCREENSHOTS=1 npx playwright test tests/e2e/screenshots.spec.ts -g "README image" --project=phone
+ */
+test('README image', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone screens only');
+  const screens: Buffer[] = [];
+  /** Scrolls so that `selector` starts just below the sticky header. */
+  const scrollTo = async (selector: string) => {
+    const header = (await page.locator('.site-header').boundingBox())?.height ?? 0;
+    await page.locator(selector).first().evaluate((el, top) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - top), header + 12);
+    await settle(page);
+  };
+
+  await page.goto('./#/');
+  await page.locator('.explorer [data-muscle]').first().waitFor({ state: 'attached' });
+  await settle(page);
+  screens.push(await page.screenshot());
+
+  await page.goto('./#/exercise/barbell-back-squat');
+  await page.locator('#muscles svg.anat').first().waitFor();
+  await scrollTo('#muscles');
+  screens.push(await page.screenshot());
+
+  await page.locator('#injury .pair-fig svg').first().waitFor();
+  await scrollTo('#injury');
+  screens.push(await page.screenshot());
+
+  const sharp = (await import('sharp')).default;
+  const w = 400;
+  const h = Math.round((w * 844) / 390);
+  const r = 28;
+  const pad = 32;
+  const gap = 32;
+  const mask = Buffer.from(`<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#fff"/></svg>`);
+  const edge = Buffer.from(`<svg width="${w}" height="${h}"><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${r - 1}" fill="none" stroke="#2c323c" stroke-width="2"/></svg>`);
+  const tiles = await Promise.all(
+    screens.map((s) =>
+      sharp(s)
+        .resize(w, h)
+        .composite([{ input: mask, blend: 'dest-in' }])
+        .png()
+        .toBuffer()
+        .then((t) => sharp(t).composite([{ input: edge }]).png().toBuffer()),
+    ),
+  );
+  await sharp({ create: { width: 2 * pad + 3 * w + 2 * gap, height: 2 * pad + h, channels: 4, background: '#0f1115' } })
+    .composite(tiles.map((input, i) => ({ input, left: pad + i * (w + gap), top: pad })))
+    .png({ compressionLevel: 9, palette: true, quality: 95 })
+    .toFile('docs/screenshot.png');
+});
