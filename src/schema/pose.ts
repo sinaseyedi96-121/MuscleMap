@@ -12,12 +12,18 @@ const Num = z.number().finite();
 export const PointSchema = z.tuple([Num, Num]);
 export const JointSchema = z.enum(POSE_JOINTS);
 
-/** A point: fixed coordinates, a joint, a joint plus an offset, or the midpoint of two joints (plus offset). */
+/**
+ * A point: fixed coordinates, a joint, a joint plus an offset, the midpoint of two joints (plus offset), or a
+ * point that rides on the bone between two joints (`along`): `t` of the way from the first joint to the second,
+ * then `off` cm to the side (positive = 90° counter-clockwise from the first→second direction, y up). Use
+ * `along` for props that must stay on a turning limb, e.g. a leg-curl pad on the back of the lower leg.
+ */
 export const PointRefSchema = z.union([
   PointSchema,
   JointSchema,
   z.strictObject({ joint: JointSchema, dx: Num.optional(), dy: Num.optional() }),
   z.strictObject({ mid: z.tuple([JointSchema, JointSchema]), dx: Num.optional(), dy: Num.optional() }),
+  z.strictObject({ along: z.tuple([JointSchema, JointSchema]), t: Num, off: Num.optional() }),
 ]);
 export type PointRef = z.infer<typeof PointRefSchema>;
 

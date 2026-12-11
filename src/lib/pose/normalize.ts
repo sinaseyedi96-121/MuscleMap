@@ -68,6 +68,12 @@ export function resolvePoint(ref: PointRef, joints: Record<PoseJoint, Vec>): Vec
   if (Array.isArray(ref)) return [ref[0], ref[1]];
   if (typeof ref === 'string') return joints[ref];
   if ('joint' in ref) return add(joints[ref.joint], [ref.dx ?? 0, ref.dy ?? 0]);
+  if ('along' in ref) {
+    const a = joints[ref.along[0]];
+    const d = sub(joints[ref.along[1]], a);
+    const n = norm(d);
+    return add(add(a, scale(d, ref.t)), scale([-n[1], n[0]], ref.off ?? 0));
+  }
   return add(mid(joints[ref.mid[0]], joints[ref.mid[1]]), [ref.dx ?? 0, ref.dy ?? 0]);
 }
 

@@ -17,6 +17,8 @@ src/
   i18n/en.ts                 every UI string
   styles/tokens.css          colors and other design tokens
 scripts/                     validate.ts, preview-figures.ts, lib/
+  anatomy/                   generator of data/anatomy/*.svg (npm run anatomy:build)
+  media/                     authoring helpers for the pose figures
 tests/unit, tests/e2e        Vitest and Playwright
 CREDITS.md                   every third-party file: author, source, license
 ```
@@ -92,6 +94,8 @@ American English. Plain words, short sentences, second person. Sentence case for
 
 ## Anatomy SVGs
 
+The shipped SVGs are generated: the muscle outlines live in `scripts/anatomy/` (`front.ts`, `back.ts`, `details.ts`) and `npm run anatomy:build` writes `data/anatomy/`. To change a figure, change the model and rebuild; do not edit the generated files by hand. Any SVG that follows the structure below passes the checks, however it was made.
+
 Files in `data/anatomy/`:
 
 - `body-front.svg` and `body-back.svg`: one stylized but anatomically faithful figure. `viewBox="0 0 400 920"`, standing in anatomical position (palms forward), centered on x = 200, top of the head at about y = 20, soles at about y = 900. The front view faces you, so the figure's right side is on **your left**; the back view is seen from behind, so its right side is on **your right**. Both files use the same outline.
@@ -147,11 +151,11 @@ Detail SVG contents (minimum):
 
 ## Pose figures
 
-Simple mannequin figures for the start/end animation and the wrong-vs-right mistake pairs. Every figure is a small JSON file in `data/poses/<exercise-id>/`, drawn by `src/lib/pose` in one consistent style. Schema: `src/schema/pose.ts`.
+Simple mannequin figures for the start/end animation and the wrong-vs-right mistake pairs. Every figure is a small JSON file in `data/poses/<exercise-id>/`, drawn by `src/lib/pose` in one consistent style. Schema: `src/schema/pose.ts`. You can write the JSON by hand; the existing figures were made with the kinematics helpers in `scripts/media/` (one module per exercise, `npx tsx scripts/media/build-poses.ts <id>`), which keep bone lengths exact.
 
 Names:
 
-- `start.json`, `end.json` (and `mid.json` if needed): the looping animation. The exercise refers to them as `"<id>/start"` and `"<id>/end"`.
+- `start.json`, `end.json` (and `mid.json` if needed): the looping animation. The exercise refers to them as `"<id>/start"` and `"<id>/end"` (and `"<id>/mid"`).
 - `<mistake-id>-wrong.json` and `<mistake-id>-right.json` for every mistake.
 
 Coordinates:
@@ -162,7 +166,7 @@ Coordinates:
 - `handR`/`handL` (knuckles) are optional; without them the hand continues the forearm.
 - Start from `STANDING_SIDE` or `STANDING_FRONT` in `src/lib/pose/skeleton.ts`. Bones can look shorter than `BONE_LENGTH` (pointing toward you) but never longer; the validator rejects anything longer than 1.2 × length + 2 cm.
 
-Props (`props`, drawn behind or in front of the body with `layer`): `pad` (bench, seat, backrest), `frame` (metal tube), `box`, `barbell` (side view: plate seen end-on; front view: whole bar, `angle` to rotate), `dumbbell` (`orientation` end or side), `cable` (from hand to pulley, with `handle`), `roller` (leg-machine pads), `bar` (fixed bar seen end-on), `stack` (weight stack). Points can be coordinates, a joint name, `{ "joint": "wristR", "dx": 0, "dy": 3 }` or `{ "mid": ["wristR", "handR"] }`, so props follow the body.
+Props (`props`, drawn behind or in front of the body with `layer`): `pad` (bench, seat, backrest), `frame` (metal tube), `box`, `barbell` (side view: plate seen end-on; front view: whole bar, `angle` to rotate), `dumbbell` (`orientation` end or side), `cable` (from hand to pulley, with `handle`), `roller` (leg-machine pads), `bar` (fixed bar seen end-on), `stack` (weight stack). Points can be coordinates, a joint name, `{ "joint": "wristR", "dx": 0, "dy": 3 }`, `{ "mid": ["wristR", "handR"] }` or `{ "along": ["kneeR", "ankleR"], "t": 0.7, "off": -6 }`, so props follow the body. `along` puts the point on a bone: `t` of the way from the first joint to the second, then `off` cm to the side (positive = 90° counter-clockwise from the first→second direction). Use it for props that must turn with a limb, such as a leg-curl pad.
 
 Marks (`marks`), used sparingly: `arrow`, `line` (e.g. a dashed vertical over mid-foot), `angle` (arc with a short label such as "45°"), `label` (at most 40 characters, e.g. "Seen from above").
 
