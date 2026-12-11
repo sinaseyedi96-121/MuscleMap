@@ -141,10 +141,21 @@ async function main() {
         return `[data-muscle="${m.id}"] :is(path,polygon,ellipse,circle,rect){fill:hsl(${hue.toFixed(0)} 60% 52%);fill-opacity:.85;stroke:#0b0d11;stroke-width:1}`;
       })
       .join('\n');
+    // Detail figures carry a data-anchor per muscle. Body maps do not: there each muscle is labelled at the
+    // centre of its largest shape on the viewer's left half (the figures are mirrored about x = 200).
     const labelScript = `<script>
       const names=${JSON.stringify(names)};
-      for (const g of document.querySelectorAll('[data-muscle][data-anchor]')) {
-        const svg=g.ownerSVGElement; const [x,y]=g.getAttribute('data-anchor').split(',').map(Number);
+      const anchorOf=(g)=>{
+        const a=g.getAttribute('data-anchor'); if (a) return a.split(',').map(Number);
+        const boxes=[...g.querySelectorAll('path,polygon,ellipse,circle,rect')].map((s)=>s.getBBox()).filter((b)=>b.width*b.height>0);
+        if (!boxes.length) return null;
+        const left=boxes.filter((b)=>b.x+b.width/2<200);
+        const b=(left.length?left:boxes).reduce((m,o)=>(o.width*o.height>m.width*m.height?o:m));
+        return [b.x+b.width/2,b.y+b.height/2];
+      };
+      for (const g of document.querySelectorAll('[data-muscle]')) {
+        const p=anchorOf(g); if (!p) continue;
+        const svg=g.ownerSVGElement; const [x,y]=p;
         const t=document.createElementNS('http://www.w3.org/2000/svg','text');
         const deep=/deep/.test(g.closest('[data-layer]')?.getAttribute('data-layer')||'');
         t.setAttribute('x',x+4); t.setAttribute('y',y+3); t.setAttribute('class',deep?'lbl lbl-deep':'lbl');
