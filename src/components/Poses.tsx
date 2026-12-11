@@ -16,6 +16,18 @@ import {
 } from '../lib/pose';
 
 const PAD = 6; // renderPoseSvg's default padding
+/**
+ * Front views: keep the frame on the body, so a 2.2 m barbell or a far-away pulley does not shrink
+ * the figure. Props simply run off the edges of the frame.
+ */
+const FRONT_MARGIN = 30;
+function bodyFrame(b: Bounds, figures: (NormalizedPose | null | undefined)[]): Bounds {
+  const front = figures.filter((p): p is NormalizedPose => !!p && p.view === 'front');
+  if (!front.length) return b;
+  const xs = front.flatMap((p) => Object.values(p.joints).map(([x]) => x));
+  return { ...b, minX: Math.max(b.minX, Math.min(...xs) - FRONT_MARGIN), maxX: Math.min(b.maxX, Math.max(...xs) + FRONT_MARGIN) };
+}
+
 const aspect = (b: Bounds) => `${b.maxX - b.minX + 2 * PAD} / ${b.maxY - b.minY + 2 * PAD}`;
 
 export function PoseFigure({ pose, bounds, rings, title, className }: { pose: NormalizedPose; bounds: Bounds; rings?: Ring[]; title: string; className?: string }) {
@@ -44,7 +56,10 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const visible = usePageVisible();
 
   const keyframes = useMemo(() => (start && end ? { start, end, mid: mid ?? undefined } : null), [start, end, mid]);
-  const bounds = useMemo(() => (keyframes ? animationBounds(keyframes) : null), [keyframes]);
+  const bounds = useMemo(
+    () => (keyframes ? bodyFrame(animationBounds(keyframes), [keyframes.start, keyframes.mid, keyframes.end]) : null),
+    [keyframes],
+  );
   const title = en.exercise.animationLabel(exercise.name);
   const showStatic = reduced && !playing;
 
@@ -116,7 +131,7 @@ function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
   const [wrong, right] = poses.use([mistake.figureWrong, mistake.figureRight]);
   const bounds = useMemo(() => {
     const list = [wrong, right].filter((p): p is NormalizedPose => !!p).map(poseBounds);
-    return list.length ? unionBounds(...list) : null;
+    return list.length ? bodyFrame(unionBounds(...list), [wrong, right]) : null;
   }, [wrong, right]);
   const rings = (p: NormalizedPose | null | undefined, kind: Ring['kind']): Ring[] =>
     p ? (mistake.focus ?? defaultFocus(mistake.joint, p.view)).map((at) => ({ at, kind })) : [];
