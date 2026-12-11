@@ -74,7 +74,18 @@
     "other": ["Stop just short of a locked elbow at the bottom.", "Wrists straight, knuckles in line with your forearms.", "Lower slowly, especially near the bottom."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "preacher-curl/end.webp",
+        "alt": "Man at a preacher bench with his upper arms on the pad, holding an EZ-bar curled up in front of his chin",
+        "phase": "end",
+        "credit": "U.S. Marine Corps photo by Cpl. Eric C. Schwartz",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USMC-090114-M-5936S-004.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "preacher-curl/start", "end": "preacher-curl/end" }
   },
   "detailRegion": "upper-arm"

@@ -105,7 +105,19 @@
     "other": ["Pull your chest toward the bar and keep your neck long.", "Lower slowly to straight arms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "pull-up/other.webp",
+        "alt": "Woman seen from behind hanging from a pull-up bar with an overhand grip as she starts to pull up",
+        "phase": "other",
+        "credit": "PTPioneer",
+        "creditUrl": "https://www.ptpioneer.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pull-ups_exercise_from_back.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "pull-up/start", "mid": "pull-up/mid", "end": "pull-up/end" }
   },
   "detailRegion": "upper-back"

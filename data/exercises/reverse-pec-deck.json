@@ -74,7 +74,18 @@
     "other": ["Soft, fixed bend in the elbows.", "Push the handles out wide, then return slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "reverse-pec-deck/start.webp",
+        "alt": "Woman seated facing the chest pad of a rear-delt fly machine, holding the handle straight out in front at shoulder height",
+        "phase": "start",
+        "credit": "Shixart1985",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woman_exercises_at_a_gym_using_a_weight_machine_while_wearing_workout_clothes.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "reverse-pec-deck/start", "end": "reverse-pec-deck/end" }
   },
   "detailRegion": "shoulder"

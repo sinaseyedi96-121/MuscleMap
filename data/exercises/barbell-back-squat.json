@@ -164,7 +164,18 @@
     "other": ["Whole foot flat, weight over mid-foot.", "Squat in a rack with the safety bars set just below your lowest point."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "barbell-back-squat/start.webp",
+        "alt": "Woman seen from behind, standing tall in a squat rack with a padded barbell resting across her upper back",
+        "phase": "start",
+        "credit": "Nenad Stojkovic",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_blonde_woman_working_out_in_the_gym.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" }
   },
   "detailRegion": "thigh-front"

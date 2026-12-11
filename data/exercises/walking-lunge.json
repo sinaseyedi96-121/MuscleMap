@@ -76,7 +76,19 @@
     "other": ["Land on your whole front foot.", "Push up through your front foot to step forward."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "walking-lunge/end.webp",
+        "alt": "Woman lowered into a lunge outdoors, holding a dumbbell in each hand at her sides",
+        "phase": "end",
+        "credit": "Tyler Read",
+        "creditUrl": "https://www.ptpioneer.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumbbell_lunges.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "walking-lunge/start", "end": "walking-lunge/end" }
   },
   "detailRegion": "thigh-front"

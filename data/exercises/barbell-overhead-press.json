@@ -84,7 +84,18 @@
     "other": ["Bar low in your palms, wrists stacked over your forearms.", "Press in a straight line over the middle of your feet."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "barbell-overhead-press/end.webp",
+        "alt": "Woman seen from behind standing with a barbell locked out overhead, arms straight",
+        "phase": "end",
+        "credit": "Nenad Stojkovic",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attractive_sporty_woman_doing_overhead_press_in_gym_with_barbell.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end" }
   },
   "detailRegion": "shoulder"

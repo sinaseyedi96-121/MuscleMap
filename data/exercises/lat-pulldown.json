@@ -110,7 +110,19 @@
     "other": ["Drive your elbows down toward your sides.", "Let the bar rise slowly to straight arms.", "Thighs snug under the pad, feet flat."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "lat-pulldown/start.webp",
+        "alt": "Woman seated at a pulldown machine holding the bar overhead with straight arms and a wide grip",
+        "phase": "start",
+        "credit": "Tyler Read",
+        "creditUrl": "https://www.ptpioneer.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Girl_doing_lat_pulldown_exercise.jpg",
+        "changes": "Cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "lat-pulldown/start", "end": "lat-pulldown/end" }
   },
   "detailRegion": "upper-back"

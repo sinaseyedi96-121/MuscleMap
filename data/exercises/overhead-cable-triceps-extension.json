@@ -87,7 +87,18 @@
     "other": ["Elbows point forward, about shoulder-width apart.", "Lower slowly into the stretch; do not bounce."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "overhead-cable-triceps-extension/end.webp",
+        "alt": "Woman facing away from a cable machine in a split stance, leaning forward with her arms straight out in front of her head holding a rope",
+        "phase": "end",
+        "credit": "U.S. Marine Corps photo by Lance Cpl. Ryan A. Rholes",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USMC-090211-M-0474R-004.jpg",
+        "changes": "Cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "overhead-cable-triceps-extension/start", "end": "overhead-cable-triceps-extension/end" }
   },
   "detailRegion": "upper-arm"

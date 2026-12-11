@@ -84,7 +84,18 @@
     "other": ["Straighten your arms fully without leaning on the bar.", "Let the handle rise slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "cable-triceps-pushdown/end.webp",
+        "alt": "Woman at a cable station pushing a rope attachment down until her arms are straight, elbows at her sides",
+        "phase": "end",
+        "credit": "U.S. Marine Corps photo by Lance Cpl. Ryan A. Rholes",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:USMC-090211-M-0474R-002.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
   },
   "detailRegion": "upper-arm"
