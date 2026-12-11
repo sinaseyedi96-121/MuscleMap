@@ -143,7 +143,7 @@ async function main() {
       .join('\n');
     // Detail figures carry a data-anchor per muscle. Body maps do not: there each muscle is labelled at the
     // centre of its largest shape on the viewer's left half (the figures are mirrored about x = 200).
-    const labelScript = `<script>
+    const labelScript = `<script>(() => {
       const names=${JSON.stringify(names)};
       const anchorOf=(g)=>{
         const a=g.getAttribute('data-anchor'); if (a) return a.split(',').map(Number);
@@ -163,7 +163,7 @@ async function main() {
         const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
         c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',2.5); c.setAttribute('class',deep?'dot lbl-deep':'dot'); svg.appendChild(c);
       }
-    </script>`;
+    })();</script>`;
     for (const file of anatomyFiles()) {
       const name = basename(file, '.svg');
       if (filter && !name.includes(filter)) continue;
