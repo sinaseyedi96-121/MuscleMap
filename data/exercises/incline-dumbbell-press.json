@@ -117,7 +117,19 @@
     "other": ["Feet flat on the floor.", "Wrists straight, stacked over your elbows.", "Lower slowly to the sides of your upper chest."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "incline-dumbbell-press/start.webp",
+        "title": "Two Miles Ahead of the Curve- 86 MXO Airman embraces new fitness standards (9782536)",
+        "alt": "Man lying on an incline bench pressing a dumbbell up over his upper chest, seen from behind and to the side",
+        "phase": "start",
+        "credit": "U.S. Air Force photo by Airman 1st Class Paden Henry",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_Miles_Ahead_of_the_Curve-_86_MXO_Airman_embraces_new_fitness_standards_(9782536).jpg",
+        "changes": "Cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "incline-dumbbell-press/start", "end": "incline-dumbbell-press/end" }
   },
   "detailRegion": "chest"

@@ -95,7 +95,20 @@
     "other": ["Pull the dumbbell toward your hip, elbow close to your side.", "Head in line with your spine, eyes on the floor."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "one-arm-dumbbell-row/end.webp",
+        "title": "Bent-Over Row",
+        "alt": "Man with one knee and one hand on a flat bench, back flat, rowing a dumbbell up to his hip",
+        "phase": "end",
+        "credit": "Eric Astrauskas, Personal Trainer in Toronto",
+        "creditUrl": "http://www.PTinTO.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/51332035016/",
+        "changes": "Converted to WebP"
+      }
+    ],
     "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end" }
   },
   "detailRegion": "upper-back"

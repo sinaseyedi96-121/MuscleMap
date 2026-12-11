@@ -123,7 +123,19 @@
     "other": ["Bar over mid-foot and touching your legs the whole way.", "Stand tall at the top; do not lean back."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "conventional-deadlift/end.webp",
+        "title": "Deadlifts",
+        "alt": "Man in a gym standing tall at the top of a deadlift, barbell held against his thighs with straight arms",
+        "phase": "end",
+        "credit": "Eric Astrauskas",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/26502758192/",
+        "changes": "Converted to WebP"
+      }
+    ],
     "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
   },
   "detailRegion": "lower-back"

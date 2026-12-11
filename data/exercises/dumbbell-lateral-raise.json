@@ -125,7 +125,20 @@
     "other": ["Slight, fixed bend in the elbows.", "Lower slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-lateral-raise/end.webp",
+        "title": "Dumbbell Side Raises",
+        "alt": "Man seen from the front holding two dumbbells out to his sides at shoulder height with slightly bent elbows",
+        "phase": "end",
+        "credit": "Eric Astrauskas, Personal Trainer in Toronto",
+        "creditUrl": "http://www.PTinTO.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/51343564666/",
+        "changes": "Cropped and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }
   },
   "detailRegion": "shoulder"

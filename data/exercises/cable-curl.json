@@ -95,7 +95,20 @@
     "other": ["Elbows stay by your sides.", "Lower slowly to straight arms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "cable-curl/end.webp",
+        "title": "Cable Curl",
+        "alt": "Man standing beside a low pulley curling a single cable handle up to his shoulder with his elbow at his side",
+        "phase": "end",
+        "credit": "Eric Astrauskas",
+        "creditUrl": "http://www.PTinTO.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/44067037611/",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
   },
   "detailRegion": "upper-arm"

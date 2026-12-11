@@ -95,7 +95,20 @@
     "other": ["Straighten the elbow fully and pause.", "Lower slowly to 90 degrees."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-triceps-kickback/end.webp",
+        "title": "Dumbbell Kickback Palm Down",
+        "alt": "Man with one knee and one hand on a flat bench, back flat, straightening his other arm back so the dumbbell is in line with his body",
+        "phase": "end",
+        "credit": "Eric Astrauskas",
+        "creditUrl": "http://www.PTinTO.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/30199295338/",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end" }
   },
   "detailRegion": "upper-arm"

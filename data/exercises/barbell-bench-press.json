@@ -115,7 +115,19 @@
     "other": ["Bar low in your palms, wrists stacked over your elbows.", "Lower to the lower chest under control, then press up and slightly back."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "barbell-bench-press/end.webp",
+        "title": "Bench press 1",
+        "alt": "Man lying on a flat bench lowering a barbell to his chest while a spotter stands behind his head",
+        "phase": "end",
+        "credit": "U.S. Marine Corps photo by Lance Cpl. Ronald W. Stauffer",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Marines",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bench_press_1.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
   },
   "detailRegion": "chest"

@@ -119,7 +119,19 @@
     "other": ["Handles in line with the middle of your feet.", "Push the floor away; hips and shoulders rise together."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "trap-bar-deadlift/other.webp",
+        "title": "Deadlift event Army Combat Fitness Test",
+        "alt": "Soldier seen from the front lifting a loaded hex bar, standing inside the frame with straight arms, chest up and back flat",
+        "phase": "other",
+        "credit": "U.S. Army photo by Sean Kimmons",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deadlift_event_Army_Combat_Fitness_Test.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
   },
   "detailRegion": "thigh-front"

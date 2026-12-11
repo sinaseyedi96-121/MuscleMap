@@ -104,7 +104,20 @@
     "other": ["Squeeze your glutes.", "Breathe steadily; do not hold your breath."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "side-plank/other.webp",
+        "title": "Girl Exercising Side plank",
+        "alt": "Woman holding a side plank on her forearm on an exercise mat, body in a straight line from head to feet and top arm raised",
+        "phase": "other",
+        "credit": "Tyler Read",
+        "creditUrl": "https://www.ptpioneer.com",
+        "license": "CC-BY-2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "sourceUrl": "https://www.flickr.com/photos/ptpioneer/48316641941/",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "side-plank/start", "end": "side-plank/end" }
   },
   "detailRegion": "core"

@@ -96,7 +96,19 @@
     "other": ["Elbows close to your sides.", "Palms up at the top.", "Lower slowly to straight arms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-curl/end.webp",
+        "title": "First Lt. Jennifer Silvers does bicep curls at Air Station Fitness Center USMC-110816-F-2786W-001",
+        "alt": "Woman in a gym curling a dumbbell up toward her shoulder with her palm facing up and her elbow at her side",
+        "phase": "end",
+        "credit": "U.S. Marine Corps photo by Cpl. Courtney C. White",
+        "license": "Public-Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Lt._Jennifer_Silvers_does_bicep_curls_at_Air_Station_Fitness_Center_USMC-110816-F-2786W-001.jpg",
+        "changes": "Resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
   },
   "detailRegion": "upper-arm"
