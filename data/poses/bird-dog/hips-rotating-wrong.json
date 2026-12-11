@@ -1,0 +1,15 @@
+{
+  "view": "back",
+  "camera": { "yaw": 180, "pitch": 28 },
+  "note": "Left hip rotated up and out, pelvis tilted, leg drifting out to the side.",
+  "joints": {
+    "head": [-1.1, 70, 69.9], "neck": [-0.8, 64.9, 52.6], "thorax": [-0.4, 57.6, 30.8], "lumbar": [-0.2, 53, 14.4], "pelvis": [0, 49, 0],
+    "shoulderR": [-19.4, 61, 48.3], "elbowR": [-20, 63.7, 81.2], "wristR": [-20.4, 66.8, 107], "handR": [-20.5, 67.7, 114.5],
+    "hipR": [-8.3, 45.7, 0.8], "kneeR": [-8.8, 1.7, 1.5], "ankleR": [-9.2, 7, -41.2], "toeR": [-9.2, 1.4, -59.9],
+    "shoulderL": [18, 61.2, 48.9], "elbowL": [17.4, 29.2, 40.6], "wristL": [17.1, 5, 49.9], "handL": [16, 3.9, 57.3],
+    "hipL": [8.3, 52.3, -0.8], "kneeL": [16.5, 58.5, -43.6], "ankleL": [24.4, 64.7, -85.4], "toeL": [32.1, 51.8, -97.9]
+  },
+  "marks": [
+    { "type": "line", "from": { "joint": "hipR", "dx": -26 }, "to": { "joint": "hipL", "dx": 26 }, "dashed": true }
+  ]
+}

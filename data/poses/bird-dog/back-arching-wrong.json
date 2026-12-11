@@ -1,0 +1,11 @@
+{
+  "view": "side",
+  "note": "Left leg lifted well above hip height, lower back arched, head up.",
+  "joints": {
+    "head": [0, 76, 66.8], "neck": [0, 64.9, 52.6], "thorax": [0, 57.1, 31], "lumbar": [0, 52.4, 14.6], "pelvis": [0, 49, 0],
+    "shoulderR": [-18.7, 61, 48.7], "elbowR": [-18.7, 70.4, 80.3], "wristR": [-18.7, 78.6, 105], "handR": [-18.7, 81, 112.1],
+    "hipR": [-9, 49, 0], "kneeR": [-9.5, 5, 1], "ankleR": [-9.9, 7, -42], "toeR": [-9.9, 1.4, -60.7],
+    "shoulderL": [18.7, 61, 48.7], "elbowL": [18.1, 29.2, 40.1], "wristL": [17.8, 5, 49.7], "handL": [16.6, 3.9, 57],
+    "hipL": [9, 49, 0], "kneeL": [9, 73.2, -36.7], "ankleL": [9, 96.9, -72.6], "toeL": [9, 90.4, -91]
+  }
+}

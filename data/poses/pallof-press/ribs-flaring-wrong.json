@@ -1,15 +1,22 @@
 {
   "view": "side",
-  "note": "auto-converted | Ribs flared, lower back arched, hips pushed forward past the feet.",
+  "note": "Ribs flared, lower back arched, hips pushed forward.",
   "joints": {
-    "head": [0, 162.3, -2.7], "neck": [0, 144.3, -2.7], "thorax": [0, 122.4, 4.5], "lumbar": [0, 105.9, 8.6], "pelvis": [0, 91, 7],
-    "shoulderR": [-18.8, 139.8, -0.2], "elbowR": [-10.9, 132.1, 30.9], "wristR": [-2.8, 129.8, 55.5], "handR": [-2.8, 131.7, 62.8],
-    "hipR": [-9, 91, 7], "kneeR": [-9.8, 47.6, 14.2], "ankleR": [-9.8, 7, 0], "toeR": [-11.6, 3, 19],
-    "shoulderL": [18.8, 139.8, -0.2], "elbowL": [10.9, 132.1, 30.9], "wristL": [2.8, 129.8, 55.5], "handL": [2.8, 131.7, 62.8],
-    "hipL": [9, 91, 7], "kneeL": [9.8, 47.6, 14.2], "ankleL": [9.8, 7, 0], "toeL": [11.6, 3, 19]
+    "head": [0, 156.8, -24.8], "neck": [0, 139.9, -18.7], "thorax": [0, 120.3, -6.7], "lumbar": [0, 104.7, 0.1], "pelvis": [0, 90.5, 5],
+    "shoulderR": [-18.7, 136.8, -14.1], "elbowR": [-9.8, 127.5, 16.3], "wristR": [0.5, 126.8, 40.1], "handR": [1.6, 128.6, 47.3],
+    "hipR": [-9, 90.5, 5], "kneeR": [-16, 47.9, 13.3], "ankleR": [-17, 7, 0], "toeR": [-19.7, 3, 18.9],
+    "shoulderL": [18.7, 136.8, -14.1], "elbowL": [15.1, 124.1, 16.1], "wristL": [5.5, 126.8, 40.1], "handL": [4.4, 128.6, 47.3],
+    "hipL": [9, 90.5, 5], "kneeL": [16, 47.9, 13.3], "ankleL": [17, 7, 0], "toeL": [19.7, 3, 18.9]
   },
   "props": [
-    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": { "mid": ["wristR", "handR"], "dz": -0.5 }, "handle": "single" },
-    { "type": "cable", "from": { "mid": ["wristL", "handL"] }, "to": { "mid": ["wristL", "handL"], "dz": -0.5 }, "handle": "single" }
+    { "type": "stack", "at": [117, 0, 4], "h": 60 },
+    { "type": "frame", "from": [117, 0, -14], "to": [117, 215, -14], "width": 5 },
+    { "type": "frame", "from": [117, 0, 22], "to": [117, 215, 22], "width": 5 },
+    { "type": "frame", "from": [117, 215, -14], "to": [117, 215, 22], "width": 5 },
+    { "type": "frame", "from": [117, 124, 4], "to": [105, 124, 4], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [105, 124, 4], "handle": "single" }
+  ],
+  "marks": [
+    { "type": "line", "from": { "joint": "pelvis", "dy": -12 }, "to": { "joint": "pelvis", "dy": 85 }, "dashed": true }
   ]
 }

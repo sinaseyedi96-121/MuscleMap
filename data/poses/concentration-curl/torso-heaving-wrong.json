@@ -1,0 +1,17 @@
+{
+  "view": "front",
+  "note": "Top reached by sitting the torso up and twisting it, right shoulder pulled back, upper arm off the thigh.",
+  "joints": {
+    "head": [-0.3, 121.6, 16.7], "neck": [-0.1, 104.9, 9.9], "thorax": [-0.1, 83.1, 2.6], "lumbar": [0, 67.4, -3.9], "pelvis": [0, 53, -8],
+    "shoulderR": [-18.6, 101.4, 5], "elbowR": [-27.9, 70, 8.9], "wristR": [-10.6, 82.4, 23.8], "handR": [-5.6, 85.9, 28.1],
+    "hipR": [-9, 53, -8], "kneeR": [-33.8, 49.5, 28.2], "ankleR": [-36, 7, 34], "toeR": [-44.1, 3, 51.3],
+    "shoulderL": [17.9, 98.4, 13.5], "elbowL": [40.7, 76.2, 4.8], "wristL": [26.3, 58.6, 17.3], "handL": [24.4, 55.3, 23.8],
+    "hipL": [9, 53, -8], "kneeL": [33.8, 49.5, 28.2], "ankleL": [36, 7, 34], "toeL": [44.1, 3, 51.3]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 40, -48], "to": [0, 40, 10], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 36, -36], "to": [0, 0, -36], "width": 3 },
+    { "type": "frame", "from": [0, 36, -2], "to": [0, 0, -2], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [-0.5, -0.3, 0.8] }
+  ]
+}

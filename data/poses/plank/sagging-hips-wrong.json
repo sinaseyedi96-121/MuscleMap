@@ -1,11 +1,14 @@
 {
   "view": "side",
-  "note": "auto-converted | Forearm plank with the hips dropped below the line, lower back arched.",
+  "note": "Hips dropped below the line, lower back arched.",
   "joints": {
-    "head": [0, 43.5, 152.9], "neck": [0, 39.8, 135.2], "thorax": [0, 34.9, 112.8], "lumbar": [0, 28.3, 97.1], "pelvis": [0, 17.8, 86.4],
-    "shoulderR": [-18.8, 37.2, 130.7], "elbowR": [-24.8, 5, 134.7], "wristR": [-24.8, 4.5, 160.7], "handR": [-24.8, 3.6, 168.2],
-    "hipR": [-9, 17.8, 86.4], "kneeR": [-9, 10.7, 43], "ankleR": [-7.2, 13, 0.1], "toeR": [-22.8, 3, 6.1],
-    "shoulderL": [18.8, 37.2, 130.7], "elbowL": [24.8, 5, 134.7], "wristL": [24.8, 4.5, 160.7], "handL": [24.8, 3.6, 168.2],
-    "hipL": [9, 17.8, 86.4], "kneeL": [9, 10.7, 43], "ankleL": [10.8, 13, 0.1], "toeL": [26.4, 3, 6.1]
-  }
+    "head": [0.9, 54.7, 142.8], "neck": [0.9, 42.5, 129.6], "thorax": [0.9, 27.6, 112], "lumbar": [0.9, 17.5, 98.3], "pelvis": [0.9, 10.1, 85.3],
+    "shoulderR": [-17.7, 37, 127.7], "elbowR": [-20.5, 4.1, 127.4], "wristR": [-11, 4, 151.7], "handR": [-9.5, 2.9, 158.9],
+    "hipR": [-8.1, 10.1, 85.3], "kneeR": [-9.6, 15.6, 41.7], "ankleR": [-11.1, 21, -0.9], "toeR": [-11, 1.5, 0],
+    "shoulderL": [19.5, 37, 127.7], "elbowL": [21.6, 4.1, 127.9], "wristL": [11, 4, 151.7], "handL": [9.5, 2.9, 158.9],
+    "hipL": [9.9, 10.1, 85.3], "kneeL": [11.5, 15.6, 41.7], "ankleL": [13, 21, -0.9], "toeL": [12.8, 1.5, 0]
+  },
+  "marks": [
+    { "type": "line", "from": { "joint": "ankleR", "dy": 0 }, "to": { "joint": "shoulderR" }, "dashed": true }
+  ]
 }

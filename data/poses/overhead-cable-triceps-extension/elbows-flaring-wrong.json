@@ -1,11 +1,20 @@
 {
   "view": "front",
-  "note": "auto-converted | Elbows pointing out to the sides, wide apart.",
+  "note": "Elbows pointing out to the sides, wide apart.",
   "joints": {
-    "head": [0, 161.2, 9.9], "neck": [0, 143.2, 9.9], "thorax": [0, 120.9, 4.3], "lumbar": [0, 104.6, -0.6], "pelvis": [0, 90, -4],
-    "shoulderR": [-18.8, 138.4, 8], "elbowR": [-39.2, 163.4, 1], "wristR": [-26.2, 151.7, -18.2], "handR": [-22.5, 148.3, -23.8],
-    "hipR": [-9, 90, -4], "kneeR": [-10.5, 48.3, 10], "ankleR": [-11, 7, 21.9], "toeR": [-13, 2, 40.7],
-    "shoulderL": [18.8, 138.4, 8], "elbowL": [39.2, 163.4, 1], "wristL": [26.2, 151.7, -18.2], "handL": [22.5, 148.3, -23.8],
-    "hipL": [9, 90, -4], "kneeL": [10.5, 46.8, -12.2], "ankleL": [11, 12, -37.5], "toeL": [13, 2, -20.8]
-  }
+    "head": [0, 156.8, 20.7], "neck": [0, 139, 17.8], "thorax": [0, 117.1, 10.9], "lumbar": [0, 101.3, 4.4], "pelvis": [0, 87, 0],
+    "shoulderR": [-19.3, 136.5, 18], "elbowR": [-33.9, 161.4, 34], "wristR": [-15.4, 148.1, 46.5], "handR": [-10, 144.2, 50.1],
+    "hipR": [-9, 87, 0], "kneeR": [-13, 43.2, -0.9], "ankleR": [-11, 7, -24], "toeR": [-13.7, 3, -5.1],
+    "shoulderL": [19.3, 136.5, 18], "elbowL": [33.9, 161.4, 34], "wristL": [15.4, 148.1, 46.5], "handL": [10, 144.2, 50.1],
+    "hipL": [9, 87, 0], "kneeL": [13.1, 49.9, 23.2], "ankleL": [11, 7, 26], "toeL": [13.7, 3, 44.9]
+  },
+  "props": [
+    { "type": "stack", "at": [0, 0, -78], "h": 60 },
+    { "type": "frame", "from": [-18, 0, -78], "to": [-18, 215, -78], "width": 5 },
+    { "type": "frame", "from": [18, 0, -78], "to": [18, 215, -78], "width": 5 },
+    { "type": "frame", "from": [-18, 215, -78], "to": [18, 215, -78], "width": 5 },
+    { "type": "frame", "from": [0, 50, -78], "to": [0, 50, -66], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [0, 50, -66], "handle": "rope" },
+    { "type": "cable", "from": { "mid": ["wristL", "handL"] }, "to": [0, 50, -66], "handle": "rope" }
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "Mid-pull: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.",
+  "joints": {
+    "head": [-1, 161.6, 7], "neck": [-0.7, 143.7, 5], "thorax": [-0.5, 120.8, 3.2], "lumbar": [-0.1, 104, 0.8], "pelvis": [0, 89, 0],
+    "shoulderR": [-18.8, 139, -0.2], "elbowR": [-26.5, 116.6, 22.8], "wristR": [-5.5, 131.7, 25.6], "handR": [-3.3, 130.2, 32.7],
+    "hipR": [-8.9, 89, -1.3], "kneeR": [-21.7, 48.5, 10.3], "ankleR": [-26, 7, 0], "toeR": [-33.1, 3, 17.7],
+    "shoulderL": [16.9, 138.3, 11.4], "elbowL": [13.9, 110.1, 28.2], "wristL": [-0.5, 131.7, 25.6], "handL": [-2.6, 130.2, 32.7],
+    "hipL": [8.9, 89, 1.3], "kneeL": [18.7, 47.5, 12.3], "ankleL": [26, 7, 0], "toeL": [28, 3, 19]
+  },
+  "props": [
+    { "type": "stack", "at": [-112, 0, 2], "h": 60 },
+    { "type": "frame", "from": [-112, 0, -16], "to": [-112, 215, -16], "width": 5 },
+    { "type": "frame", "from": [-112, 0, 20], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 215, -16], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 205, 2], "to": [-100, 205, 2], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [-100, 205, 2], "handle": "single" }
+  ]
+}

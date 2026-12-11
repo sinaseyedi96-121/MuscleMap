@@ -1,0 +1,23 @@
+{
+  "view": "side",
+  "note": "Top reached by leaning back against the cable, hips forward, lower back arched.",
+  "joints": {
+    "head": [0, 160.7, -18.7], "neck": [0, 143.1, -14.7], "thorax": [0, 122, -5.5], "lumbar": [0, 105.8, -0.4], "pelvis": [0, 91.5, 4],
+    "shoulderR": [-18.8, 138.2, -13.6], "elbowR": [-23.7, 113.8, 8.1], "wristR": [-20, 139, 13], "handR": [-18.9, 146.3, 14.4],
+    "hipR": [-9, 91.5, 4], "kneeR": [-12.6, 48.3, 11.8], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 138.2, -13.6], "elbowL": [23.7, 113.8, 8.1], "wristL": [20, 139, 13], "handL": [18.9, 146.3, 14.4],
+    "hipL": [9, 91.5, 4], "kneeL": [12.6, 48.3, 11.8], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "stack", "at": [0, 0, 74], "h": 60 },
+    { "type": "frame", "from": [-18, 0, 74], "to": [-18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [18, 0, 74], "to": [18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [-18, 205, 74], "to": [18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [0, 12, 74], "to": [0, 12, 62], "width": 3 },
+    { "type": "bar", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "length": 52 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 12, 62], "handle": "none" }
+  ],
+  "marks": [
+    { "type": "line", "from": { "joint": "pelvis", "dy": -10 }, "to": { "joint": "pelvis", "dy": 75 }, "dashed": true }
+  ]
+}

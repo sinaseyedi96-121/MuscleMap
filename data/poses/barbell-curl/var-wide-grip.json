@@ -1,0 +1,14 @@
+{
+  "view": "front",
+  "note": "Wide grip, bottom: hands outside the shoulders, about 1.5 times shoulder width.",
+  "joints": {
+    "head": [0, 165.7, 2.8], "neck": [0, 147.7, 2.1], "thorax": [0, 124.7, 1.9], "lumbar": [0, 107.8, 0.3], "pelvis": [0, 92.8, 0],
+    "shoulderR": [-18.8, 142.7, 1], "elbowR": [-24.8, 110.3, 2.8], "wristR": [-29, 86, 11], "handR": [-30.2, 79, 13.4],
+    "hipR": [-9, 92.8, 0], "kneeR": [-11.7, 49.4, 6.9], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.7, 1], "elbowL": [24.8, 110.3, 2.8], "wristL": [29, 86, 11], "handL": [30.2, 79, 13.4],
+    "hipL": [9, 92.8, 0], "kneeL": [11.7, 49.4, 6.9], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
+  ]
+}

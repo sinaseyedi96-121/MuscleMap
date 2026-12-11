@@ -1,15 +1,20 @@
 {
   "view": "side",
-  "note": "auto-converted | Torso bent far forward, upper back rounded, leaning onto the bar.",
+  "note": "Torso bent far forward with the upper back rounded, leaning onto the bar.",
   "joints": {
-    "head": [0, 135.6, 48.4], "neck": [0, 126.1, 33.1], "thorax": [0, 115.3, 12.8], "lumbar": [0, 103.5, 0.6], "pelvis": [0, 90, -6],
-    "shoulderR": [-18.7, 120.7, 31.5], "elbowR": [-18.7, 92.1, 48], "wristR": [-20.3, 79.9, 70.9], "handR": [-21, 76.4, 77.5],
-    "hipR": [-9, 90, -6], "kneeR": [-9.5, 48.9, 9.7], "ankleR": [-9.5, 7, 0], "toeR": [-11.4, 3, 19],
-    "shoulderL": [18.7, 120.7, 31.5], "elbowL": [18.7, 92.1, 48], "wristL": [20.3, 79.9, 70.9], "handL": [21, 76.4, 77.5],
-    "hipL": [9, 90, -6], "kneeL": [9.5, 48.9, 9.7], "ankleL": [9.5, 7, 0], "toeL": [11.4, 3, 19]
+    "head": [0, 153.5, 32.3], "neck": [0, 139, 21.6], "thorax": [0, 120.5, 8], "lumbar": [0, 105.4, 0.1], "pelvis": [0, 91, -4],
+    "shoulderR": [-18.2, 132.1, 22.6], "elbowR": [-21.1, 102.6, 8], "wristR": [-14, 80.9, 20.4], "handR": [-12, 74.6, 24],
+    "hipR": [-9, 91, -4], "kneeR": [-12.7, 49.1, 8.8], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.2, 132.1, 22.6], "elbowL": [21.1, 102.6, 8], "wristL": [14, 80.9, 20.4], "handL": [12, 74.6, 24],
+    "hipL": [9, 91, -4], "kneeL": [12.7, 49.1, 8.8], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
   "props": [
-    { "type": "frame", "from": [0, 0, 44], "to": [0, 222, 44], "width": 5 },
-    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 214, 36], "handle": "bar" }
+    { "type": "stack", "at": [0, 0, 52], "h": 60 },
+    { "type": "frame", "from": [-18, 0, 52], "to": [-18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [18, 0, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [-18, 215, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [0, 205, 52], "to": [0, 205, 40], "width": 3 },
+    { "type": "bar", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "length": 50 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 205, 40], "handle": "none" }
   ]
 }

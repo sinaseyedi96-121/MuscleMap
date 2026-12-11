@@ -1,17 +1,17 @@
 {
   "view": "side",
-  "note": "auto-converted | Hips lifted, lower back arched off the bench.",
+  "note": "Hips lifted and the lower back arched off the bench.",
   "joints": {
-    "head": [0, 55.8, -73], "neck": [0, 54.5, -55], "thorax": [0, 63.1, -33.7], "lumbar": [0, 71.6, -19], "pelvis": [0, 68.5, -4.3],
-    "shoulderR": [-18.9, 56.4, -50.4], "elbowR": [-18.9, 88.7, -57.2], "wristR": [-19.9, 95.4, -82.3], "handR": [-19.9, 97.3, -89.6],
-    "hipR": [-9, 68.5, -4.3], "kneeR": [-10.3, 50, 35.6], "ankleR": [-10.3, 7, 36], "toeR": [-12.1, 3, 55],
-    "shoulderL": [18.9, 56.4, -50.4], "elbowL": [18.9, 88.7, -57.2], "wristL": [19.9, 95.4, -82.3], "handL": [19.9, 97.3, -89.6],
-    "hipL": [9, 68.5, -4.3], "kneeL": [10.3, 50, 35.6], "ankleL": [10.3, 7, 36], "toeL": [12.1, 3, 55]
+    "head": [0, 56, -71.5], "neck": [0, 54.5, -53.6], "thorax": [0, 64.6, -32.9], "lumbar": [0, 73.6, -18.5], "pelvis": [0, 71, -3.7],
+    "shoulderR": [-18.8, 56.4, -49], "elbowR": [-18.8, 86.1, -63.4], "wristR": [-18.8, 87.9, -89.4], "handR": [-18.8, 88.4, -96.9],
+    "hipR": [-9, 71, -3.7], "kneeR": [-23.6, 49.5, 31.8], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 56.4, -49], "elbowL": [18.8, 86.1, -63.4], "wristL": [18.8, 87.9, -89.4], "handL": [18.8, 88.4, -96.9],
+    "hipL": [9, 71, -3.7], "kneeL": [23.6, 49.5, 31.8], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
   },
   "props": [
-    { "type": "frame", "from": [0, 40, -82], "to": [0, 0, -82], "width": 3 },
-    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 3 },
-    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8 },
-    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small" }
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
   ]
 }

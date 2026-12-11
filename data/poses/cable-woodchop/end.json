@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "End: handle pulled down and across to outside the left knee, arms long, shoulders and hips turned left, right foot pivoted.",
+  "joints": {
+    "head": [22.2, 142.2, 31.9], "neck": [16.8, 127.5, 23.1], "thorax": [10.4, 108.3, 12.1], "lumbar": [5.3, 94.5, 3.7], "pelvis": [2, 81, -2],
+    "shoulderR": [3.5, 119.4, 34.7], "elbowR": [17.7, 91.6, 23.7], "wristR": [35.6, 78.3, 36.9], "handR": [37.7, 76.8, 44],
+    "hipR": [-5.8, 81, 2.5], "kneeR": [-4.8, 41.6, 22.2], "ankleR": [-24, 12.5, -3], "toeR": [-17.2, 3.6, 12.9],
+    "shoulderL": [28.7, 126.3, 7.7], "elbowL": [39.5, 97.4, 19.3], "wristL": [40.6, 78.3, 36.9], "handL": [38.5, 76.8, 44],
+    "hipL": [9.8, 81, -6.5], "kneeL": [31.8, 47.8, 12.3], "ankleL": [26, 7, 0], "toeL": [39.3, 3, 13.7]
+  },
+  "props": [
+    { "type": "stack", "at": [-112, 0, 2], "h": 60 },
+    { "type": "frame", "from": [-112, 0, -16], "to": [-112, 215, -16], "width": 5 },
+    { "type": "frame", "from": [-112, 0, 20], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 215, -16], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 205, 2], "to": [-100, 205, 2], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [-100, 205, 2], "handle": "single" }
+  ]
+}

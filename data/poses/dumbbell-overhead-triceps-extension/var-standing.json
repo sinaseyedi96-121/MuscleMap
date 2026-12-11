@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Standing, feet hip-width, same arm position: dumbbell lowered behind the head.",
+  "joints": {
+    "head": [0, 165.6, 3], "neck": [0, 147.8, 0.4], "thorax": [0, 124.8, 1], "lumbar": [0, 107.8, 0], "pelvis": [0, 92.8, 0],
+    "shoulderR": [-19.4, 146.1, 1.4], "elbowR": [-17.9, 179.1, 2.1], "wristR": [-3.5, 165.8, -15], "handR": [-1.2, 172.6, -17.3],
+    "hipR": [-9, 92.8, 0], "kneeR": [-11.7, 49.4, 6.9], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [19.4, 146.1, 1.4], "elbowL": [17.9, 179.1, 2.1], "wristL": [3.5, 165.8, -15], "handL": [1.2, 172.6, -17.3],
+    "hipL": [9, 92.8, 0], "kneeL": [11.7, 49.4, 6.9], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["handR", "handL"], "dy": -8 }, "axis": [0, 1, 0] }
+  ]
+}

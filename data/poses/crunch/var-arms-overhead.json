@@ -1,0 +1,11 @@
+{
+  "view": "side",
+  "note": "Top with the arms straight, reaching back past the head in line with the upper trunk.",
+  "joints": {
+    "head": [0, 40.3, -64], "neck": [0, 27.8, -51], "thorax": [0, 15.6, -31.5], "lumbar": [0, 11.5, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 27.1, -45.5], "elbowR": [-18.7, 45.6, -72.9], "wristR": [-18.7, 59.4, -94.9], "handR": [-18.7, 63.3, -101.3],
+    "hipR": [-9, 11, 0], "kneeR": [-16.9, 41.5, 30.7], "ankleR": [-13, 7, 56], "toeR": [-15, 3, 75],
+    "shoulderL": [18.7, 27.1, -45.5], "elbowL": [18.7, 45.6, -72.9], "wristL": [18.7, 59.4, -94.9], "handL": [18.7, 63.3, -101.3],
+    "hipL": [9, 11, 0], "kneeL": [16.9, 41.5, 30.7], "ankleL": [13, 7, 56], "toeL": [15, 3, 75]
+  }
+}

@@ -1,20 +1,17 @@
 {
   "view": "top",
-  "note": "auto-converted | Seen from above, bottom: elbows flared out wide, forearms angled in to the bar.",
+  "note": "Seen from above, bottom: elbows flared wide apart, out to the sides.",
   "joints": {
-    "head": [0, 57, -73], "neck": [0, 57, -55], "thorax": [0, 57, -32], "lumbar": [0, 57, -15], "pelvis": [0, 57, 0],
-    "shoulderR": [-18, 63.9, -52], "elbowR": [-34, 92.1, -58], "wristR": [-17, 85.4, -76.5], "handR": [-17, 78.5, -79.5],
-    "hipR": [-9, 57, 0], "kneeR": [-16, 50.8, 43], "ankleR": [-25, 8.8, 42], "toeR": [-28.5, 1.5, 59.7],
-    "shoulderL": [18, 63.9, -52], "elbowL": [34, 92.1, -58], "wristL": [17, 85.4, -76.5], "handL": [17, 78.5, -79.5],
-    "hipL": [9, 57, 0], "kneeL": [16, 50.8, 43], "ankleL": [25, 8.8, 42], "toeL": [28.5, 1.5, 59.7]
+    "head": [0, 55.9, -72.2], "neck": [0, 54.3, -54.3], "thorax": [0, 58.5, -31.7], "lumbar": [0, 59.8, -14.7], "pelvis": [0, 57, 0],
+    "shoulderR": [-18.8, 54.9, -49.3], "elbowR": [-40.8, 74.5, -64.3], "wristR": [-18.8, 75, -78.2], "handR": [-12.5, 75.1, -82.2],
+    "hipR": [-9, 57, 0], "kneeR": [-27.2, 49.7, 39.4], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 54.9, -49.3], "elbowL": [40.8, 74.5, -64.3], "wristL": [18.8, 75, -78.2], "handL": [12.5, 75.1, -82.2],
+    "hipL": [9, 57, 0], "kneeL": [27.2, 49.7, 39.4], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
   },
   "props": [
-    { "type": "frame", "from": [0, 40, -82], "to": [0, 0, -82], "width": 3 },
-    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 3 },
-    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8 },
-    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small" }
-  ],
-  "marks": [
-    { "type": "label", "at": [0, 57, -103], "text": "Seen from above", "anchor": "middle" }
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
   ]
 }

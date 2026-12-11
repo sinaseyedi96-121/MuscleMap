@@ -27,7 +27,7 @@ export const PointRefSchema = z.union([
   Point3Schema,
   JointSchema,
   z.strictObject({ joint: JointSchema, dx: Num.optional(), dy: Num.optional(), dz: Num.optional() }),
-  z.strictObject({ mid: z.array(JointSchema).min(2).max(4), dx: Num.optional(), dy: Num.optional(), dz: Num.optional() }),
+  z.strictObject({ mid: z.array(JointSchema).min(2).max(4).readonly(), dx: Num.optional(), dy: Num.optional(), dz: Num.optional() }),
   z.strictObject({ along: z.tuple([JointSchema, JointSchema]), t: Num, off: Num.optional(), axis: Point3Schema.optional() }),
 ]);
 export type PointRef = z.infer<typeof PointRefSchema>;

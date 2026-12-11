@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "A straight line from knees to shoulders, pelvis tucked.",
+  "joints": {
+    "head": [0, 36.4, 112.9], "neck": [0, 30.6, 95.8], "thorax": [0, 24.9, 73.6], "lumbar": [0, 21.8, 56.8], "pelvis": [0, 18.1, 42.3],
+    "shoulderR": [-18.9, 26.8, 93], "elbowR": [-15.9, 15.8, 124], "wristR": [-13, 10, 149.1], "handR": [-11.5, 10.7, 156.5],
+    "hipR": [-9, 18.1, 42.3], "kneeR": [-10.1, 5.9, 0], "ankleR": [-11, 8, -42.9], "toeR": [-11, 3.3, -61.8],
+    "shoulderL": [18.9, 26.8, 93], "elbowL": [15.9, 15.8, 124], "wristL": [13, 10, 149.1], "handL": [11.5, 10.7, 156.5],
+    "hipL": [9, 18.1, 42.3], "kneeL": [10.1, 5.9, 0], "ankleL": [11, 8, -42.9], "toeL": [11, 3.3, -61.8]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, -6], "size": [46, 2, 26] },
+    { "type": "wheel", "at": { "mid": ["wristR", "wristL"] }, "axis": [1, 0, 0] }
+  ],
+  "marks": [
+    { "type": "line", "from": "kneeR", "to": "shoulderR", "dashed": true }
+  ]
+}

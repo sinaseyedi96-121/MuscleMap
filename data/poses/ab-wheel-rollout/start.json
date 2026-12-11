@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Start: kneeling, hips over the knees, arms straight, hands on the wheel under the shoulders.",
+  "joints": {
+    "head": [0, 77.9, 68.7], "neck": [0, 72.6, 51.5], "thorax": [0, 63.6, 30.3], "lumbar": [0, 57.6, 14.5], "pelvis": [0, 50, 1.5],
+    "shoulderR": [-18.9, 68.4, 49.3], "elbowR": [-16.3, 35.6, 46.4], "wristR": [-13, 10, 49.3], "handR": [-11.5, 10.7, 56.6],
+    "hipR": [-9, 50, 1.5], "kneeR": [-10.1, 6, 0], "ankleR": [-11, 8, -42.9], "toeR": [-11, 3.3, -61.8],
+    "shoulderL": [18.9, 68.4, 49.3], "elbowL": [16.3, 35.6, 46.4], "wristL": [13, 10, 49.3], "handL": [11.5, 10.7, 56.6],
+    "hipL": [9, 50, 1.5], "kneeL": [10.1, 6, 0], "ankleL": [11, 8, -42.9], "toeL": [11, 3.3, -61.8]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, -6], "size": [46, 2, 26] },
+    { "type": "wheel", "at": { "mid": ["wristR", "wristL"] }, "axis": [1, 0, 0] }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Top: elbows drifted well in front of the torso, upper arms about 45° forward.",
+  "joints": {
+    "head": [0, 165.7, 2.8], "neck": [0, 147.7, 2.1], "thorax": [0, 124.7, 1.9], "lumbar": [0, 107.8, 0.3], "pelvis": [0, 92.8, 0],
+    "shoulderR": [-18.8, 142.7, 1], "elbowR": [-23.7, 119.5, 24], "wristR": [-20, 144.8, 28.9], "handR": [-18.9, 152, 30.3],
+    "hipR": [-9, 92.8, 0], "kneeR": [-11.7, 49.4, 6.9], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.7, 1], "elbowL": [23.7, 119.5, 24], "wristL": [20, 144.8, 28.9], "handL": [18.9, 152, 30.3],
+    "hipL": [9, 92.8, 0], "kneeL": [11.7, 49.4, 6.9], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "stack", "at": [0, 0, 74], "h": 60 },
+    { "type": "frame", "from": [-18, 0, 74], "to": [-18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [18, 0, 74], "to": [18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [-18, 205, 74], "to": [18, 205, 74], "width": 5 },
+    { "type": "frame", "from": [0, 12, 74], "to": [0, 12, 62], "width": 3 },
+    { "type": "bar", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "length": 52 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 12, 62], "handle": "none" }
+  ]
+}

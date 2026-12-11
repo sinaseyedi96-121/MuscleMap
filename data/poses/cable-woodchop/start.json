@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "Start: side-on to a high pulley on the right, hands holding the handle above the right shoulder, arms almost straight, shoulders turned toward the pulley.",
+  "joints": {
+    "head": [-1.7, 161.6, 6.8], "neck": [-1.2, 143.7, 5], "thorax": [-1, 120.8, 3.1], "lumbar": [-0.2, 104, 0.8], "pelvis": [0, 89, 0],
+    "shoulderR": [-16.2, 139.5, -6.7], "elbowR": [-26.7, 158.7, 18], "wristR": [-25.8, 184.4, 21.5], "handR": [-23.7, 183, 28.5],
+    "hipR": [-8.7, 89, -2.2], "kneeR": [-22.6, 48.8, 9.3], "ankleR": [-26, 7, 0], "toeR": [-35, 3, 16.9],
+    "shoulderL": [12.6, 137.9, 17.4], "elbowL": [-9.1, 161.5, 25], "wristL": [-20.8, 184.4, 21.5], "handL": [-22.9, 183, 28.5],
+    "hipL": [8.7, 89, 2.2], "kneeL": [17.4, 47.2, 12.7], "ankleL": [26, 7, 0], "toeL": [26, 3, 19.1]
+  },
+  "props": [
+    { "type": "stack", "at": [-112, 0, 2], "h": 60 },
+    { "type": "frame", "from": [-112, 0, -16], "to": [-112, 215, -16], "width": 5 },
+    { "type": "frame", "from": [-112, 0, 20], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 215, -16], "to": [-112, 215, 20], "width": 5 },
+    { "type": "frame", "from": [-112, 205, 2], "to": [-100, 205, 2], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [-100, 205, 2], "handle": "single" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Reverse curl, top: overhand grip, knuckles facing forward and up, wrists straight.",
+  "joints": {
+    "head": [0, 165.7, 2.8], "neck": [0, 147.7, 2.1], "thorax": [0, 124.7, 1.9], "lumbar": [0, 107.8, 0.3], "pelvis": [0, 92.8, 0],
+    "shoulderR": [-18.8, 142.7, 1], "elbowR": [-23.4, 110.3, 5.3], "wristR": [-20, 130.6, 21.2], "handR": [-19, 136.5, 25.8],
+    "hipR": [-9, 92.8, 0], "kneeR": [-11.7, 49.4, 6.9], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.7, 1], "elbowL": [23.4, 110.3, 5.3], "wristL": [20, 130.6, 21.2], "handL": [19, 136.5, 25.8],
+    "hipL": [9, 92.8, 0], "kneeL": [11.7, 49.4, 6.9], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
+  ],
+  "marks": [
+    { "type": "label", "at": { "mid": ["handR", "handL"], "dy": 12 }, "text": "palms down", "anchor": "middle" }
+  ]
+}

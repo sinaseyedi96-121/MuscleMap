@@ -1,15 +1,18 @@
 {
   "view": "side",
-  "note": "auto-converted | Hips pushed forward and torso leaning back to swing the dumbbells.",
+  "note": "Top reached by pushing the hips forward and leaning back with the lower back arched.",
   "joints": {
-    "head": [0, 161.3, -13.6], "neck": [0, 143.8, -9.3], "thorax": [0, 122.8, 0.1], "lumbar": [0, 106.9, 5.9], "pelvis": [0, 92, 8],
-    "shoulderR": [-18.9, 139.3, -7.2], "elbowR": [-18.9, 106.6, -11.8], "wristR": [-18.9, 108.9, 14.1], "handR": [-18.9, 109.5, 21.6],
-    "hipR": [-9, 92, 8], "kneeR": [-9, 48.2, 12.3], "ankleR": [-8.5, 7, 0], "toeR": [-10.3, 3, 19],
-    "shoulderL": [18.9, 139.3, -7.2], "elbowL": [18.9, 106.6, -11.8], "wristL": [18.9, 108.9, 14.1], "handL": [18.9, 109.5, 21.6],
-    "hipL": [9, 92, 8], "kneeL": [9, 48.2, 12.3], "ankleL": [9.5, 7, 0], "toeL": [11.3, 3, 19]
+    "head": [0, 160.7, -18.7], "neck": [0, 143.1, -14.7], "thorax": [0, 122, -5.5], "lumbar": [0, 105.8, -0.4], "pelvis": [0, 91.5, 4],
+    "shoulderR": [-18.8, 138.2, -13.6], "elbowR": [-20.2, 113.4, 8.2], "wristR": [-19.4, 138.9, 13], "handR": [-19.2, 146.3, 14.4],
+    "hipR": [-9, 91.5, 4], "kneeR": [-12.6, 48.3, 11.8], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 138.2, -13.6], "elbowL": [20.2, 113.4, 8.2], "wristL": [19.4, 138.9, 13], "handL": [19.2, 146.3, 14.4],
+    "hipL": [9, 91.5, 4], "kneeL": [12.6, 48.3, 11.8], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
   "props": [
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
-    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, -0.2, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, -0.2, 1] }
+  ],
+  "marks": [
+    { "type": "line", "from": { "joint": "pelvis", "dy": -10 }, "to": { "joint": "pelvis", "dy": 75 }, "dashed": true }
   ]
 }

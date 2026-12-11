@@ -1,0 +1,11 @@
+{
+  "view": "front",
+  "note": "Hold: right shoulder hiked toward the ear, torso sunk between the shoulder blades, elbow not under the shoulder.",
+  "joints": {
+    "head": [-78.4, 63.5, 1], "neck": [-63.1, 54, 0], "thorax": [-41.3, 46.9, 1], "lumbar": [-25.1, 41.6, 0], "pelvis": [-10.9, 37, 0],
+    "shoulderR": [-71.4, 37, 4.9], "elbowR": [-87.4, 8.1, 4.5], "wristR": [-83.4, 4, 29.9], "handR": [-82.3, 3.3, 37.3],
+    "hipR": [-13.6, 28.4, 0], "kneeR": [28.7, 16.3, 0], "ankleR": [70, 4.5, 0], "toeR": [77, 2.5, 18.1],
+    "shoulderL": [-51.5, 69.5, 1.3], "elbowL": [-20.5, 74.2, -9], "wristL": [-14.1, 52.6, 4], "handL": [-9.3, 49.4, 8.8],
+    "hipL": [-8.1, 45.6, 0], "kneeL": [31.5, 26.3, 0], "ankleL": [70.1, 7.5, 0], "toeL": [76.7, 4.3, 18.1]
+  }
+}

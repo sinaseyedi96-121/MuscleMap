@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Bottom: hips near the floor, elbows bent well past 90°, upper arms pointing steeply up behind, shoulders rolled forward.",
+  "joints": {
+    "head": [0, 87.9, 22.2], "neck": [0, 71.1, 15.9], "thorax": [0, 48.3, 12.5], "lumbar": [0, 31.8, 8.6], "pelvis": [0, 17, 6],
+    "shoulderR": [-18.4, 69.2, 22], "elbowR": [-23.2, 71.9, -10.5], "wristR": [-21, 46, -9], "handR": [-21, 43.5, -1.9],
+    "hipR": [-9, 17, 6], "kneeR": [-15, 47.8, 36.8], "ankleR": [-12, 7, 50], "toeR": [-14, 3, 69],
+    "shoulderL": [18.4, 69.2, 22], "elbowL": [23.2, 71.9, -10.5], "wristL": [21, 46, -9], "handL": [21, 43.5, -1.9],
+    "hipL": [9, 17, 6], "kneeL": [15, 47.8, 36.8], "ankleL": [12, 7, 50], "toeL": [14, 3, 69]
+  },
+  "props": [
+    { "type": "pad", "from": [-55, 40, -20], "to": [55, 40, -20], "thickness": 8, "width": 28, "widthAxis": [0, 0, 1] },
+    { "type": "frame", "from": [-42, 36, -20], "to": [-42, 0, -20], "width": 3 },
+    { "type": "frame", "from": [42, 36, -20], "to": [42, 0, -20], "width": 3 }
+  ]
+}

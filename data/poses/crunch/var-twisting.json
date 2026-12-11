@@ -1,0 +1,11 @@
+{
+  "view": "three-quarter",
+  "note": "Top, twisting: right shoulder curled up toward the left knee, trunk turned about 25°.",
+  "joints": {
+    "head": [4.8, 39.8, -63.9], "neck": [1.5, 27.7, -51], "thorax": [0, 15.6, -31.5], "lumbar": [0, 11.5, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-13.6, 35.5, -41.4], "elbowR": [4.5, 24.9, -16], "wristR": [14.8, 27.2, -39.7], "handR": [20.9, 25.4, -43.7],
+    "hipR": [-9, 11, 0], "kneeR": [-16.9, 41.5, 30.7], "ankleR": [-13, 7, 56], "toeR": [-15, 3, 75],
+    "shoulderL": [18.3, 17.9, -49.9], "elbowL": [15.4, 19.2, -17.1], "wristL": [0.8, 35.8, -30.8], "handL": [-5, 40.5, -31.6],
+    "hipL": [9, 11, 0], "kneeL": [16.9, 41.5, 30.7], "ankleL": [13, 7, 56], "toeL": [15, 3, 75]
+  }
+}

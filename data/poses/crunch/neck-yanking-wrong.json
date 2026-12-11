@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "camera": { "yaw": 62, "pitch": 14 },
+  "note": "Hands behind the head pulling it forward, chin pressed to the chest, upper back barely curled.",
+  "joints": {
+    "head": [0, 33.9, -62], "neck": [0, 17.7, -54.3], "thorax": [0, 12.5, -31.9], "lumbar": [0, 11, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 18.8, -49], "elbowR": [-27, 42.9, -69.9], "wristR": [-5, 29.2, -72], "handR": [2.5, 29.2, -72],
+    "hipR": [-9, 11, 0], "kneeR": [-16.9, 41.5, 30.7], "ankleR": [-13, 7, 56], "toeR": [-15, 3, 75],
+    "shoulderL": [18.7, 18.8, -49], "elbowL": [27, 42.9, -69.9], "wristL": [5, 29.2, -72], "handL": [-2.5, 29.2, -72],
+    "hipL": [9, 11, 0], "kneeL": [16.9, 41.5, 30.7], "ankleL": [13, 7, 56], "toeL": [15, 3, 75]
+  }
+}

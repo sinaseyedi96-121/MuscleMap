@@ -1,17 +1,17 @@
 {
   "view": "side",
-  "note": "auto-converted | Hips and back on the bench, feet flat.",
+  "note": "Hips and back on the bench, feet flat on the floor.",
   "joints": {
-    "head": [0, 56.4, -72.7], "neck": [0, 55.2, -54.7], "thorax": [0, 58, -31.9], "lumbar": [0, 58.6, -14.9], "pelvis": [0, 57, 0],
-    "shoulderR": [-18.9, 55.8, -49.8], "elbowR": [-18.9, 88.1, -56.6], "wristR": [-19.9, 94.8, -81.7], "handR": [-19.9, 96.7, -89],
-    "hipR": [-9, 57, 0], "kneeR": [-10.8, 49.4, 43.3], "ankleR": [-10.8, 7, 36], "toeR": [-12.6, 3, 55],
-    "shoulderL": [18.9, 55.8, -49.8], "elbowL": [18.9, 88.1, -56.6], "wristL": [19.9, 94.8, -81.7], "handL": [19.9, 96.7, -89],
-    "hipL": [9, 57, 0], "kneeL": [10.8, 49.4, 43.3], "ankleL": [10.8, 7, 36], "toeL": [12.6, 3, 55]
+    "head": [0, 55.9, -72.2], "neck": [0, 54.3, -54.3], "thorax": [0, 58.5, -31.7], "lumbar": [0, 59.8, -14.7], "pelvis": [0, 57, 0],
+    "shoulderR": [-18.8, 54.9, -49.3], "elbowR": [-18.8, 87.4, -55.3], "wristR": [-18.8, 96, -79.8], "handR": [-18.8, 98.5, -86.9],
+    "hipR": [-9, 57, 0], "kneeR": [-27.2, 49.7, 39.4], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 54.9, -49.3], "elbowL": [18.8, 87.4, -55.3], "wristL": [18.8, 96, -79.8], "handL": [18.8, 98.5, -86.9],
+    "hipL": [9, 57, 0], "kneeL": [27.2, 49.7, 39.4], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
   },
   "props": [
-    { "type": "frame", "from": [0, 40, -82], "to": [0, 0, -82], "width": 3 },
-    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 3 },
-    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8 },
-    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small" }
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Hips dropped below the knee–shoulder line, lower back clearly arched.",
+  "joints": {
+    "head": [0, 61.6, 97.9], "neck": [0, 47.9, 86.3], "thorax": [0, 32.6, 69.1], "lumbar": [0, 22.2, 55.6], "pelvis": [0, 13.6, 43.3],
+    "shoulderR": [-18.9, 43.2, 85.5], "elbowR": [-15.9, 23.2, 111.6], "wristR": [-13, 10, 133.8], "handR": [-11.5, 10.7, 141.2],
+    "hipR": [-9, 13.6, 43.3], "kneeR": [-10.1, 5.9, 0], "ankleR": [-11, 8, -42.9], "toeR": [-11, 3.3, -61.8],
+    "shoulderL": [18.9, 43.2, 85.5], "elbowL": [15.9, 23.2, 111.6], "wristL": [13, 10, 133.8], "handL": [11.5, 10.7, 141.2],
+    "hipL": [9, 13.6, 43.3], "kneeL": [10.1, 5.9, 0], "ankleL": [11, 8, -42.9], "toeL": [11, 3.3, -61.8]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, -6], "size": [46, 2, 26] },
+    { "type": "wheel", "at": { "mid": ["wristR", "wristL"] }, "axis": [1, 0, 0] }
+  ],
+  "marks": [
+    { "type": "line", "from": "kneeR", "to": "shoulderR", "dashed": true }
+  ]
+}

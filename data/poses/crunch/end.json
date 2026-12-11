@@ -1,0 +1,11 @@
+{
+  "view": "side",
+  "note": "Top: head, shoulders and upper back curled up, shoulder blades just off the floor, lower back down.",
+  "joints": {
+    "head": [0, 40.7, -63.6], "neck": [0, 27.8, -51], "thorax": [0, 15.6, -31.5], "lumbar": [0, 11.5, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 27.1, -45.5], "elbowR": [-4.1, 25.2, -16], "wristR": [9, 33.2, -37], "handR": [16, 34.7, -39.4],
+    "hipR": [-9, 11, 0], "kneeR": [-16.9, 41.5, 30.7], "ankleR": [-13, 7, 56], "toeR": [-15, 3, 75],
+    "shoulderL": [18.7, 27.1, -45.5], "elbowL": [8.1, 25.4, -14.3], "wristL": [-9, 33.7, -32], "handL": [-16, 35.1, -34.4],
+    "hipL": [9, 11, 0], "kneeL": [16.9, 41.5, 30.7], "ankleL": [13, 7, 56], "toeL": [15, 3, 75]
+  }
+}

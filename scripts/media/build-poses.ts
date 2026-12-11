@@ -46,7 +46,8 @@ function wanted(id: string): Set<string> {
     const p = plan[id];
     if (p?.mid) want.add('mid');
     for (const m of Object.keys(p?.mistakes ?? {})) want.add(`${m}-wrong`).add(`${m}-right`);
-    for (const v of Object.keys(p?.variations ?? {})) want.add(`var-${v}`);
+    // A variation whose plan entry starts with "Reuses" shows another exercise's figure: nothing to draw here.
+    for (const [v, text] of Object.entries(p?.variations ?? {})) if (!/^Reuses/.test(String(text))) want.add(`var-${v}`);
   }
   return want;
 }
