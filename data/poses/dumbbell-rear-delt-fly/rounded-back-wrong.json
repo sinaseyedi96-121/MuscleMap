@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Start: lower back clearly rounded, hips tucked under.",
+  "joints": {
+    "head": [0, 90.3, 58], "neck": [0, 86.9, 40.3], "thorax": [0, 89.1, 17.4], "lumbar": [0, 90.1, 0.4], "pelvis": [0, 86, -14],
+    "shoulderR": [-18.8, 86.4, 35.2], "elbowR": [-23, 53.7, 34], "wristR": [-15.8, 28.9, 37.2], "handR": [-15.8, 21.4, 37.2],
+    "hipR": [-9, 86, -14], "kneeR": [-16.9, 48.9, 8.3], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 86.4, 35.2], "elbowL": [23, 53.7, 34], "wristL": [15.8, 28.9, 37.2], "handL": [15.8, 21.4, 37.2],
+    "hipL": [9, 86, -14], "kneeL": [16.9, 48.9, 8.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

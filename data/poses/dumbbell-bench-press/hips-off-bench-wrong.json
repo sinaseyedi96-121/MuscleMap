@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Pressing with the hips lifted off the bench in a bridge, big arch from shoulders to knees.",
+  "joints": {
+    "head": [0, 56, -71.5], "neck": [0, 54.5, -53.6], "thorax": [0, 64.6, -32.9], "lumbar": [0, 73.6, -18.5], "pelvis": [0, 71, -3.7],
+    "shoulderR": [-18.8, 55.2, -48.4], "elbowR": [-47.2, 67.2, -36.8], "wristR": [-38, 91.2, -40.4], "handR": [-38, 98.7, -40.4],
+    "hipR": [-9, 71, -3.7], "kneeR": [-23.6, 49.5, 31.8], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 55.2, -48.4], "elbowL": [47.2, 67.2, -36.8], "wristL": [38, 91.2, -40.4], "handL": [38, 98.7, -40.4],
+    "hipL": [9, 71, -3.7], "kneeL": [23.6, 49.5, 31.8], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [-1, 0, 0] }
+  ]
+}

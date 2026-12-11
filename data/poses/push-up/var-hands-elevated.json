@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Hands on a bench (incline), bottom: chest near the bench edge, body straight and angled up.",
+  "joints": {
+    "head": [1.9, 73.5, 8.3], "neck": [1.9, 65.1, -7.5], "thorax": [1.9, 55.1, -28.2], "lumbar": [1.9, 49.3, -44.2], "pelvis": [1.9, 43.4, -58],
+    "shoulderR": [-16.9, 62, -11.6], "elbowR": [-36.6, 66.6, -37.7], "wristR": [-27, 49.5, -20.6], "handR": [-27, 48, -13.3],
+    "hipR": [-7.1, 43.4, -58], "kneeR": [-9.4, 26, -98.4], "ankleR": [-11.7, 9.1, -137.8], "toeR": [-11, 1.2, -120],
+    "shoulderL": [20.7, 62, -11.6], "elbowL": [39.6, 63.4, -38.6], "wristL": [27, 49.5, -20.6], "handL": [27, 48, -13.3],
+    "hipL": [10.9, 43.4, -58], "kneeL": [13.2, 26, -98.4], "ankleL": [15.4, 9.1, -137.8], "toeL": [14.7, 1.2, -120]
+  },
+  "props": [
+    { "type": "box", "at": [0, 0, -8.6], "size": [110, 45, 40] }
+  ]
+}

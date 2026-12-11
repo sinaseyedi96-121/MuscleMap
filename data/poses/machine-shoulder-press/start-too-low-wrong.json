@@ -1,0 +1,27 @@
+{
+  "view": "side",
+  "note": "Start with the seat too high: hands around the upper chest, elbows dropped far down and behind the torso.",
+  "joints": {
+    "head": [0, 147.7, -8.8], "neck": [0, 129.7, -9.8], "thorax": [0, 106.9, -6.8], "lumbar": [0, 89.9, -6.3], "pelvis": [0, 75, -5],
+    "shoulderR": [-18.8, 124.9, -8.1], "elbowR": [-35.7, 97.9, -16.7], "wristR": [-30, 109.7, 5.7], "handR": [-30, 117.2, 5.7],
+    "hipR": [-9, 75, -5], "kneeR": [-17.5, 46.5, 27.5], "ankleR": [-21, 7, 44], "toeR": [-24.3, 3, 62.8],
+    "shoulderL": [18.8, 124.9, -8.1], "elbowL": [35.7, 97.9, -16.7], "wristL": [30, 109.7, 5.7], "handL": [30, 117.2, 5.7],
+    "hipL": [9, 75, -5], "kneeL": [17.5, 46.5, 27.5], "ankleL": [21, 7, 44], "toeL": [24.3, 3, 62.8]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 58, -16], "to": [0, 58, 22], "thickness": 8, "width": 34 },
+    { "type": "frame", "from": [0, 54, 4], "to": [0, 2, 4], "width": 5 },
+    { "type": "pad", "from": [0, 68.8, -20.3], "to": [0, 150, -31.7], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 91.4, -25.7], "to": [0, 91.4, -50], "width": 4 },
+    { "type": "frame", "from": [0, 2, -64], "to": [0, 2, 30], "width": 5 },
+    { "type": "frame", "from": [0, 2, -50], "to": [0, 140.5, -50], "width": 6 },
+    { "type": "frame", "from": [-34, 134.5, -50], "to": [34, 134.5, -50], "width": 5 },
+    { "type": "stack", "at": [0, 2, -66], "h": 70 },
+    { "type": "frame", "from": [-23, 113.4, 5.7], "to": [-37, 113.4, 5.7], "width": 3.5 },
+    { "type": "frame", "from": [-37, 113.4, 5.7], "to": [-41, 113.4, 5.7], "width": 3.5 },
+    { "type": "frame", "from": [-41, 113.4, 5.7], "to": [-36, 134.5, -50], "width": 4 },
+    { "type": "frame", "from": [23, 113.4, 5.7], "to": [37, 113.4, 5.7], "width": 3.5 },
+    { "type": "frame", "from": [37, 113.4, 5.7], "to": [41, 113.4, 5.7], "width": 3.5 },
+    { "type": "frame", "from": [41, 113.4, 5.7], "to": [36, 134.5, -50], "width": 4 }
+  ]
+}

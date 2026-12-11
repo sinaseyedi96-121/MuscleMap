@@ -1,0 +1,27 @@
+{
+  "view": "side",
+  "note": "Mid-press: hips slid forward, lower back arched away from the pad, chest pushed up.",
+  "joints": {
+    "head": [0, 124.6, -28.5], "neck": [0, 108.3, -20.9], "thorax": [0, 88.5, -9.2], "lumbar": [0, 73.3, -1.6], "pelvis": [0, 59, 3],
+    "shoulderR": [-18.8, 103.2, -19.8], "elbowR": [-35.8, 88.5, 4.4], "wristR": [-27, 94.6, 28], "handR": [-24.4, 96.4, 34.9],
+    "hipR": [-9, 59, 3], "kneeR": [-21.1, 49.9, 44.3], "ankleR": [-20, 7, 42], "toeR": [-23.3, 3, 60.8],
+    "shoulderL": [18.8, 103.2, -19.8], "elbowL": [35.8, 88.5, 4.4], "wristL": [27, 94.6, 28], "handL": [24.4, 96.4, 34.9],
+    "hipL": [9, 59, 3], "kneeL": [21.1, 49.9, 44.3], "ankleL": [20, 7, 42], "toeL": [23.3, 3, 60.8]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 42, -16], "to": [0, 42, 24], "thickness": 8, "width": 34 },
+    { "type": "frame", "from": [0, 38, 4], "to": [0, 2, 4], "width": 5 },
+    { "type": "pad", "from": [0, 52.7, -22.3], "to": [0, 135.9, -34], "thickness": 8, "width": 32 },
+    { "type": "frame", "from": [0, 96.2, -28.4], "to": [0, 96.2, -45], "width": 4 },
+    { "type": "frame", "from": [0, 2, -60], "to": [0, 2, 40], "width": 5 },
+    { "type": "frame", "from": [0, 2, -45], "to": [0, 200, -45], "width": 6 },
+    { "type": "frame", "from": [-48, 196, -45], "to": [48, 196, -45], "width": 5 },
+    { "type": "stack", "at": [0, 2, -62], "h": 70 },
+    { "type": "frame", "from": [-19.7, 95.5, 31.4], "to": [-33.7, 95.5, 31.4], "width": 3.5 },
+    { "type": "frame", "from": [-37.7, 95.5, 31.4], "to": [-42, 192, 40], "width": 4 },
+    { "type": "frame", "from": [-42, 192, 40], "to": [-48, 196, -45], "width": 5 },
+    { "type": "frame", "from": [19.7, 95.5, 31.4], "to": [33.7, 95.5, 31.4], "width": 3.5 },
+    { "type": "frame", "from": [37.7, 95.5, 31.4], "to": [42, 192, 40], "width": 4 },
+    { "type": "frame", "from": [42, 192, 40], "to": [48, 196, -45], "width": 5 }
+  ]
+}

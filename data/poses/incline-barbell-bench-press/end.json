@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Bottom: bar on the upper chest just below the collarbones, forearms about vertical, elbows about 50° from the torso.",
+  "joints": {
+    "head": [0, 101.4, -59.1], "neck": [0, 90, -45.2], "thorax": [0, 78.7, -25.2], "lumbar": [0, 68.8, -11.3], "pelvis": [0, 59, 0],
+    "shoulderR": [-18.8, 86.1, -41.6], "elbowR": [-42.5, 68.1, -27.6], "wristR": [-43, 94.1, -28], "handR": [-43, 101.6, -28],
+    "hipR": [-9, 59, 0], "kneeR": [-21.3, 49, 41], "ankleR": [-24, 7, 50], "toeR": [-28, 3, 68.7],
+    "shoulderL": [18.8, 86.1, -41.6], "elbowL": [42.5, 68.1, -27.6], "wristL": [43, 94.1, -28], "handL": [43, 101.6, -28],
+    "hipL": [9, 59, 0], "kneeL": [21.3, 49, 41], "ankleL": [24, 7, 50], "toeL": [28, 3, 68.7]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 41.6, -4.8], "to": [0, 89.8, -73.6], "thickness": 8, "width": 28 },
+    { "type": "pad", "from": [0, 42, -8], "to": [0, 42, 30], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 38, 10], "to": [0, 2, 10], "width": 3 },
+    { "type": "frame", "from": [0, 57.9, -35], "to": [0, 2, -35], "width": 3 },
+    { "type": "frame", "from": [0, 2, -45], "to": [0, 2, 30], "width": 4 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

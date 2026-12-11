@@ -1,0 +1,35 @@
+{
+  "view": "front",
+  "note": "Seat set so the pivots are level with the shoulder joints: arms at shoulder height, shoulders down.",
+  "joints": {
+    "head": [0, 131.8, -6.9], "neck": [0, 113.9, -7.9], "thorax": [0, 91, -5.7], "lumbar": [0, 74, -5.8], "pelvis": [0, 59, -5],
+    "shoulderR": [-18.8, 109, -6.4], "elbowR": [-51.5, 109.4, -1.8], "wristR": [-47.9, 115.5, 23.2], "handR": [-46.9, 117.2, 30.4],
+    "hipR": [-9, 59, -5], "kneeR": [-20.3, 49.6, 36.5], "ankleR": [-20, 7, 42], "toeR": [-23.3, 3, 60.8],
+    "shoulderL": [18.8, 109, -6.4], "elbowL": [51.5, 109.4, -1.8], "wristL": [47.9, 115.5, 23.2], "handL": [46.9, 117.2, 30.4],
+    "hipL": [9, 59, -5], "kneeL": [20.3, 49.6, 36.5], "ankleL": [20, 7, 42], "toeL": [23.3, 3, 60.8]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 42, -16], "to": [0, 42, 22], "thickness": 8, "width": 34 },
+    { "type": "frame", "from": [0, 38, 4], "to": [0, 2, 4], "width": 5 },
+    { "type": "pad", "from": [0, 53.6, -20.6], "to": [0, 123.4, -26.7], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 87.5, -23.6], "to": [0, 87.5, -38], "width": 4 },
+    { "type": "frame", "from": [0, 2, -60], "to": [0, 2, 30], "width": 5 },
+    { "type": "frame", "from": [0, 2, -40], "to": [0, 117, -40], "width": 6 },
+    { "type": "frame", "from": [-18.8, 117, -40], "to": [18.8, 117, -40], "width": 5 },
+    { "type": "stack", "at": [0, 2, -58], "h": 60 },
+    { "type": "frame", "from": [-18.8, 117, -40], "to": [-18.8, 109, -40], "width": 5 },
+    { "type": "frame", "from": [-18.8, 109, -40], "to": [-18.8, 109, -28.4], "width": 4 },
+    { "type": "roller", "at": [-18.8, 109, -28.4], "r": 4, "axis": [0, 0, 1], "length": 6 },
+    { "type": "frame", "from": [-18.8, 109, -28.4], "to": [-44.6, 116.3, -28.4], "width": 4 },
+    { "type": "frame", "from": [-44.6, 116.3, -28.4], "to": [-44.6, 116.3, -3.8], "width": 3.5 },
+    { "type": "roller", "at": [-44.6, 116.3, -3.8], "r": 5, "axis": [0, 0, 1], "length": 20 },
+    { "type": "frame", "from": { "joint": "handR", "dy": -6 }, "to": { "joint": "handR", "dy": 6 }, "width": 3 },
+    { "type": "frame", "from": [18.8, 117, -40], "to": [18.8, 109, -40], "width": 5 },
+    { "type": "frame", "from": [18.8, 109, -40], "to": [18.8, 109, -28.4], "width": 4 },
+    { "type": "roller", "at": [18.8, 109, -28.4], "r": 4, "axis": [0, 0, 1], "length": 6 },
+    { "type": "frame", "from": [18.8, 109, -28.4], "to": [44.6, 116.3, -28.4], "width": 4 },
+    { "type": "frame", "from": [44.6, 116.3, -28.4], "to": [44.6, 116.3, -3.8], "width": 3.5 },
+    { "type": "roller", "at": [44.6, 116.3, -3.8], "r": 5, "axis": [0, 0, 1], "length": 20 },
+    { "type": "frame", "from": { "joint": "handL", "dy": -6 }, "to": { "joint": "handL", "dy": 6 }, "width": 3 }
+  ]
+}

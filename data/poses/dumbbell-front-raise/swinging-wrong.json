@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Top: torso leaning back about 15-20°, hips pushed forward, lower back arched.",
+  "joints": {
+    "head": [0, 161.1, -17.5], "neck": [0, 143.6, -13.2], "thorax": [0, 122.5, -4], "lumbar": [0, 106.2, 0.9], "pelvis": [0, 91.8, 5],
+    "shoulderR": [-18.8, 139.4, -10.3], "elbowR": [-20.9, 140.3, 22.7], "wristR": [-22.4, 144.5, 48.3], "handR": [-22.9, 145.7, 55.7],
+    "hipR": [-9, 91.8, 5], "kneeR": [-12.8, 48.4, 11.4], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 139.4, -10.3], "elbowL": [20.9, 140.3, 22.7], "wristL": [22.4, 144.5, 48.3], "handL": [22.9, 145.7, 55.7],
+    "hipL": [9, 91.8, 5], "kneeL": [12.8, 48.4, 11.4], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

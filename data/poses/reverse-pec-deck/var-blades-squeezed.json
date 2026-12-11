@@ -1,0 +1,28 @@
+{
+  "view": "top",
+  "note": "Seen from above, end: arms in line with the shoulders and the shoulder blades pulled together.",
+  "joints": {
+    "head": [0, 131.9, -1.1], "neck": [0, 113.9, -2.1], "thorax": [0, 90.9, -1.9], "lumbar": [0, 74, -3.5], "pelvis": [0, 59, -4],
+    "shoulderR": [-18, 108.9, -7.5], "elbowR": [-50.8, 106.5, -9.8], "wristR": [-76.5, 104.4, -6.2], "handR": [-83.9, 103.8, -5.1],
+    "hipR": [-9, 59, -4], "kneeR": [-27.1, 49.9, 35.1], "ankleR": [-24, 7, 34], "toeR": [-29.9, 3, 52.2],
+    "shoulderL": [18, 108.9, -7.5], "elbowL": [50.8, 106.5, -9.8], "wristL": [76.5, 104.4, -6.2], "handL": [83.9, 103.8, -5.1],
+    "hipL": [9, 59, -4], "kneeL": [27.1, 49.9, 35.1], "ankleL": [24, 7, 34], "toeL": [29.9, 3, 52.2]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 42, -18], "to": [0, 42, 18], "thickness": 8, "width": 32 },
+    { "type": "frame", "from": [0, 38, 0], "to": [0, 2, 0], "width": 5 },
+    { "type": "frame", "from": [0, 2, -20], "to": [0, 2, 76], "width": 5 },
+    { "type": "pad", "from": [0, 70.1, 15.1], "to": [0, 112.1, 15.1], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 88.1, 19.1], "to": [0, 88.1, 62], "width": 4 },
+    { "type": "frame", "from": [0, 2, 62], "to": [0, 166, 62], "width": 6 },
+    { "type": "stack", "at": [0, 2, 76], "h": 70 },
+    { "type": "frame", "from": [0, 166, 62], "to": [-18.8, 166, -1], "width": 5 },
+    { "type": "frame", "from": [-18.8, 160, -1], "to": [-18.8, 166, -1], "width": 5 },
+    { "type": "frame", "from": [-18.8, 160, -1], "to": [-80.2, 160, -5.6], "width": 4 },
+    { "type": "frame", "from": [-80.2, 160, -5.6], "to": [-80.2, 96.1, -5.6], "width": 3.5 },
+    { "type": "frame", "from": [0, 166, 62], "to": [18.8, 166, -1], "width": 5 },
+    { "type": "frame", "from": [18.8, 160, -1], "to": [18.8, 166, -1], "width": 5 },
+    { "type": "frame", "from": [18.8, 160, -1], "to": [80.2, 160, -5.6], "width": 4 },
+    { "type": "frame", "from": [80.2, 160, -5.6], "to": [80.2, 96.1, -5.6], "width": 3.5 }
+  ]
+}

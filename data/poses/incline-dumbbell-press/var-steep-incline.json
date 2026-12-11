@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Steep incline (about 50-55°), bottom: dumbbells beside the upper chest, torso more upright.",
+  "joints": {
+    "head": [0, 116.8, -44.2], "neck": [0, 101.9, -34.2], "thorax": [0, 85.2, -18.3], "lumbar": [0, 71.7, -7.9], "pelvis": [0, 59, 0],
+    "shoulderR": [-18.8, 97.1, -31.9], "elbowR": [-39.6, 74.8, -19.4], "wristR": [-40, 100.8, -19.3], "handR": [-40, 108.3, -19.3],
+    "hipR": [-9, 59, 0], "kneeR": [-21.3, 49, 41], "ankleR": [-24, 7, 50], "toeR": [-28, 3, 68.7],
+    "shoulderL": [18.8, 97.1, -31.9], "elbowL": [39.6, 74.8, -19.4], "wristL": [40, 100.8, -19.3], "handL": [40, 108.3, -19.3],
+    "hipL": [9, 59, 0], "kneeL": [21.3, 49, 41], "ankleL": [24, 7, 50], "toeL": [28, 3, 68.7]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 43.8, -9.7], "to": [0, 110, -61.4], "thickness": 8, "width": 28 },
+    { "type": "pad", "from": [0, 42, -8], "to": [0, 42, 30], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 38, 10], "to": [0, 2, 10], "width": 3 },
+    { "type": "frame", "from": [0, 68.1, -33.8], "to": [0, 2, -33.8], "width": 3 },
+    { "type": "frame", "from": [0, 2, -43.8], "to": [0, 2, 30], "width": 4 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

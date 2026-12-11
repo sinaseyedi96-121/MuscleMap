@@ -1,16 +1,14 @@
 {
   "view": "top",
-  "camera": { "yaw": 180, "pitch": 90 },
-  "note": "auto-converted | Seen from above, bottom: upper arms about 45° from the torso, an arrow shape.",
+  "note": "Seen from above, bottom: upper arms about 45° from the torso (an arrow shape).",
   "joints": {
-    "head": [0, 18.9, 35.1], "neck": [0, 18.9, 17.1], "thorax": [0, 18.9, -5.9], "lumbar": [0, 18.9, -22.9], "pelvis": [0, 18.9, -37.9],
-    "shoulderR": [19, 17.1, 13.1], "elbowR": [41.6, 25.3, -9.5], "wristR": [40.6, 51.2, -7.5], "handR": [40.6, 51.2, 0],
-    "hipR": [9, 18.9, -37.9], "kneeR": [10, 9.6, -80.9], "ankleR": [10, 0.4, -122.9], "toeR": [16.2, 1.5, -104.4],
-    "shoulderL": [-19, 17.1, 13.1], "elbowL": [-41.6, 25.3, -9.5], "wristL": [-40.6, 51.2, -7.5], "handL": [-40.6, 51.2, 0],
-    "hipL": [-9, 18.9, -37.9], "kneeL": [-10, 9.6, -80.9], "ankleL": [-10, 0.4, -122.9], "toeL": [-16.2, 1.5, -104.4]
+    "head": [1.9, 17.9, 26.4], "neck": [1.9, 16.2, 8.5], "thorax": [1.9, 15.1, -14.5], "lumbar": [1.9, 16, -31.5], "pelvis": [1.9, 15.9, -46.5],
+    "shoulderR": [-16.9, 15, 3.5], "elbowR": [-34.5, 28.4, -21], "wristR": [-27, 4.5, -14.1], "handR": [-27, 3, -6.7],
+    "hipR": [-7.1, 15.9, -46.5], "kneeR": [-9.4, 15.6, -90.4], "ankleR": [-11.7, 15.4, -133.4], "toeR": [-11, 1.2, -120],
+    "shoulderL": [20.7, 15, 3.5], "elbowL": [38.7, 26.4, -21.6], "wristL": [27, 4.5, -14.1], "handL": [27, 3, -6.7],
+    "hipL": [10.9, 15.9, -46.5], "kneeL": [13.2, 15.6, -90.4], "ankleL": [15.4, 15.4, -133.4], "toeL": [14.7, 1.2, -120]
   },
   "marks": [
-    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dz": -30 }, "label": "45°" },
-    { "type": "label", "at": [0, 18.9, 57.1], "text": "Seen from above" }
+    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dz": -30 }, "label": "35°" }
   ]
 }

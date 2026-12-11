@@ -1,0 +1,17 @@
+{
+  "view": "front",
+  "note": "Leaning away, start: left hand holding the tower with a straight arm, body tilted about 15° away from it, right hand across the body.",
+  "joints": {
+    "head": [-25.1, 159.2, 3.9], "neck": [-20.4, 141.8, 3.2], "thorax": [-14.5, 119.6, 2.7], "lumbar": [-10.1, 103.3, 0.7], "pelvis": [-6.2, 88.8, 0],
+    "shoulderR": [-37.3, 132.1, 3.9], "elbowR": [-23.4, 104.3, 15.1], "wristR": [-13.4, 84.5, 28.8], "handR": [-10.6, 78.9, 32.7],
+    "hipR": [-14.9, 86.5, -0.1], "kneeR": [-0.6, 45.5, 7.4], "ankleR": [17, 7, 0], "toeR": [14.3, 3, 18.9],
+    "shoulderL": [-1, 141.8, 4.3], "elbowL": [21.1, 117.3, 2.8], "wristL": [40.1, 99.7, 5.2], "handL": [42.2, 98.3, 12.3],
+    "hipL": [2.5, 91.1, 0.1], "kneeL": [14, 48.7, 2.7], "ankleL": [24, 7, 0], "toeL": [26.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "frame", "from": [47, 0, -4], "to": [47, 212, -4], "width": 7 },
+    { "type": "box", "at": [51, 0, -4], "size": [24, 3, 40] },
+    { "type": "frame", "from": [47, 15, -4], "to": [42, 15, 6], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [42, 15, 6], "handle": "single" }
+  ]
+}

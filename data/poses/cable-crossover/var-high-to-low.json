@@ -1,0 +1,21 @@
+{
+  "view": "front",
+  "note": "High to low, end: pulleys above head height, hands meet in front of the lower chest, arms angled down.",
+  "joints": {
+    "head": [0, 161.3, 14], "neck": [0, 143.4, 11.8], "thorax": [0, 120.9, 7.2], "lumbar": [0, 104.7, 2.1], "pelvis": [0, 90, -1],
+    "shoulderR": [-18.8, 138.9, 9.2], "elbowR": [-18.1, 119.2, 35.7], "wristR": [-6.6, 111.5, 57.8], "handR": [-3.3, 109.3, 64.1],
+    "hipR": [-9, 90, -1], "kneeR": [-12.9, 49.9, 16.6], "ankleR": [-13, 7, 20], "toeR": [-16.3, 3, 38.8],
+    "shoulderL": [18.8, 138.9, 9.2], "elbowL": [18.1, 119.2, 35.7], "wristL": [6.6, 111.5, 57.8], "handL": [3.3, 109.3, 64.1],
+    "hipL": [9, 90, -1], "kneeL": [12.9, 46.3, -4.6], "ankleL": [13, 7, -22], "toeL": [16.3, 3, -3.2]
+  },
+  "props": [
+    { "type": "frame", "from": [-105, 0, -40], "to": [-105, 215, -40], "width": 5 },
+    { "type": "frame", "from": [-105, 205, -40], "to": [-99, 205, -40], "width": 3 },
+    { "type": "box", "at": [-105, 0, -40], "size": [14, 3, 30] },
+    { "type": "frame", "from": [105, 0, -40], "to": [105, 215, -40], "width": 5 },
+    { "type": "frame", "from": [105, 205, -40], "to": [99, 205, -40], "width": 3 },
+    { "type": "box", "at": [105, 0, -40], "size": [14, 3, 30] },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-99, 205, -40], "handle": "single" },
+    { "type": "cable", "from": { "mid": ["wristL", "handL"] }, "to": [99, 205, -40], "handle": "single" }
+  ]
+}

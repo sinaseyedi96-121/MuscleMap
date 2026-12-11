@@ -1,15 +1,16 @@
 {
   "view": "front",
-  "note": "One arm at a time: holding an upright post with the left hand, leaning about 17° away from it, right arm raised.",
+  "note": "One arm at a time: left hand holding an upright post with a straight arm, the whole body hanging away from it (tilted about 15° toward the working arm), right arm raised about level with the floor.",
   "joints": {
-    "head": [28, 153.7, -0.9], "neck": [19.6, 137.8, 0], "thorax": [11, 116.5, 1], "lumbar": [4.9, 100.7, 0], "pelvis": [0, 86.5, 0],
-    "shoulderR": [0.3, 140.3, 1.2], "elbowR": [-28.3, 148.8, 15.3], "wristR": [-47.6, 154.8, 31.7], "handR": [-53.1, 156.6, 36.5],
-    "hipR": [-8.6, 89.1, 0], "kneeR": [-22.7, 48.1, 7.3], "ankleR": [-33, 7, 0], "toeR": [-35.7, 3, 18.9],
-    "shoulderL": [35.1, 126.2, 1.2], "elbowL": [61.5, 106.9, -3.3], "wristL": [85.1, 104.2, 7.2], "handL": [85.1, 111.7, 7.2],
-    "hipL": [8.6, 83.9, 0], "kneeL": [0.5, 43.7, 16.1], "ankleL": [-15, 7, 0], "toeL": [-12.3, 3, 18.9]
+    "head": [-41.1, 159.2, -0.9], "neck": [-36.4, 141.9, 0], "thorax": [-30.5, 119.7, 1], "lumbar": [-26.1, 103.3, 0], "pelvis": [-22.2, 88.8, 0],
+    "shoulderR": [-53.3, 132.2, 1.2], "elbowR": [-83.5, 131.9, 14.6], "wristR": [-104.1, 132.8, 30.4], "handR": [-110, 133.1, 35],
+    "hipR": [-30.9, 86.5, 0], "kneeR": [-21, 43.7, 3.6], "ankleR": [1, 7, 0], "toeR": [-1, 3, 19],
+    "shoulderL": [-17, 142, 1.2], "elbowL": [5.6, 117.9, 0.3], "wristL": [25, 100.9, 3.1], "handL": [27.1, 99.5, 10.1],
+    "hipL": [-13.5, 91.1, 0], "kneeL": [-4.9, 48, 1.2], "ankleL": [8, 7, 0], "toeL": [10, 3, 19]
   },
   "props": [
-    { "type": "frame", "from": [89.6, 0, 7.2], "to": [89.6, 200, 7.2], "width": 6 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.6, -0.2, 0.8] }
+    { "type": "frame", "from": [31, 0, 3.1], "to": [31, 200, 3.1], "width": 6 },
+    { "type": "box", "at": [31, 0, 3.1], "size": [30, 3, 30] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.6, 0, 0.8] }
   ]
 }

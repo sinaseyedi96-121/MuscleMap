@@ -1,0 +1,14 @@
+{
+  "view": "front",
+  "note": "Top: hands almost touching, bar pulled up to the chin, elbows well above shoulder height.",
+  "joints": {
+    "head": [0, 165.7, 0.7], "neck": [0, 147.7, 0], "thorax": [0, 124.7, 0.6], "lumbar": [0, 107.8, -0.7], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-19.4, 146.1, 1], "elbowR": [-21.9, 163.9, 28.7], "wristR": [-8, 143.7, 20], "handR": [-8, 136.3, 21.1],
+    "hipR": [-9, 92.8, -1], "kneeR": [-12.2, 49.5, 6.3], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [19.4, 146.1, 1], "elbowL": [21.9, 163.9, 28.7], "wristL": [8, 143.7, 20], "handL": [8, 136.3, 21.1],
+    "hipL": [9, 92.8, -1], "kneeL": [12.2, 49.5, 6.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

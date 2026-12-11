@@ -1,18 +1,20 @@
 {
   "view": "front",
-  "note": "auto-converted | Bottom: dumbbells beside the shoulders, elbows a little below them and slightly forward.",
+  "note": "Start: back against the pad, dumbbells beside the shoulders, palms forward, elbows under the hands and slightly in front of the body.",
   "joints": {
-    "head": [0, 129, 0], "neck": [0, 111, 0], "thorax": [0, 88, 0], "lumbar": [0, 71, 0], "pelvis": [0, 56, 0],
-    "shoulderR": [-18.8, 106, 1.3], "elbowR": [-46.8, 99.1, 17.4], "wristR": [-46.8, 125.1, 17.4], "handR": [-46.8, 132.6, 17.4],
-    "hipR": [-9, 56, 0], "kneeR": [-14, 50.2, 43.3], "ankleR": [-14, 7.2, 43.3], "toeR": [-16, 2.2, 62.1],
-    "shoulderL": [18.8, 106, 1.3], "elbowL": [46.8, 99.1, 17.4], "wristL": [46.8, 125.1, 17.4], "handL": [46.8, 132.6, 17.4],
-    "hipL": [9, 56, 0], "kneeL": [14, 50.2, 43.3], "ankleL": [14, 7.2, 43.3], "toeL": [16, 2.2, 62.1]
+    "head": [0, 131.8, -7.8], "neck": [0, 113.8, -8.8], "thorax": [0, 91, -6.2], "lumbar": [0, 74, -6], "pelvis": [0, 59, -5],
+    "shoulderR": [-18.8, 109, -7.3], "elbowR": [-37.5, 91.4, 13.5], "wristR": [-30.8, 115, 4.7], "handR": [-30.8, 122.5, 4.7],
+    "hipR": [-9, 59, -5], "kneeR": [-20.8, 49.3, 36.3], "ankleR": [-22, 7, 44], "toeR": [-26, 3, 62.7],
+    "shoulderL": [18.8, 109, -7.3], "elbowL": [37.5, 91.4, 13.5], "wristL": [30.8, 115, 4.7], "handL": [30.8, 122.5, 4.7],
+    "hipL": [9, 59, -5], "kneeL": [20.8, 49.3, 36.3], "ankleL": [22, 7, 44], "toeL": [26, 3, 62.7]
   },
   "props": [
-    { "type": "pad", "from": [0, 50, 0], "to": [0, 132, 0], "thickness": 8, "width": 34 },
-    { "type": "frame", "from": [0, 40, 0], "to": [0, 0, 0], "width": 4 },
-    { "type": "pad", "from": [-22, 44, 0], "to": [22, 44, 0], "thickness": 8 },
-    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] } },
-    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] } }
+    { "type": "pad", "from": [0, 42, -18], "to": [0, 42, 22], "thickness": 8, "width": 32 },
+    { "type": "pad", "from": [0, 53.3, -20.5], "to": [0, 126.9, -28.2], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 38, 6], "to": [0, 2, 6], "width": 4 },
+    { "type": "frame", "from": [0, 86.6, -29], "to": [0, 2, -29], "width": 4 },
+    { "type": "frame", "from": [0, 2, -37], "to": [0, 2, 28], "width": 4 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
   ]
 }

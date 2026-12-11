@@ -1,15 +1,19 @@
 {
   "view": "side",
-  "floor": false,
-  "note": "auto-converted | Bottom: upper arms about parallel to the floor, chest up, shoulders back.",
+  "note": "Bottom: upper arms about parallel to the floor, chest up, shoulders back.",
   "joints": {
-    "head": [0, 176.7, 37.9], "neck": [0, 160.2, 30.6], "thorax": [0, 139.9, 19.8], "lumbar": [0, 125.2, 11.3], "pelvis": [0, 111.5, 5.2],
-    "shoulderR": [-18.7, 155.3, 28], "elbowR": [-19.2, 149.6, -4.5], "wristR": [-19.8, 124, 0], "handR": [-20.5, 123, 7.4],
-    "hipR": [-9, 111.5, 5.2], "kneeR": [-9, 68.2, -2.5], "ankleR": [-9, 65.2, -45.4], "toeR": [-10.9, 49.5, -56.8],
-    "shoulderL": [18.7, 155.3, 28], "elbowL": [19.2, 149.6, -4.5], "wristL": [19.8, 124, 0], "handL": [20.5, 123, 7.4],
-    "hipL": [9, 111.5, 5.2], "kneeL": [9, 68.2, -2.5], "ankleL": [9, 65.2, -45.4], "toeL": [10.9, 49.5, -56.8]
+    "head": [0, 182.7, 24.5], "neck": [0, 165.4, 19.8], "thorax": [0, 144, 11.4], "lumbar": [0, 128.6, 4.1], "pelvis": [0, 114.5, -1.1],
+    "shoulderR": [-18.2, 159, 17], "elbowR": [-24.1, 153.2, -14.9], "wristR": [-26, 132, 0], "handR": [-26, 129.5, 7.1],
+    "hipR": [-9, 114.5, -1.1], "kneeR": [-11.3, 70.7, 2], "ankleR": [-11.5, 64, -40.5], "toeR": [-14.7, 46.3, -48.1],
+    "shoulderL": [18.2, 159, 17], "elbowL": [24.1, 153.2, -14.9], "wristL": [26, 132, 0], "handL": [26, 129.5, 7.1],
+    "hipL": [9, 114.5, -1.1], "kneeL": [11.3, 70.7, 2], "ankleL": [11.5, 64, -40.5], "toeL": [14.7, 46.3, -48.1]
   },
   "props": [
-    { "type": "frame", "from": [0, 120, -34], "to": [0, 120, 40], "width": 4.5 }
+    { "type": "bar", "at": [-26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [-26, 130.5, -40], "to": [-26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [-26, 130.5, 44], "to": [-26, 0, 44], "width": 5 },
+    { "type": "bar", "at": [26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [26, 130.5, -40], "to": [26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [26, 130.5, 44], "to": [26, 0, 44], "width": 5 }
   ]
 }

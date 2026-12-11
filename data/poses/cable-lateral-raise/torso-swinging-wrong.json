@@ -1,0 +1,17 @@
+{
+  "view": "front",
+  "note": "Mid-lift: torso bent sideways away from the machine, hips shifted toward it, jerking the handle up.",
+  "joints": {
+    "head": [-20.4, 159.9, 3.2], "neck": [-12, 144, 2.7], "thorax": [-3.4, 122.7, 2.1], "lumbar": [1.9, 106.7, 0.2], "pelvis": [5, 92, -0.5],
+    "shoulderR": [-27.5, 132.3, 3.1], "elbowR": [-39.1, 103.6, 14.4], "wristR": [-46.4, 83.5, 29.3], "handR": [-48.5, 77.8, 33.6],
+    "hipR": [-4, 91.1, -0.5], "kneeR": [-10.5, 48.8, 9.9], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [7.3, 146.4, 4], "elbowL": [20.5, 119.7, -10.4], "wristL": [42, 112, 2], "handL": [49.2, 112, 4.2],
+    "hipL": [14, 92.9, -0.5], "kneeL": [14.6, 49.5, 6.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "frame", "from": [47, 0, -4], "to": [47, 212, -4], "width": 7 },
+    { "type": "box", "at": [51, 0, -4], "size": [24, 3, 40] },
+    { "type": "frame", "from": [47, 15, -4], "to": [42, 15, 6], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [42, 15, 6], "handle": "single" }
+  ]
+}

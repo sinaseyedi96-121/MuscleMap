@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Top: arms raised out to the sides, level with the torso, elbows slightly bent, torso still.",
+  "joints": {
+    "head": [0, 110.7, 47.4], "neck": [0, 101, 32.3], "thorax": [0, 92.9, 10.7], "lumbar": [0, 88.6, -5.7], "pelvis": [0, 84, -20],
+    "shoulderR": [-18.8, 98.3, 27.9], "elbowR": [-51.8, 98.3, 27.9], "wristR": [-76.9, 92, 30.3], "handR": [-84.2, 90.2, 31],
+    "hipR": [-9, 84, -20], "kneeR": [-27.4, 46.8, -5.4], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 98.3, 27.9], "elbowL": [51.8, 98.3, 27.9], "wristL": [76.9, 92, 30.3], "handL": [84.2, 90.2, 31],
+    "hipL": [9, 84, -20], "kneeL": [27.4, 46.8, -5.4], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0.4, 0.9] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0.4, 0.9] }
+  ]
+}

@@ -92,22 +92,26 @@ const seatedF = figure({ pelvis: [0, 53, -6], pitch: 3 })
   .legTo('L', [15, 7, 38], { foot: 'flat', toeOut: 12 });
 const varSeated = make(seatedF, 'front', 'Top of the lift, sitting upright on the end of a flat bench, feet flat.', { props: BENCH });
 
-// Leaning away: left hand on an upright post, body leaning ~17° to the left, right arm to about shoulder height
-// relative to the torso.
-const leanF = figure({ pelvis: [0, 86.5, 0], roll: -17 })
-  .spine({ side: [2, 2, 1] })
-  .head({ flex: -6, side: 6 })
-  .arm('R', { elev: 84, plane: 25, elbow: 14, rot: 22 })
-  .legTo('R', [-33, 7, 0], { foot: 'flat' })
-  .legTo('L', [-15, 7, 0], { foot: 'flat' });
+// Leaning away: the post is on the figure's left. Feet close together about 25-30 cm to the right of the post, left hand
+// gripping the post at about hip height with a straight arm, and the whole body hanging away from it: straight from feet
+// to head, tilted 15° to the figure's right (head farther from the post than the feet). The right arm is raised ~102° from
+// the torso, which leaves it about level with the floor.
+const TILT = 15;
+const POST = 31;
+const leanF = figure({ pelvis: [-22.2, 88.8, 0], roll: TILT })
+  .head({ flex: -6 })
+  .arm('R', { elev: 102, plane: 25, elbow: 14, rot: 22 })
+  .legTo('R', [1, 7, 0], { foot: 'flat', toeOut: 6, pole: [-1, 0, 0.5] })
+  .legTo('L', [8, 7, 0], { foot: 'flat', toeOut: 6, pole: [-1, 0, 0.5] });
 const shL = leanF.j('shoulderL');
-const grip: V3 = [shL[0] + 50, shL[1] - 22, shL[2] + 6];
-leanF.armTo('L', grip, { pole: [0, -1, -1], hand: [0, 1, 0] });
-const POST = grip[0] + 4.5;
+const gripDir = norm3([POST - 3 - shL[0], -44, 2]);
+const grip: V3 = [shL[0] + gripDir[0] * 58.8, shL[1] + gripDir[1] * 58.8, shL[2] + gripDir[2] * 58.8];
+leanF.armTo('L', grip, { pole: [0, -1, -1], hand: [0.3, -0.2, 1] });
 const varLean: Pose = leanF.pose('front', {
-  note: 'One arm at a time: holding an upright post with the left hand, leaning about 17° away from it, right arm raised.',
+  note: 'One arm at a time: left hand holding an upright post with a straight arm, the whole body hanging away from it (tilted about 15° toward the working arm), right arm raised about level with the floor.',
   props: [
     { type: 'frame', from: [POST, 0, grip[2]], to: [POST, 200, grip[2]], width: 6 },
+    { type: 'box', at: [POST, 0, grip[2]], size: [30, 3, 30] },
     { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: handle(leanF, 'R') },
   ],
 });

@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Top: torso leaning back about 15°, hips pushed forward, lower back arched.",
+  "joints": {
+    "head": [0, 158.8, -23.7], "neck": [0, 141.7, -17.9], "thorax": [0, 121.5, -6.9], "lumbar": [0, 105.8, -0.4], "pelvis": [0, 91.8, 5],
+    "shoulderR": [-18.8, 137.8, -14.6], "elbowR": [-48.9, 127, -6.5], "wristR": [-24, 119.7, -4.9], "handR": [-24, 112.3, -3.8],
+    "hipR": [-9, 91.8, 5], "kneeR": [-12.9, 48.4, 11.4], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 137.8, -14.6], "elbowL": [48.9, 127, -6.5], "wristL": [24, 119.7, -4.9], "handL": [24, 112.3, -3.8],
+    "hipL": [9, 91.8, 5], "kneeL": [12.9, 48.4, 11.4], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}
