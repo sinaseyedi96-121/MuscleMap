@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Staggered stance, ribs down, abs braced.",
+  "joints": {
+    "head": [10.5, 161.2], "neck": [9.9, 143.2], "thorax": [4.3, 120.9], "lumbar": [-0.4, 104.6], "pelvis": [-4, 90],
+    "shoulderR": [8.7, 138.4], "elbowR": [23.7, 167.8], "wristR": [35.9, 190.7], "handR": [39.4, 197.3],
+    "hipR": [-4, 90], "kneeR": [10.1, 48.3], "ankleR": [22, 7], "toeR": [41, 3],
+    "shoulderL": [7.2, 138.9], "elbowL": [22.2, 168.3], "wristL": [34.4, 191.2], "handL": [37.9, 197.8],
+    "hipL": [-6.5, 90], "kneeL": [-14.7, 46.8], "ankleL": [-40, 12], "toeL": [-23, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-74, 0], "to": [-74, 215], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-66, 158], "handle": "rope", "layer": "back" }
+  ]
+}

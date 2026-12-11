@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "note": "End: torso leaning far back, using body weight.",
+  "joints": {
+    "head": [-20.2, 160.7], "neck": [-15.9, 143.2], "thorax": [-6.5, 122.2], "lumbar": [-0.1, 106.4], "pelvis": [4, 92],
+    "shoulderR": [-13.8, 138.6], "elbowR": [-23.8, 138.6], "wristR": [-15.1, 162.4], "handR": [-8.8, 166.5],
+    "hipR": [4, 92], "kneeR": [4, 49.5], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [113, 0], "to": [113, 205], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [106, 166], "handle": "rope" }
+  ]
+}

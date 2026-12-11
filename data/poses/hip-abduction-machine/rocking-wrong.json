@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Torso thrown back, lower back arched off the pad, head back.",
+  "joints": {
+    "head": [-29, 119.4], "neck": [-15.6, 107.4], "thorax": [-2.7, 88.3], "lumbar": [3.6, 72.6], "pelvis": [0, 58],
+    "shoulderR": [-12.8, 103.2], "elbowR": [-21, 73.4], "wristR": [4, 70], "handR": [6.2, 62.8],
+    "hipR": [0, 58], "kneeR": [44, 57], "ankleR": [45, 14], "toeR": [64, 10]
+  },
+  "props": [
+    { "type": "pad", "from": [-20, 48], "to": [-31, 120], "thickness": 8 },
+    { "type": "pad", "from": [-22, 46], "to": [34, 46], "thickness": 8 },
+    { "type": "frame", "from": [4, 42], "to": [4, 0], "width": 5 },
+    { "type": "pad", "from": [44, 66], "to": [44, 46], "thickness": 16 },
+    { "type": "frame", "from": [36, 6], "to": [62, 6], "width": 4 },
+    { "type": "bar", "at": { "joint": "handR" }, "layer": "front" }
+  ]
+}

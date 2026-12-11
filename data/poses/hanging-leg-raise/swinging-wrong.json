@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Legs thrown forward on a swing, lower back arched, body far off the bar line.",
+  "joints": {
+    "head": [9.8, 186.9], "neck": [14.8, 169.6], "thorax": [22.8, 148], "lumbar": [26.4, 131.4], "pelvis": [26.5, 116.4],
+    "shoulderR": [16.2, 165.8], "elbowR": [7.1, 197], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [26.5, 116.4], "kneeR": [70.1, 110.5], "ankleR": [99, 78.6], "toeR": [118.2, 76]
+  },
+  "props": [
+    { "type": "frame", "from": [-75, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-75, 226.75], "to": [-75, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ],
+  "marks": [
+    { "type": "arrow", "from": [99.36579197398908, 45.26930236556696], "to": [121.09792203781704, 62.92474126945332] }
+  ]
+}

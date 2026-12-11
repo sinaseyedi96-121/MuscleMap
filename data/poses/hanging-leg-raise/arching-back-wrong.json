@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Legs dropped behind the body, lower back arched, chest pushed through the arms.",
+  "joints": {
+    "head": [3.6, 185.7], "neck": [4.7, 167.7], "thorax": [9.2, 145.2], "lumbar": [9.6, 128.2], "pelvis": [6.4, 113.5],
+    "shoulderR": [5.5, 163.8], "elbowR": [2.4, 196.1], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [6.4, 113.5], "kneeR": [-14.7, 74.9], "ankleR": [-41.5, 41.3], "toeR": [-39.7, 22]
+  },
+  "props": [
+    { "type": "frame", "from": [-75, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-75, 226.75], "to": [-75, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

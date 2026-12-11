@@ -112,7 +112,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "push-up/start", "end": "push-up/end" }
+    "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" }
   },
   "detailRegion": "chest"
 }

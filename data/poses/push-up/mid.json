@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Halfway down, hands planted.",
+  "joints": {
+    "head": [31.3, 48.7], "neck": [13.7, 44.7], "thorax": [-8.7, 39.6], "lumbar": [-25.2, 35.8], "pelvis": [-39.9, 32.4],
+    "shoulderR": [9.2, 42.1], "elbowR": [-15.5, 25.4], "wristR": [0, 4.5], "handR": [7.3, 3],
+    "hipR": [-39.9, 32.4], "kneeR": [-82.8, 22.6], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+  }
+}

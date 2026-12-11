@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "note": "Top: arms straight, dumbbells above the shoulders.",
+  "joints": {
+    "head": [0, 129], "neck": [0, 111], "thorax": [0, 88], "lumbar": [0, 71], "pelvis": [0, 56],
+    "shoulderR": [-18.8, 106], "elbowR": [-23.9, 138], "wristR": [-20.8, 163.6], "handR": [-20.8, 171.1],
+    "hipR": [-9, 56], "kneeR": [-14, 50.2], "ankleR": [-14, 7], "toeR": [-16, 2],
+    "shoulderL": [18.8, 106], "elbowL": [23.9, 138], "wristL": [20.8, 163.6], "handL": [20.8, 171.1],
+    "hipL": [9, 56], "kneeL": [14, 50.2], "ankleL": [14, 7], "toeL": [16, 2]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 50], "to": [0, 132], "thickness": 34 },
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 4 },
+    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "orientation": "side" }
+  ]
+}

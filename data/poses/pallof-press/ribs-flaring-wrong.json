@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Ribs flared, lower back arched, hips pushed forward past the feet.",
+  "joints": {
+    "head": [-2.7, 162.3], "neck": [-2.7, 144.3], "thorax": [4.5, 122.4], "lumbar": [8.6, 105.9], "pelvis": [7, 91],
+    "shoulderR": [-0.2, 139.8], "elbowR": [30.9, 132.1], "wristR": [55.5, 129.8], "handR": [62.8, 131.7],
+    "hipR": [7, 91], "kneeR": [14.2, 47.6], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": { "mid": ["wristR", "handR"], "dx": -0.5 }, "handle": "single", "layer": "front" }
+  ]
+}

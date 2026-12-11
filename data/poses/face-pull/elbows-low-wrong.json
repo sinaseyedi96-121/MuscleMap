@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "note": "End: elbows below the hands, rope pulled to the chest, shoulders rolled forward.",
+  "joints": {
+    "head": [18.8, 162.7], "neck": [12.1, 146.1], "thorax": [3.5, 124.7], "lumbar": [0.5, 108], "pelvis": [0, 93],
+    "shoulderR": [14.3, 140.9], "elbowR": [20.2, 109.4], "wristR": [34.3, 126.9], "handR": [40.6, 130.9],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [113, 0], "to": [113, 205], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [106, 166], "handle": "rope" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Straight line from head to heels, abs and glutes tight.",
+  "joints": {
+    "head": [157, 43.9], "neck": [139.3, 40.4], "thorax": [116.8, 36], "lumbar": [100.1, 32.7], "pelvis": [85.4, 29.8],
+    "shoulderR": [134.7, 38], "elbowR": [134.7, 5], "wristR": [160.7, 4.5], "handR": [168.7, 3.5],
+    "hipR": [85.4, 29.8], "kneeR": [42.2, 21.3], "ankleR": [0, 13], "toeR": [6, 3]
+  }
+}

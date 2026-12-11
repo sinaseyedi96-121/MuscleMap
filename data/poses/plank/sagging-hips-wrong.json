@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Forearm plank with the hips dropped below the line, lower back arched.",
+  "joints": {
+    "head": [152.8, 43.5], "neck": [135.2, 39.8], "thorax": [112.7, 34.9], "lumbar": [97.1, 28.3], "pelvis": [86.4, 17.8],
+    "shoulderR": [130.7, 37.2], "elbowR": [134.7, 5], "wristR": [160.7, 4.5], "handR": [168.7, 3.5],
+    "hipR": [86.4, 17.8], "kneeR": [42.9, 10.7], "ankleR": [0, 13], "toeR": [6, 3]
+  }
+}

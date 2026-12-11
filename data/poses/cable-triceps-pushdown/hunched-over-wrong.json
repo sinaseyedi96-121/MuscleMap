@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "note": "Torso bent far forward, upper back rounded, leaning onto the bar.",
+  "joints": {
+    "head": [48.4, 135.6], "neck": [33.1, 126.1], "thorax": [12.8, 115.3], "lumbar": [0.6, 103.5], "pelvis": [-6, 90],
+    "shoulderR": [31.5, 120.7], "elbowR": [48, 92.1], "wristR": [70.9, 79.9], "handR": [77.5, 76.4],
+    "hipR": [-6, 90], "kneeR": [9.7, 48.9], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [44, 0], "to": [44, 222], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [36, 214], "handle": "bar" }
+  ]
+}

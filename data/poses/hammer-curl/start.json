@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start: standing tall, arms down, palms facing the thighs.",
+  "joints": {
+    "head": [1, 165.9], "neck": [0, 147.9], "thorax": [1, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [0.2, 143], "elbowR": [1.4, 110], "wristR": [4.1, 84.1], "handR": [4.9, 76.7],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

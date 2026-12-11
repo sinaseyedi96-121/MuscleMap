@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Bottom: heels lowered below the block, calves stretched, knees straight but soft.",
+  "joints": {
+    "head": [10.9, 171.8], "neck": [9.6, 153.9], "thorax": [8.4, 130.9], "lumbar": [6.6, 114], "pelvis": [5.8, 99],
+    "shoulderR": [9.3, 148.9], "elbowR": [32.1, 130.7], "wristR": [19.3, 150.9], "handR": [20.8, 158.3],
+    "hipR": [5.8, 99], "kneeR": [3.5, 55.1], "ankleR": [-0.2, 12.3], "toeR": [19, 15]
+  },
+  "props": [
+    { "type": "box", "at": [14, 0], "w": 36, "h": 12 },
+    { "type": "frame", "from": [-46, 0], "to": [-46, 168], "width": 5 },
+    { "type": "frame", "from": [-46, 150], "to": { "joint": "shoulderR", "dx": -10, "dy": 10 }, "width": 4 },
+    { "type": "pad", "from": { "joint": "shoulderR", "dx": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dx": 9, "dy": 10 }, "thickness": 8, "layer": "front" }
+  ]
+}

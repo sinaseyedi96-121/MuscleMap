@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bar at knee height, a hand’s width in front of the legs.",
+  "joints": {
+    "head": [41, 130.5], "neck": [30.9, 115.6], "thorax": [10.6, 104.8], "lumbar": [-4.4, 96.8], "pelvis": [-17.4, 89.3],
+    "shoulderR": [27, 112.3], "elbowR": [23.6, 79.6], "wristR": [21, 53.8], "handR": [21.3, 46.3],
+    "hipR": [-17.4, 89.3], "kneeR": [2.3, 49.9], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+  ]
+}

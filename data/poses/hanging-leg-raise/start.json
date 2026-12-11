@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Start: still hang, arms straight, shoulders pulled down, legs together just in front of the body.",
+  "joints": {
+    "head": [0.4, 185.4], "neck": [-1.9, 167.6], "thorax": [-3.5, 144.6], "lumbar": [-4.2, 127.6], "pelvis": [-4, 112.6],
+    "shoulderR": [-2.2, 163.6], "elbowR": [-1, 196], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-4, 112.6], "kneeR": [7.3, 70.1], "ankleR": [12.4, 27.4], "toeR": [28.3, 16.2]
+  },
+  "props": [
+    { "type": "frame", "from": [-75, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-75, 226.75], "to": [-75, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

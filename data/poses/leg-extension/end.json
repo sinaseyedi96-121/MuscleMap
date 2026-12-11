@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Top: legs nearly straight, hips down on the seat, hands on the handles.",
+  "joints": {
+    "head": [-11.6, 130], "neck": [-9.8, 112.1], "thorax": [-5, 89.6], "lumbar": [-2.6, 72.8], "pelvis": [0, 58],
+    "shoulderR": [-8.7, 107.2], "elbowR": [-15.7, 75], "wristR": [6.7, 61.8], "handR": [9.3, 54.2],
+    "hipR": [0, 58], "kneeR": [44, 58], "ankleR": [86.6, 52], "toeR": [82.5, 71]
+  },
+  "props": [
+    { "type": "frame", "from": [6, 42], "to": [6, 0], "width": 4 },
+    { "type": "frame", "from": [-26, 46], "to": [-26, 0], "width": 4 },
+    { "type": "pad", "from": [-26, 46], "to": [36, 46], "thickness": 8 },
+    { "type": "pad", "from": [-16.020774759414685, 51.04767836560323], "to": [-25.57910992323868, 115.34793455437072], "thickness": 8 },
+    { "type": "frame", "from": [44, 58], "to": { "mid": ["ankleR", "toeR"], "dy": 3 }, "width": 4, "layer": "back" },
+    { "type": "roller", "at": { "mid": ["ankleR", "toeR"], "dy": 3 }, "r": 6 },
+    { "type": "bar", "at": [44, 58], "layer": "front" },
+    { "type": "bar", "at": [8, 58], "layer": "front" }
+  ]
+}

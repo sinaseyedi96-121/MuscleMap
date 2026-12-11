@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Bottom: front thigh about parallel, back knee just above the floor, torso slightly forward.",
+  "joints": {
+    "head": [-12.7, 119.2], "neck": [-14.6, 101.3], "thorax": [-18.6, 78.7], "lumbar": [-22.7, 62.2], "pelvis": [-25.8, 47.5],
+    "shoulderR": [-15.4, 96.4], "elbowR": [-13.7, 63.4], "wristR": [-11.9, 37.5], "handR": [-11.4, 30],
+    "hipR": [-25.8, 47.5], "kneeR": [18.2, 46], "ankleR": [0, 7], "toeR": [19, 3],
+    "shoulderL": [-17.9, 96.4], "elbowL": [-16.2, 63.4], "wristL": [-14.4, 37.5], "handL": [-13.9, 30],
+    "hipL": [-28.3, 47.5], "kneeL": [-52.9, 11], "ankleL": [-74, 48.5], "toeL": [-93, 45.5]
+  },
+  "props": [
+    { "type": "frame", "from": [-112, 40], "to": [-112, 0], "width": 3 },
+    { "type": "frame", "from": [-84, 40], "to": [-84, 0], "width": 3 },
+    { "type": "pad", "from": [-124, 40], "to": [-72, 40], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

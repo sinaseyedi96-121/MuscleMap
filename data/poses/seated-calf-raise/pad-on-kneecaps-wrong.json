@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Pad sitting on top of the kneecaps.",
+  "joints": {
+    "head": [-44.1, 131], "neck": [-44.7, 113], "thorax": [-43.9, 90], "lumbar": [-44.5, 73], "pelvis": [-44, 58],
+    "shoulderR": [-44.6, 108], "elbowR": [-31.8, 78.5], "wristR": [-9, 83.2], "handR": [-1.8, 81],
+    "hipR": [-44, 58], "kneeR": [-0.4, 63.6], "ankleR": [0.4, 20.6], "toeR": [19, 15]
+  },
+  "props": [
+    { "type": "box", "at": [12, 0], "w": 30, "h": 12 },
+    { "type": "frame", "from": [-50, 46], "to": [-50, 0], "width": 5 },
+    { "type": "pad", "from": [-72, 46], "to": [-24, 46], "thickness": 8 },
+    { "type": "frame", "from": [46, 0], "to": [46, 44], "width": 5 },
+    { "type": "frame", "from": { "along": ["kneeR", "hipR"], "t": -0.2, "off": -14 }, "to": [46, 44], "width": 4 },
+    { "type": "pad", "from": { "along": ["kneeR", "hipR"], "t": -0.2, "off": -14 }, "to": { "along": ["kneeR", "hipR"], "t": 0.14, "off": -14 }, "thickness": 12, "layer": "front" }
+  ]
+}

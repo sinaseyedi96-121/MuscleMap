@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Start: dumbbells at the sides, elbows softly bent, standing tall.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-18.8, 144], "elbowR": [-24.1, 111.7], "wristR": [-25.6, 87], "handR": [-26.1, 79.8],
+    "hipR": [-9, 93], "kneeR": [-10, 50], "ankleR": [-10, 7], "toeR": [-13, 2],
+    "shoulderL": [18.8, 144], "elbowL": [24.1, 111.7], "wristL": [25.6, 87], "handL": [26.1, 79.8],
+    "hipL": [9, 93], "kneeL": [10, 50], "ankleL": [10, 7], "toeL": [13, 2]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "end" },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "orientation": "end" }
+  ]
+}

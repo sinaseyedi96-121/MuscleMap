@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Bottom: back knee (far, left leg) hitting the floor hard.",
+  "joints": {
+    "head": [-27.8, 121.1], "neck": [-29, 103.2], "thorax": [-29.8, 80.2], "lumbar": [-31.6, 63.3], "pelvis": [-32.4, 48.3],
+    "shoulderR": [-29.2, 98.2], "elbowR": [-28.1, 65.2], "wristR": [-26.2, 39.3], "handR": [-25.7, 31.8],
+    "hipR": [-32.4, 48.3], "kneeR": [11.6, 48.4], "ankleR": [0, 7], "toeR": [19, 3],
+    "shoulderL": [-31.7, 98.2], "elbowL": [-30.6, 65.2], "wristL": [-28.7, 39.3], "handL": [-28.2, 31.8],
+    "hipL": [-34.9, 48.3], "kneeL": [-43.1, 5.1], "ankleL": [-84.5, 17], "toeL": [-71, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ],
+  "marks": [
+    { "type": "arrow", "from": { "joint": "kneeL", "dx": -4, "dy": 30 }, "to": { "joint": "kneeL", "dx": -4, "dy": 14 } }
+  ]
+}

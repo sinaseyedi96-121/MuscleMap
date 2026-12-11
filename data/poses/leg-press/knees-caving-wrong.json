@@ -1,0 +1,22 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Seen from the platform side, knees collapsing toward each other.",
+  "joints": {
+    "head": [0, 103.9], "neck": [0, 86], "thorax": [0, 63.5], "lumbar": [0, 46.6], "pelvis": [0, 31.8],
+    "shoulderR": [-18.8, 81.1], "elbowR": [-36.5, 53.2], "wristR": [-31, 28.3], "handR": [-29.4, 21.1],
+    "hipR": [-9, 31.8], "kneeR": [-5.9, 53.7], "ankleR": [-17, 17.7], "toeR": [-19.1, 27.5],
+    "shoulderL": [18.8, 81.1], "elbowL": [36.5, 53.2], "wristL": [31, 28.3], "handL": [29.4, 21.1],
+    "hipL": [9, 31.8], "kneeL": [5.9, 53.7], "ankleL": [17, 17.7], "toeL": [19.1, 27.5]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 25.90383658167795], "to": [0, 109.6600627735827], "thickness": 46 },
+    { "type": "bar", "at": { "joint": "handR" }, "layer": "front" },
+    { "type": "bar", "at": { "joint": "handL" }, "layer": "front" }
+  ],
+  "marks": [
+    { "type": "arrow", "from": { "joint": "kneeR", "dx": -22 }, "to": { "joint": "kneeR", "dx": -7 } },
+    { "type": "arrow", "from": { "joint": "kneeL", "dx": 22 }, "to": { "joint": "kneeL", "dx": 7 } },
+    { "type": "label", "at": [0, 123.92769305236736], "text": "Seen from the platform" }
+  ]
+}

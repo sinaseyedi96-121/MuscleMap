@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Bottom: elbows bent, bar lowered to just above the forehead, upper arms still.",
+  "joints": {
+    "head": [-72.7, 56.4], "neck": [-54.7, 55.2], "thorax": [-31.9, 58], "lumbar": [-14.9, 58.6], "pelvis": [0, 57],
+    "shoulderR": [-49.8, 55.8], "elbowR": [-56.6, 88.1], "wristR": [-77.9, 73.1], "handR": [-84.1, 68.8],
+    "hipR": [0, 57], "kneeR": [43.3, 49.4], "ankleR": [36, 7], "toeR": [55, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-82, 40], "to": [-82, 0], "width": 3 },
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 3 },
+    { "type": "pad", "from": [-95, 40], "to": [12, 40], "thickness": 8 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Top: arms straight, body in one line from head to heels.",
+  "joints": {
+    "head": [23.8, 72.7], "neck": [7.1, 66], "thorax": [-14.3, 57.4], "lumbar": [-30, 51.1], "pelvis": [-43.9, 45.5],
+    "shoulderR": [3, 62.7], "elbowR": [-0.7, 30.2], "wristR": [0, 4.5], "handR": [7.3, 3],
+    "hipR": [-43.9, 45.5], "kneeR": [-84.8, 29], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+  }
+}

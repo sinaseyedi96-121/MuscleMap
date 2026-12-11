@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Top: knees lifted toward the chest, pelvis rolled up, lowered slowly from here.",
+  "joints": {
+    "head": [-4.8, 185.8], "neck": [-9, 168.3], "thorax": [-11.9, 145.5], "lumbar": [-12.3, 128.5], "pelvis": [-9.1, 113.8],
+    "shoulderR": [-9.5, 164.3], "elbowR": [-4.2, 196.3], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-9.1, 113.8], "kneeR": [27.2, 138.8], "ankleR": [36.5, 96.9], "toeR": [53.4, 87.3]
+  },
+  "props": [
+    { "type": "frame", "from": [-75, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-75, 226.75], "to": [-75, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

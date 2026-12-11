@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Hands pulled down in front of the chest, chin jammed into the chest, spine barely curled.",
+  "joints": {
+    "head": [35.6, 98], "neck": [17.6, 98], "thorax": [3.4, 79.9], "lumbar": [-3.5, 64.3], "pelvis": [-6.1, 49.6],
+    "shoulderR": [15.3, 93.4], "elbowR": [-6, 68.3], "wristR": [19, 69], "handR": [26.5, 69.2],
+    "hipR": [-6.1, 49.6], "kneeR": [0, 6], "ankleR": [-42.9, 8], "toeR": [-61.9, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [90, 0], "to": [90, 212], "width": 5 },
+    { "type": "frame", "from": [90, 208], "to": [84, 208], "width": 3 },
+    { "type": "stack", "at": [94, 0], "h": 44 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [84, 200], "handle": "rope" }
+  ]
+}

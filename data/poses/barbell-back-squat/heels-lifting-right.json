@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: whole foot flat, weight over mid-foot, knees past the toes.",
+  "joints": {
+    "head": [20, 109.7], "neck": [13, 93.1], "thorax": [-0.8, 74.7], "lumbar": [-11, 61.1], "pelvis": [-19.5, 48.8],
+    "shoulderR": [10, 89.1], "elbowR": [-15.8, 79.3], "wristR": [6, 93.1], "handR": [6, 100.6],
+    "hipR": [-19.5, 48.8], "kneeR": [24, 42.6], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+  ]
+}

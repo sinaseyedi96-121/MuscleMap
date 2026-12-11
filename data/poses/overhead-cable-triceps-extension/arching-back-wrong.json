@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Ribs flared, lower back arched, hips pushed forward.",
+  "joints": {
+    "head": [-16.1, 158.5], "neck": [-13.6, 140.7], "thorax": [-6.5, 118.8], "lumbar": [0.4, 103.3], "pelvis": [3, 88.5],
+    "shoulderR": [-12.1, 135.9], "elbowR": [-9.2, 168.8], "wristR": [-4.7, 194.4], "handR": [-3.4, 201.8],
+    "hipR": [3, 88.5], "kneeR": [24.2, 49.9], "ankleR": [22, 7], "toeR": [41, 3],
+    "shoulderL": [-13.6, 136.4], "elbowL": [-10.7, 169.3], "wristL": [-6.2, 194.9], "handL": [-4.9, 202.3],
+    "hipL": [0.5, 88.5], "kneeL": [-16.1, 47.8], "ankleL": [-40, 12], "toeL": [-23, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-74, 0], "to": [-74, 215], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-66, 158], "handle": "rope", "layer": "back" }
+  ]
+}

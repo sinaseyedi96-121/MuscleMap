@@ -1,0 +1,20 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Seen from above, bottom: upper arms about 45° from the torso, elbows toward the hips, bar over the lower chest.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-18, 145], "elbowR": [-41.3, 121.7], "wristR": [-43, 124.5], "handR": [-43, 127],
+    "hipR": [-9, 93], "kneeR": [-16, 50], "ankleR": [-25, 51], "toeR": [-27, 41],
+    "shoulderL": [18, 145], "elbowL": [41.3, 121.7], "wristL": [43, 124.5], "handL": [43, 127],
+    "hipL": [9, 93], "kneeL": [16, 50], "ankleL": [25, 51], "toeL": [27, 41]
+  },
+  "props": [
+    { "type": "pad", "from": [0, 181], "to": [0, 74], "thickness": 30 },
+    { "type": "barbell", "at": { "mid": ["wristR", "wristL"] }, "plates": "medium", "length": 170 }
+  ],
+  "marks": [
+    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dy": -30 }, "label": "45°" },
+    { "type": "label", "at": [-84, 174], "text": "Seen from above", "anchor": "start" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Bottom: chest just above the floor, elbows about 45° from the torso.",
+  "joints": {
+    "head": [35, 23.9], "neck": [17, 22.7], "thorax": [-5.9, 21.1], "lumbar": [-22.9, 19.9], "pelvis": [-37.9, 18.9],
+    "shoulderR": [12.1, 20.8], "elbowR": [-10.4, 28.1], "wristR": [0, 4.5], "handR": [7.3, 3],
+    "hipR": [-37.9, 18.9], "kneeR": [-81.8, 15.9], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+  }
+}

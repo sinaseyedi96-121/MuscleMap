@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Torso still with a slight forward lean, soft knees.",
+  "joints": {
+    "head": [10.4, 164.6], "neck": [7.2, 146.9], "thorax": [4, 124.1], "lumbar": [1.1, 107.4], "pelvis": [-1, 92.5],
+    "shoulderR": [6.5, 141.9], "elbowR": [15.3, 118.6], "wristR": [23.3, 98.1], "handR": [25.6, 92.2],
+    "hipR": [-1, 92.5], "kneeR": [3, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

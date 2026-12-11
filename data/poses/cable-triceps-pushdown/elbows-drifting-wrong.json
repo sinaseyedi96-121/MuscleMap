@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "note": "Top: elbows moved forward and up, away from the body.",
+  "joints": {
+    "head": [10.4, 164.7], "neck": [7.2, 147], "thorax": [4, 124.2], "lumbar": [1.1, 107.5], "pelvis": [-1, 92.6],
+    "shoulderR": [6.5, 142], "elbowR": [34.5, 124.5], "wristR": [44.3, 148.6], "handR": [47.1, 155.6],
+    "hipR": [-1, 92.6], "kneeR": [7.3, 49.4], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [44, 0], "to": [44, 222], "width": 5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [36, 214], "handle": "bar" }
+  ]
+}

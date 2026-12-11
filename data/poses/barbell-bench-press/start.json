@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Top: arms straight, bar over the shoulders.",
+  "joints": {
+    "head": [-72.2, 56], "neck": [-54.3, 54.3], "thorax": [-31.7, 58.5], "lumbar": [-14.7, 59.8], "pelvis": [0, 57],
+    "shoulderR": [-49.4, 55.2], "elbowR": [-47.8, 85.3], "wristR": [-49.4, 109], "handR": [-49.4, 116.5],
+    "hipR": [0, 57], "kneeR": [43.3, 49.4], "ankleR": [36, 7], "toeR": [55, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-82, 40], "to": [-82, 0], "width": 3 },
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 3 },
+    { "type": "pad", "from": [-95, 40], "to": [12, 40], "thickness": 8 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }
+  ]
+}

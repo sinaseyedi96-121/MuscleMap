@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Still hang, knees lifted under control, pelvis slightly rolled up.",
+  "joints": {
+    "head": [-3.5, 185.6], "neck": [-7.2, 168], "thorax": [-11.1, 145.3], "lumbar": [-12.8, 128.4], "pelvis": [-12.2, 113.4],
+    "shoulderR": [-7.9, 164.1], "elbowR": [-3.5, 196.2], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-12.2, 113.4], "kneeR": [31.6, 116.7], "ankleR": [31, 73.7], "toeR": [45.3, 60.5]
+  },
+  "props": [
+    { "type": "frame", "from": [-75, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-75, 226.75], "to": [-75, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

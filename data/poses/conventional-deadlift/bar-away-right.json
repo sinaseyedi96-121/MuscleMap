@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bar at knee height, touching the legs, over the mid-foot.",
+  "joints": {
+    "head": [27.5, 131.8], "neck": [18.5, 116.2], "thorax": [-0.2, 102.7], "lumbar": [-13.9, 92.7], "pelvis": [-25.7, 83.4],
+    "shoulderR": [15, 112.4], "elbowR": [12.2, 79.6], "wristR": [10, 53.8], "handR": [10.3, 46.3],
+    "hipR": [-25.7, 83.4], "kneeR": [2.8, 49.9], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+  ]
+}

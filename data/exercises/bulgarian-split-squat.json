@@ -55,7 +55,8 @@
       "whyRisky": "When the front knee collapses inward past the foot, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee. On one leg this is harder to control than in a squat.",
       "fix": "Keep your front knee in line with your toes. Squeeze the glute of your front leg and go only as deep as you can keep the knee on track.",
       "figureWrong": "bulgarian-split-squat/knee-caving-wrong",
-      "figureRight": "bulgarian-split-squat/knee-caving-right"
+      "figureRight": "bulgarian-split-squat/knee-caving-right",
+      "focus": ["kneeR"]
     },
     {
       "id": "front-heel-lifting",

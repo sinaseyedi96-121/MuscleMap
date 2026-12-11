@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Top: hips sagging well below the line from shoulders to heels, lower back arched.",
+  "joints": {
+    "head": [16.6, 77.3], "neck": [2.8, 65.8], "thorax": [-14.8, 51], "lumbar": [-26.2, 38.3], "pelvis": [-39.8, 32],
+    "shoulderR": [-0.1, 61.4], "elbowR": [-6.7, 29.3], "wristR": [0, 4.5], "handR": [7.3, 3],
+    "hipR": [-39.8, 32], "kneeR": [-82.7, 22.4], "ankleR": [-124.7, 13], "toeR": [-118.7, 3]
+  }
+}

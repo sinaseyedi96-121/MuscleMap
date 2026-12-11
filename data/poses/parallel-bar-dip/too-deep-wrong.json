@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Bottom: shoulders far below the elbows, upper arms pointing steeply up, shoulders rolled forward.",
+  "joints": {
+    "head": [38.7, 150.5], "neck": [23.5, 141], "thorax": [3.2, 130.2], "lumbar": [-9.5, 118.8], "pelvis": [-17, 105.8],
+    "shoulderR": [23.2, 135.2], "elbowR": [-6.7, 149.1], "wristR": [0, 124], "handR": [7.4, 123],
+    "hipR": [-17, 105.8], "kneeR": [-27.6, 63.1], "ankleR": [-70.6, 63.1], "toeR": [-83.1, 48.3]
+  },
+  "props": [
+    { "type": "frame", "from": [-34, 120], "to": [40, 120], "width": 4.5, "layer": "front" }
+  ]
+}

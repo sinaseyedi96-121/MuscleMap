@@ -1,0 +1,14 @@
+{
+  "view": "side",
+  "note": "Top: ribs flared, lower back arched, hips pushed past straight.",
+  "joints": {
+    "head": [-17.3, 58.6], "neck": [-0.4, 52.5], "thorax": [21.8, 58.4], "lumbar": [37.2, 65.6], "pelvis": [52, 63],
+    "shoulderR": [4.2, 54.7], "elbowR": [27.7, 69.8], "wristR": [51.2, 77], "handR": [57.9, 80.3],
+    "hipR": [52, 63], "kneeR": [94, 50], "ankleR": [93.4, 7], "toeR": [112.4, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-15, 34], "to": [-15, 0], "width": 6 },
+    { "type": "pad", "from": [-30, 38], "to": [0, 38], "thickness": 8 },
+    { "type": "barbell", "at": { "along": ["pelvis", "lumbar"], "t": 0, "off": -16 }, "plates": "large", "layer": "back" }
+  ]
+}

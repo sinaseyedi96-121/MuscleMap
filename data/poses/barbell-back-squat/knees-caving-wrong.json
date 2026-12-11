@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "note": "Coming up from the bottom, knees collapsing inward past the feet.",
+  "joints": {
+    "head": [0, 132], "neck": [0, 115.6], "thorax": [0, 97], "lumbar": [0, 83.3], "pelvis": [0, 70.9],
+    "shoulderR": [-18.8, 111.5], "elbowR": [-36.8, 101.4], "wristR": [-40, 115.5], "handR": [-40, 123],
+    "hipR": [-9, 70.9], "kneeR": [-11, 46.3], "ankleR": [-20, 7], "toeR": [-27, 2],
+    "shoulderL": [18.8, 111.5], "elbowL": [36.8, 101.4], "wristL": [40, 115.5], "handL": [40, 123],
+    "hipL": [9, 70.9], "kneeL": [11, 46.3], "ankleL": [20, 7], "toeL": [27, 2]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "wristL"], "dy": 4 }, "plates": "large", "length": 170, "layer": "back" }
+  ],
+  "marks": [
+    { "type": "arrow", "from": { "joint": "kneeR", "dx": -22 }, "to": { "joint": "kneeR", "dx": -7 } },
+    { "type": "arrow", "from": { "joint": "kneeL", "dx": 22 }, "to": { "joint": "kneeL", "dx": 7 } }
+  ]
+}

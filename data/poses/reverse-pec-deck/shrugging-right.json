@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "Arms out, shoulders down, long neck.",
+  "joints": {
+    "head": [0, 129], "neck": [0, 111], "thorax": [0, 88], "lumbar": [0, 71], "pelvis": [0, 56],
+    "shoulderR": [-18.8, 106], "elbowR": [-50.4, 107.2], "wristR": [-76.2, 106], "handR": [-83.6, 105.6],
+    "hipR": [-9, 56], "kneeR": [-14, 50.2], "ankleR": [-14, 7], "toeR": [-16, 2],
+    "shoulderL": [18.8, 106], "elbowL": [50.4, 107.2], "wristL": [76.2, 106], "handL": [83.6, 105.6],
+    "hipL": [9, 56], "kneeL": [14, 50.2], "ankleL": [14, 7], "toeL": [16, 2]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 76], "to": [0, 0], "width": 5 },
+    { "type": "pad", "from": [0, 72], "to": [0, 124], "thickness": 30 },
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 4 },
+    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
+    { "type": "frame", "from": { "joint": "handR", "dy": -7 }, "to": { "joint": "handR", "dy": 7 }, "width": 3 },
+    { "type": "frame", "from": { "joint": "handL", "dy": -7 }, "to": { "joint": "handL", "dy": 7 }, "width": 3 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "note": "End: upper back hunched, shoulders rolled forward, chest caved in, head forward.",
+  "joints": {
+    "head": [30.4, 154.8], "neck": [22, 138.9], "thorax": [6.6, 121.8], "lumbar": [-1.4, 106.8], "pelvis": [-4, 92],
+    "shoulderR": [24.1, 133], "elbowR": [50.5, 113.3], "wristR": [72.2, 105.9], "handR": [78.5, 103.7],
+    "hipR": [-4, 92], "kneeR": [1, 49.5], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-56, 0], "to": [-56, 214], "width": 4 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-50, 205], "handle": "single", "layer": "back" }
+  ]
+}

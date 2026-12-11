@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Top: arms straight, shoulders down, body leaning slightly forward, knees bent.",
+  "joints": {
+    "head": [6.1, 206], "neck": [3.6, 188.1], "thorax": [1.2, 165.3], "lumbar": [-1.2, 148.4], "pelvis": [-2.8, 133.5],
+    "shoulderR": [3, 182.7], "elbowR": [-1.4, 150], "wristR": [0, 124], "handR": [7.4, 123],
+    "hipR": [-2.8, 133.5], "kneeR": [0.3, 89.6], "ankleR": [-40.6, 76.3], "toeR": [-47.9, 58.3]
+  },
+  "props": [
+    { "type": "frame", "from": [-34, 120], "to": [40, 120], "width": 4.5, "layer": "front" }
+  ]
+}

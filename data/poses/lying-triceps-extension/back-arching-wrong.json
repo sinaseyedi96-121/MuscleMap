@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Hips lifted, lower back arched off the bench.",
+  "joints": {
+    "head": [-73, 55.8], "neck": [-55, 54.5], "thorax": [-33.7, 63.1], "lumbar": [-19, 71.6], "pelvis": [-4.3, 68.5],
+    "shoulderR": [-50.4, 56.4], "elbowR": [-57.2, 88.7], "wristR": [-82.3, 95.4], "handR": [-89.6, 97.3],
+    "hipR": [-4.3, 68.5], "kneeR": [35.6, 50], "ankleR": [36, 7], "toeR": [55, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-82, 40], "to": [-82, 0], "width": 3 },
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 3 },
+    { "type": "pad", "from": [-95, 40], "to": [12, 40], "thickness": 8 },
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+  ]
+}

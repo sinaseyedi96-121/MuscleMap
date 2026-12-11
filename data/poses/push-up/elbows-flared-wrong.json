@@ -1,0 +1,16 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Seen from above, bottom: upper arms straight out to the sides, a T shape.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-19, 144], "elbowR": [-51, 144], "wristR": [-50, 146], "handR": [-50, 153.5],
+    "hipR": [-9, 93], "kneeR": [-10, 50], "ankleR": [-10, 8], "toeR": [-11, 11],
+    "shoulderL": [19, 144], "elbowL": [51, 144], "wristL": [50, 146], "handL": [50, 153.5],
+    "hipL": [9, 93], "kneeL": [10, 50], "ankleL": [10, 8], "toeL": [11, 11]
+  },
+  "marks": [
+    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dy": -30 }, "label": "90°" },
+    { "type": "label", "at": [0, 188], "text": "Seen from above" }
+  ]
+}

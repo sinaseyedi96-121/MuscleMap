@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Top: legs almost straight, back and hips flat on the pad, hands on the handles.",
+  "joints": {
+    "head": [-56.4, 90.6], "neck": [-44.8, 76.8], "thorax": [-25.5, 64.3], "lumbar": [-12.3, 53.6], "pelvis": [0, 45],
+    "shoulderR": [-40.6, 74.1], "elbowR": [-21.1, 54.2], "wristR": [0, 40], "handR": [6.1, 35.9],
+    "hipR": [0, 45], "kneeR": [32.9, 74.2], "ankleR": [70.4, 95.4], "toeR": [59.8, 111.6]
+  },
+  "props": [
+    { "type": "pad", "from": [14.738467328480176, 55.38159818175036], "to": [-55.662234367387754, 102.95837293001983], "thickness": 7 },
+    { "type": "pad", "from": [-22, 27], "to": [20, 33], "thickness": 7 },
+    { "type": "pad", "from": { "joint": "ankleR", "dx": 17.182694782833106, "dy": -2.616295090390225 }, "to": { "joint": "ankleR", "dx": -13.930003589374987, "dy": 28.496403281817866 }, "thickness": 5, "layer": "front" },
+    { "type": "bar", "at": [6, 38], "layer": "front" }
+  ]
+}

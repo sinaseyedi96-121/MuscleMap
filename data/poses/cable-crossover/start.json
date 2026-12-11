@@ -1,0 +1,17 @@
+{
+  "view": "front",
+  "note": "Start: arms up and out toward the high pulleys, elbows softly bent.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-19, 144], "elbowR": [-50.7, 149.2], "wristR": [-71.5, 164.8], "handR": [-77.5, 169.3],
+    "hipR": [-9, 93], "kneeR": [-11, 50], "ankleR": [-12, 7], "toeR": [-15, 2],
+    "shoulderL": [19, 144], "elbowL": [50.7, 149.2], "wristL": [71.5, 164.8], "handL": [77.5, 169.3],
+    "hipL": [9, 93], "kneeL": [11, 50], "ankleL": [12, 7], "toeL": [15, 2]
+  },
+  "props": [
+    { "type": "frame", "from": [-101, 0], "to": [-101, 214], "width": 4 },
+    { "type": "frame", "from": [101, 0], "to": [101, 214], "width": 4 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-95, 205], "handle": "single" },
+    { "type": "cable", "from": { "mid": ["wristL", "handL"] }, "to": [95, 205], "handle": "single" }
+  ]
+}

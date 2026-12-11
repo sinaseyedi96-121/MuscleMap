@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Chest against the pad, torso still.",
+  "joints": {
+    "head": [-0.4, 129], "neck": [-0.4, 111], "thorax": [0, 88], "lumbar": [-0.3, 71], "pelvis": [0, 56],
+    "shoulderR": [-0.3, 106], "elbowR": [17.5, 105.8], "wristR": [39.7, 103], "handR": [46.1, 102.2],
+    "hipR": [0, 56], "kneeR": [43.6, 50.2], "ankleR": [46, 7], "toeR": [65, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-14, 40], "to": [-14, 0], "width": 3 },
+    { "type": "frame", "from": [14, 40], "to": [14, 0], "width": 3 },
+    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
+    { "type": "frame", "from": [24, 70], "to": [24, 0], "width": 5 },
+    { "type": "pad", "from": [17, 72], "to": [17, 124], "thickness": 8 },
+    { "type": "frame", "from": { "joint": "handR", "dy": -7 }, "to": { "joint": "handR", "dy": 7 }, "width": 3 }
+  ]
+}

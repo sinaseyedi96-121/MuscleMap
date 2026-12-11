@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start with the lower back rounded, bar on the floor.",
+  "joints": {
+    "head": [34.5, 94], "neck": [17.6, 87.9], "thorax": [-5.4, 88.7], "lumbar": [-22.1, 85.7], "pelvis": [-26.8, 71.5],
+    "shoulderR": [13.5, 85], "elbowR": [11.3, 52.1], "wristR": [9.5, 26.3], "handR": [9.8, 18.8],
+    "hipR": [-26.8, 71.5], "kneeR": [10.8, 48.6], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+  ]
+}

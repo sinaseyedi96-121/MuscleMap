@@ -1,0 +1,9 @@
+{
+  "view": "side",
+  "note": "Start: on forearms and knees, elbows under the shoulders, body straight from knees to head.",
+  "joints": {
+    "head": [151.9, 47.3], "neck": [135.1, 40.9], "thorax": [113.5, 32.8], "lumbar": [97.6, 26.8], "pelvis": [83.6, 21.5],
+    "shoulderR": [130.9, 37.8], "elbowR": [134.7, 5], "wristR": [160.7, 4.5], "handR": [168.7, 3.5],
+    "hipR": [83.6, 21.5], "kneeR": [42.4, 6], "ankleR": [0, 13], "toeR": [6, 3]
+  }
+}

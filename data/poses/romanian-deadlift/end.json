@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: hips pushed back, back flat, bar just below the knees, knees still slightly bent.",
+  "joints": {
+    "head": [12, 122.5], "neck": [-1.2, 110.3], "thorax": [-20, 97.1], "lumbar": [-34.3, 87.8], "pelvis": [-46.6, 79.2],
+    "shoulderR": [-4.7, 106.6], "elbowR": [-6.4, 73.7], "wristR": [-7.7, 47.8], "handR": [-7.4, 40.3],
+    "hipR": [-46.6, 79.2], "kneeR": [-17.3, 46.4], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }
+  ]
+}

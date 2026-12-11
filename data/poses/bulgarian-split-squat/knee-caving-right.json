@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "note": "Bottom: front knee in line with the toes.",
+  "joints": {
+    "head": [0, 119.2], "neck": [0, 101.3], "thorax": [0, 78.7], "lumbar": [0, 62.2], "pelvis": [0, 47.5],
+    "shoulderR": [-18.8, 96.4], "elbowR": [-21.5, 63.6], "wristR": [-22.5, 37.6], "handR": [-22.5, 29.6],
+    "hipR": [-9, 47.5], "kneeR": [-14, 46], "ankleR": [-11, 7], "toeR": [-15, 2],
+    "shoulderL": [18.8, 96.4], "elbowL": [21.5, 63.6], "wristL": [22.5, 37.6], "handL": [22.5, 29.6],
+    "hipL": [9, 47.5], "kneeL": [11, 15], "ankleL": [12, 48.5], "toeL": [12, 44.5]
+  },
+  "props": [
+    { "type": "frame", "from": [1, 40], "to": [1, 0], "width": 3, "layer": "back" },
+    { "type": "frame", "from": [23, 40], "to": [23, 0], "width": 3, "layer": "back" },
+    { "type": "pad", "from": [-3, 40], "to": [27, 40], "thickness": 8, "layer": "back" },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] } },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] } }
+  ]
+}

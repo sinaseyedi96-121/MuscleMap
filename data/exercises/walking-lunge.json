@@ -55,7 +55,8 @@
       "whyRisky": "When the front knee collapses inward past the foot, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
       "fix": "Keep your front knee in line with your toes as you lower and rise. Squeeze the glute of your front leg and take a slightly shorter step if the knee still caves.",
       "figureWrong": "walking-lunge/knee-caving-wrong",
-      "figureRight": "walking-lunge/knee-caving-right"
+      "figureRight": "walking-lunge/knee-caving-right",
+      "focus": ["kneeR"]
     },
     {
       "id": "back-knee-slamming",

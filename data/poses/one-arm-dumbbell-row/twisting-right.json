@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Top of the row: shoulders level, torso square to the bench.",
+  "joints": {
+    "head": [51.5, 109.1], "neck": [33.6, 107.2], "thorax": [11.2, 102], "lumbar": [-5.2, 97.6], "pelvis": [-19.5, 93],
+    "shoulderR": [29, 105.1], "elbowR": [2.7, 125.1], "wristR": [3, 99.1], "handR": [3.5, 91.6],
+    "hipR": [-19.5, 93], "kneeR": [-20.9, 49], "ankleR": [-30, 7], "toeR": [-11, 3],
+    "shoulderL": [28, 104.7], "elbowL": [20.5, 72.6], "wristL": [27.5, 47.5], "handL": [35, 46.5],
+    "hipL": [-22, 93], "kneeL": [-22, 49], "ankleL": [-65, 49], "toeL": [-83, 45]
+  },
+  "props": [
+    { "type": "frame", "from": [-68, 36], "to": [-68, 0], "width": 3 },
+    { "type": "frame", "from": [36, 36], "to": [36, 0], "width": 3 },
+    { "type": "pad", "from": [-82, 40], "to": [48, 40], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

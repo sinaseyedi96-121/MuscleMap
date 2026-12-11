@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Lockout: standing tall, hips and knees straight, bar against the thighs.",
+  "joints": {
+    "head": [1, 165.9], "neck": [0, 147.9], "thorax": [1, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [0.2, 143], "elbowR": [4.4, 110.2], "wristR": [8.5, 84.5], "handR": [8.8, 77],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large" }
+  ]
+}

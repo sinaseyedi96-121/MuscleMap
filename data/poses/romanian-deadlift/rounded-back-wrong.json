@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: back rounded to reach the bar lower.",
+  "joints": {
+    "head": [26.1, 92.6], "neck": [8.2, 91.1], "thorax": [-14.7, 93.2], "lumbar": [-31.5, 90.6], "pelvis": [-43.2, 81.3],
+    "shoulderR": [3.1, 90.6], "elbowR": [1.4, 57.7], "wristR": [0.1, 31.8], "handR": [0.4, 24.3],
+    "hipR": [-43.2, 81.3], "kneeR": [-15.5, 47.1], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }
+  ]
+}

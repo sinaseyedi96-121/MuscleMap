@@ -106,7 +106,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "pull-up/start", "end": "pull-up/end" }
+    "animation": { "start": "pull-up/start", "mid": "pull-up/mid", "end": "pull-up/end" }
   },
   "detailRegion": "upper-back"
 }

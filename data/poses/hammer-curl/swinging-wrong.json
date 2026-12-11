@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Hips pushed forward and torso leaning back to swing the dumbbells.",
+  "joints": {
+    "head": [-13.6, 161.3], "neck": [-9.3, 143.8], "thorax": [0.1, 122.8], "lumbar": [5.9, 106.9], "pelvis": [8, 92],
+    "shoulderR": [-7.2, 139.3], "elbowR": [-11.8, 106.6], "wristR": [14.1, 108.9], "handR": [21.6, 109.5],
+    "hipR": [8, 92], "kneeR": [12.3, 48.2], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

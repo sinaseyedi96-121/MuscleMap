@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: heels off the floor, weight on the toes.",
+  "joints": {
+    "head": [26.4, 113.9], "neck": [20.2, 97], "thorax": [7.2, 78.1], "lumbar": [-2.4, 64], "pelvis": [-10.4, 51.3],
+    "shoulderR": [17.3, 92.9], "elbowR": [-8.1, 81.9], "wristR": [13, 96.7], "handR": [13, 104.2],
+    "hipR": [-10.4, 51.3], "kneeR": [32.9, 43.7], "ankleR": [2.5, 13.3], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+  ]
+}

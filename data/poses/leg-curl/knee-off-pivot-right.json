@@ -1,0 +1,22 @@
+{
+  "view": "side",
+  "note": "Knee joint level with the pivot, pad just above the heels.",
+  "joints": {
+    "head": [72.9, 72.4], "neck": [55, 74.3], "thorax": [32, 75.1], "lumbar": [15, 74.5], "pelvis": [0, 75],
+    "shoulderR": [49.9, 73.4], "elbowR": [54.4, 58.3], "wristR": [70.9, 56.5], "handR": [76.7, 51.8],
+    "hipR": [0, 75], "kneeR": [-43.7, 70], "ankleR": [-86.5, 74.1], "toeR": [-92.3, 55.6]
+  },
+  "props": [
+    { "type": "frame", "from": [-24, 58], "to": [-24, 0], "width": 4 },
+    { "type": "frame", "from": [62, 58], "to": [62, 0], "width": 4 },
+    { "type": "frame", "from": [62, 54], "to": [74, 54], "width": 3 },
+    { "type": "pad", "from": [-36, 58], "to": [70, 58], "thickness": 8 },
+    { "type": "frame", "from": [-43.7, 70], "to": { "along": ["kneeR", "ankleR"], "t": 0.86, "off": -12.3 }, "width": 4, "layer": "back" },
+    { "type": "roller", "at": { "along": ["kneeR", "ankleR"], "t": 0.86, "off": -12.3 }, "r": 6.5 },
+    { "type": "bar", "at": [-43.7, 70], "layer": "front" },
+    { "type": "bar", "at": [74, 54], "layer": "front" }
+  ],
+  "marks": [
+    { "type": "line", "from": [-43.7, 86], "to": [-43.7, 54], "dashed": true }
+  ]
+}

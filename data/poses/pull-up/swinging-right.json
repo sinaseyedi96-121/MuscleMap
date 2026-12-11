@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Halfway up: body still and slightly hollow, legs together under the hips.",
+  "joints": {
+    "head": [-8.2, 212], "neck": [-8.8, 194], "thorax": [-9.6, 171], "lumbar": [-9, 154], "pelvis": [-8, 139.1],
+    "shoulderR": [-9, 189], "elbowR": [5.8, 201.6], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-8, 139.1], "kneeR": [-2.6, 95.4], "ankleR": [0.4, 52.5], "toeR": [16.3, 41.4]
+  },
+  "props": [
+    { "type": "frame", "from": [-52, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-52, 226.75], "to": [-52, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

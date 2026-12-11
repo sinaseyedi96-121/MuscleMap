@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Start: leaning forward slightly from the hips, back neutral, arms straight.",
+  "joints": {
+    "head": [24.9, 120.6], "neck": [19.4, 103.5], "thorax": [11.5, 81.9], "lumbar": [5.1, 66.1], "pelvis": [0, 52],
+    "shoulderR": [20, 97.9], "elbowR": [51, 86.5], "wristR": [75.4, 77.5], "handR": [82.6, 75.4],
+    "hipR": [0, 52], "kneeR": [44, 52.1], "ankleR": [83, 34], "toeR": [88.5, 52.6]
+  },
+  "props": [
+    { "type": "frame", "from": [-26, 34], "to": [-26, 0], "width": 3 },
+    { "type": "frame", "from": [20, 34], "to": [20, 0], "width": 3 },
+    { "type": "pad", "from": [-40, 38], "to": [32, 38], "thickness": 8 },
+    { "type": "frame", "from": [93.5, 26], "to": [93.5, 0], "width": 4 },
+    { "type": "frame", "from": [91, 24], "to": [94.5, 62], "width": 3.5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [112, 64], "handle": "single", "layer": "back" }
+  ]
+}

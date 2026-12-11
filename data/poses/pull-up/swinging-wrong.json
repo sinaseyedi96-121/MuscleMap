@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Halfway up: legs kicked forward, lower back arched, body swinging.",
+  "joints": {
+    "head": [-13.1, 211.5], "neck": [-11.2, 193.6], "thorax": [-5.6, 171.3], "lumbar": [-0.4, 155.1], "pelvis": [-7.4, 141.9],
+    "shoulderR": [-9, 189], "elbowR": [5.8, 201.6], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-7.4, 141.9], "kneeR": [23.7, 110.8], "ankleR": [34.8, 69.2], "toeR": [53.1, 62.6]
+  },
+  "props": [
+    { "type": "frame", "from": [-52, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-52, 226.75], "to": [-52, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

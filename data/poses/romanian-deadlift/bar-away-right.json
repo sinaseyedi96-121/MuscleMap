@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Halfway down, bar sliding down close to the thighs.",
+  "joints": {
+    "head": [4.2, 144.9], "neck": [-4.7, 129.2], "thorax": [-18, 110.5], "lumbar": [-28.4, 97], "pelvis": [-37.1, 84.8],
+    "shoulderR": [-6.8, 124.6], "elbowR": [-8.5, 91.7], "wristR": [-9.8, 65.8], "handR": [-9.5, 58.3],
+    "hipR": [-37.1, 84.8], "kneeR": [-12.9, 48], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }
+  ]
+}

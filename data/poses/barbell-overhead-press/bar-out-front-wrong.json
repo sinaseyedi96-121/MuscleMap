@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Top: bar well in front of the head, arms angled forward.",
+  "joints": {
+    "head": [3.2, 165.6], "neck": [-0.5, 148], "thorax": [-0.5, 125], "lumbar": [-0.5, 108], "pelvis": [0, 93],
+    "shoulderR": [-0.5, 145], "elbowR": [16.2, 173.1], "wristR": [27, 196.7], "handR": [30.1, 203.5],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+  ]
+}

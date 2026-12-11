@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Back and shoulders on the pad, upper arms hanging straight down.",
+  "joints": {
+    "head": [-40.8, 118.4], "neck": [-31.5, 103], "thorax": [-17.5, 84.8], "lumbar": [-8.6, 70.3], "pelvis": [0, 58],
+    "shoulderR": [-28.5, 99], "elbowR": [-28.5, 66], "wristR": [-8, 82.1], "handR": [-2.1, 86.7],
+    "hipR": [0, 58], "kneeR": [43.3, 50], "ankleR": [42, 7], "toeR": [61, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-16, 40], "to": [-16, 0], "width": 3 },
+    { "type": "frame", "from": [20, 40], "to": [20, 0], "width": 3 },
+    { "type": "frame", "from": [-33.753349854126924, 78.31529900407351], "to": [-33.753349854126924, 0], "width": 3 },
+    { "type": "pad", "from": [-18, 42], "to": [26, 43.5], "thickness": 8 },
+    { "type": "pad", "from": [-16.548276194009787, 53.73918376284908], "to": [-58.98745788896539, 114.360268024536], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "end" }
+  ]
+}

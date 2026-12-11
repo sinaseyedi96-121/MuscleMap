@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "note": "End: bar pulled to the upper chest, elbows down and out, shoulders down.",
+  "joints": {
+    "head": [0, 127.2], "neck": [0, 109.4], "thorax": [0, 86.9], "lumbar": [0, 70.5], "pelvis": [0, 56],
+    "shoulderR": [-18.8, 104.3], "elbowR": [-40.2, 79.3], "wristR": [-40, 100.3], "handR": [-40, 107.8],
+    "hipR": [-9, 56], "kneeR": [-14, 50.2], "ankleR": [-14, 7], "toeR": [-16, 2],
+    "shoulderL": [18.8, 104.3], "elbowL": [40.2, 79.3], "wristL": [40, 100.3], "handL": [40, 107.8],
+    "hipL": [9, 56], "kneeL": [14, 50.2], "ankleL": [14, 7], "toeL": [16, 2]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 40], "to": [0, 0], "width": 4 },
+    { "type": "pad", "from": [-22, 44], "to": [22, 44], "thickness": 8 },
+    { "type": "pad", "from": [-26, 63.5], "to": [26, 63.5], "thickness": 12, "layer": "front" },
+    { "type": "cable", "from": { "mid": ["handR", "handL"] }, "to": [0, 195], "handle": "none", "layer": "back" },
+    { "type": "frame", "from": { "mid": ["wristR", "handR"], "dx": -16 }, "to": { "mid": ["wristL", "handL"], "dx": 16 }, "width": 3, "layer": "front" }
+  ]
+}

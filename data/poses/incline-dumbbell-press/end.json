@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Bottom: dumbbells beside the upper chest, forearms vertical.",
+  "joints": {
+    "head": [-55, 105.8], "neck": [-42.1, 93.3], "thorax": [-23.8, 79.3], "lumbar": [-11.5, 67.6], "pelvis": [0, 58],
+    "shoulderR": [-38.1, 90.3], "elbowR": [-27.5, 66.9], "wristR": [-27.5, 92.9], "handR": [-27.5, 100.4],
+    "hipR": [0, 58], "kneeR": [43.3, 50], "ankleR": [42, 7], "toeR": [61, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [-48.435626878052744, 76.46311224853845], "to": [-48.435626878052744, 0], "width": 3 },
+    { "type": "frame", "from": [20, 40], "to": [20, 0], "width": 3 },
+    { "type": "frame", "from": [-16, 40], "to": [-16, 0], "width": 3 },
+    { "type": "pad", "from": [-18, 42], "to": [26, 43.5], "thickness": 8 },
+    { "type": "pad", "from": [-6.3063754819964934, 41.10598882470924], "to": [-84.43698716195537, 106.67738135617431], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "end" }
+  ]
+}

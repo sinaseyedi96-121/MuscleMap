@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: chest up, neutral spine, weight held against the chest.",
+  "joints": {
+    "head": [11.9, 99.8], "neck": [8.1, 82.3], "thorax": [-2.1, 61.6], "lumbar": [-10.2, 46.7], "pelvis": [-16.9, 33.2],
+    "shoulderR": [5.9, 77.8], "elbowR": [8.1, 45.2], "wristR": [17, 61], "handR": [20.4, 67.7],
+    "hipR": [-16.9, 33.2], "kneeR": [26.5, 40.9], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "joint": "handR", "dx": 1, "dy": -6 }, "orientation": "side", "angle": 90 }
+  ]
+}

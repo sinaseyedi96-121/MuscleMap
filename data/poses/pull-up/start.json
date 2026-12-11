@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Start: hanging with straight arms, hands a little wider than the shoulders.",
+  "joints": {
+    "head": [0, 183.2], "neck": [0, 165.2], "thorax": [0, 142.2], "lumbar": [0, 125.2], "pelvis": [0, 110.2],
+    "shoulderR": [-19, 163.7], "elbowR": [-27.1, 195.7], "wristR": [-30, 221.5], "handR": [-30, 228.1],
+    "hipR": [-9, 110.2], "kneeR": [-9, 66.2], "ankleR": [-9.5, 23.2], "toeR": [-10, 13.7],
+    "shoulderL": [19, 163.7], "elbowL": [27.1, 195.7], "wristL": [30, 221.5], "handL": [30, 228.1],
+    "hipL": [9, 110.2], "kneeL": [9, 66.2], "ankleL": [9.5, 23.2], "toeL": [10, 13.7]
+  },
+  "props": [
+    { "type": "frame", "from": [-62, 225], "to": [62, 225], "width": 3.5 }
+  ]
+}

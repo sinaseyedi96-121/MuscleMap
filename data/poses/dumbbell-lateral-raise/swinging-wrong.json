@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Torso leaning back with the knees bent, heaving the dumbbells up.",
+  "joints": {
+    "head": [-23.5, 158.9], "neck": [-19.7, 141.3], "thorax": [-11.9, 119.7], "lumbar": [-6.6, 103.6], "pelvis": [-3, 89],
+    "shoulderR": [-18, 136.6], "elbowR": [-9.3, 113.3], "wristR": [-1.3, 92.8], "handR": [1, 86.9],
+    "hipR": [-3, 89], "kneeR": [13, 48], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

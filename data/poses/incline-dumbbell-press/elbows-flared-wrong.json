@@ -1,0 +1,22 @@
+{
+  "view": "front",
+  "note": "Facing the lifter on the incline bench, bottom: upper arms straight out to the sides (about 90°), forearms vertical.",
+  "joints": {
+    "head": [0, 105.8], "neck": [0, 93.3], "thorax": [0, 79.3], "lumbar": [0, 67.6], "pelvis": [0, 58],
+    "shoulderR": [-18, 90.3], "elbowR": [-50.5, 85.9], "wristR": [-50.5, 111.9], "handR": [-50.5, 119.4],
+    "hipR": [-9, 58], "kneeR": [-13, 50], "ankleR": [-15, 7], "toeR": [-17, 2],
+    "shoulderL": [18, 90.3], "elbowL": [50.5, 85.9], "wristL": [50.5, 111.9], "handL": [50.5, 119.4],
+    "hipL": [9, 58], "kneeL": [13, 50], "ankleL": [15, 7], "toeL": [17, 2]
+  },
+  "props": [
+    { "type": "frame", "from": [-12, 40], "to": [-12, 0], "width": 3 },
+    { "type": "frame", "from": [12, 40], "to": [12, 0], "width": 3 },
+    { "type": "pad", "from": [0, 46], "to": [0, 110.67738135617431], "thickness": 28 },
+    { "type": "pad", "from": [-17, 42], "to": [17, 42], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "orientation": "side" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dy": -30 }, "label": "90°" }
+  ]
+}

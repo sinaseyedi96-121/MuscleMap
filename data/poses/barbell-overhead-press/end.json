@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Top: arms straight, bar over the middle of the foot, head slightly forward.",
+  "joints": {
+    "head": [3.2, 165.6], "neck": [-0.5, 148], "thorax": [-0.5, 125], "lumbar": [-0.5, 108], "pelvis": [0, 93],
+    "shoulderR": [-0.5, 145], "elbowR": [5.1, 177.2], "wristR": [7, 203.1], "handR": [7.6, 210.6],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+  ]
+}

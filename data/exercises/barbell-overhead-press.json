@@ -85,7 +85,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-overhead-press/start", "end": "barbell-overhead-press/end" }
+    "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end" }
   },
   "detailRegion": "shoulder"
 }

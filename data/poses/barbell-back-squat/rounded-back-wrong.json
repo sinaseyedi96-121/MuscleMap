@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: lower back clearly rounded, chest dropping.",
+  "joints": {
+    "head": [31, 97.9], "neck": [16.9, 86.7], "thorax": [-2.9, 75], "lumbar": [-15, 63.1], "pelvis": [-19.5, 48.8],
+    "shoulderR": [12.6, 84.1], "elbowR": [-13.7, 85.3], "wristR": [12, 89.1], "handR": [12, 96.6],
+    "hipR": [-19.5, 48.8], "kneeR": [24, 42.6], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+  ]
+}

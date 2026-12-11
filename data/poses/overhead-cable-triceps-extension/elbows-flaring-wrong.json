@@ -1,0 +1,11 @@
+{
+  "view": "front",
+  "note": "Elbows pointing out to the sides, wide apart.",
+  "joints": {
+    "head": [0, 161.2], "neck": [0, 143.2], "thorax": [0, 120.9], "lumbar": [0, 104.6], "pelvis": [0, 90],
+    "shoulderR": [-18.8, 138.4], "elbowR": [-39.2, 163.4], "wristR": [-26.2, 151.7], "handR": [-22.5, 148.3],
+    "hipR": [-9, 90], "kneeR": [-10.5, 48.3], "ankleR": [-11, 7], "toeR": [-13, 2],
+    "shoulderL": [18.8, 138.4], "elbowL": [39.2, 163.4], "wristL": [26.2, 151.7], "handL": [22.5, 148.3],
+    "hipL": [9, 90], "kneeL": [10.5, 46.8], "ankleL": [11, 12], "toeL": [13, 2]
+  }
+}

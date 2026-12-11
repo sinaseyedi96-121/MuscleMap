@@ -1,0 +1,16 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Seen from above, bottom: upper arms about 45° from the torso, an arrow shape.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-19, 144], "elbowR": [-41.6, 121.4], "wristR": [-40.6, 123.4], "handR": [-40.6, 130.9],
+    "hipR": [-9, 93], "kneeR": [-10, 50], "ankleR": [-10, 8], "toeR": [-11, 11],
+    "shoulderL": [19, 144], "elbowL": [41.6, 121.4], "wristL": [40.6, 123.4], "handL": [40.6, 130.9],
+    "hipL": [9, 93], "kneeL": [10, 50], "ankleL": [10, 8], "toeL": [11, 11]
+  },
+  "marks": [
+    { "type": "angle", "at": "shoulderL", "a": "elbowL", "b": { "joint": "shoulderL", "dy": -30 }, "label": "45°" },
+    { "type": "label", "at": [0, 188], "text": "Seen from above" }
+  ]
+}

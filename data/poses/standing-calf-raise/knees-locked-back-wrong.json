@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Top: knees bent slightly backward.",
+  "joints": {
+    "head": [12.4, 188.6], "neck": [11.1, 170.7], "thorax": [9.9, 147.7], "lumbar": [8.1, 130.8], "pelvis": [7.3, 115.8],
+    "shoulderR": [10.8, 165.7], "elbowR": [33.6, 147.5], "wristR": [20.8, 167.7], "handR": [22.3, 175],
+    "hipR": [7.3, 115.8], "kneeR": [2.7, 72.1], "ankleR": [5.7, 29.2], "toeR": [19, 15]
+  },
+  "props": [
+    { "type": "box", "at": [14, 0], "w": 36, "h": 12 },
+    { "type": "frame", "from": [-46, 0], "to": [-46, 168], "width": 5 },
+    { "type": "frame", "from": [-46, 150], "to": { "joint": "shoulderR", "dx": -10, "dy": 10 }, "width": 4 },
+    { "type": "pad", "from": { "joint": "shoulderR", "dx": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dx": 9, "dy": 10 }, "thickness": 8, "layer": "front" }
+  ],
+  "marks": [
+    { "type": "line", "from": "hipR", "to": "ankleR", "dashed": true }
+  ]
+}

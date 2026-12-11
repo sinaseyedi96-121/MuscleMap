@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Bottom: upper arms about parallel to the floor, chest up, torso leaning forward.",
+  "joints": {
+    "head": [37.9, 176.6], "neck": [30.6, 160.2], "thorax": [19.8, 139.9], "lumbar": [11.3, 125.2], "pelvis": [5.2, 111.5],
+    "shoulderR": [28, 155.3], "elbowR": [-4.5, 149.6], "wristR": [0, 124], "handR": [7.4, 123],
+    "hipR": [5.2, 111.5], "kneeR": [-2.5, 68.1], "ankleR": [-45.4, 65.1], "toeR": [-56.8, 49.4]
+  },
+  "props": [
+    { "type": "frame", "from": [-34, 120], "to": [40, 120], "width": 4.5, "layer": "front" }
+  ]
+}

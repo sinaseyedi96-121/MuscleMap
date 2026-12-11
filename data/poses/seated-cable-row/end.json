@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "End: torso about upright, handle pulled to the lower ribs, elbows back.",
+  "joints": {
+    "head": [-1.3, 125], "neck": [-1.3, 107], "thorax": [-0.5, 84], "lumbar": [-0.5, 67], "pelvis": [0, 52],
+    "shoulderR": [-3.1, 101.4], "elbowR": [-10.3, 69.2], "wristR": [12.7, 81.2], "handR": [20.2, 81.3],
+    "hipR": [0, 52], "kneeR": [44, 52.1], "ankleR": [83, 34], "toeR": [88.5, 52.6]
+  },
+  "props": [
+    { "type": "frame", "from": [-26, 34], "to": [-26, 0], "width": 3 },
+    { "type": "frame", "from": [20, 34], "to": [20, 0], "width": 3 },
+    { "type": "pad", "from": [-40, 38], "to": [32, 38], "thickness": 8 },
+    { "type": "frame", "from": [93.5, 26], "to": [93.5, 0], "width": 4 },
+    { "type": "frame", "from": [91, 24], "to": [94.5, 62], "width": 3.5 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [112, 64], "handle": "single", "layer": "back" }
+  ]
+}

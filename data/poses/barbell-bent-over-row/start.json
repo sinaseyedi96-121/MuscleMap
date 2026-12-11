@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start: hinged at the hips, back flat, arms straight, bar under the shoulders.",
+  "joints": {
+    "head": [29.4, 130], "neck": [17.8, 116.2], "thorax": [-0.8, 102.6], "lumbar": [-14.2, 92.2], "pelvis": [-25.7, 82.5],
+    "shoulderR": [14.3, 112.4], "elbowR": [14.3, 79.4], "wristR": [14.3, 53.4], "handR": [14.8, 45.9],
+    "hipR": [-25.7, 82.5], "kneeR": [3.7, 49.8], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "medium" }
+  ]
+}

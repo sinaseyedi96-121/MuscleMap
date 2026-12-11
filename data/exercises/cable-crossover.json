@@ -75,7 +75,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "cable-crossover/start", "end": "cable-crossover/end" }
+    "animation": { "start": "cable-crossover/start", "mid": "cable-crossover/mid", "end": "cable-crossover/end" }
   },
   "detailRegion": "chest"
 }

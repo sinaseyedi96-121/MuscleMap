@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "floor": false,
+  "note": "Top: neck long, chest pulled up toward the bar.",
+  "joints": {
+    "head": [-15.5, 234], "neck": [-15.5, 216], "thorax": [-13.1, 193.1], "lumbar": [-9.6, 176.5], "pelvis": [-7, 161.7],
+    "shoulderR": [-15, 211], "elbowR": [0.3, 201.6], "wristR": [0, 221.5], "handR": [3.6, 228.1],
+    "hipR": [-7, 161.7], "kneeR": [-1.6, 118], "ankleR": [1.4, 75.1], "toeR": [17.3, 64]
+  },
+  "props": [
+    { "type": "frame", "from": [-52, 225], "to": [2, 225], "width": 3.5 },
+    { "type": "frame", "from": [-52, 226.75], "to": [-52, 12], "width": 4 },
+    { "type": "bar", "at": [0, 225], "layer": "front" }
+  ]
+}

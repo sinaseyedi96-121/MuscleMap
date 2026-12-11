@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Top: standing tall on the front (near) leg, back foot on the bench, dumbbells at the sides.",
+  "joints": {
+    "head": [-0.6, 165.2], "neck": [-1.8, 147.3], "thorax": [-3, 124.3], "lumbar": [-5.1, 107.4], "pelvis": [-6.1, 92.5],
+    "shoulderR": [-2.1, 142.3], "elbowR": [-0.4, 109.3], "wristR": [1.5, 83.4], "handR": [2, 75.9],
+    "hipR": [-6.1, 92.5], "kneeR": [4.5, 49.8], "ankleR": [0, 7], "toeR": [19, 3],
+    "shoulderL": [-4.6, 142.3], "elbowL": [-2.9, 109.3], "wristL": [-1, 83.4], "handL": [-0.5, 75.9],
+    "hipL": [-8.6, 92.5], "kneeL": [-31.5, 54.8], "ankleL": [-74, 48.5], "toeL": [-93, 45.5]
+  },
+  "props": [
+    { "type": "frame", "from": [-112, 40], "to": [-112, 0], "width": 3 },
+    { "type": "frame", "from": [-84, 40], "to": [-84, 0], "width": 3 },
+    { "type": "pad", "from": [-124, 40], "to": [-72, 40], "thickness": 8 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "side" }
+  ]
+}

@@ -121,7 +121,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "conventional-deadlift/start", "end": "conventional-deadlift/end" }
+    "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
   },
   "detailRegion": "lower-back"
 }

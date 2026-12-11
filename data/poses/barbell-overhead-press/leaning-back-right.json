@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Glutes and abs tight, ribs down, torso nearly upright.",
+  "joints": {
+    "head": [-4.9, 165.7], "neck": [-1.7, 148], "thorax": [-0.5, 125], "lumbar": [-0.5, 108], "pelvis": [0, 93],
+    "shoulderR": [-1.5, 144], "elbowR": [27.4, 148.4], "wristR": [13, 168], "handR": [8.8, 173.6],
+    "hipR": [0, 93], "kneeR": [2, 50], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "small" }
+  ]
+}

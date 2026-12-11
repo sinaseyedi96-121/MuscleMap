@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Top: risen as high as possible onto the balls of the feet, body tall.",
+  "joints": {
+    "head": [16.8, 188.7], "neck": [15.6, 170.8], "thorax": [14.4, 147.8], "lumbar": [12.6, 130.9], "pelvis": [11.8, 115.9],
+    "shoulderR": [15.3, 165.8], "elbowR": [38.1, 147.6], "wristR": [25.3, 167.8], "handR": [26.8, 175.2],
+    "hipR": [11.8, 115.9], "kneeR": [9.5, 72], "ankleR": [5.7, 29.2], "toeR": [19, 15]
+  },
+  "props": [
+    { "type": "box", "at": [14, 0], "w": 36, "h": 12 },
+    { "type": "frame", "from": [-46, 0], "to": [-46, 168], "width": 5 },
+    { "type": "frame", "from": [-46, 150], "to": { "joint": "shoulderR", "dx": -10, "dy": 10 }, "width": 4 },
+    { "type": "pad", "from": { "joint": "shoulderR", "dx": -11, "dy": 10 }, "to": { "joint": "shoulderR", "dx": 9, "dy": 10 }, "thickness": 8, "layer": "front" }
+  ]
+}

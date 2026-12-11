@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Top: shoulders hiked up next to the ears, neck looks short.",
+  "joints": {
+    "head": [0, 197.7], "neck": [0, 179.7], "thorax": [0, 156.7], "lumbar": [0, 139.7], "pelvis": [0, 124.7],
+    "shoulderR": [-19, 182.7], "elbowR": [-22.1, 149.9], "wristR": [-24.5, 124], "handR": [-23, 119],
+    "hipR": [-9, 124.7], "kneeR": [-9.5, 80.9], "ankleR": [-9.5, 66.2], "toeR": [-10, 56.2],
+    "shoulderL": [19, 182.7], "elbowL": [22.1, 149.9], "wristL": [24.5, 124], "handL": [23, 119],
+    "hipL": [9, 124.7], "kneeL": [9.5, 80.9], "ankleL": [9.5, 66.2], "toeL": [10, 56.2]
+  },
+  "props": [
+    { "type": "frame", "from": [-24.5, 120], "to": [-24.5, 62], "width": 4 },
+    { "type": "frame", "from": [24.5, 120], "to": [24.5, 62], "width": 4 },
+    { "type": "bar", "at": [-24.5, 120], "layer": "front" },
+    { "type": "bar", "at": [24.5, 120], "layer": "front" }
+  ]
+}

@@ -118,11 +118,11 @@
     { "id": "bar-away", "title": "Letting the bar drift away from the legs", "joint": "back", "view": "side", "wrong": "Bar hanging well in front of the legs.", "right": "Bar sliding down close to the thighs." }
   ],
   "bulgarian-split-squat": [
-    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
+    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "focus": ["kneeR"], "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
     { "id": "front-heel-lifting", "title": "Letting the front heel lift", "joint": "knee", "view": "side", "wrong": "Bottom: front heel off the floor, weight on the ball of the foot (front leg is the near, right leg).", "right": "Bottom: whole front foot flat, weight through mid-foot and heel." }
   ],
   "walking-lunge": [
-    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
+    { "id": "knee-caving", "title": "Letting the front knee cave in", "joint": "knee", "view": "front", "focus": ["kneeR"], "wrong": "Bottom: front knee collapsing inward past the foot.", "right": "Bottom: front knee in line with the toes." },
     { "id": "back-knee-slamming", "title": "Dropping the back knee onto the floor", "joint": "knee", "view": "side", "focus": ["kneeL"], "wrong": "Bottom: back knee (far, left leg) hitting the floor hard.", "right": "Bottom: back knee lowered under control to just above the floor." }
   ],
   "leg-extension": [

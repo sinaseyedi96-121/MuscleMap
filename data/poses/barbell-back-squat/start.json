@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Standing tall, bar on the upper back over the middle of the foot.",
+  "joints": {
+    "head": [17.8, 165.5], "neck": [14.1, 147.8], "thorax": [10.1, 125.2], "lumbar": [6.3, 108.6], "pelvis": [3.7, 93.8],
+    "shoulderR": [13.2, 142.9], "elbowR": [-6, 121.7], "wristR": [6, 144.2], "handR": [6, 151.7],
+    "hipR": [3.7, 93.8], "kneeR": [3.7, 49.8], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR"] }, "plates": "large", "layer": "back" }
+  ]
+}

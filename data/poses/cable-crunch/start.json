@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Start: kneeling, hips over the knees, rope ends held beside the head, back straight.",
+  "joints": {
+    "head": [13.7, 119.6], "neck": [6.9, 102.9], "thorax": [0.6, 80.8], "lumbar": [-3.5, 64.3], "pelvis": [-6.1, 49.6],
+    "shoulderR": [6.5, 97.9], "elbowR": [39.4, 97.4], "wristR": [20.4, 113.6], "handR": [14.7, 118.5],
+    "hipR": [-6.1, 49.6], "kneeR": [0, 6], "ankleR": [-42.9, 8], "toeR": [-61.9, 3]
+  },
+  "props": [
+    { "type": "frame", "from": [90, 0], "to": [90, 212], "width": 5 },
+    { "type": "frame", "from": [90, 208], "to": [84, 208], "width": 3 },
+    { "type": "stack", "at": [94, 0], "h": 44 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [84, 200], "handle": "rope" }
+  ]
+}

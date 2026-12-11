@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start: side-on to a chest-high cable (pulley on the far side), handle held against the middle of the chest.",
+  "joints": {
+    "head": [1, 164.4], "neck": [0, 146.4], "thorax": [1, 123.5], "lumbar": [0, 106.5], "pelvis": [0, 91.5],
+    "shoulderR": [1.2, 141.5], "elbowR": [8.6, 109.3], "wristR": [17.2, 127.5], "handR": [24.5, 129.3],
+    "hipR": [0, 91.5], "kneeR": [10.4, 48.7], "ankleR": [0, 7], "toeR": [19, 3]
+  },
+  "props": [
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": { "mid": ["wristR", "handR"], "dx": -0.5 }, "handle": "single", "layer": "front" }
+  ]
+}

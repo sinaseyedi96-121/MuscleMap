@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "note": "Top: thumbs level, arms a little in front of the body.",
+  "joints": {
+    "head": [0, 166], "neck": [0, 148], "thorax": [0, 125], "lumbar": [0, 108], "pelvis": [0, 93],
+    "shoulderR": [-18.8, 144], "elbowR": [-48.6, 141.7], "wristR": [-70, 135.4], "handR": [-76.2, 133.6],
+    "hipR": [-9, 93], "kneeR": [-10, 50], "ankleR": [-10, 7], "toeR": [-13, 2],
+    "shoulderL": [18.8, 144], "elbowL": [48.6, 141.7], "wristL": [70, 135.4], "handL": [76.2, 133.6],
+    "hipL": [9, 93], "kneeL": [10, 50], "ankleL": [10, 7], "toeL": [13, 2]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "orientation": "end" },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "orientation": "end" }
+  ],
+  "marks": [
+    { "type": "label", "at": { "joint": "handR", "dy": 13 }, "text": "thumb level", "anchor": "middle" }
+  ]
+}
