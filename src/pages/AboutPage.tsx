@@ -55,6 +55,16 @@ export function AboutPage() {
         <p>{en.about.privacy}</p>
       </section>
 
+      <section aria-labelledby="about-source">
+        <h2 id="about-source">{en.about.sourceTitle}</h2>
+        <p>
+          {en.about.source}{' '}
+          <a href={en.about.repoUrl} target="_blank" rel="noopener noreferrer">
+            {en.about.repoLabel}
+          </a>
+        </p>
+      </section>
+
       <section aria-labelledby="about-licenses">
         <h2 id="about-licenses">{en.about.licensesTitle}</h2>
         <ul>

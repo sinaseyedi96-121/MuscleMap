@@ -330,6 +330,10 @@ export const en = {
     privacyTitle: 'Privacy',
     privacy:
       'No accounts, no cookies, no analytics, no tracking. Your Beginner or Advanced choice is stored only in your own browser.',
+    sourceTitle: 'Source code',
+    source: 'The code, the exercise data and the figures are open. Corrections and new exercises are welcome.',
+    repoLabel: 'MuscleMap on GitHub',
+    repoUrl: 'https://github.com/sinaseyedi96-121/MuscleMap',
     licensesTitle: 'Licenses',
     licenseCode: 'Code: MIT License.',
     licenseContent: 'Original illustrations, pose figures, text and data: Creative Commons Attribution 4.0 (CC BY 4.0).',
