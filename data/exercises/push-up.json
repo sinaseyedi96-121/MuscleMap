@@ -145,7 +145,8 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" }
+    "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" },
+    "cover": { "pose": "push-up/start", "view": "three-quarter" }
   },
   "detailRegion": "chest"
 }

@@ -96,7 +96,8 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" }
+    "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" },
+    "cover": { "pose": "barbell-wrist-curl/end", "view": "side" }
   },
   "detailRegion": "forearm"
 }

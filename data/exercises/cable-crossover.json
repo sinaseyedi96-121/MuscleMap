@@ -100,7 +100,8 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "cable-crossover/start", "mid": "cable-crossover/mid", "end": "cable-crossover/end" }
+    "animation": { "start": "cable-crossover/start", "mid": "cable-crossover/mid", "end": "cable-crossover/end" },
+    "cover": { "pose": "cable-crossover/end", "view": "front" }
   },
   "detailRegion": "chest"
 }

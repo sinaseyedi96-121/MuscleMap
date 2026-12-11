@@ -78,7 +78,8 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "dead-bug/start", "end": "dead-bug/end" }
+    "animation": { "start": "dead-bug/start", "end": "dead-bug/end" },
+    "cover": { "pose": "dead-bug/end", "view": "side" }
   },
   "detailRegion": "core"
 }
