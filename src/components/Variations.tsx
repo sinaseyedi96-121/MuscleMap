@@ -1,0 +1,199 @@
+import { useLayoutEffect, useMemo, useState } from 'react';
+import { en } from '../i18n/en';
+import type { Role } from '../schema/constants';
+import type { Exercise, Variation } from '../schema/exercise';
+import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
+import { getMuscle } from '../data/muscles';
+import { poses } from '../data/poses';
+import { useMode } from '../lib/mode';
+import { poseBounds } from '../lib/pose';
+import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
+import { AnatomyFigure } from './AnatomyFigure';
+import { PoseFigure } from './Poses';
+import { EvidenceBadge, joinNames, RoleSwatch } from './ui';
+
+interface Frame {
+  view: BodyView;
+  raw: string;
+  viewBox: Box;
+}
+
+function groupVariations(list: Variation[]): { name: string; items: Variation[] }[] {
+  const groups: { name: string; items: Variation[] }[] = [];
+  const anyGroup = list.some((v) => v.group);
+  for (const v of list) {
+    const name = v.group ?? (anyGroup ? en.variations.groupDefault : '');
+    let g = groups.find((x) => x.name === name);
+    if (!g) groups.push((g = { name, items: [] }));
+    g.items.push(v);
+  }
+  return groups;
+}
+
+/**
+ * One framing per body view, shared by every card so the figures line up and compare easily.
+ * Body maps are symmetric, so the crop shows one side of the body (the viewer's left): the muscles
+ * come out about twice as large as in a crop of both sides.
+ */
+function useFrames(exercise: Exercise): Frame[] | null {
+  const raws = anatomy.use([bodyFile('front'), bodyFile('back')]);
+  const ids = useMemo(
+    () => [...new Set(exercise.variations.flatMap((v) => [...v.emphasis.primary, ...v.emphasis.secondary]))],
+    [exercise],
+  );
+  const [frames, setFrames] = useState<Frame[] | null>(null);
+  useLayoutEffect(() => {
+    if (raws[0] === undefined || raws[1] === undefined) return;
+    const found: { view: BodyView; raw: string; vb: Box; ids: Set<string>; boxes: Box[] }[] = [];
+    (['front', 'back'] as const).forEach((view, i) => {
+      const raw = raws[i];
+      const vb = raw ? svgViewBox(raw) : null;
+      if (!raw || !vb) return;
+      const { muscles, shapes } = measureSvg(raw);
+      const here = ids.filter((id) => muscles.has(id));
+      if (!here.length) return;
+      // Shapes that reach into the viewer's left half (a shape across the midline counts whole).
+      const mid = vb.x + vb.w / 2;
+      const oneSide = here.flatMap((id) => (shapes.get(id) ?? []).filter((b) => b.x < mid));
+      found.push({ view, raw, vb, ids: new Set(here), boxes: oneSide.length ? oneSide : here.map((id) => muscles.get(id)!) });
+    });
+    // Drop a view whose muscles are all visible in the other view as well.
+    const keep = found.filter((f) => !found.some((o) => o !== f && [...f.ids].every((id) => o.ids.has(id)) && (o.ids.size > f.ids.size || o.view === 'front')));
+    const frame = { pad: 0.14, minW: 100, minH: 140, minAspect: 0.5, maxAspect: 1.25 };
+    const first = keep.map((f) => frameBox(unionBoxes(f.boxes)!, f.vb, frame));
+    // Front and back crops side by side get the same shape, so they line up in the card.
+    const aspect = Math.min(...first.map((b) => b.w / b.h));
+    setFrames(
+      keep.map((f, i) => ({
+        view: f.view,
+        raw: f.raw,
+        viewBox: keep.length > 1 ? frameBox(first[i], f.vb, { ...frame, pad: 0, minAspect: aspect, maxAspect: aspect }) : first[i],
+      })),
+    );
+  }, [raws[0], raws[1], ids]); // eslint-disable-line react-hooks/exhaustive-deps
+  return frames;
+}
+
+function VariationCard({ v, frames, advanced }: { v: Variation; frames: Frame[] | null; advanced: boolean }) {
+  const roles = useMemo(() => {
+    const r: Record<string, Role> = {};
+    for (const id of v.emphasis.secondary) r[id] = 'secondary';
+    for (const id of v.emphasis.primary) r[id] = 'primary';
+    return r;
+  }, [v]);
+  const figs = useMemo(
+    () =>
+      (frames ?? []).map((f) => ({
+        view: f.view,
+        aspect: `${f.viewBox.w} / ${f.viewBox.h}`,
+        html: prepareSvg(f.raw, {
+          roles,
+          deep: 'used',
+          viewBox: f.viewBox,
+          className: 'fig-var pat-s', // AnatomyFigure adjusts the pattern size to the shown scale
+          title: `${en.variations.figureLabel(v.label)} (${f.view === 'front' ? en.exercise.frontView : en.exercise.backView})`,
+        }),
+      })),
+    [frames, roles, v.label],
+  );
+  const [pose] = poses.use([v.pose]);
+  const emphasized = v.emphasis.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n));
+
+  return (
+    <li className="var-card">
+      <div className={`var-figs n${figs.length || 1}`}>
+        {frames === null ? (
+          <div className="var-fig var-fig-loading" />
+        ) : (
+          figs.map((f) => (
+            <div className="var-fig" key={f.view} style={{ aspectRatio: f.aspect }}>
+              <AnatomyFigure html={f.html} />
+            </div>
+          ))
+        )}
+        {pose && <PoseFigure className="var-pose" pose={pose} bounds={poseBounds(pose)} title={en.variations.poseLabel(v.label)} />}
+      </div>
+      <h4 className="var-label">{v.label}</h4>
+      {emphasized.length > 0 && (
+        <p className="var-emph">
+          <RoleSwatch kind="primary" />
+          <span>{joinNames(emphasized)}</span>
+        </p>
+      )}
+      <p className="var-expl">{v.explanation}</p>
+      <EvidenceBadge level={v.evidence} />
+      {advanced && (
+        <div className="var-adv">
+          {v.evidenceNote && (
+            <p>
+              <strong>{en.variations.whyThisLevel}:</strong> {v.evidenceNote}
+            </p>
+          )}
+          {v.sources && v.sources.length > 0 && (
+            <>
+              <p className="var-sources-title">
+                <strong>{en.variations.sources}</strong>
+              </p>
+              <ul className="sources">
+                {v.sources.map((s, i) => (
+                  <li key={i}>
+                    {s.citation}
+                    {s.url && (
+                      <>
+                        {' '}
+                        <a href={s.url} target="_blank" rel="noopener noreferrer">
+                          {s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                        </a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function Variations({ exercise }: { exercise: Exercise }) {
+  const { advanced } = useMode();
+  const frames = useFrames(exercise);
+  const groups = groupVariations(exercise.variations);
+  const anyDeep = exercise.variations.some((v) => [...v.emphasis.primary, ...v.emphasis.secondary].some((id) => getMuscle(id)?.layer === 'deep'));
+  return (
+    <div className="variations">
+      {exercise.variationNote && <p className="note">{exercise.variationNote}</p>}
+      {groups.length > 0 && (
+        <div className="legend legend-inline" role="group" aria-label={en.legend.title}>
+          <span className="legend-key">
+            <RoleSwatch kind="primary" />
+            {en.legend.emphasized}
+          </span>
+          <span className="legend-key">
+            <RoleSwatch kind="secondary" />
+            {en.legend.alsoWorking}
+          </span>
+          {anyDeep && (
+            <span className="legend-key">
+              <RoleSwatch kind="off" deep />
+              {en.legend.deep}
+            </span>
+          )}
+        </div>
+      )}
+      {groups.map((g) => (
+        <div className="var-group" key={g.name || 'all'}>
+          {g.name && <h3 className="var-group-title">{g.name}</h3>}
+          <ul className="var-row" aria-label={g.name || en.exercise.variationsTitle}>
+            {g.items.map((v) => (
+              <VariationCard key={v.id} v={v} frames={frames} advanced={advanced} />
+            ))}
+          </ul>
+          {g.items.length > 1 && <p className="hint var-swipe">{en.variations.swipeHint}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}

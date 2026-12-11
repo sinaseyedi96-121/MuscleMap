@@ -1,12 +1,64 @@
+import { useEffect, useRef, type MouseEvent } from 'react';
 import { en } from './i18n/en';
+import { preloadBodyMaps } from './data/anatomy';
+import { ModeProvider } from './lib/mode';
+import { useRoute, type Route } from './lib/router';
+import { ErrorBoundary, Footer, Header, NotFoundPage } from './components/Shell';
+import { SvgPatterns } from './components/SvgPatterns';
+import { AboutPage } from './pages/AboutPage';
+import { ExercisePage } from './pages/ExercisePage';
+import { ExercisesPage } from './pages/ExercisesPage';
+import { HomePage } from './pages/HomePage';
+import { MusclePage } from './pages/MusclePage';
 
-/** Phase 0 placeholder; the UI replaces this. */
+function renderRoute(route: Route) {
+  const [section, id, extra] = route.segments;
+  if (!section) return <HomePage />;
+  if (section === 'exercises' && !id) return <ExercisesPage query={route.query} />;
+  if (section === 'exercise' && id && !extra) return <ExercisePage id={id} query={route.query} />;
+  if (section === 'muscle' && id && !extra) return <MusclePage id={id} />;
+  if (section === 'about' && !id) return <AboutPage />;
+  return <NotFoundPage />;
+}
+
 export function App() {
+  const route = useRoute();
+  const first = useRef(true);
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    preloadBodyMaps();
+  }, []);
+
+  // New page: start at the top and move focus to its heading (not on the first load).
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    const id = requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, [route.path]);
+
+  const skip = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const main = document.getElementById('main');
+    main?.focus();
+    main?.scrollIntoView();
+  };
+
   return (
-    <main style={{ padding: 24, fontFamily: 'system-ui, sans-serif', color: 'var(--text)', background: 'var(--bg)', minHeight: '100vh' }}>
-      <h1>{en.appName}</h1>
-      <p>{en.tagline}</p>
-      <footer>{en.footer.disclaimer}</footer>
-    </main>
+    <ModeProvider>
+      <SvgPatterns />
+      <a className="skip-link" href="#main" onClick={skip}>
+        {en.a11y.skipToContent}
+      </a>
+      <Header route={route} />
+      <main id="main" tabIndex={-1}>
+        <ErrorBoundary key={route.path}>{renderRoute(route)}</ErrorBoundary>
+      </main>
+      <Footer />
+    </ModeProvider>
   );
 }

@@ -1,0 +1,150 @@
+import type { ReactNode } from 'react';
+import { en } from '../i18n/en';
+import type { EvidenceLevel, Role } from '../schema/constants';
+import type { Exercise } from '../schema/exercise';
+import type { Muscle } from '../schema/muscle';
+import { getMuscle } from '../data/muscles';
+import { muscleName } from '../lib/names';
+import { exerciseHref } from '../lib/router';
+
+export type SwatchKind = Role | 'off' | 'hl';
+
+/** A small square drawn with exactly the same fill, pattern and outline as the figures. */
+export function RoleSwatch({ kind, deep = false, className }: { kind: SwatchKind; deep?: boolean; className?: string }) {
+  return (
+    <svg className={['swatch', 'anat', 'pat-s', className].filter(Boolean).join(' ')} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <g className={`m m-${kind}${deep ? ' m-deep' : ''}`}>
+        <rect x="2.5" y="2.5" width="15" height="15" rx="3" />
+      </g>
+      {(kind !== 'off' || deep) && (
+        <g className={`mo mo-${kind}${deep ? ' mo-deep' : ''}`}>
+          <rect x="2.5" y="2.5" width="15" height="15" rx="3" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** "Common name (Anatomical name)", or the name once when both are the same. */
+export function MuscleNameView({ muscle, deepTag = false, stacked = false }: { muscle: Muscle; deepTag?: boolean; stacked?: boolean }) {
+  const n = muscleName(muscle);
+  return (
+    <span className={`mname${stacked ? ' mname-stacked' : ''}`}>
+      <span className="mname-common">{n.common}</span>
+      {n.anatomical && <span className="mname-anat"> ({n.anatomical})</span>}
+      {deepTag && muscle.layer === 'deep' && <span className="mname-deep"> {en.common.deepTag}</span>}
+    </span>
+  );
+}
+
+/**
+ * Joins muscle names with a middle dot: the names themselves often contain commas ("Biceps, long head").
+ * Repeated names (two muscles can share a common name, e.g. "Inner hamstring") are shown once.
+ */
+export const joinNames = (names: readonly string[]) => [...new Set(names)].join(' · ');
+
+export function Switch({ checked, onChange, label, className }: { checked: boolean; onChange: (v: boolean) => void; label: string; className?: string }) {
+  return (
+    <button type="button" role="switch" aria-checked={checked} className={['switch', className].filter(Boolean).join(' ')} onClick={() => onChange(!checked)}>
+      <span className="switch-track" aria-hidden="true">
+        <span className="switch-thumb" />
+      </span>
+      <span className="switch-label">{label}</span>
+    </button>
+  );
+}
+
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  className,
+}: {
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className={['segmented', className].filter(Boolean).join(' ')}>
+      {options.map((o) => (
+        <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const EVIDENCE_BARS: Record<EvidenceLevel, number> = { strong: 4, moderate: 3, limited: 2, anecdotal: 1 };
+
+/** Evidence level as text plus a 4-step meter (never color alone). */
+export function EvidenceBadge({ level }: { level: EvidenceLevel }) {
+  const n = EVIDENCE_BARS[level];
+  return (
+    <span className={`evidence ev-${level}`} title={en.evidenceHelp[level]}>
+      <span className="ev-bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((i) => (
+          <i key={i} className={i <= n ? 'on' : undefined} />
+        ))}
+      </span>
+      {en.evidence[level]}
+    </span>
+  );
+}
+
+export function DifficultyMeter({ level }: { level: 1 | 2 | 3 }) {
+  return (
+    <span className="difficulty">
+      <span className="diff-dots" aria-hidden="true">
+        {[1, 2, 3].map((i) => (
+          <i key={i} className={i <= level ? 'on' : undefined} />
+        ))}
+      </span>
+      {en.difficulty[level]}
+    </span>
+  );
+}
+
+/** Link card for an exercise in lists (search results, muscle pages, detail cards). */
+export function ExerciseCard({ exercise, role, roleMuscle, compact = false }: { exercise: Exercise; role?: Role; roleMuscle?: string; compact?: boolean }) {
+  const works = joinNames(
+    exercise.muscles.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n)),
+  );
+  const rm = roleMuscle ? getMuscle(roleMuscle) : undefined;
+  return (
+    <a className={`ex-card${compact ? ' ex-card-compact' : ''}`} href={exerciseHref(exercise.id)}>
+      <span className="ex-card-name">{exercise.name}</span>
+      {!compact && (
+        <span className="ex-card-meta">
+          {en.exerciseRegions[exercise.region]} · {exercise.equipment.map((e) => en.equipment[e]).join(', ')} · {en.difficulty[exercise.difficulty]}
+        </span>
+      )}
+      {!compact && works && (
+        <span className="ex-card-works">
+          {en.exercises.primaryMuscles}: {works}
+        </span>
+      )}
+      {role && rm && (
+        <span className="ex-card-role">
+          <RoleSwatch kind={role} />
+          {en.exercises.roleFor(en.roles[role], rm.commonName)}
+        </span>
+      )}
+    </a>
+  );
+}
+
+export function Section({ id, title, intro, children, className }: { id: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <section id={id} className={['section', className].filter(Boolean).join(' ')} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-title" tabIndex={-1}>
+        {title}
+      </h2>
+      {intro && <p className="section-intro">{intro}</p>}
+      {children}
+    </section>
+  );
+}
