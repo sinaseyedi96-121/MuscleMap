@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "figures:preview": "tsx scripts/preview-figures.ts"
+    "figures:preview": "tsx scripts/preview-figures.ts",
+    "anatomy:build": "tsx scripts/anatomy/build.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

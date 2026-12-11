@@ -5,7 +5,6 @@
 <g data-layer="silhouette">
 <path d="M290 362.8L290 0.3L281.1 0.3L281.5 7.5L281.1 13L279.9 17L277.5 20.7L273.4 24.8L268.2 29L263.4 32.1L249.8 39.7L229.2 50.5L207.9 60.7L188.2 69.1L170.4 75.9L154.2 81.1L135.5 86.3L122.4 89.1L99.8 92.8L96.5 93.7L92.2 95.3L84.2 99.6L79.4 102.9L75.8 105.8L68.4 113.2L62.6 120.8L59.4 125.9L56.9 131L54.3 137.5L52 144.3L48.3 159.2L45.7 176.8L44.4 190.8L43.7 204.9L43.5 223.6L43.9 241.4L44.7 255.2L46.2 269.4L47.9 281.8L50.8 297.5L45 317.2L42.3 327.7L39.5 340.4L35.4 362.8L156.9 362.8L160 348.8L163.6 330.2L171.6 280.6L170.6 331.4L171.1 345.3L172.6 362.8Z" fill="#1b1f27" stroke="#3a414d" stroke-width="1" stroke-linejoin="round"/>
 <path d="M281.1 0.3L281.4 9.8L281.1 13L280.3 16L286.9 27.1L290 34.1L290 0.3Z" fill="#1b1f27" stroke="#3a414d" stroke-width="1" stroke-linejoin="round"/>
-<path d="M50.8 297.5L45 317.2L42.3 327.7L39.5 340.4L35.4 362.8L61.7 362.8L62.8 350.3L64.3 338.6L66.4 325.6L69 312.6L71.2 303.5L73.6 295.4L82.2 270.9Z" fill="#1b1f27" stroke="#3a414d" stroke-width="1" stroke-linejoin="round"/>
 </g>
 <g data-layer="superficial">
 <g data-muscle="trapezius-upper" data-anchor="217.9,70.4">
@@ -34,6 +33,9 @@
 </g>
 <g data-muscle="biceps-short-head" data-anchor="140.3,321.9">
 <path d="M171.6 280.6L168.5 275.6L165.7 270.3L156.1 248.4L147.9 228.7L140.2 208.1L133.2 240.7L124.6 274.9L121.1 291.1L115.4 322.8L109.4 362.8L156.9 362.8L160 348.8L163.6 330.2Z" fill="#3a404c" stroke="#0b0d11" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<g data-muscle="triceps-lateral-head" data-anchor="50.4,350.1">
+<path d="M50.8 297.5L45 317.2L42.3 327.7L39.5 340.4L35.4 362.8L61.7 362.8L62.8 350.3L64.3 338.6L66.4 325.6L69 312.6L71.2 303.5L73.6 295.4L82.2 270.9Z" fill="#3a404c" stroke="#0b0d11" stroke-width="1" stroke-linejoin="round"/>
 </g>
 <g data-muscle="rectus-abdominis" data-anchor="272.7,354.8">
 <path d="M290 362.8L262.6 362.8L265.8 345.8L278.6 347.6L284.4 347.9L290 347.8Z" fill="#3a404c" stroke="#0b0d11" stroke-width="1" stroke-linejoin="round"/>

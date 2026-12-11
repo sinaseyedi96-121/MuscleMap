@@ -182,7 +182,7 @@
     "parentGroup": "Triceps",
     "region": "upper-arm",
     "layer": "superficial",
-    "view": "back",
+    "view": "both",
     "function": "The outer head of the triceps that forms the horseshoe shape on the back of the arm. It straightens the elbow.",
     "advancedNote": "Arises from the back of the humerus above the groove for the radial nerve."
   },
@@ -215,7 +215,7 @@
     "parentGroup": "Forearm",
     "region": "forearm",
     "layer": "superficial",
-    "view": "front",
+    "view": "both",
     "function": "The muscles on the palm side of the forearm. They close the hand and bend the wrist, so they do the work of holding the bar.",
     "advancedNote": "Includes flexor carpi radialis, flexor carpi ulnaris, palmaris longus (missing in some people) and the finger flexors, flexor digitorum superficialis and profundus. Most arise from the inner elbow (medial epicondyle)."
   },
@@ -336,7 +336,7 @@
     "parentGroup": "Abdominals",
     "region": "core",
     "layer": "superficial",
-    "view": "front",
+    "view": "both",
     "function": "The outer muscle on the sides of the belly. It twists the trunk, bends it to the side and resists twisting.",
     "advancedNote": "Its fibers run down and forward, like hands in front pockets; it rotates the trunk toward the opposite side."
   },
@@ -380,7 +380,7 @@
     "parentGroup": "Glutes",
     "region": "hip",
     "layer": "superficial",
-    "view": "back",
+    "view": "both",
     "function": "On the upper outer side of the hip. It lifts the leg out to the side and keeps the pelvis level when you stand on one leg.",
     "advancedNote": "Partly covered by the gluteus maximus; its front fibers also turn the thigh inward."
   },
@@ -578,7 +578,7 @@
     "parentGroup": "Calves",
     "region": "lower-leg",
     "layer": "superficial",
-    "view": "back",
+    "view": "both",
     "function": "The inner bulge of the calf. It points the foot, as when rising onto your toes, and helps bend the knee.",
     "advancedNote": "Crosses the knee as well as the ankle. With the knee bent it is shortened and contributes less, so straight-knee calf raises train it best."
   },
