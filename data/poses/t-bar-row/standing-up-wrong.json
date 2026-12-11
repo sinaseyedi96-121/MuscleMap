@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "End: torso jerked up to about 70° as the handle reaches the chest.",
+  "joints": {
+    "head": [0, 164.6, 4.9], "neck": [0, 146.8, 2], "thorax": [0, 123.9, -0.2], "lumbar": [0, 107.2, -3.5], "pelvis": [0, 92.6, -6.6],
+    "shoulderR": [-18.5, 142.2, -2], "elbowR": [-7.3, 113.2, -13], "wristR": [-5.5, 113.6, 12.9], "handR": [-5, 113.7, 20.4],
+    "hipR": [-9, 92.6, -6.6], "kneeR": [-14.2, 49.8, 2.5], "ankleR": [-17, 7, 0], "toeR": [-21, 3, 18.7],
+    "shoulderL": [18.5, 142.2, -2], "elbowL": [7.3, 113.2, -13], "wristL": [5.5, 113.6, 12.9], "handL": [5, 113.7, 20.4],
+    "hipL": [9, 92.6, -6.6], "kneeL": [14.2, 49.8, 2.5], "ankleL": [17, 7, 0], "toeL": [21, 3, 18.7]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 0, -123], "to": [0, 0, -107], "width": 6 },
+    { "type": "frame", "from": [0, 2, -115], "to": [0, 4, -115], "width": 5 },
+    { "type": "bar", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1], "length": 12 },
+    { "type": "bar", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1], "length": 12 },
+    { "type": "frame", "from": [0, 4, -115], "to": [0, 134.4, 34.7], "width": 3 },
+    { "type": "plates", "at": [0, 127.2, 26.5], "axis": [0, 0.7, 0.8], "plates": "medium" },
+    { "type": "frame", "from": [0, 113.7, 16.6], "to": [0, 118.7, 16.6], "width": 3 }
+  ]
+}

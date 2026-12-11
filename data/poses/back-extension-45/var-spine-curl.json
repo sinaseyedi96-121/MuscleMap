@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Spine curl, bottom: the whole back rounded forward, chin toward the chest, hips bent as in the usual bottom.",
+  "joints": {
+    "head": [1.3, 31.8, 38.9], "neck": [1.3, 49.8, 38.1], "thorax": [1.3, 70.4, 27.8], "lumbar": [1.3, 84.7, 18.6], "pelvis": [1.3, 93.5, 6.5],
+    "shoulderR": [-17.4, 53.2, 33.8], "elbowR": [-5, 64.2, 5.2], "wristR": [10.3, 52, 22.4], "handR": [17.5, 50.1, 23.4],
+    "hipR": [-7.7, 93.5, 6.5], "kneeR": [-8.9, 62.4, -24.6], "ankleR": [-10, 32, -55], "toeR": [-11.4, 16.9, -42.7],
+    "shoulderL": [20, 53.2, 33.8], "elbowL": [7.5, 64.2, 5.2], "wristL": [-7.7, 52, 22.4], "handL": [-14.9, 54, 21.4],
+    "hipL": [10.3, 93.5, 6.5], "kneeL": [11.4, 62.4, -24.6], "ankleL": [12.6, 32, -55], "toeL": [14, 16.9, -42.7]
+  },
+  "props": [
+    { "type": "pad", "from": [1.3, 81.1, 11.8], "to": [1.3, 63.4, -5.9], "thickness": 9, "width": 34 },
+    { "type": "frame", "from": [1.3, 68.7, 5.8], "to": [1.3, 0, 5.8], "width": 5 },
+    { "type": "roller", "at": [1.3, 45.1, -55.4], "length": 34 },
+    { "type": "pad", "from": [1.3, 27.1, -64.2], "to": [1.3, 9.4, -46.5], "thickness": 4, "width": 32 },
+    { "type": "frame", "from": [1.3, 15, -55], "to": [1.3, 0, -55], "width": 5 },
+    { "type": "frame", "from": [1.3, 0, -55], "to": [1.3, 0, 5.8], "width": 5 }
+  ]
+}

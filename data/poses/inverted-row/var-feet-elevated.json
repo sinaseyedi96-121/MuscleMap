@@ -1,0 +1,21 @@
+{
+  "view": "side",
+  "note": "Feet raised: heels on a bench, body about horizontal, arms straight.",
+  "joints": {
+    "head": [2, 61.1, -159.5], "neck": [2, 59.1, -141.7], "thorax": [2, 58.8, -118.7], "lumbar": [2, 56.8, -101.8], "pelvis": [2, 56, -86.8],
+    "shoulderR": [-16.3, 63.3, -136.6], "elbowR": [-26.8, 78.9, -109.5], "wristR": [-30, 96.8, -90.9], "handR": [-30, 103.4, -94.5],
+    "hipR": [-7, 56, -86.8], "kneeR": [-8.5, 53.5, -42.9], "ankleR": [-10, 51, 0], "toeR": [-12.1, 69.7, 5.1],
+    "shoulderL": [20.4, 63.3, -136.6], "elbowL": [29.9, 77.6, -108.5], "wristL": [30, 96.8, -90.9], "handL": [30, 103.4, -94.5],
+    "hipL": [11, 56, -86.8], "kneeL": [12.6, 53.5, -42.9], "ankleL": [14.1, 51, 0], "toeL": [16.2, 69.7, 5.1]
+  },
+  "props": [
+    { "type": "bar", "at": [0, 100, -90.9], "length": 140 },
+    { "type": "frame", "from": [-62, 0, -90.9], "to": [-62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [62, 0, -90.9], "to": [62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [-62, 2, -125.9], "to": [-62, 2, -55.9], "width": 5 },
+    { "type": "frame", "from": [62, 2, -125.9], "to": [62, 2, -55.9], "width": 5 },
+    { "type": "pad", "from": [0, 40, -25], "to": [0, 40, 30], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 36, -15], "to": [0, 0, -15], "width": 3 },
+    { "type": "frame", "from": [0, 36, 20], "to": [0, 0, 20], "width": 3 }
+  ]
+}

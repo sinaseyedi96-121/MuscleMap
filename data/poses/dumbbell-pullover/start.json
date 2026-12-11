@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Start: lying along the bench, head supported, one dumbbell held in both hands over the chest, elbows slightly bent.",
+  "joints": {
+    "head": [0, 60.6, -72.3], "neck": [0, 57.5, -54.6], "thorax": [0, 59.9, -31.7], "lumbar": [0, 59.8, -14.7], "pelvis": [0, 57, 0],
+    "shoulderR": [-18.8, 59, -49.7], "elbowR": [-12.4, 90.4, -41.8], "wristR": [-4.5, 114.9, -45.7], "handR": [-4.5, 122.4, -45.2],
+    "hipR": [-9, 57, 0], "kneeR": [-27.2, 49.7, 39.4], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 59, -49.7], "elbowL": [12.4, 90.4, -41.8], "wristL": [4.5, 114.9, -45.7], "handL": [4.5, 122.4, -45.2],
+    "hipL": [9, 57, 0], "kneeL": [27.2, 49.7, 39.4], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "dumbbell", "at": [0, 111.4, -46], "axis": [0, 1, 0.1] }
+  ]
+}

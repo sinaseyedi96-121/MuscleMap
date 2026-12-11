@@ -1,14 +1,14 @@
 {
   "view": "side",
-  "note": "auto-converted | Bar at knee height, touching the legs, over the mid-foot.",
+  "note": "Bar at knee height, touching the legs, over the middle of the foot.",
   "joints": {
-    "head": [0, 131.8, 27.5], "neck": [0, 116.2, 18.5], "thorax": [0, 102.7, -0.2], "lumbar": [0, 92.7, -13.9], "pelvis": [0, 83.4, -25.7],
-    "shoulderR": [-18.8, 112.4, 15], "elbowR": [-21.1, 79.6, 12.2], "wristR": [-23.5, 53.8, 10], "handR": [-23.5, 46.3, 10.3],
-    "hipR": [-9, 83.4, -25.7], "kneeR": [-10.2, 49.9, 2.8], "ankleR": [-9.4, 7, 0], "toeR": [-11.2, 3, 19],
-    "shoulderL": [18.8, 112.4, 15], "elbowL": [21.1, 79.6, 12.2], "wristL": [23.5, 53.8, 10], "handL": [23.5, 46.3, 10.3],
-    "hipL": [9, 83.4, -25.7], "kneeL": [10.2, 49.9, 2.8], "ankleL": [11.1, 7, 0], "toeL": [12.9, 3, 19]
+    "head": [0, 133.7, 23.4], "neck": [0, 119.4, 12.6], "thorax": [0, 102.2, -2.7], "lumbar": [0, 90.7, -15.2], "pelvis": [0, 79.9, -25.6],
+    "shoulderR": [-18.8, 115, 10], "elbowR": [-22.7, 82.7, 4.5], "wristR": [-24, 56.8, 6], "handR": [-24.4, 49.3, 6.4],
+    "hipR": [-9, 79.9, -25.6], "kneeR": [-14.3, 49.6, 5.9], "ankleR": [-13, 7, 0], "toeR": [-16.3, 3, 18.8],
+    "shoulderL": [18.8, 115, 10], "elbowL": [22.7, 82.7, 4.5], "wristL": [24, 56.8, 6], "handL": [24.4, 49.3, 6.4],
+    "hipL": [9, 79.9, -25.6], "kneeL": [14.3, 49.6, 5.9], "ankleL": [13, 7, 0], "toeL": [16.3, 3, 18.8]
   },
   "props": [
-    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"], "dy": -3 }, "plates": "large" }
   ]
 }

@@ -1,15 +1,20 @@
 {
-  "view": "side",
-  "note": "auto-converted | End: elbows out at shoulder height, hands beside the ears, rope pulled apart.",
+  "view": "three-quarter",
+  "note": "End: rope pulled apart, hands beside the ears, elbows at shoulder height, shoulder blades squeezed.",
   "joints": {
-    "head": [0, 165.9, 1], "neck": [0, 147.9, 0], "thorax": [0, 125, 1], "lumbar": [0, 108, 0], "pelvis": [0, 93, 0],
-    "shoulderR": [-18.9, 143, 0.2], "elbowR": [-50.3, 143, -9.8], "wristR": [-56.5, 166.7, -1.1], "handR": [-56.5, 170.8, 5.2],
-    "hipR": [-9, 93, 0], "kneeR": [-18.1, 50, 2], "ankleR": [-18.1, 7, 0], "toeR": [-19.9, 3, 19],
-    "shoulderL": [18.9, 143, 0.2], "elbowL": [50.3, 143, -9.8], "wristL": [56.5, 166.7, -1.1], "handL": [56.5, 170.8, 5.2],
-    "hipL": [9, 93, 0], "kneeL": [18.1, 50, 2], "ankleL": [18.1, 7, 0], "toeL": [19.9, 3, 19]
+    "head": [0, 165.3, 0.7], "neck": [0, 147.3, 0], "thorax": [0, 124.3, 0.6], "lumbar": [0, 107.4, -0.7], "pelvis": [0, 92.4, -1],
+    "shoulderR": [-18.5, 142.2, -3.5], "elbowR": [-51, 146.6, 0], "wristR": [-33, 165.2, -1.5], "handR": [-33, 172.4, 0.7],
+    "hipR": [-9, 92.4, -1], "kneeR": [-12, 49.3, 7.5], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.5, 142.2, -3.5], "elbowL": [51, 146.6, 0], "wristL": [33, 165.2, -1.5], "handL": [33, 172.4, 0.7],
+    "hipL": [9, 92.4, -1], "kneeL": [12, 49.3, 7.5], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
   "props": [
-    { "type": "frame", "from": [0, 0, 113], "to": [0, 205, 113], "width": 5 },
-    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 166, 106], "handle": "rope" }
+    { "type": "frame", "from": [0, 0, 120], "to": [0, 205, 120], "width": 7 },
+    { "type": "frame", "from": [0, 158, 120], "to": [0, 158, 112], "width": 4 },
+    { "type": "frame", "from": [0, 2, 100], "to": [0, 2, 150], "width": 6 },
+    { "type": "stack", "at": [0, 0, 138], "h": 100 },
+    { "type": "frame", "from": "handR", "to": { "mid": ["handR", "handL"], "dz": 12 }, "width": 2.2 },
+    { "type": "frame", "from": "handL", "to": { "mid": ["handR", "handL"], "dz": 12 }, "width": 2.2 },
+    { "type": "cable", "from": { "mid": ["handR", "handL"], "dz": 12 }, "to": [0, 158, 112], "handle": "none" }
   ]
 }

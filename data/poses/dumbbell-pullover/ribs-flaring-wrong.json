@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "End: lower back arched off the bench, ribs lifted.",
+  "joints": {
+    "head": [0, 40.4, -68.6], "neck": [0, 41.9, -50.6], "thorax": [0, 51.5, -29.7], "lumbar": [0, 59.6, -14.8], "pelvis": [0, 57, 0],
+    "shoulderR": [-18.8, 44.9, -46.5], "elbowR": [-12.4, 41.3, -78.7], "wristR": [-4.5, 29, -100.2], "handR": [-4.5, 26.9, -107.4],
+    "hipR": [-9, 57, 0], "kneeR": [-27.2, 49.7, 39.4], "ankleR": [-22, 7, 38], "toeR": [-26.9, 3, 56.4],
+    "shoulderL": [18.8, 44.9, -46.5], "elbowL": [12.4, 41.3, -78.7], "wristL": [4.5, 29, -100.2], "handL": [4.5, 26.9, -107.4],
+    "hipL": [9, 57, 0], "kneeL": [27.2, 49.7, 39.4], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
+  },
+  "props": [
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },
+    { "type": "pad", "from": [0, 40, -95], "to": [0, 40, 12], "thickness": 8, "width": 28 },
+    { "type": "dumbbell", "at": [0, 30, -96.8], "axis": [0, -0.3, -1] }
+  ]
+}

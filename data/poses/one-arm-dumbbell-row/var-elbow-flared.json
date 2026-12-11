@@ -1,0 +1,17 @@
+{
+  "view": "top",
+  "note": "Elbow flared, end: right elbow out to the side about 70° from the torso, dumbbell pulled toward the chest.",
+  "joints": {
+    "head": [0, 105.2, 71.3], "neck": [0, 101.2, 53.7], "thorax": [0, 95.5, 31.5], "lumbar": [0, 92.9, 14.7], "pelvis": [0, 89.8, 0],
+    "shoulderR": [-18.5, 103.5, 48], "elbowR": [-49.3, 102.3, 36.3], "wristR": [-26, 90.9, 37.8], "handR": [-19.3, 87.6, 38.3],
+    "hipR": [-9, 89.8, 0], "kneeR": [-19.7, 48.2, 9.5], "ankleR": [-24, 7, -2], "toeR": [-28.9, 3, 16.4],
+    "shoulderL": [18.8, 98.4, 49.3], "elbowL": [23.1, 67.5, 38.6], "wristL": [18.8, 48, 55.3], "handL": [18.8, 45.2, 62.3],
+    "hipL": [9, 89.8, 0], "kneeL": [10.5, 48.5, 15], "ankleL": [10, 48.5, -28], "toeL": [9.9, 44.4, -47]
+  },
+  "props": [
+    { "type": "pad", "from": [14, 40, -78], "to": [14, 40, 52], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [14, 36, -62], "to": [14, 0, -62], "width": 3 },
+    { "type": "frame", "from": [14, 36, 36], "to": [14, 0, 36], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] }
+  ]
+}

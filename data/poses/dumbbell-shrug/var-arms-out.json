@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Arms out, top: straight arms held about 30° out from the sides, shoulders lifted.",
+  "joints": {
+    "head": [0, 165.7, 1.3], "neck": [0, 147.7, 0], "thorax": [0, 124.7, 0.6], "lumbar": [0, 107.8, -0.7], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-19.2, 151.2, 0.9], "elbowR": [-35.7, 122.6, 1.6], "wristR": [-48.6, 100.2, 3.6], "handR": [-48.6, 92.7, 3.6],
+    "hipR": [-9, 92.8, -1], "kneeR": [-11.7, 49.5, 6.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [19.2, 151.2, 0.9], "elbowL": [35.7, 122.6, 1.6], "wristL": [48.6, 100.2, 3.6], "handL": [48.6, 92.7, 3.6],
+    "hipL": [9, 92.8, -1], "kneeL": [11.7, 49.5, 6.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

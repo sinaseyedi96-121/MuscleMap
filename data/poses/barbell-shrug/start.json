@@ -1,0 +1,14 @@
+{
+  "view": "front",
+  "note": "Start: standing tall, arms straight, bar in front of the thighs, shoulders relaxed and low.",
+  "joints": {
+    "head": [0, 165.7, 1.3], "neck": [0, 147.7, 0], "thorax": [0, 124.7, 0.6], "lumbar": [0, 107.8, -0.7], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-18.4, 141.5, 1.1], "elbowR": [-22, 108.8, 4], "wristR": [-23, 84.1, 12], "handR": [-23.3, 76.9, 14.3],
+    "hipR": [-9, 92.8, -1], "kneeR": [-11.7, 49.5, 6.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.4, 141.5, 1.1], "elbowL": [22, 108.8, 4], "wristL": [23, 84.1, 12], "handL": [23.3, 76.9, 14.3],
+    "hipL": [9, 92.8, -1], "kneeL": [11.7, 49.5, 6.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}
