@@ -846,10 +846,14 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
   if (showMarks) for (const m of pose.marks) out.push(drawMark(m));
 
   for (const ring of opts.rings ?? []) {
-    const c = S(J[ring.at]);
+    // A wrist ring circles the whole hand, untinted, so the bend of the wrist stays in plain sight inside it.
+    const wrist = ring.at === 'wristR' || ring.at === 'wristL';
+    const side = ring.at === 'wristL' ? 'L' : 'R';
+    const c = wrist ? S(mid3(J[`wrist${side}`], J[`hand${side}`])) : S(J[ring.at]);
+    const rr = wrist ? 12.5 : 10.5;
     const color = ring.kind === 'wrong' ? C.wrong : C.right;
-    const badge: Vec = [c[0] + 9, c[1] - 9];
-    let s = circle(c, 10.5, color, ` fill-opacity="0.14" stroke="${color}" stroke-width="2.6"`);
+    const badge: Vec = [c[0] + rr * 0.86, c[1] - rr * 0.86];
+    let s = circle(c, rr, color, ` fill-opacity="${wrist ? 0 : 0.14}" stroke="${color}" stroke-width="${wrist ? 2.2 : 2.6}"`);
     s += circle(badge, 5.2, color, ` stroke="${C.outline}" stroke-width="1.2"`);
     if (ring.kind === 'wrong') {
       s += line(add(badge, [-2.2, -2.2]), add(badge, [2.2, 2.2]), 1.7, C.outline) + line(add(badge, [-2.2, 2.2]), add(badge, [2.2, -2.2]), 1.7, C.outline);

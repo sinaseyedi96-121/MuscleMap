@@ -49,6 +49,12 @@ export const VariationSchema = z.strictObject({
    * points at the exercise's own start / end; one that is another exercise points at that exercise's figures.
    */
   animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional() }).optional(),
+  /**
+   * The card's default camera, when it should differ from its figure's own: e.g. a card that reuses the exercise's
+   * side-view animation but has to show the grip. `view` is a preset; `camera` fine-tunes it (as in pose files).
+   */
+  view: z.enum(POSE_VIEWS).optional(),
+  camera: z.strictObject({ yaw: z.number().finite(), pitch: z.number().finite().min(-30).max(90) }).optional(),
 });
 export type Variation = z.infer<typeof VariationSchema>;
 

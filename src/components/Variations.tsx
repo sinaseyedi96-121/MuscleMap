@@ -6,7 +6,7 @@ import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { getMuscle } from '../data/muscles';
 import { poses } from '../data/poses';
 import { useMode } from '../lib/mode';
-import type { Camera, Keyframes, NormalizedPose } from '../lib/pose';
+import { VIEW_CAMERAS, type Camera, type Keyframes, type NormalizedPose } from '../lib/pose';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
 import { useVariationCamera, VariationAnimation, VariationPose, VariationTurntable } from './Poses';
@@ -181,7 +181,16 @@ function VariationGroup({ name, items, frames, advanced }: { name: string; items
   // Per card: still figure (or the end keyframe), then start, end and mid of its animation.
   const refs = items.flatMap((v) => [v.pose ?? v.animation?.end, v.animation?.start, v.animation?.end, v.animation?.mid]);
   const all = poses.use(refs);
-  const loaded = items.map((_, i) => all[4 * i]);
+  // A card's own camera (variation.camera / view) wins over its figure's default camera.
+  const loaded = useMemo(
+    () =>
+      items.map((v, i): NormalizedPose | null | undefined => {
+        const p = all[4 * i];
+        const own = v.camera ?? (v.view ? VIEW_CAMERAS[v.view] : undefined);
+        return p && own ? { ...p, camera: own } : p;
+      }),
+    [items, ...all], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const keyframes = useMemo(
     () =>
       items.map((_, i): Keyframes | null => {
