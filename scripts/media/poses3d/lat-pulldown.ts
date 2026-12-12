@@ -122,6 +122,8 @@ const leanWrong = pose(leanF, 'side', 'Torso leaning back about 45°, lower back
 const leanRight = pose(endF, 'side', 'Small lean back (about 10-20°), torso still, bar at the upper chest.');
 
 // ---- grip variations: full reps (arms overhead -> bar at the chest), front view like the main animation.
+// The V-handle is pulled lower than the bar (wrists 23 cm down the trunk from the neck): handle at the upper-to-mid
+// chest, elbows down and in front of the ribs.
 const varCloseStart = pose(
   overhead(seated(START), 'close-neutral', 57.8, 10),
   'three-quarter',
@@ -129,7 +131,7 @@ const varCloseStart = pose(
   'close-neutral',
 );
 const varCloseEnd = pose(
-  toChest(seated({ ...END, pitch: -14 }), 'close-neutral', 16, 15, [0, 1, 0]),
+  toChest(seated({ ...END, pitch: -16 }), 'close-neutral', 23, 17, [0, 1, 0.05]),
   'three-quarter',
   'Close neutral grip (V-handle), end: handle at the lower chest, palms facing each other, elbows in front of the ribs.',
   'close-neutral',

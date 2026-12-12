@@ -1,4 +1,4 @@
-import type { Pose, Prop } from '../../../src/schema/pose';
+import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { cross3, figure, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
@@ -77,8 +77,14 @@ const offRight = make(endF, 'side', 'End: chest against the pad, torso still.');
 const shrugWrong = make(sitter({ elevate: 26 }).arm('both', { ...ARM, plane: 0 }), 'front', 'End: arms out, shoulders raised toward the ears.');
 const shrugRight = make(sitter({ elevate: -4 }).arm('both', { ...ARM, plane: 0 }), 'front', 'End: arms out, shoulders down, long neck.');
 
-const varSqueezeStart = make(sitter({ protract: 14 }).arm('both', { ...ARM, plane: 92 }), 'top', 'Seen from above, start: arms out in front, shoulder blades spread apart around the ribs.');
-const varSqueeze = make(sitter({ protract: -20 }).arm('both', { ...ARM, plane: -4 }), 'top', 'Seen from above, end: arms in line with the shoulders and the shoulder blades pulled together.');
+// Shoulder blades: exaggerated so it reads at phone size (the main animation keeps the shoulders still). Start: blades
+// spread, the shoulders rolled about 8 cm forward; end: blades squeezed, the shoulders about 8 cm back. Seen from above,
+// with a dashed line across the body at the neck (the torso line, which does not move): the shoulders start in front
+// of it and finish behind it.
+const TORSO_LINE: Mark[] = [{ type: 'line', from: { joint: 'neck', dx: -34 }, to: { joint: 'neck', dx: 34 }, dashed: true }];
+const squeeze = (f: Figure, note: string): Pose => palms(f).pose('top', { note, props: machine(f), marks: TORSO_LINE });
+const varSqueezeStart = squeeze(sitter({ protract: 26 }).arm('both', { ...ARM, plane: 94 }), 'Seen from above, start: arms out in front, shoulders rolled forward, shoulder blades spread apart around the ribs.');
+const varSqueeze = squeeze(sitter({ protract: -28 }).arm('both', { ...ARM, plane: -6 }), 'Seen from above, end: arms in line with the shoulders, shoulders pulled back, shoulder blades squeezed together.');
 
 export default (): Record<string, Pose> => ({
   start,

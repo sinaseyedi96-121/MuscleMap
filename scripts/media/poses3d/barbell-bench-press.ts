@@ -98,10 +98,15 @@ const flaredWrong = pose(flaredF, 'top', 'Seen from above, bottom: upper arms st
 const flaredRight = pose(endF, 'top', 'Seen from above, bottom: upper arms about 45-50° from the torso, elbows toward the hips, bar over the lower chest.', angleMark(endF));
 
 // Grip width: seen from above and from the feet end, so the grip width and the palms (toward the feet) both show.
+// Wide grip: wrists 35 cm outside the shoulders (hands about 2× shoulder width, well inside the collars), elbows
+// about 70° from the torso at the bottom: wider than the main grip, but clearly not the 90° flare of the mistake.
+const WIDE = 54;
+const WIDE_Z = -37;
+const WIDE_POLE: V3 = [1, -0.6, 0.35];
 const GRIP_CAM = { yaw: 0, pitch: 58 };
 const gripPose = (f: Figure, note: string): Pose => f.pose('top', { note, props: [...BENCH, BAR], camera: GRIP_CAM });
-const varWideStart = gripPose(lifter(TOP_AT(60, [1, -0.3, 0.3])), 'Wide grip, top: hands about twice shoulder width, arms straight and angled out.');
-const varWideEnd = gripPose(lifter(BOTTOM(60, -35, [1, -0.6, 0.3])), 'Wide grip, bottom: hands about twice shoulder width, forearms vertical, elbows bent less.');
+const varWideStart = gripPose(lifter(TOP_AT(WIDE, [1, -0.3, 0.3])), 'Wide grip, top: hands about twice shoulder width, arms straight and angled out.');
+const varWideEnd = gripPose(lifter(BOTTOM(WIDE, WIDE_Z, WIDE_POLE)), 'Wide grip, bottom: hands about twice shoulder width, forearms about vertical, elbows about 70° from the torso (not flared to 90°).');
 const varCloseStart = gripPose(lifter(TOP_AT(25, [0.35, -0.3, 0.9])), 'Close grip, top: hands about shoulder width, arms straight over the shoulders.');
 const varCloseEnd = gripPose(lifter(BOTTOM(25, -25, [0.35, -1, 0.9])), 'Close grip, bottom: hands about shoulder width, elbows tucked about 20-30° from the torso, bent more.');
 

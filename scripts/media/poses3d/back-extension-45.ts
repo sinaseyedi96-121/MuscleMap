@@ -58,9 +58,14 @@ const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view,
 
 const startF = body({ trunk: 133, spine: [0, 0, 0], head: 6 });
 const endF = body({ trunk: LEG_PITCH, head: 4 });
+// Mid keyframes (here and in the spine curl): the animation turns each bone along its own shortest arc, so over the
+// ~90° hip swing the crossed forearms would drift about 7 cm off the chest and back; a halfway keyframe keeps that
+// under 2 cm, so the arms ride along with the torso.
+const midF = body({ trunk: 89, head: 5 });
 
 const start = pose(startF, 'side', 'Bottom: hinged over the pad at the hips, back neutral, arms crossed on the chest.');
 const end = pose(endF, 'side', 'Top: one straight line from head to heels.');
+const mid = pose(midF, 'side', 'Halfway up: torso about level, back neutral, arms crossed on the chest.');
 
 const overWrong = pose(body({ trunk: 38, spine: [-12, -10, -4], head: -8 }), 'side', 'Top: torso raised above the line of the legs, lower back arched.');
 const overRight = pose(endF, 'side', 'Top: body in one straight line from head to heels.');
@@ -71,15 +76,18 @@ const neckRight = pose(body({ trunk: LEG_PITCH, head: 10 }), 'side', 'Top: head 
 // Spine curl: from the top, the back rounds slowly down to the bottom and uncurls on the way up. The start is the top
 // so that the end keyframe (the card's still) shows the curl.
 const varCurlStart = pose(body({ trunk: LEG_PITCH, head: 4 }), 'side', 'Spine curl, top: one straight line from head to heels.');
+const varCurlMid = pose(body({ trunk: 79, spine: [7, 9, 6], head: 11 }), 'side', 'Spine curl, halfway: the back starting to round from the top down, chin coming toward the chest.');
 const varCurlEnd = pose(body({ trunk: 112, spine: [14, 18, 12], head: 18 }), 'side', 'Spine curl, bottom: the whole back rounded forward, chin toward the chest, hips bent as in the usual bottom.');
 
 export default (): Record<string, Pose> => ({
   start,
+  mid,
   end,
   'overextending-wrong': overWrong,
   'overextending-right': overRight,
   'neck-cranked-wrong': neckWrong,
   'neck-cranked-right': neckRight,
   'var-spine-curl-start': varCurlStart,
+  'var-spine-curl-mid': varCurlMid,
   'var-spine-curl-end': varCurlEnd,
 });

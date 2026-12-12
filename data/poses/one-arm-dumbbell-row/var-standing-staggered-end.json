@@ -1,5 +1,5 @@
 {
-  "view": "side",
+  "view": "three-quarter",
   "note": "Standing staggered, end: right elbow pulled back toward the hip, torso still.",
   "joints": {
     "head": [0, 119.9, 61], "neck": [0, 109.1, 46.6], "thorax": [0, 96.1, 27.6], "lumbar": [0, 87.9, 12.7], "pelvis": [0, 80, 0],
@@ -10,9 +10,9 @@
   },
   "palms": { "R": [9.8, 1.6, -1.2], "L": [0, -9.3, -3.7] },
   "props": [
-    { "type": "pad", "from": [-29.2, 40, 55], "to": [60.8, 40, 55], "thickness": 8, "width": 28, "widthAxis": [0, 0, 1] },
-    { "type": "frame", "from": [-15.2, 36, 55], "to": [-15.2, 0, 55], "width": 3 },
-    { "type": "frame", "from": [48.8, 36, 55], "to": [48.8, 0, 55], "width": 3 },
+    { "type": "pad", "from": [2.8, 40, 55], "to": [82.8, 40, 55], "thickness": 8, "width": 28, "widthAxis": [0, 0, 1] },
+    { "type": "frame", "from": [12.8, 36, 55], "to": [12.8, 0, 55], "width": 3 },
+    { "type": "frame", "from": [72.8, 36, 55], "to": [72.8, 0, 55], "width": 3 },
     { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
   ]
 }

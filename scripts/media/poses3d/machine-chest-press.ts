@@ -1,4 +1,4 @@
-import type { Pose, Prop } from '../../../src/schema/pose';
+import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { figure, madd3, type Figure, type V3 } from '../fk3d';
 
 /*
@@ -87,10 +87,10 @@ function machine(f: Figure, o: { drop?: number; vertical?: boolean } = {}): Prop
   return out;
 }
 
-const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; vertical?: boolean } = {}): Pose => {
+const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; vertical?: boolean; marks?: Mark[] } = {}): Pose => {
   // Horizontal handles: palms down, knuckles forward. Vertical handles: palms facing each other.
   f.palm('both', o.vertical ? 'in' : 'down');
-  return f.pose(view, { note, props: machine(f, o) });
+  return f.pose(view, { note, props: machine(f, o), marks: o.marks });
 };
 
 const START_POLE: V3 = [-1, -0.6, -0.7];
@@ -116,10 +116,21 @@ const archF = body({ slide: 9, pitch: -4, flex: [-14, -12, 2], head: 0 });
 const archWrong = make(grip(archF, H_MID, END_POLE), 'side', 'Mid-press: hips slid forward, lower back arched away from the pad, chest pushed up.');
 const archRight = make(grip(body(), H_MID, END_POLE), 'side', 'Mid-press: hips back on the seat, upper back against the pad, neutral spine.');
 
-// Variations (start keyframe).
-const seatLowF = grip(body({ drop: 8 }), H_START, [-1, -0.3, -0.7]);
-const varSeatLow = make(seatLowF, 'side', 'Seat lower: hands start at upper-chest height and press forward and slightly up.', { drop: 8 });
-const varSeatLowEnd = make(grip(body({ drop: 8 }), H_END, END_POLE), 'side', 'Seat lower, end: arms pressed forward and slightly up, back on the pad.', { drop: 8 });
+// Variations.
+// Seat lower: same machine handles, body 11 cm lower (the "too low" mistake drops 15). The hands start just under the
+// collarbones and finish at shoulder height (the main ends about 13 cm below it), so the arms press forward and
+// slightly up; the elbows stay below the hands (in the mistake they rise level with the shoulders). A dashed line at
+// shoulder height shows where the hands end.
+const SEAT_LOW = 11;
+const SHOULDER_LINE: Mark[] = [
+  { type: 'line', from: { joint: 'shoulderR', dz: -12 }, to: { joint: 'shoulderR', dz: 72 }, dashed: true },
+];
+const seatLowF = grip(body({ drop: SEAT_LOW }), H_START, [-1, -0.7, -0.7]);
+const varSeatLow = make(seatLowF, 'side', 'Seat lower, start: hands just under the collarbones, elbows below the hands.', { drop: SEAT_LOW, marks: SHOULDER_LINE });
+const varSeatLowEnd = make(grip(body({ drop: SEAT_LOW }), H_END, END_POLE), 'side', 'Seat lower, end: arms pressed forward and slightly up, hands at shoulder height, back on the pad.', {
+  drop: SEAT_LOW,
+  marks: SHOULDER_LINE,
+});
 const vertF = grip(body(), H_START_VERT, [-0.45, -1, -0.5], [0, 0.3, 1]);
 const varVertical = make(vertF, 'three-quarter', 'Vertical handles, start: palms facing each other, elbows closer to the sides (about 30°).', { vertical: true });
 const H_END_VERT: V3 = [-21, shR[1] - 13, shR[2] + 56];

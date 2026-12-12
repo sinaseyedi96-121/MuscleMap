@@ -2,10 +2,10 @@
   "view": "three-quarter",
   "note": "Close neutral grip (V-handle), end: handle at the lower chest, palms facing each other, elbows in front of the ribs.",
   "joints": {
-    "head": [0, 120.9, -26.2], "neck": [0, 103.8, -20.7], "thorax": [0, 83.4, -10.1], "lumbar": [0, 67.3, -4.4], "pelvis": [0, 53, 0],
-    "shoulderR": [-17.7, 95.8, -19.7], "elbowR": [-16.6, 73.4, 4.6], "wristR": [-5.5, 96.5, 0], "handR": [-5.5, 104, 0],
+    "head": [0, 119.9, -28.6], "neck": [0, 103, -22.5], "thorax": [0, 83, -11.1], "lumbar": [0, 67.2, -4.9], "pelvis": [0, 53, 0],
+    "shoulderR": [-17.7, 95.1, -21.1], "elbowR": [-20.1, 70.1, 0.3], "wristR": [-5.5, 91.4, 3.7], "handR": [-5.5, 98.9, 4],
     "hipR": [-9, 53, 0], "kneeR": [-16.6, 49.9, 43.2], "ankleR": [-15, 7, 45], "toeR": [-18.3, 3, 63.8],
-    "shoulderL": [17.7, 95.8, -19.7], "elbowL": [16.6, 73.4, 4.6], "wristL": [5.5, 96.5, 0], "handL": [5.5, 104, 0],
+    "shoulderL": [17.7, 95.1, -21.1], "elbowL": [20.1, 70.1, 0.3], "wristL": [5.5, 91.4, 3.7], "handL": [5.5, 98.9, 4],
     "hipL": [9, 53, 0], "kneeL": [16.6, 49.9, 43.2], "ankleL": [15, 7, 45], "toeL": [18.3, 3, 63.8]
   },
   "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },

@@ -14,8 +14,8 @@
     { "type": "frame", "from": [0, 158, 120], "to": [0, 158, 112], "width": 4 },
     { "type": "frame", "from": [0, 2, 100], "to": [0, 2, 150], "width": 6 },
     { "type": "stack", "at": [0, 0, 138], "h": 100 },
-    { "type": "frame", "from": "handR", "to": { "mid": ["handR", "handL"], "dz": 12 }, "width": 2.2 },
-    { "type": "frame", "from": "handL", "to": { "mid": ["handR", "handL"], "dz": 12 }, "width": 2.2 },
-    { "type": "cable", "from": { "mid": ["handR", "handL"], "dz": 12 }, "to": [0, 158, 112], "handle": "none" }
+    { "type": "frame", "from": "handR", "to": [0, 154.2, 70.3], "width": 2.2 },
+    { "type": "frame", "from": "handL", "to": [0, 154.2, 70.3], "width": 2.2 },
+    { "type": "cable", "from": [0, 154.2, 70.3], "to": [0, 158, 112], "handle": "none" }
   ]
 }

@@ -1,10 +1,10 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { add3, dot3, figure, len3, madd3, mul3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Face pull with a rope on a cable pulley at face height (pulley at y = 158, z = 112, on a column in front).
- * Standing tall, feet hip-width, abs braced. Rope: two strands from the hands to a knot, the cable from the knot
- * to the pulley. Neutral grip on the rope ends.
+ * Standing tall, feet hip-width, abs braced. Rope: two strands (fixed length) from the hands to a knot on the line
+ * toward the pulley, the cable from the knot to the pulley. Neutral grip on the rope ends.
  * Start: arms straight toward the pulley. Mid: elbows high and out, rope coming to the face.
  * End: rope pulled apart, arms turned back, hands beside the ears (double-biceps shape), elbows at shoulder height.
  */
@@ -41,14 +41,33 @@ const COLUMN: Prop[] = [
   { type: 'frame', from: [0, 2, 100], to: [0, 2, 150], width: 6 },
   { type: 'stack', at: [0, 0, 138], h: 100 },
 ];
-const KNOT = { mid: ['handR', 'handL'], dz: 12 } as const;
-const ROPE: Prop[] = [
-  { type: 'frame', from: 'handR', to: KNOT, width: 2.2 },
-  { type: 'frame', from: 'handL', to: KNOT, width: 2.2 },
-  { type: 'cable', from: KNOT, to: PULLEY, handle: 'none' },
-];
+/** Length of each rope strand, hand to knot (cm). */
+const STRAND = 45;
+/**
+ * The rope as a V: each strand runs from a hand to the knot, which sits on the line from the hands toward the pulley
+ * at the distance that keeps both strands STRAND long. With the hands beside the ears the knot is then about 20 cm in
+ * front of the face, so neither the strands nor the cable cross the head; as the hands come together the V narrows
+ * and the knot moves toward the pulley (never past it).
+ */
+function rope(f: Figure): Prop[] {
+  const hR = f.j('handR');
+  const hL = f.j('handL');
+  const m = mul3(add3(hR, hL), 0.5);
+  const toPulley = sub3(PULLEY, m);
+  const u = norm3(toPulley);
+  const d = sub3(m, hR);
+  const ud = dot3(u, d);
+  let t = -ud + Math.sqrt(Math.max(0, ud * ud - dot3(d, d) + STRAND * STRAND));
+  t = Math.min(t, len3(toPulley) - 4);
+  const knot = madd3(m, u, t).map((v) => Math.round(v * 10) / 10) as V3;
+  return [
+    { type: 'frame', from: 'handR', to: knot, width: 2.2 },
+    { type: 'frame', from: 'handL', to: knot, width: 2.2 },
+    { type: 'cable', from: knot, to: PULLEY, handle: 'none' },
+  ];
+}
 /** Neutral grip on the rope ends: palms facing each other (toward the midline) all through the pull. */
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.palm('both', 'in').pose(view, { note, props: [...COLUMN, ...ROPE] });
+const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.palm('both', 'in').pose(view, { note, props: [...COLUMN, ...rope(f)] });
 
 // Start: arms straight forward toward the pulley (slightly up), thumbs up.
 const startF = wrists(standing({ protract: 12 }), (sh) => [9, sh[1] + 8, sh[2] + 56.5], [-0.6, -1, 0], [0.4, 0, 1]);

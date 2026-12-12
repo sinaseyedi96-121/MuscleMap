@@ -37,7 +37,7 @@
       "explanation": "Keeping the spine straight and bending only at the hips makes the glutes and hamstrings do the moving while the back muscles hold the spine still.",
       "evidence": "limited",
       "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small.",
-      "animation": { "start": "back-extension-45/start", "end": "back-extension-45/end" }
+      "animation": { "start": "back-extension-45/start", "mid": "back-extension-45/mid", "end": "back-extension-45/end" }
     },
     {
       "id": "spine-curl",
@@ -47,7 +47,7 @@
       "explanation": "Rounding the spine slowly at the bottom and uncurling it on the way up makes the spinal erectors move the spine through its range.",
       "evidence": "limited",
       "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small. Use a light load and a slow, controlled curl.",
-      "animation": { "start": "back-extension-45/var-spine-curl-start", "end": "back-extension-45/var-spine-curl-end" }
+      "animation": { "start": "back-extension-45/var-spine-curl-start", "mid": "back-extension-45/var-spine-curl-mid", "end": "back-extension-45/var-spine-curl-end" }
     }
   ],
   "mistakes": [
@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "back-extension-45/start", "end": "back-extension-45/end" }
+    "animation": { "start": "back-extension-45/start", "mid": "back-extension-45/mid", "end": "back-extension-45/end" }
   },
   "detailRegion": "lower-back"
 }

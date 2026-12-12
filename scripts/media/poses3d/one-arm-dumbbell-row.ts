@@ -93,7 +93,9 @@ const flaredF = rowR(kneeling({ protractR: -14 }), 18, 6, 26, [-1, 0.6, 0]);
 const varFlaredStart = pose(flaredStartF, 'front', 'Elbow flared, start: right arm hanging, handle across, palm facing back.', [1, 0, 0]);
 const varFlaredEnd = pose(flaredF, 'front', 'Elbow flared, end: right elbow out to the side about 70° from the torso, dumbbell pulled toward the chest.', [1, 0, 0]);
 
-// Standing staggered: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench in front.
+// Standing staggered: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench in
+// front of the left side only. Default view 3/4: the stagger, the hinge and the free-hanging working arm all read
+// there (in the side view the dumbbell overlaps the bench in depth).
 function staggered(arm: (f: Figure) => Figure): { f: Figure; handL: V3 } {
   const f = figure({ pelvis: [0, 80, 0], pitch: 60 }).spine({ flex: [-2, 0, 0] }).head({ flex: -8 }).shoulder('R', { protract: -14 });
   f.legTo('L', [13, 7, 22], { foot: 'flat', pole: [0.1, 0, 1] });
@@ -110,18 +112,20 @@ const stagStart = staggered((f) => {
   f.shoulder('R', { protract: 2 });
   return hangR(f);
 });
+// The bench runs across in front of the figure but only on the support (left) side: its near end stops just left of
+// the midline, so the working arm hangs free beside it and the dumbbell clears it at the bottom.
 const H = stagEnd.handL;
 const STAG_PROPS: Prop[] = [
-  { type: 'pad', from: [H[0] - 50, PAD_TOP - 4, H[2] + 4], to: [H[0] + 40, PAD_TOP - 4, H[2] + 4], thickness: 8, width: 28, widthAxis: [0, 0, 1] },
-  { type: 'frame', from: [H[0] - 36, PAD_TOP - 8, H[2] + 4], to: [H[0] - 36, 0, H[2] + 4], width: 3 },
-  { type: 'frame', from: [H[0] + 28, PAD_TOP - 8, H[2] + 4], to: [H[0] + 28, 0, H[2] + 4], width: 3 },
+  { type: 'pad', from: [H[0] - 18, PAD_TOP - 4, H[2] + 4], to: [H[0] + 62, PAD_TOP - 4, H[2] + 4], thickness: 8, width: 28, widthAxis: [0, 0, 1] },
+  { type: 'frame', from: [H[0] - 8, PAD_TOP - 8, H[2] + 4], to: [H[0] - 8, 0, H[2] + 4], width: 3 },
+  { type: 'frame', from: [H[0] + 52, PAD_TOP - 8, H[2] + 4], to: [H[0] + 52, 0, H[2] + 4], width: 3 },
   db(),
 ];
-const varStagStart: Pose = stagStart.f.pose('side', {
+const varStagStart: Pose = stagStart.f.pose('three-quarter', {
   note: 'Standing staggered, start: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench, right arm hanging.',
   props: STAG_PROPS,
 });
-const varStagEnd: Pose = stagEnd.f.pose('side', {
+const varStagEnd: Pose = stagEnd.f.pose('three-quarter', {
   note: 'Standing staggered, end: right elbow pulled back toward the hip, torso still.',
   props: STAG_PROPS,
 });
