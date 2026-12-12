@@ -526,3 +526,196 @@ The photos are all correctly licensed, served locally and the same image as the 
 - The exercise list shows a cover figure on every card.
 - The view buttons (Front, Side, Top, 3/4, Reset) switch the camera; dragging turns the figure; Pause works.
 - Back from an exercise returns to the list at the same scroll position (2500 px before and after) with the same query.
+
+## Round 3 (v3: hands, grips, animated variations; 2026-12-12)
+
+Two reviewers checked every exercise from all five cameras and the hands close-ups: grips (palms), variation animations, wrists and hands, and the basics. 23 findings (8 major, 15 minor), all fixed except where noted. The lead also merged 31 Unsplash / Pexels photos after looking at each one (2 rejected: a bird dog with the same-side arm and leg raised, a dip on low bars with the feet on the ground).
+
+### reviewer R1 (chest, shoulders, back; 37 exercises)
+
+Scope: the figures of figure agents A and B (`docs/build/v3/brief-figures.md`): grips and palms, variation
+animations, wrists and hands, basics from every camera. Method: `preview3d.ts <id>` (all cameras + hands cards),
+the exercise JSON next to it, `--frames=5` where a grip could flip. Severity: **major** = wrong grip or wrong movement
+shown, fault not visible, body through equipment; **minor** = unclear or could be better.
+
+#### Summary
+
+**7 findings: 2 major, 5 minor** across 37 exercises (agent A: 3 minor; agent B: 2 major, 2 minor). 30 exercises
+have no finding. Palms are on every figure and the grips match the text and labels throughout: overhand vs underhand
+vs neutral is correct and consistent between hands in every pull, row, press and raise. All 134 variations loop, and
+the cards that point at the main animation or at another exercise match it. Hands hidden behind plates occur only
+in non-grip side views (bench, overhead press, rows, deadlift), and in each case the 3/4 hands card shows them.
+
+| # | Exercise | Severity | Short |
+|---|---|---|---|
+| a5 | one-arm-dumbbell-row (standing-staggered) | major | dumbbell inside the bench at the start |
+| a6 | face-pull (end figures) | major | rope segment runs through the head |
+| a1 | barbell-bench-press (wide grip) | minor | hands at the collars, elbows at 90°: shows the flare fault |
+| a7 | back-extension-45 (bottom) | minor | arms unfold off the chest, palms flip each rep |
+| a2 | machine-chest-press (seat low) | minor | barely different from the main |
+| a3 | reverse-pec-deck (blades squeezed) | minor | scapular motion not visible |
+| a4 | lat-pulldown (close neutral) | minor | handle stops at the chin |
+
+#### Findings
+
+### a1 · barbell-bench-press · var-wide-grip-start / -end · minor · fixed: wide grip wrists 54 cm from the middle (was 60, now well inside the collars), bottom elbows about 71° from the torso via the IK pole; notes updated.
+- **Problem:** The hands sit right against the inner collars (about 2.3× shoulder width, well past the ring marks),
+  and at the bottom the upper arms are straight out at 90° from the torso (top view), the same picture as
+  `elbows-flared-wrong`. A gym-goer sees the "wide grip" card teaching the flared-elbow fault.
+- **Fix:** Bring the hands in to about 2× shoulder width (index fingers on the ring marks) and keep the elbows about
+  70-75° from the torso at the bottom, so it is wider than the main grip but clearly not the flare mistake.
+
+### a2 · machine-chest-press · var-seat-low-start / -end · minor · fixed: seat 11 cm lower (was 8; the "too low" mistake is 15), elbows kept below the hands, end hands at shoulder height (main ends ~13 cm below), dashed shoulder-height line on both keyframes.
+- **Problem:** The only change from the main animation is a seat about one hand lower; side by side with the main
+  cards the difference is a few pixels, and at phone size the card looks like the main exercise. The text's point
+  ("press forward and slightly up, like an incline press") does not read: the end arms are close to horizontal.
+- **Fix:** Lower the seat further so the handles start clearly at collarbone level, and let the end hands finish a
+  little above shoulder height (a visibly upward-sloping forearm/arm line); optionally add a dashed handle-height line
+  as the incline variations use an angle mark.
+
+### a3 · reverse-pec-deck · var-blades-squeezed-start / -end · minor · fixed: protraction +26° / -28° (was +14 / -20), shoulders ~8 cm in front of / behind a dashed torso line at the neck in the top view. Kept the top view: the model moves the shoulders mostly fore-aft, so a rear camera showed less.
+- **Problem:** The variation is about the shoulder blades (spread at the start, squeezed at the end), but in the
+  default top view the cards differ from the main (`blades-still`) only by a slightly more reached-forward shoulder
+  at the start and arms a few degrees further back at the end. At phone size the two loops look the same, so the
+  card does not show what it explains.
+- **Fix:** Exaggerate the scapular motion (clear protraction: shoulders rolled forward off the pad line at the start;
+  clear retraction: shoulders pulled back behind the torso line at the end) and use a back or high rear 3/4 camera,
+  where the distance between the shoulders visibly shrinks; keep the main `blades-still` shoulders fixed for contrast.
+
+### a4 · lat-pulldown · var-close-neutral-end · minor · fixed: V-handle end wrists 23 cm down the trunk from the neck (was 16) and 17 cm in front, lean -16°: handle at the upper-to-mid chest, elbows down in front of the ribs.
+- **Problem:** At the end of the V-handle rep the handle stops at chin/neck height (side view), with the elbows only a
+  little below the shoulders, while the figure note says "handle at the lower chest" and the main animation pulls to
+  the upper chest. The card reads as a half rep. (The V-handle itself is only a small stub behind the hands; it is
+  acceptable.)
+- **Fix:** Pull the end keyframe further: handle at the upper-to-mid chest with a slight lean back, elbows down and in
+  front of the ribs, as the note says.
+
+### a5 · one-arm-dumbbell-row · var-standing-staggered-start / -end · major · fixed: the bench now runs only under the support (left) side, its near end just left of the midline, so the dumbbell hangs free beside it; default view 3/4 (in the side view the bench is behind the dumbbell in depth).
+- **Problem:** The bench stands under the working arm. At the start the dumbbell sits inside the near end of the bench
+  top (clear in the side default view, the front view and the 3/4 view), so the arm never reaches full length and the
+  weight goes through the equipment; the support hand is on the same bench a hand-width away.
+- **Fix:** Put the bench (or a rack/box) only under the support hand, on the support side, so the working arm hangs
+  free beside it and the dumbbell clears the bench at the bottom; keep the staggered stance and the hinge.
+
+### a6 · face-pull · end (also leaning-back-right, elbows-low-right, all "hands beside the ears" figures) · major · fixed: the rope knot is computed per figure on the hands→pulley line at a fixed 45 cm strand length (a V), so at the end it sits ~20 cm in front of the face; strands and cable no longer enter the head in any figure.
+- **Problem:** The rope is drawn as one straight segment from hand to hand with the cable attached at its middle. At
+  the end, with the hands beside the ears, that segment runs straight through the head at forehead height: visible in
+  the default 3/4 view, the top view (rope across the skull, cable ending inside it) and the side view (cable line
+  into the face). It reads as the rope going through the lifter's head.
+- **Fix:** Draw the rope as two strands, each from a hand to a knot that stays on the cable line a hand's length in
+  front of the face (a V opening toward the lifter), so the knot never enters the head; at the start/mid the V just
+  narrows. The same fix applies to any other rope figure that uses the hand-to-hand segment.
+
+### a7 · back-extension-45 · start, var-spine-curl-end (and the main loop) · minor · partly fixed: the keyframes already used chest-relative hand targets and palms (identical arms in the chest frame at top and bottom). The unfold is the engine: each bone slerps along its own shortest arc, so the arms drift ~7 cm off the chest mid-rep. Added a mid keyframe for the spine curl (referenced, drift <2.5 cm) and generated back-extension-45/mid for the main loop; the lead must add "mid" to media.animation (not a field fix agents may edit).
+- **Problem:** The arms are meant to stay crossed on the chest (palms against it, per the generator note). At the top
+  (end) they are; at the bottom (start, and the curled spine-curl end) the forearms hang off the chest toward the
+  floor and the hands turn so the warm palms face outward (visible in the front and 3/4 views and the hands cards).
+  With `--frames=5` the arms visibly unfold and refold and the palms rotate about 180° every rep in the default side
+  view.
+- **Fix:** Solve the bottom keyframes with the same chest-relative hand targets as the top (hands on the opposite
+  shoulders/chest, forearms resting on the chest) and the same palm vector, so the arms ride along with the torso
+  and only the hip angle changes.
+
+### reviewer R2 (arms, core, legs; 47 exercises)
+
+Scope: the exercises of figure agents C and D (`docs/build/v3/brief-figures.md`). Checked with
+`npx tsx scripts/media/preview3d.ts <id>` (all cameras + hands cards), `--frames=5` where a grip could flip, and the
+exercise JSON. A variation card uses the camera of its end keyframe (`Variations.tsx`), so a card pointing at the
+main animation shows the main animation's default camera.
+
+#### Summary
+
+**16 findings: 6 major, 10 minor.** All 47 exercises reviewed. `coverage.ts`: 155/155 variations animated,
+480/480 figures with palms. Palms match the grips everywhere I checked (curls up, reverse curls and pushdowns down,
+hammer/rope neutral, hanging leg raise overhand, push-up-style supports palms down, both hands agreeing); no grip
+flips seen. The problems are mostly about **seeing** the grip or wrist in the default card, not wrong grips.
+
+- Root cause of b1, b5, b7, b8: a variation card plays in the camera of its **end** keyframe, so the "palms up" /
+  "bar" reference cards that point at the main animation inherit a side camera where the plate or the end-on bar
+  hides the hand, even when their neighbours in the same Grip/Attachment row are drawn in three-quarter.
+- Wrists (the user's request): the wrist curl reads in the hands cards but its whole-figure loop is almost still at
+  phone size (b3); the rolled-to-fingers bar floats (b4); three "wrist bent" mistake pairs hide the wrist under the
+  ring (b2, b6, b9); the front-squat clean-grip rack does not show the wrist at all (b13).
+- Body through body: seated calf raise toes-in (b15).
+
+#### Findings
+
+### b1 · major · fixed: variation `palms-up` now has `"view": "three-quarter"` (as palms-down), so the palms show at the bottom; no new figures.
+- **Exercise / figures:** `barbell-curl`, variation `palms-up` (-> `start` / `end`)
+- **Problem:** The card plays the main animation in its default side camera. In that view the near plate covers both hands in every frame (see the side "hands" cards), so the one grip card that should show "palms up" shows no palm. Its neighbours in the Grip row (EZ bar at yaw 35, palms down at three-quarter) both show the palms.
+- **Fix:** Draw `var-palms-up-start` / `-end` as copies of `start` / `end` with the three-quarter camera (as palms-down), or yaw ~35 like the EZ bar, and point the variation at them.
+
+### b2 · minor · fixed: pair camera yaw 65, pitch 10 (was 130/10): plate by the hip, bent-back hand shows its palm, straight one edge-on in line with the forearm.
+- **Exercise / figures:** `barbell-curl/wrists-bent-back-wrong` / `-right` (default yaw 130, pitch 10)
+- **Problem:** At phone size the two default figures are the same: from behind the elbow the bent wrist sits inside the red ring and is hidden by the forearm. The bend reads only in the three-quarter hands card. The user asked that wrist faults be clearly visible.
+- **Fix:** Use a camera from the side and slightly in front (about yaw 60–75, pitch 10) for the pair, so the back of the hand folding back toward the forearm is seen in profile, and keep the bar's plate off the hand.
+
+### b3 · minor · fixed (interim): main camera yaw 85, pitch 15 (sweep side-on), reverse curl yaw 85, pitch 20. The hand is still small at phone size; a per-exercise "open with Hands zoom" default is an engine request.
+- **Exercise / figures:** `barbell-wrist-curl`, main animation (`start` / `end`, default yaw 75, pitch 22) and the `palms-up` / `bar-in-palm` cards that use it; same for `var-palms-down-*` (yaw 70, pitch 30)
+- **Problem:** The palms and the bend read well in the hands cards (palms up, bent back about 45°, then curled about 50°). In the whole-figure card the hand is a small blob at the knee and the bar is a thin line through it: at phone size the loop looks almost still. This is the one exercise where the wrist is the whole movement.
+- **Fix:** Either open this exercise's animation and its variation row with the Hands zoom already on (an app/engine change: a per-exercise `hands: true` default), or frame the cards on the forearms and hands. Until then, use a camera nearer the profile (yaw ~85, pitch ~15) so the hand's 95° sweep is seen side-on; the bar has no plates, so it does not hide the hands.
+
+### b4 · minor · fixed: wrists bent back 65° (main 45°), bar touching the palm side of the hand tip (offset = half hand + 1.5 cm toward the palm), label "bar on the fingertips".
+- **Exercise / figures:** `barbell-wrist-curl/var-roll-to-fingers-start` (variation `roll-to-fingers`)
+- **Problem:** The bar is offset about 5 cm past the hand along its length. The hands are flat (no fingers), so in the three-quarter view and its hands card the bar floats under the hands with a gap: it reads as a dropped bar, not as a bar hanging in curled fingers. In the default card it looks almost the same as the main `start`, so the Range row's two cards show nearly the same loop.
+- **Fix:** Put the bar touching the tip of the hand (offset = hand length, not hand length + 4 cm), bend the wrists further back than the main start (about -65°), and add a short label "bar on the fingertips". If the engine can open the hand (fingers bent around a bar), that would be the clearest; otherwise the label carries it.
+
+### b5 · major · fixed: both `bar` variations have `"view": "three-quarter"` (the reverse-grip camera); bar and palms (up / backs of hands down) show.
+- **Exercise / figures:** `cable-curl`, variation `bar` (-> `start` / `end`); `cable-triceps-pushdown`, variation `bar` (-> `start` / `end`)
+- **Problem:** Both "bar" cards play the main animation in its side camera. From the side the bar is seen end-on (a dot) and the hand edge-on, so neither the bar nor the palms (up for the curl, down for the pushdown) can be seen; the cards look like a single handle. They sit in an Attachment row next to the rope (yaw 32 / three-quarter) and the reverse grip (three-quarter), which show their grip well, so the reference grip of each row is the one that does not show.
+- **Fix:** Draw `var-bar-start` / `-end` as copies of `start` / `end` in the three-quarter camera (the reverse-grip and rope cameras), and point both `bar` variations at them; `facing-pulley` (cable curl, an arm-position card) can stay on the side view.
+
+### b6 · minor · fixed: pair camera yaw 55, pitch 25 (along the bend the handle points at the camera, so the plate always covers the hand there), labels "wrist curled in" / "wrist straight". Kept the 70° bend (it was already past the 45–50° asked).
+- **Exercise / figures:** `concentration-curl/wrist-curling-wrong` / `-right` (default yaw 37, pitch 5)
+- **Problem:** The hand sits behind the dumbbell's near plate and inside the ring, so in the default card and in the default hands card the curled wrist (wrong) and the straight wrist (right) look the same; only the three-quarter hands card shows a difference (palm visible in the right figure). This is one of the wrist mistakes the user asked to see clearly.
+- **Fix:** Turn the pair's camera so the forearm is seen from the thumb side, with the dumbbell's plates off the hand (about yaw 60–70, pitch 15), bend the wrong wrist further (about 45–50° toward the forearm), and add short labels ("wrist curled in" / "wrist straight") as the wrist curl's bounce pair does.
+
+### b7 · major · fixed: `palms-up` and `supinating` have `"view": "front"`: palms forward vs palms in at the bottom, the turn visible in between.
+- **Exercise / figures:** `dumbbell-curl`, Grip row: `palms-up` (-> `start` / `end`) and `supinating` (`var-supinating-start` -> `end`)
+- **Problem:** A variation card is drawn in the camera of its **end** keyframe (`Variations.tsx`: `loaded = v.pose ?? v.animation.end`). Both cards therefore play in the main side view, where the near dumbbell plate covers the hand in every frame (side hands cards of `start` and `end`). The front camera chosen for `var-supinating-start` is never used. The row is about the forearm turning (palm toward the thigh -> palm up), and neither card shows a palm or the turn.
+- **Fix:** Draw `var-supinating-end` (a copy of `end` in the front or three-quarter camera) and `var-palms-up-start` / `-end` (copies of `start` / `end` in the same camera), and point the two cards at them. Check the other cards that mix a main keyframe with a `var-*` keyframe: the card's camera is the end keyframe's.
+
+### b8 · major · fixed: `palms-up` has `"view": "three-quarter"` (as its palms-down neighbour).
+- **Exercise / figures:** `hammer-curl`, variation `palms-up` (-> `dumbbell-curl/start` / `end`)
+- **Problem:** Same cause as b7: the card plays the dumbbell curl in its side camera, with the plate over the hand, so in the hammer curl's Grip row (palms up / thumbs up / palms down) the palms-up card shows no palm. The thumbs-up card (side) still reads from the dumbbell's orientation, and palms-down (three-quarter) is clear.
+- **Fix:** Point it at the front or three-quarter copies proposed in b7 (`dumbbell-curl/var-palms-up-start` / `-end`), or draw `hammer-curl/var-palms-up-start` / `-end` in the palms-down card's three-quarter camera.
+
+### b9 · minor · fixed: pair camera three-quarter (yaw 45, pitch 20, was 110/5): plates clear of the hands, palms toward the camera in the wrong figure, edge-on in the right one.
+- **Exercise / figures:** `preacher-curl/wrists-bent-back-wrong` / `-right` (default yaw 110, pitch 5)
+- **Problem:** As in b2: from behind the elbow, the red/green ring sits on the hand and the near plate is right behind it, so the default pair looks identical at phone size. The three-quarter hands card shows the fault well (palm turned toward the camera in the wrong figure, palm up in the right one).
+- **Fix:** Use about the three-quarter camera for the pair (it already reads in the hands card), or a side camera from in front of the pad (yaw ~60, pitch 10) so the hand's angle to the forearm is seen in profile.
+
+### b10 · minor · fixed: `hips-turn` has `"view": "top"`, so both Hips cards are seen from above; no new figures.
+- **Exercise / figures:** `cable-woodchop`, Hips row: `hips-turn` (-> `start` / `end`, front) and `hips-square` (`var-hips-square-*`, top)
+- **Problem:** The two cards of the row open in different cameras, so the one thing they compare (hips and back foot turning vs. hips square) is not seen side by side: from the front the main animation's hip turn and back-foot pivot are hard to tell apart from a trunk-only turn, while the hips-square card is seen from above.
+- **Fix:** Add top-camera copies of `start` / `end` (`var-hips-turn-start` / `-end`) and point `hips-turn` at them, so both cards show the pelvis and feet from above (as D did for the stance-width rows).
+
+### b11 · minor · fixed: thorax turned 36° (was 32) plus a 10° side bend toward the left, upper curl 20°; keyframes in a camera from the feet and above (yaw 0, pitch 60), where the raised right shoulder and the trunk turn read.
+- **Exercise / figures:** `crunch/var-twisting-start` / `-end` (variation `twisting`, default three-quarter)
+- **Problem:** At phone size the twisting card's end looks almost like the straight crunch's end: the trunk turns only a little and, from the three-quarter camera, the lifted shoulder points roughly at the camera, so "shoulder toward the opposite knee" does not read. From the top the turn is visible but still small.
+- **Fix:** Turn the curled thorax more (about 30–35°, one shoulder blade clearly off the floor, the other lower) and use a camera from the feet and above (about yaw 0–20, pitch 35) or the top view, so the shoulder visibly travels toward the opposite knee.
+
+### b12 · minor · fixed: both Bar position cards have `"camera": { "yaw": 130, "pitch": 15 }` (from behind and to the right). Not yaw 65–70 as suggested: there the far plate covers the head; from behind the bar sits clearly on the traps vs lower across the shoulder blades.
+- **Exercise / figures:** `barbell-back-squat`, Bar position row: `high-bar` (-> `start` / `end`, side) and `low-bar` (`var-low-bar-*`, side)
+- **Problem:** The row is about where the bar sits (top of the traps vs. across the rear delts). In the exact side view the near plate covers the head, neck and shoulders in both cards, so the bar's place on the back shows only as the bar-end dot behind a see-through plate; what reads is only the extra forward lean of the low-bar card. (Same issue as V25 for the front squat.)
+- **Fix:** Draw both cards with a slightly turned side camera (about yaw 65–70, pitch 10), as was done for the front squat, so the bar on the back and the hands are clear of the plate; for `high-bar` this needs `var-high-bar-*` copies of `start` / `end`.
+
+### b13 · major · fixed: clean-grip hands were above the bar (bar on the backs of the fingers); now wrists 7 cm in front of the bar at its height, hands bent back ~65° pointing back to the shoulders, palms up, fingertips under the bar. `clean-grip` and `cross-arm` cards use camera yaw 35, pitch 35. Main animation keeps its side camera (palms read from top/front). Elbows now ~10 cm from the midline (was 14.5): with the wrists lower the IK cannot keep them wider.
+- **Exercise / figures:** `front-squat`, Rack position row: `clean-grip` (-> `start` / `end`, default yaw 68, pitch 5); also the main animation
+- **Problem:** The brief names the front-squat rack as a place where the wrist must read clearly. In the default card the hands are hidden at the shoulder behind the near plate; in both hands cards the hand is a dark sliver lying on the shoulder, with at most a thin edge of palm, so "fingertips under the bar, palms up, wrists bent back, elbows high" cannot be seen. The cross-arm card next to it shows its hands clearly (backs of the hands on the opposite shoulders).
+- **Fix:** Draw `var-clean-grip-start` / `-end` with a camera from in front and above (about yaw 35–45, pitch 30–35) so the upturned palms and the bar on the fingers show; make sure the hand is set with `hand:` so it points back toward the shoulder (wrist extended about 70–90°) with the palm up. Consider the same camera for the main animation, or at least check its hands card.
+
+### b14 · minor · fixed: ankles -20° / 50° (was -15 / 40), labels "toes to shins" / "toes pointed" on all four keyframes.
+- **Exercise / figures:** `leg-curl/var-feet-flexed-*` and `var-feet-pointed-*` (Feet row, side)
+- **Problem:** The two loops differ only in the ankle angle of a foot drawn a few pixels long at the far end of the figure. Zoomed in it reads (flexed: foot at right angles to the shin; pointed: foot in line with it), but at phone size the two cards look the same. (Agent D raised this too.)
+- **Fix:** Add short labels on the foot ("toes to shins" / "toes pointed"), as the leg extension's toe cards have ("toes in" / "toes out"), and exaggerate the angles slightly (flexed about -20°, pointed about 50°).
+
+### b15 · major · fixed: the ankles (and so hips, knees, shins) stay where they are with straight feet; only the foot turns about the ankle (knee pole no longer follows the toes). Toes-in ankles 2 cm wider so the big toes meet instead of overlapping. Toes-out checked: heels stay apart.
+- **Exercise / figures:** `seated-calf-raise/var-toes-in-end` (and, less, `var-toes-in-start`); front, default
+- **Problem:** In the main animation the shins are vertical and hip-width apart under the knee pad. In the toes-in card the thighs swing in so far that the knees meet and pass through each other at the top of the raise, and the shins form an X; at the start they nearly touch. The card reads as "knees crossed", and the variation is only about turning the feet (about 30°), with the knees held by the pad.
+- **Fix:** Keep the hips, knees and shins exactly as in `start` / `end` and turn only the feet about the shin's long axis (rotate the foot/heel around the toe-ankle line instead of letting the knee follow). Check `var-toes-out-*` the same way: there the heels come together at the top.
+
+### b16 · minor · fixed: same change as b15: ankles keep the start width through the raise, only the feet turn (toes-in ankles 2 cm wider so the toes do not overlap).
+- **Exercise / figures:** `standing-calf-raise/var-toes-in-end` and `var-toes-out-end` (front, default)
+- **Problem:** Same pattern as b15, milder: at the top of the raise the ankles draw together, so with toes in the toes overlap at the centre of the platform and with toes out the heels touch. Feet that start hip-width should stay hip-width.
+- **Fix:** Keep the ankles at the start's width through the raise and turn only the feet.
