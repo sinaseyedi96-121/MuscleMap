@@ -56,6 +56,8 @@ function hang(h: Hang, grip: Grip = 'overhand'): Figure {
     const sgn = s === 'R' ? -1 : 1;
     f.armTo(s, [sgn * g.x, g.y - 3.2, g.z], { pole: [sgn * -g.pole[0], g.pole[1], g.pole[2]], hand: g.hand });
   }
+  // Hands point up over the handles: overhand palms face forward, underhand toward the lifter, neutral each other.
+  f.palm('both', grip === 'underhand' ? 'back' : grip === 'neutral' ? 'in' : 'forward');
   return f;
 }
 
@@ -104,8 +106,12 @@ const craneWrong = pose(
 );
 const craneRight = pose(endF, 'side', 'Top: head neutral, chest pulled close to the handles.');
 
-const varUnder = pose(hang({ ...TOP, neck: [217, -10] }, 'underhand'), 'front', 'Underhand grip, top: palms facing you, hands about shoulder-width, elbows in front of the ribs.');
-const varNeutral = pose(hang({ ...TOP, neck: [214, -10] }, 'neutral'), 'front', 'Neutral grip, top: palms facing each other on the parallel handles, elbows in front of the body.');
+// Grip variations: full reps, front view (palms and wrists face the camera or each other).
+const START_H: Hang = { reach: 57.8, z: -2, pitch: -2, spine: [-2, 0, 0], elevate: -6, protract: -6 };
+const varUnderStart = pose(hang(START_H, 'underhand'), 'front', 'Underhand grip, start: hanging with straight arms, palms facing you, hands about shoulder-width.');
+const varUnderEnd = pose(hang({ ...TOP, neck: [217, -10] }, 'underhand'), 'front', 'Underhand grip, top: palms facing you, elbows in front of the ribs.');
+const varNeutralStart = pose(hang(START_H, 'neutral'), 'front', 'Neutral grip, start: hanging from the parallel handles with straight arms, palms facing each other.');
+const varNeutralEnd = pose(hang({ ...TOP, neck: [214, -10] }, 'neutral'), 'front', 'Neutral grip, top: palms facing each other, elbows in front of the body.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -114,6 +120,8 @@ export default (): Record<string, Pose> => ({
   'shoulders-shrugged-right': shrugRight,
   'neck-craning-wrong': craneWrong,
   'neck-craning-right': craneRight,
-  'var-underhand': varUnder,
-  'var-neutral': varNeutral,
+  'var-underhand-start': varUnderStart,
+  'var-underhand-end': varUnderEnd,
+  'var-neutral-start': varNeutralStart,
+  'var-neutral-end': varNeutralEnd,
 });

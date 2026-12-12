@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Short step, bottom: torso upright, front knee travels forward over the toes.",
+  "joints": {
+    "head": [0, 115.1, -18.3], "neck": [0, 97.2, -19.3], "thorax": [0, 74.2, -18.3], "lumbar": [0, 57.2, -19.3], "pelvis": [0, 42.2, -19.3],
+    "shoulderR": [-18.8, 92.2, -18.1], "elbowR": [-21.6, 59.4, -16.2], "wristR": [-23.9, 33.8, -12], "handR": [-24.5, 26.5, -10.7],
+    "hipR": [-9, 42.2, -19.3], "kneeR": [-12.5, 42.2, 24.5], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 92.2, -18.1], "elbowL": [21.6, 59.4, -16.2], "wristL": [23.9, 33.8, -12], "handL": [24.5, 26.5, -10.7],
+    "hipL": [9, 42.2, -19.3], "kneeL": [10.8, 4.1, -41.3], "ankleL": [10, 17.9, -82], "toeL": [10, 2.5, -70]
+  },
+  "palms": { "R": [10, -0.8, 0.1], "L": [-10, -0.8, 0.1] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

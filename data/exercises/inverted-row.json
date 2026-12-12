@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "brachialis", "brachioradialis", "teres-major"] },
       "explanation": "Palms facing your feet, hands a little wider than the shoulders: the elbows tend to travel out a bit, bringing in more upper-back and rear-delt work.",
       "evidence": "limited",
-      "evidenceNote": "Based on anatomy and on rowing studies with small differences between grips; not tested in the inverted row directly."
+      "evidenceNote": "Based on anatomy and on rowing studies with small differences between grips; not tested in the inverted row directly.",
+      "animation": { "start": "inverted-row/start", "end": "inverted-row/end" }
     },
     {
       "id": "underhand",
@@ -48,7 +49,7 @@
       "explanation": "Palms facing your head, hands about shoulder-width: the elbows stay closer to the body and the biceps get better leverage.",
       "evidence": "limited",
       "evidenceNote": "Follows from forearm anatomy (the biceps pulls best with the palm up); not compared directly in the inverted row.",
-      "pose": "inverted-row/var-underhand"
+      "animation": { "start": "inverted-row/var-underhand-start", "end": "inverted-row/var-underhand-end" }
     },
     {
       "id": "knees-bent",
@@ -58,7 +59,7 @@
       "explanation": "Bending the knees and putting the feet flat takes some of your weight on the legs, so the row is easier. The same back muscles work; the glutes help hold the hips up.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: with the feet closer and the knees bent, the legs carry more of the body's weight, so the arms pull less of it.",
-      "pose": "inverted-row/var-knees-bent"
+      "animation": { "start": "inverted-row/var-knees-bent-start", "end": "inverted-row/var-knees-bent-end" }
     },
     {
       "id": "feet-elevated",
@@ -68,7 +69,7 @@
       "explanation": "Raising the feet level with the bar puts the body horizontal or lower, so you lift more of your weight. The muscles are the same; the row gets harder.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the more horizontal the body, the larger the share of bodyweight the arms have to pull.",
-      "pose": "inverted-row/var-feet-elevated"
+      "animation": { "start": "inverted-row/var-feet-elevated-start", "end": "inverted-row/var-feet-elevated-end" }
     }
   ],
   "mistakes": [

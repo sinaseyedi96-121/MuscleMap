@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["adductor-magnus", "erector-spinae"] },
       "explanation": "Both feet on the floor: the hamstrings and glutes do the work while the back holds still, and you can load it heavily.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what the hip extensors do; studies comparing the two-leg and single-leg versions directly are few."
+      "evidenceNote": "Follows from what the hip extensors do; studies comparing the two-leg and single-leg versions directly are few.",
+      "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end" }
     },
     {
       "id": "single-leg",
@@ -46,7 +47,7 @@
       "explanation": "Standing on one leg makes the side glute (gluteus medius) work hard to keep the pelvis level, and each leg works on its own. You will use much less weight.",
       "evidence": "limited",
       "evidenceNote": "Follows from single-leg balance mechanics (the gluteus medius keeps the pelvis level when you stand on one leg); direct comparisons with the two-leg version are few.",
-      "pose": "romanian-deadlift/var-single-leg"
+      "animation": { "start": "romanian-deadlift/var-single-leg-start", "end": "romanian-deadlift/var-single-leg-end" }
     }
   ],
   "mistakes": [

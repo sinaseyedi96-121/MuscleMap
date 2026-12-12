@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "More knee bend, bottom: knees bent about 45°, hips lower, torso a little more upright.",
+  "joints": {
+    "head": [0, 147.8, 30.9], "neck": [0, 131.4, 23.5], "thorax": [0, 112, 11.2], "lumbar": [0, 98.7, 0.6], "pelvis": [0, 86.7, -8.4],
+    "shoulderR": [-18.7, 126, 22.8], "elbowR": [-10.7, 94.6, 16.2], "wristR": [-3.5, 69.7, 15.3], "handR": [-3.5, 63, 11.9],
+    "hipR": [-9, 86.7, -8.4], "kneeR": [-15.4, 48.3, 12], "ankleR": [-15, 7, 0], "toeR": [-19, 3, 18.7],
+    "shoulderL": [18.7, 126, 22.8], "elbowL": [10.7, 94.6, 16.2], "wristL": [3.5, 69.7, 15.3], "handL": [3.5, 63, 11.9],
+    "hipL": [9, 86.7, -8.4], "kneeL": [15.4, 48.3, 12], "ankleL": [15, 7, 0], "toeL": [19, 3, 18.7]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "frame", "from": [0, 0, -98], "to": [0, 205, -98], "width": 7 },
+    { "type": "frame", "from": [-28, 0, -105], "to": [28, 0, -105], "width": 5 },
+    { "type": "frame", "from": [0, 205, -98], "to": [0, 205, -85], "width": 5 },
+    { "type": "stack", "at": [0, 2, -115], "h": 70 },
+    { "type": "frame", "from": [0, 14, -98], "to": [0, 14, -91], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 14, -90], "handle": "rope" }
+  ]
+}

@@ -55,6 +55,8 @@ function lifter(o: Opt): Figure {
     const w: V3 = [wx(s), mid[1], z];
     f.armTo(s, w, { pole: [sg(s) * 0.6, -1, -0.2], hand: [-sg(s) * 0.15, 0.25, 1] });
   }
+  // Both hands wrapped around the one handle, palms facing each other.
+  f.palm('both', 'in');
   return f;
 }
 const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: PROPS, marks });

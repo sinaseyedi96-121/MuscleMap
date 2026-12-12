@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "Palms up on a bar gives the biceps its best leverage; an EZ bar angles the wrists a little for comfort.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
     },
     {
       "id": "rope",
@@ -46,7 +47,7 @@
       "explanation": "Holding a rope with the thumbs up turns it into a cable hammer curl: the brachioradialis and brachialis take a bigger share.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
-      "pose": "cable-curl/var-rope"
+      "animation": { "start": "cable-curl/var-rope-start", "end": "cable-curl/var-rope-end" }
     },
     {
       "id": "facing-pulley",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "The standard setup: the upper arms hang by your sides and the biceps works through its normal range.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from biceps anatomy; cable setups have been compared only in small studies."
+      "evidenceNote": "Reasoning from biceps anatomy; cable setups have been compared only in small studies.",
+      "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
     },
     {
       "id": "facing-away",
@@ -65,7 +67,7 @@
       "explanation": "With your back to a low pulley and one arm drawn slightly behind you, the long head of the biceps, which starts above the shoulder joint, is stretched more at the bottom.",
       "evidence": "limited",
       "evidenceNote": "The extra stretch follows from anatomy, as in the incline dumbbell curl. Whether it builds more biceps than the standard setup has not been settled.",
-      "pose": "cable-curl/var-facing-away"
+      "animation": { "start": "cable-curl/var-facing-away-start", "end": "cable-curl/var-facing-away-end" }
     }
   ],
   "mistakes": [

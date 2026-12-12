@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["adductor-magnus", "adductor-longus", "adductor-brevis"], "secondary": ["gracilis", "pectineus"] },
       "explanation": "Sitting upright against the pad is the standard setup and trains the adductors as a group.",
       "evidence": "limited",
-      "evidenceNote": "Standard anatomy of hip adduction; torso positions on this machine have hardly been studied."
+      "evidenceNote": "Standard anatomy of hip adduction; torso positions on this machine have hardly been studied.",
+      "animation": { "start": "hip-adduction-machine/var-upright-start", "end": "hip-adduction-machine/var-upright-end" }
     },
     {
       "id": "lean-forward",
@@ -46,7 +47,7 @@
       "explanation": "Leaning the torso forward bends the hips more, which some lifters feel more in the inner thighs. It is a popular idea rather than a shown effect.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only; not compared in studies.",
-      "pose": "hip-adduction-machine/var-lean-forward"
+      "animation": { "start": "hip-adduction-machine/var-lean-forward-start", "end": "hip-adduction-machine/var-lean-forward-end" }
     }
   ],
   "mistakes": [

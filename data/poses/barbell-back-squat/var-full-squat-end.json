@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Full depth, bottom: hip crease below the top of the knees, chest up, heels down.",
+  "joints": {
+    "head": [0, 103.1, 20.9], "neck": [0, 86.9, 13], "thorax": [0, 68.4, -0.5], "lumbar": [0, 55.2, -11.3], "pelvis": [0, 43, -20],
+    "shoulderR": [-18.8, 82.3, 10.9], "elbowR": [-39.1, 64.2, -7.8], "wristR": [-40, 86.9, 5], "handR": [-40, 92.9, 9.4],
+    "hipR": [-9, 43, -20], "kneeR": [-24.1, 43.2, 21.3], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 82.3, 10.9], "elbowL": [39.1, 64.2, -7.8], "wristL": [40, 86.9, 5], "handL": [40, 92.9, 9.4],
+    "hipL": [9, 43, -20], "kneeL": [24.1, 43.2, 21.3], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
+  },
+  "palms": { "R": [0, -5.9, 8.1], "L": [0, -5.9, 8.1] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

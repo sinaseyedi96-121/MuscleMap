@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "brachialis", "brachioradialis"] },
       "explanation": "The classic handle: hands close together with palms facing, so the elbows stay near the body and travel back toward the hips, in line with the lats.",
       "evidence": "limited",
-      "evidenceNote": "Based on the lats' line of pull (they draw the upper arm down and back toward the hip). Handles on the T-bar row have not been compared directly."
+      "evidenceNote": "Based on the lats' line of pull (they draw the upper arm down and back toward the hip). Handles on the T-bar row have not been compared directly.",
+      "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end" }
     },
     {
       "id": "wide-overhand",
@@ -47,7 +48,7 @@
       "explanation": "Wide handles move the elbows out from the body, which shifts more of the work to the upper back and rear delts.",
       "evidence": "limited",
       "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm, the rear delt's main job. Direct studies are few.",
-      "pose": "t-bar-row/var-wide-overhand"
+      "animation": { "start": "t-bar-row/var-wide-overhand-start", "end": "t-bar-row/var-wide-overhand-end" }
     },
     {
       "id": "torso-45",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior", "erector-spinae"] },
       "explanation": "The usual position: easier on the lower back for heavy sets, with a slightly shorter pull than a flatter torso.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from the direction of the pull relative to the torso; torso angles in rowing have been studied very little."
+      "evidenceNote": "Reasoning from the direction of the pull relative to the torso; torso angles in rowing have been studied very little.",
+      "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end" }
     },
     {
       "id": "torso-low",
@@ -66,7 +68,7 @@
       "explanation": "Leaning further forward pulls the arms straight back toward the torso over a longer range, but the lower back has to work harder to hold the position.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from mechanics (a more horizontal torso is a longer lever on the lower back); not compared directly for muscle growth.",
-      "pose": "t-bar-row/var-torso-low"
+      "animation": { "start": "t-bar-row/var-torso-low-start", "end": "t-bar-row/var-torso-low-end" }
     }
   ],
   "mistakes": [

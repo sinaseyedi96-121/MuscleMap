@@ -43,7 +43,8 @@
           "citation": "Glassbrook DJ, Helms ER, Brown SR, Storey AG (2017). A review of the biomechanical differences between the high-bar and low-bar back-squat. J Strength Cond Res 31(9):2618-2634.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" }
     },
     {
       "id": "low-bar",
@@ -59,7 +60,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
         }
       ],
-      "pose": "barbell-back-squat/var-low-bar"
+      "animation": { "start": "barbell-back-squat/var-low-bar-start", "end": "barbell-back-squat/var-low-bar-end" }
     },
     {
       "id": "normal-stance",
@@ -78,7 +79,8 @@
           "citation": "McCaw ST, Melrose DR (1999). Stance width and bar load effects on leg muscle activity during the parallel squat. Med Sci Sports Exerc 31(3):428-436.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-back-squat/var-normal-stance-start", "end": "barbell-back-squat/var-normal-stance-end" }
     },
     {
       "id": "wide-stance",
@@ -98,7 +100,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
         }
       ],
-      "pose": "barbell-back-squat/var-wide-stance"
+      "animation": { "start": "barbell-back-squat/var-wide-stance-start", "end": "barbell-back-squat/var-wide-stance-end" }
     },
     {
       "id": "half-squat",
@@ -114,7 +116,7 @@
           "url": "https://doi.org/10.1007/s00421-019-04181-y"
         }
       ],
-      "pose": "barbell-back-squat/var-half-squat"
+      "animation": { "start": "barbell-back-squat/var-half-squat-start", "end": "barbell-back-squat/var-half-squat-end" }
     },
     {
       "id": "full-squat",
@@ -129,7 +131,8 @@
           "citation": "Kubo K, Ikebukuro T, Yata H (2019). Effects of squat training with different depths on lower limb muscle volumes. Eur J Appl Physiol 119(9):1933-1942.",
           "url": "https://doi.org/10.1007/s00421-019-04181-y"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-back-squat/var-full-squat-start", "end": "barbell-back-squat/var-full-squat-end" }
     }
   ],
   "mistakes": [

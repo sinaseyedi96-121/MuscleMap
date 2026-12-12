@@ -43,7 +43,8 @@
           "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
-      ]
+      ],
+      "animation": { "start": "pull-up/start", "mid": "pull-up/mid", "end": "pull-up/end" }
     },
     {
       "id": "underhand",
@@ -59,7 +60,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
       ],
-      "pose": "pull-up/var-underhand"
+      "animation": { "start": "pull-up/var-underhand-start", "mid": "pull-up/var-underhand-mid", "end": "pull-up/var-underhand-end" }
     },
     {
       "id": "neutral",
@@ -69,7 +70,7 @@
       "explanation": "Palms facing each other on parallel handles: a middle ground that many lifters find easier on the shoulders and elbows, with more help from the brachioradialis.",
       "evidence": "limited",
       "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few.",
-      "pose": "pull-up/var-neutral"
+      "animation": { "start": "pull-up/var-neutral-start", "mid": "pull-up/var-neutral-mid", "end": "pull-up/var-neutral-end" }
     },
     {
       "id": "wide-overhand",
@@ -79,7 +80,7 @@
       "explanation": "Hands well outside the shoulders shorten the pull and reduce help from the arms. The popular claim that it builds wider lats is not established.",
       "evidence": "limited",
       "evidenceNote": "EMG studies show the lats working hard with every grip width; no study shows that a wide grip builds more lat width than other grips.",
-      "pose": "pull-up/var-wide-overhand"
+      "animation": { "start": "pull-up/var-wide-overhand-start", "mid": "pull-up/var-wide-overhand-mid", "end": "pull-up/var-wide-overhand-end" }
     }
   ],
   "mistakes": [

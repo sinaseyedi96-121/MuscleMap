@@ -1,0 +1,22 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Neutral grip (palms facing each other on parallel handles), top: chin over the bar.",
+  "joints": {
+    "head": [0, 234.7, -14.1], "neck": [0, 217, -11], "thorax": [0, 195.1, -4.1], "lumbar": [0, 178.5, -0.1], "pelvis": [0, 163.9, 3.3],
+    "shoulderR": [-17.5, 208.4, -11.1], "elbowR": [-32.7, 206.5, 18.1], "wristR": [-22, 221.8, 0], "handR": [-22, 229.3, 0],
+    "hipR": [-9, 163.9, 3.3], "kneeR": [-9.8, 121.4, 14.7], "ankleR": [-10.5, 78.4, 15.4], "toeR": [-11.8, 65.2, 29.6],
+    "shoulderL": [17.5, 208.4, -11.1], "elbowL": [32.7, 206.5, 18.1], "wristL": [22, 221.8, 0], "handL": [22, 229.3, 0],
+    "hipL": [9, 163.9, 3.3], "kneeL": [9.8, 121.4, 14.7], "ankleL": [10.5, 78.4, 15.4], "toeL": [11.8, 65.2, 29.6]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "frame", "from": [-65, 233, -18], "to": [65, 233, -18], "width": 4 },
+    { "type": "frame", "from": [-65, 233, -18], "to": [-65, 255, -18], "width": 4 },
+    { "type": "frame", "from": [65, 233, -18], "to": [65, 255, -18], "width": 4 },
+    { "type": "frame", "from": [-22, 233, -18], "to": [-22, 225, -14], "width": 3 },
+    { "type": "frame", "from": [22, 233, -18], "to": [22, 225, -14], "width": 3 },
+    { "type": "bar", "at": [-22, 225, 0], "axis": [0, 0, 1], "length": 28 },
+    { "type": "bar", "at": [22, 225, 0], "axis": [0, 0, 1], "length": 28 }
+  ]
+}

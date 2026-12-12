@@ -38,7 +38,7 @@
       "explanation": "Supporting yourself on your bottom knee shortens the lever, so the hold is easier. A good starting point.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a shorter body lever means less load on the trunk muscles. The same muscles work.",
-      "pose": "side-plank/var-knees-bent"
+      "animation": { "start": "side-plank/var-knees-bent-start", "end": "side-plank/var-knees-bent-end" }
     },
     {
       "id": "legs-straight",
@@ -57,7 +57,8 @@
           "citation": "McGill S, Juker D, Kropf P (1996). Quantitative intramuscular myoelectric activity of quadratus lumborum during a wide variety of tasks. Clin Biomech 11(3):170-172.",
           "url": "https://doi.org/10.1016/0268-0033(95)00056-9"
         }
-      ]
+      ],
+      "animation": { "start": "side-plank/start", "end": "side-plank/end" }
     },
     {
       "id": "top-leg-lifted",
@@ -73,7 +74,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/22034614/"
         }
       ],
-      "pose": "side-plank/var-top-leg-lifted"
+      "animation": { "start": "side-plank/end", "end": "side-plank/var-top-leg-lifted-end" }
     }
   ],
   "mistakes": [

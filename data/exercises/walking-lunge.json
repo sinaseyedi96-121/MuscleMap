@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "Shorter steps with an upright torso let the front knee travel further forward, so the quads do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
+      "animation": { "start": "walking-lunge/var-short-upright-start", "end": "walking-lunge/var-short-upright-end" }
     },
     {
       "id": "long-lean",
@@ -46,7 +47,7 @@
       "explanation": "Longer steps with a slight forward lean bend the front hip more, so the glutes and adductors do a bigger share.",
       "evidence": "limited",
       "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "pose": "walking-lunge/var-long-lean"
+      "animation": { "start": "walking-lunge/var-long-lean-start", "end": "walking-lunge/var-long-lean-end" }
     }
   ],
   "mistakes": [

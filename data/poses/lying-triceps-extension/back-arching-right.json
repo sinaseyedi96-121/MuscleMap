@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 108, "pitch": 14 },
   "note": "Hips and back on the bench, feet flat on the floor.",
   "joints": {
     "head": [0, 55.9, -72.2], "neck": [0, 54.3, -54.3], "thorax": [0, 58.5, -31.7], "lumbar": [0, 59.8, -14.7], "pelvis": [0, 57, 0],
@@ -8,6 +9,7 @@
     "shoulderL": [18.8, 54.9, -49.3], "elbowL": [18.8, 87.4, -55.3], "wristL": [18.8, 96, -79.8], "handL": [18.8, 98.5, -86.9],
     "hipL": [9, 57, 0], "kneeL": [27.2, 49.7, 39.4], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
   },
+  "palms": { "R": [0, 9.4, 3.3], "L": [0, 9.4, 3.3] },
   "props": [
     { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
     { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },

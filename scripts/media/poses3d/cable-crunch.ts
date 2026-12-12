@@ -58,6 +58,8 @@ function lifter(o: Opt): Figure {
   for (const s of sides) {
     const w = add3(add3(add3(c.o, mul3(c.z, fw)), mul3(c.y, upw)), mul3(c.x, sg(s) * 8));
     f.armTo(s, w, { pole: add3(add3(mul3(c.z, 0.5), mul3(c.y, -1)), mul3(c.x, sg(s) * 0.5)), hand: add3(mul3(c.y, 0.6), mul3(c.z, 0.4)) });
+    // Rope ends held beside the head: palms facing in (toward the head).
+    f.palm(s, mul3(c.x, -sg(s)));
   }
   return f;
 }
@@ -77,7 +79,9 @@ const hingeWrong = pose(lifter({ thigh: -30, pitch: 52, spine: seg(2, -2, 2), he
 const hingeRight = pose(endF, 'side', 'Hips still over the knees, spine curling down.');
 
 // Seen from behind and above: the turned shoulders show (from the front the weight stack hides the lifter).
-const varTwist = pose(lifter({ spine: CURL, head: 6, twist: [0, 16, 24] }), 'back', 'Bottom, twisting: trunk curled and turned about 40° so the right elbow travels toward the left knee.', { yaw: 180, pitch: 35 });
+const TWIST_CAM = { yaw: 180, pitch: 35 };
+const varTwistStart = pose(startF, 'back', 'Top, seen from behind: back straight, rope ends beside the head.', TWIST_CAM);
+const varTwistEnd = pose(lifter({ spine: CURL, head: 6, twist: [0, 16, 24] }), 'back', 'Bottom, twisting: trunk curled and turned about 40° so the right elbow travels toward the left knee.', TWIST_CAM);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -86,5 +90,6 @@ export default (): Record<string, Pose> => ({
   'neck-yanking-right': yankRight,
   'hips-hinging-wrong': hingeWrong,
   'hips-hinging-right': hingeRight,
-  'var-twisting': varTwist,
+  'var-twisting-start': varTwistStart,
+  'var-twisting-end': varTwistEnd,
 });

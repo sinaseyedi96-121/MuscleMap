@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Torso at about 45°, end: bar pulled to the upper stomach, torso angle unchanged.",
+  "joints": {
+    "head": [0, 141, 22.8], "neck": [0, 127.5, 11], "thorax": [0, 110.3, -4.2], "lumbar": [0, 98.8, -16.8], "pelvis": [0, 88, -27.2],
+    "shoulderR": [-18.5, 126.1, 5], "elbowR": [-38.9, 108.4, -13.9], "wristR": [-25, 93.7, 2.4], "handR": [-21, 89.4, 7.2],
+    "hipR": [-9, 88, -27.2], "kneeR": [-12.6, 49.6, -6], "ankleR": [-13, 7, 0], "toeR": [-15.7, 3, 18.9],
+    "shoulderL": [18.5, 126.1, 5], "elbowL": [38.9, 108.4, -13.9], "wristL": [25, 93.7, 2.4], "handL": [21, 89.4, 7.2],
+    "hipL": [9, 88, -27.2], "kneeL": [12.6, 49.6, -6], "ankleL": [13, 7, 0], "toeL": [15.7, 3, 18.9]
+  },
+  "palms": { "R": [4.3, -4.6, -7.8], "L": [-4.3, -4.6, -7.8] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "pelvis", "a": "neck", "b": { "joint": "pelvis", "dz": 30 }, "label": "45°" }
+  ]
+}

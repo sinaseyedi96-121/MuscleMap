@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer bend the knees more, so the quads help a little and the hamstrings less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "animation": { "start": "glute-bridge/var-feet-closer-start", "end": "glute-bridge/var-feet-closer-end" }
     },
     {
       "id": "feet-farther",
@@ -47,7 +48,7 @@
       "explanation": "Feet farther from the glutes straighten the knees more, so the hamstrings help more.",
       "evidence": "limited",
       "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
-      "pose": "glute-bridge/var-feet-farther"
+      "animation": { "start": "glute-bridge/var-feet-farther-start", "end": "glute-bridge/var-feet-farther-end" }
     },
     {
       "id": "two-legs",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Both feet on the floor share the work; the standard version.",
       "evidence": "strong",
-      "evidenceNote": "Simple mechanics: two legs share the load."
+      "evidenceNote": "Simple mechanics: two legs share the load.",
+      "animation": { "start": "glute-bridge/start", "end": "glute-bridge/end" }
     },
     {
       "id": "single-leg",
@@ -66,7 +68,7 @@
       "explanation": "Lifting one leg puts the whole load on the other side, and the gluteus medius works to stop the pelvis tipping toward the lifted leg.",
       "evidence": "limited",
       "evidenceNote": "The higher load on one side is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level, supported by small EMG studies of single-leg exercises.",
-      "pose": "glute-bridge/var-single-leg"
+      "animation": { "start": "glute-bridge/var-single-leg-start", "end": "glute-bridge/var-single-leg-end" }
     }
   ],
   "mistakes": [

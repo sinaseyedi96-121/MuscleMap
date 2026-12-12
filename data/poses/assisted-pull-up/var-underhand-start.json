@@ -1,0 +1,31 @@
+{
+  "view": "front",
+  "note": "Underhand grip, start: hanging with straight arms, palms facing you, hands about shoulder-width.",
+  "joints": {
+    "head": [0, 189.2, -2.3], "neck": [0, 171.2, -2], "thorax": [0, 148.4, 0.6], "lumbar": [0, 131.4, 0.8], "pelvis": [0, 116.4, 1.8],
+    "shoulderR": [-18.2, 164.2, -2.1], "elbowR": [-22.3, 196.1, 5.3], "wristR": [-22, 221.8, 1.2], "handR": [-22, 228.4, -2.4],
+    "hipR": [-9, 116.4, 1.8], "kneeR": [-11.3, 73.1, 9.5], "ankleR": [-11.2, 67.1, -33.1], "toeR": [-13, 51.1, -44],
+    "shoulderL": [18.2, 164.2, -2.1], "elbowL": [22.3, 196.1, 5.3], "wristL": [22, 221.8, 1.2], "handL": [22, 228.4, -2.4],
+    "hipL": [9, 116.4, 1.8], "kneeL": [11.3, 73.1, 9.5], "ankleL": [11.2, 67.1, -33.1], "toeL": [13, 51.1, -44]
+  },
+  "palms": { "R": [0, -4.7, -8.8], "L": [0, -4.7, -8.8] },
+  "props": [
+    { "type": "frame", "from": [-38, 0, -48], "to": [-38, 240, -48], "width": 6 },
+    { "type": "frame", "from": [38, 0, -48], "to": [38, 240, -48], "width": 6 },
+    { "type": "frame", "from": [-50, 240, -48], "to": [50, 240, -48], "width": 6 },
+    { "type": "frame", "from": [-38, 240, -48], "to": [-52, 225, 0], "width": 4 },
+    { "type": "frame", "from": [38, 240, -48], "to": [52, 225, 0], "width": 4 },
+    { "type": "bar", "at": [-35, 225, 0], "length": 34 },
+    { "type": "bar", "at": [35, 225, 0], "length": 34 },
+    { "type": "frame", "from": [-14, 240, -48], "to": [-14, 221, -10], "width": 3 },
+    { "type": "frame", "from": [14, 240, -48], "to": [14, 221, -10], "width": 3 },
+    { "type": "bar", "at": [-14, 221, -2], "axis": [0, 0, 1], "length": 18 },
+    { "type": "bar", "at": [14, 221, -2], "axis": [0, 0, 1], "length": 18 },
+    { "type": "box", "at": [-44, 0, -20], "size": [18, 50, 34] },
+    { "type": "box", "at": [44, 0, -20], "size": [18, 50, 34] },
+    { "type": "frame", "from": [0, 2, -70], "to": [0, 2, 10], "width": 5 },
+    { "type": "stack", "at": [0, 0, -66], "h": 100 },
+    { "type": "pad", "from": { "mid": ["kneeR", "kneeL"], "dy": -8, "dz": 9 }, "to": { "mid": ["ankleR", "ankleL"], "dy": -8, "dz": 4 }, "thickness": 7, "width": 42, "widthAxis": [1, 0, 0] },
+    { "type": "frame", "from": { "mid": ["kneeR", "kneeL"], "dy": -12, "dz": -8 }, "to": [0, 30, -48], "width": 4 }
+  ]
+}

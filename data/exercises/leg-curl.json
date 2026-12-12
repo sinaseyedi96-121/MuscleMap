@@ -42,7 +42,8 @@
           "citation": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2021). Greater hamstrings muscle hypertrophy but similar damage protection after training at long versus short muscle lengths. Med Sci Sports Exerc 53(4):825-837.",
           "url": "https://doi.org/10.1249/MSS.0000000000002523"
         }
-      ]
+      ],
+      "animation": { "start": "leg-curl/start", "end": "leg-curl/end" }
     },
     {
       "id": "seated",
@@ -58,7 +59,7 @@
           "url": "https://doi.org/10.1249/MSS.0000000000002523"
         }
       ],
-      "pose": "leg-curl/var-seated"
+      "animation": { "start": "leg-curl/var-seated-start", "end": "leg-curl/var-seated-end" }
     },
     {
       "id": "feet-flexed",
@@ -67,7 +68,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
       "explanation": "Pulling your toes toward your shins lets the calf muscle, which also crosses the knee, help bend the knee, so you can usually lift more.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small."
+      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small.",
+      "animation": { "start": "leg-curl/var-feet-flexed-start", "end": "leg-curl/var-feet-flexed-end" }
     },
     {
       "id": "feet-pointed",
@@ -76,7 +78,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": [] },
       "explanation": "Pointing your toes shortens the calf muscle at the ankle, so it helps less and the hamstrings do more of the work; you will usually lift less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small."
+      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small.",
+      "animation": { "start": "leg-curl/var-feet-pointed-start", "end": "leg-curl/var-feet-pointed-end" }
     }
   ],
   "mistakes": [

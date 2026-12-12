@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Feet farther from the bench, bottom: knees only partly bent.",
+  "joints": {
+    "head": [0, 77, -54], "neck": [0, 61.5, -44.8], "thorax": [0, 49.4, -25.3], "lumbar": [0, 39, -11.8], "pelvis": [0, 31, 0.8],
+    "shoulderR": [-18.8, 59.7, -40.1], "elbowR": [-37.1, 47.3, -15.6], "wristR": [-25, 47.4, 7.4], "handR": [-25, 40.2, 9.5],
+    "hipR": [-9, 31, 0.8], "kneeR": [-15.2, 47.3, 41.3], "ankleR": [-12, 7, 56], "toeR": [-15.3, 3, 74.8],
+    "shoulderL": [18.8, 59.7, -40.1], "elbowL": [37.1, 47.3, -15.6], "wristL": [25, 47.4, 7.4], "handL": [25, 40.2, 9.5],
+    "hipL": [9, 31, 0.8], "kneeL": [15.2, 47.3, 41.3], "ankleL": [12, 7, 56], "toeL": [15.3, 3, 74.8]
+  },
+  "palms": { "R": [0, 2.9, 9.6], "L": [0, 2.9, 9.6] },
+  "props": [
+    { "type": "pad", "from": [-62, 38, -53], "to": [62, 38, -53], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [-48, 34, -53], "to": [-48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [48, 34, -53], "to": [48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [-48, 12, -53], "to": [48, 12, -53], "width": 3 },
+    { "type": "barbell", "at": [0, 42.8, 10.6], "plates": "large" }
+  ]
+}

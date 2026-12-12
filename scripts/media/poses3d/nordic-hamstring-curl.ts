@@ -53,6 +53,8 @@ function build(s: Setup): Figure {
       }
     }
   }
+  // Ready: palms facing forward (the way the body falls), ready to catch. On the floor: palms down.
+  f.palm('both', hands === 'ready' ? f.frame('chest').z : 'down');
   return f;
 }
 
@@ -75,18 +77,22 @@ const pikeRight = pose({ lean: 40 }, 'Mid-lowering: a straight line from knees t
 const dropWrong = pose({ lean: 66, hands: 'locked', head: -6 }, 'Near the floor: landing on straight, locked arms.');
 const dropRight = pose({ lean: 76, hands: 'catch', head: -10 }, 'Catching low with bent elbows, as in the bottom of a push-up.');
 
-// Band from a high anchor behind, looped around the chest.
-const bandF = build({ lean: 45 });
-const chest = madd3(bandF.frame('chest').o, bandF.frame('chest').y, -14);
-const varBand = bandF.pose('side', {
-  note: 'Band-assisted: a band from a high anchor behind looped around the chest, body lowered to about 45°.',
-  props: [
-    ...MAT,
-    { type: 'frame', from: [0, 0, -95], to: [0, 205, -95], width: 6 },
-    { type: 'frame', from: [-25, 0, -95], to: [25, 0, -95], width: 5 },
-    { type: 'cable', from: chest, to: [0, 190, -92], handle: 'none' },
-  ],
-});
+// Band from a high anchor behind, looped around the chest. Loops upright -> lowered.
+function bandPose(lean: number, note: string): Pose {
+  const f = build({ lean });
+  const chest = madd3(f.frame('chest').o, f.frame('chest').y, -14);
+  return f.pose('side', {
+    note,
+    props: [
+      ...MAT,
+      { type: 'frame', from: [0, 0, -95], to: [0, 205, -95], width: 6 },
+      { type: 'frame', from: [-25, 0, -95], to: [25, 0, -95], width: 5 },
+      { type: 'cable', from: chest, to: [0, 190, -92], handle: 'none' },
+    ],
+  });
+}
+const varBandStart = bandPose(0, 'Band-assisted, start: kneeling upright, a band from a high anchor behind looped around the chest.');
+const varBand = bandPose(45, 'Band-assisted: a band from a high anchor behind looped around the chest, body lowered to about 45°.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -95,5 +101,6 @@ export default (): Record<string, Pose> => ({
   'hips-piking-right': pikeRight,
   'uncontrolled-drop-wrong': dropWrong,
   'uncontrolled-drop-right': dropRight,
-  'var-band-assisted': varBand,
+  'var-band-assisted-start': varBandStart,
+  'var-band-assisted-end': varBand,
 });

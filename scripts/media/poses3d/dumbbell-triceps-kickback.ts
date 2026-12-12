@@ -34,6 +34,8 @@ function lifter(o: Opt): Figure {
   f.legTo('R', [-24, 7, -36], { foot: 'flat', toeOut: 10, pole: [-0.2, 0.1, 1] });
   // Left hand on the bench under the shoulder, arm nearly straight.
   f.armTo('L', [16, KNEE_PAD_Y + 2, 40], { pole: [0.4, 0, -1], hand: [0, -0.3, 1] });
+  // Right palm facing in (toward the body), left hand flat on the bench.
+  f.palm('R', 'in').palm('L', 'down');
   return f;
 }
 /** Dumbbell in the right hand, palm facing in: handle perpendicular to the forearm in its plane of motion. */
@@ -51,20 +53,24 @@ const dropRight = pose(startF, 'Upper arm held in line with the torso, elbow ben
 const roundWrong = pose(lifter({ arm: 0, elbow: 76, flex: [8, 14, 16], shoulders: { elevate: 10, protract: 14 }, head: -6 }), 'Back rounded, shoulders hunched up over the bench.');
 const roundRight = pose(startF, 'Back flat, chest long, shoulders down.');
 
-const raisedF = lifter({ arm: 20, elbow: 3 });
-const varRaised = pose(raisedF, 'End with the upper arm raised about 20° above the torso line, arm straight.');
+const varRaisedStart = pose(lifter({ arm: 20, elbow: 76 }), 'Start with the upper arm raised about 20° above the torso line, elbow bent, forearm hanging.');
+const varRaisedEnd = pose(lifter({ arm: 20, elbow: 3 }), 'End with the upper arm raised about 20° above the torso line, arm straight.');
 
-// Standing, hinged ~30° above horizontal, both arms straight back along the torso.
-const hinged = figure({ pelvis: [0, 86, -14], pitch: 58 })
-  .spine({ flex: [-2, -3, 3] })
-  .head({ flex: -14 })
-  .shoulder('both', { protract: -4 })
-  .arm('both', { elev: 6, plane: -90, elbow: 3 })
-  .legTo('R', [-11, 7, 0], { foot: 'flat' })
-  .legTo('L', [11, 7, 0], { foot: 'flat' });
+// Standing, hinged ~30° above horizontal, upper arms along the torso, palms in.
+const hinged = (elbow: number): Figure =>
+  figure({ pelvis: [0, 86, -14], pitch: 58 })
+    .spine({ flex: [-2, -3, 3] })
+    .head({ flex: -14 })
+    .shoulder('both', { protract: -4 })
+    .arm('both', { elev: 6, plane: -90, elbow })
+    .legTo('R', [-11, 7, 0], { foot: 'flat' })
+    .legTo('L', [11, 7, 0], { foot: 'flat' })
+    .palm('both', 'in');
 const dbs = (f: Figure): Prop[] =>
   (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: norm3(cross3([1, 0, 0], norm3(sub3(f.j(`hand${s}`), f.j(`elbow${s}`))))) }) as Prop);
-const varHinged: Pose = hinged.pose('side', { note: 'Both arms, standing: knees soft, hips hinged so the back is about 30° above horizontal, arms straightened back.', props: dbs(hinged) });
+const hingedPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: dbs(f) });
+const varHingedStart = hingedPose(hinged(78), 'Both arms, standing: knees soft, hips hinged so the back is about 30° above horizontal, upper arms along the torso, elbows bent.');
+const varHingedEnd = hingedPose(hinged(3), 'Both arms, standing: knees soft, hips hinged so the back is about 30° above horizontal, arms straightened back.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -73,6 +79,8 @@ export default (): Record<string, Pose> => ({
   'upper-arm-dropping-right': dropRight,
   'rounded-back-wrong': roundWrong,
   'rounded-back-right': roundRight,
-  'var-standing-hinged': varHinged,
-  'var-upper-arm-raised': varRaised,
+  'var-standing-hinged-start': varHingedStart,
+  'var-standing-hinged-end': varHingedEnd,
+  'var-upper-arm-raised-start': varRaisedStart,
+  'var-upper-arm-raised-end': varRaisedEnd,
 });

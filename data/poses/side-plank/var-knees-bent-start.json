@@ -1,0 +1,12 @@
+{
+  "view": "front",
+  "note": "Knees bent about 90°, start: lying on the right side, hips on the floor, right forearm down.",
+  "joints": {
+    "head": [-44.8, 66.1, 0.6], "neck": [-32.5, 53, -0.3], "thorax": [-18.9, 34.5, 0.9], "lumbar": [-5.4, 24.2, 0], "pelvis": [9, 20, 0],
+    "shoulderR": [-43.6, 37, 1.2], "elbowR": [-43.6, 4, 0.2], "wristR": [-43.6, 4, 26.2], "handR": [-42.5, 3.3, 33.6],
+    "hipR": [9, 11, 0], "kneeR": [52.9, 14.1, 0], "ankleR": [52.9, 14.1, -43], "toeR": [67.3, 15.1, -56],
+    "shoulderL": [-14.5, 60.2, 0.9], "elbowL": [10.9, 49.1, -17], "wristL": [3, 36, 4], "handL": [7.8, 32.8, 8.8],
+    "hipL": [9, 29, 0], "kneeL": [52.9, 25.9, 0], "ankleL": [52.9, 25.9, -43], "toeL": [67.3, 24.9, -56]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [-3, -9, -3] }
+}

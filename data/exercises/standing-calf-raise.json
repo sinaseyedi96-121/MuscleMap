@@ -42,7 +42,8 @@
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
-      ]
+      ],
+      "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end" }
     },
     {
       "id": "knees-bent",
@@ -58,7 +59,7 @@
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
       ],
-      "pose": "seated-calf-raise/end"
+      "animation": { "start": "seated-calf-raise/start", "end": "seated-calf-raise/end" }
     },
     {
       "id": "toes-out",
@@ -78,7 +79,7 @@
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
         }
       ],
-      "pose": "standing-calf-raise/var-toes-out"
+      "animation": { "start": "standing-calf-raise/var-toes-out-start", "end": "standing-calf-raise/var-toes-out-end" }
     },
     {
       "id": "toes-in",
@@ -98,7 +99,7 @@
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
         }
       ],
-      "pose": "standing-calf-raise/var-toes-in"
+      "animation": { "start": "standing-calf-raise/var-toes-in-start", "end": "standing-calf-raise/var-toes-in-end" }
     }
   ],
   "mistakes": [

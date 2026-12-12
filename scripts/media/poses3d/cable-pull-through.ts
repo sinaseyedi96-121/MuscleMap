@@ -63,6 +63,8 @@ function build(s: Setup, shin: number): Figure {
     const wz = s.pitch < 15 ? sh[2] + back : sh[2] - back;
     f.armTo(side, [sgn * 3.5, wy, wz], { pole: s.pitch < 15 ? [sgn * 0.3, 0, -1] : [sgn * 0.3, 0.3, -1], hand: [0, -1, -0.5] });
   }
+  // Rope ends in both hands: neutral grip, palms facing each other.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -121,8 +123,12 @@ const LEAN: Setup = { pitch: -13, spine: [-10, -6, 0], head: 8, knee: 4, above: 
 const leanWrong = pose(solve(LEAN), 'side', 'Top: hips pushed past straight, torso leaning back about 15°, lower back arched.');
 const leanRight = pose(startF, 'side', 'Top: standing tall in a straight line, glutes squeezed.');
 
-// ---- variations
+// ---- variations (each a looping rep: standing -> bottom)
+const varKneeStart = pose(startF, 'side', 'Standing tall before the more-knee-bend rep.');
 const varKnee = pose(solve({ pitch: 40, spine: [-3, -2, 0], head: -14, knee: 45, above: 18 }), 'side', 'More knee bend, bottom: knees bent about 45°, hips lower, torso a little more upright.');
+const varHipStart = pose(startF, 'front', 'Feet hip-width, standing: rope between the thighs.');
+const varHip = pose(endF, 'front', 'Feet hip-width, bottom: hands pulled back between the knees.');
+const varWideStart = pose(solve({ ...STAND, stance: 27, toeOut: 30 }), 'front', 'Wide stance, standing: feet about 1.5 times shoulder width, toes out.');
 const varWide = pose(solve({ ...BOTTOM, stance: 27, toeOut: 30 }), 'front', 'Wide stance, bottom: feet about 1.5 times shoulder width, toes out about 30°.');
 
 export default (): Record<string, Pose> => ({
@@ -132,6 +138,10 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'leaning-back-wrong': leanWrong,
   'leaning-back-right': leanRight,
-  'var-more-knee-bend': varKnee,
-  'var-wide-stance': varWide,
+  'var-more-knee-bend-start': varKneeStart,
+  'var-more-knee-bend-end': varKnee,
+  'var-hip-width-start': varHipStart,
+  'var-hip-width-end': varHip,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
 });

@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Long step, top: feet far apart, torso inclined forward.",
+  "joints": {
+    "head": [0, 141.2, -24.4], "neck": [0, 123.8, -28.8], "thorax": [0, 102.5, -37.6], "lumbar": [0, 87.6, -45.7], "pelvis": [0, 74, -52],
+    "shoulderR": [-18.8, 118.8, -29.8], "elbowR": [-21.6, 88.2, -41.9], "wristR": [-23.9, 63.3, -48.9], "handR": [-24.5, 56.1, -50.9],
+    "hipR": [-9, 74, -52], "kneeR": [-10.4, 46, -18.1], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 118.8, -29.8], "elbowL": [21.6, 88.2, -41.9], "wristL": [23.9, 63.3, -48.9], "handL": [24.5, 56.1, -50.9],
+    "hipL": [9, 74, -52], "kneeL": [10.1, 35.7, -73.6], "ankleL": [10, 17.4, -112.5], "toeL": [10, 2.5, -100]
+  },
+  "palms": { "R": [10, -0.8, -0.2], "L": [-10, -0.8, -0.2] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

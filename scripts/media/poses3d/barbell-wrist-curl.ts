@@ -1,5 +1,5 @@
 import type { Mark, PointRef, Pose, Prop } from '../../../src/schema/pose';
-import { figure, madd3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { dist3, figure, madd3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Seated barbell wrist curl. Sitting on the end of a flat bench (pad top y = 44) facing +z, feet flat about hip-width,
@@ -40,16 +40,21 @@ function lifter(o: Opt): Figure {
     const a = o.wrist * DEG;
     const hand: V3 = [fore[0] * Math.cos(a) + palm[0] * Math.sin(a), fore[1] * Math.cos(a) + palm[1] * Math.sin(a), fore[2] * Math.cos(a) + palm[2] * Math.sin(a)];
     f.armTo(s, w, { pole: sub3(f.j(`elbow${s}`), f.j(`shoulder${s}`)), hand });
+    // The palm turns with the hand: palm side of the forearm tipped by the wrist angle.
+    f.palm(s, [palm[0] * Math.cos(a) - fore[0] * Math.sin(a), palm[1] * Math.cos(a) - fore[1] * Math.sin(a), palm[2] * Math.cos(a) - fore[2] * Math.sin(a)]);
   }
   return f;
 }
 const BAR = (at: PointRef = { mid: ['wristR', 'handR', 'wristL', 'handL'] }): Prop => ({ type: 'barbell', at, plates: 'none', length: 130 });
-const pose = (f: Figure, note: string, x: { marks?: Mark[]; bar?: Prop } = {}): Pose => f.pose('side', { note, props: [...BENCH, x.bar ?? BAR()], marks: x.marks });
+const pose = (f: Figure, note: string, x: { marks?: Mark[]; bar?: Prop; camera?: { yaw: number; pitch: number } } = {}): Pose =>
+  f.pose('side', { note, props: [...BENCH, x.bar ?? BAR()], marks: x.marks, camera: x.camera });
+/** The animation: nearly in profile (the wrist bend) and a little from above, so the palms show. */
+const MAIN_CAM = { yaw: 75, pitch: 22 };
 
 const startF = lifter({ wrist: -45 });
 const endF = lifter({ wrist: 50 });
-const start = pose(startF, 'Bottom: seated, forearms on the thighs, palms up, wrists bent back about 45°.');
-const end = pose(endF, 'Top: forearms still on the thighs, wrists curled up about 50°.');
+const start = pose(startF, 'Bottom: seated, forearms on the thighs, palms up, wrists bent back about 45°.', { camera: MAIN_CAM });
+const end = pose(endF, 'Top: forearms still on the thighs, wrists curled up about 50°.', { camera: MAIN_CAM });
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.5 }, dashed: true }];
 // The ring sits on the wrist and hides the small hand, so a label above it names the bend.
@@ -62,19 +67,21 @@ const bounceRight = pose(startF, 'Bottom: wrists bent back about 45°, a comfort
 const liftWrong = pose(lifter({ wrist: 35, lift: [0, 16, -6] }), 'Top: forearms and elbows lifted off the thighs, elbows bent more, the arms lifting the bar.');
 const liftRight = pose(endF, 'Top: forearms on the thighs, only the wrists curled.');
 
-// Reverse wrist curl: palms down, hands lifted up and back.
-const varPalmsDown = pose(lifter({ wrist: -40, palmsDown: true }), 'Reverse wrist curl, top: palms down, hands lifted up and back, forearms on the thighs.', {
-  marks: [{ type: 'label', at: { joint: 'handR', dy: 14 }, text: 'palms down', anchor: 'middle' }],
-});
-// Bar rolled to the fingertips: fingers opened, the bar about 5 cm past the knuckles along the hand.
+// Reverse wrist curl: palms down. Bottom: hands hanging down past the knees; top: hands lifted up and back. Seen from
+// the right and above, so the backs of the hands and the bend at the wrist both show.
+const REV_CAM = { yaw: 70, pitch: 30 };
+const revPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [...BENCH, BAR()], camera: REV_CAM });
+const varPalmsDownStart = revPose(lifter({ wrist: 45, palmsDown: true }), 'Reverse wrist curl, bottom: palms down, hands lowered past the knees.');
+const varPalmsDownEnd = revPose(lifter({ wrist: -40, palmsDown: true }), 'Reverse wrist curl, top: palms down, hands lifted up and back, forearms on the thighs.');
+// Bar rolled to the fingertips: fingers opened, the bar about 5 cm past the knuckles along the hand. The bar uses the
+// same reference as the main figures (with an offset), so the loop to the main top figure keeps it in the hands.
 const rollF = lifter({ wrist: -50 });
-const handMid = (f: Figure): V3 => {
-  const r = f.j('handR');
-  const l = f.j('handL');
-  return [(r[0] + l[0]) / 2, (r[1] + l[1]) / 2, (r[2] + l[2]) / 2];
-};
 const handDir = norm3(sub3(rollF.j('handR'), rollF.j('wristR')));
-const varRoll = pose(rollF, 'Bottom: fingers opened, bar rolled down to the fingertips, wrists bent back.', { bar: BAR(madd3(handMid(rollF), handDir, 4)) });
+const off = madd3([0, 0, 0], handDir, 4 + dist3(rollF.j('handR'), rollF.j('wristR')) / 2);
+const varRollStart = pose(rollF, 'Bottom: fingers opened, bar rolled down to the fingertips, wrists bent back.', {
+  bar: BAR({ mid: ['wristR', 'handR', 'wristL', 'handL'], dx: off[0], dy: off[1], dz: off[2] }),
+  camera: MAIN_CAM,
+});
 
 export default (): Record<string, Pose> => ({
   start,
@@ -83,6 +90,7 @@ export default (): Record<string, Pose> => ({
   'too-heavy-bounce-right': bounceRight,
   'forearms-lifting-wrong': liftWrong,
   'forearms-lifting-right': liftRight,
-  'var-palms-down': varPalmsDown,
-  'var-roll-to-fingers': varRoll,
+  'var-palms-down-start': varPalmsDownStart,
+  'var-palms-down-end': varPalmsDownEnd,
+  'var-roll-to-fingers-start': varRollStart,
 });

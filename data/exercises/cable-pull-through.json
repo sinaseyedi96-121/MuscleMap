@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
       "explanation": "Keeping the knees nearly straight stretches the hamstrings more at the bottom, so they share the work with the glutes.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in the pull-through."
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in the pull-through.",
+      "animation": { "start": "cable-pull-through/start", "end": "cable-pull-through/end" }
     },
     {
       "id": "more-knee-bend",
@@ -46,7 +47,7 @@
       "explanation": "Bending the knees more lets the hips sit lower and slackens the hamstrings a little, so the glutes take a bigger share.",
       "evidence": "limited",
       "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in the pull-through.",
-      "pose": "cable-pull-through/var-more-knee-bend"
+      "animation": { "start": "cable-pull-through/var-more-knee-bend-start", "end": "cable-pull-through/var-more-knee-bend-end" }
     },
     {
       "id": "hip-width",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["adductor-magnus"] },
       "explanation": "A narrower stance is the plainest hinge, with the glutes and hamstrings sharing the work.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; stance widths in the pull-through have not been compared in studies."
+      "evidenceNote": "Coaching experience; stance widths in the pull-through have not been compared in studies.",
+      "animation": { "start": "cable-pull-through/var-hip-width-start", "end": "cable-pull-through/var-hip-width-end" }
     },
     {
       "id": "wide-stance",
@@ -65,7 +67,7 @@
       "explanation": "A wider stance gives the rope more room and brings in more of the inner thighs, much like a sumo stance.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience and reasoning from sumo deadlift and wide-stance squat studies; not tested in the pull-through.",
-      "pose": "cable-pull-through/var-wide-stance"
+      "animation": { "start": "cable-pull-through/var-wide-stance-start", "end": "cable-pull-through/var-wide-stance-end" }
     }
   ],
   "mistakes": [

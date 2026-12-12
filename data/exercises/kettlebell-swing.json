@@ -44,7 +44,8 @@
           "citation": "Del Monte MJ, Opar DA, Timmins RG, Ross JA, Keogh JWL, Lorenzen C (2020). Hamstring myoelectrical activity during three different kettlebell swing exercises. J Strength Cond Res 34(7):1953-1958.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/28930870/"
         }
-      ]
+      ],
+      "animation": { "start": "kettlebell-swing/var-hinge-swing-start", "end": "kettlebell-swing/var-hinge-swing-end" }
     },
     {
       "id": "squat-swing",
@@ -60,7 +61,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28930870/"
         }
       ],
-      "pose": "kettlebell-swing/var-squat-swing"
+      "animation": { "start": "kettlebell-swing/var-squat-swing-start", "end": "kettlebell-swing/var-squat-swing-end" }
     },
     {
       "id": "two-hand",
@@ -69,7 +70,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["erector-spinae"] },
       "explanation": "Both hands on the handle keep the bell centered and the swing balanced; the standard version.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard coaching practice; the hip muscles do the same job with one or two hands."
+      "evidenceNote": "Standard coaching practice; the hip muscles do the same job with one or two hands.",
+      "animation": { "start": "kettlebell-swing/start", "end": "kettlebell-swing/end" }
     },
     {
       "id": "one-hand",
@@ -79,7 +81,7 @@
       "explanation": "Swinging with one hand pulls the body to one side, so the obliques and back muscles work to keep the trunk square. The grip also works harder.",
       "evidence": "limited",
       "evidenceNote": "The off-center load is simple mechanics; the extra trunk work has not been measured in direct comparisons.",
-      "pose": "kettlebell-swing/var-one-hand"
+      "animation": { "start": "kettlebell-swing/var-one-hand-start", "end": "kettlebell-swing/var-one-hand-end" }
     }
   ],
   "mistakes": [

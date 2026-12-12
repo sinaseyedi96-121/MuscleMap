@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 125, "pitch": 18 },
   "note": "Bottom: arm still clearly bent (about 150° at the elbow), lowered under control.",
   "joints": {
     "head": [0, 132.3, 20.6], "neck": [0, 116.5, 12.1], "thorax": [0, 94.7, 4.8], "lumbar": [0, 78.7, -1.1], "pelvis": [0, 64, -4],
@@ -8,6 +9,7 @@
     "shoulderL": [18.7, 111, 12.7], "elbowL": [20.7, 87.5, 35.8], "wristL": [21.6, 81.4, 61], "handL": [21.8, 79.6, 68.3],
     "hipL": [9, 64, -4], "kneeL": [18.7, 49.6, 36.4], "ankleL": [15, 7, 32], "toeL": [18.3, 3, 50.8]
   },
+  "palms": { "R": [0.7, 9.7, 2.4], "L": [-0.7, 9.7, 2.4] },
   "props": [
     { "type": "pad", "from": [0, 99.8, 5.5], "to": [0, 75.5, 29.3], "thickness": 16, "width": 62 },
     { "type": "frame", "from": [0, 78.4, 15.2], "to": [0, 0, 16.9], "width": 4 },

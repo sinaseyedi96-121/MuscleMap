@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Standing staggered, start: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench, right arm hanging.",
+  "joints": {
+    "head": [0, 119.9, 61], "neck": [0, 109.1, 46.6], "thorax": [0, 96.1, 27.6], "lumbar": [0, 87.9, 12.7], "pelvis": [0, 80, 0],
+    "shoulderR": [-18.8, 104.9, 43.4], "elbowR": [-21, 72.2, 40.1], "wristR": [-20.8, 46.5, 44.4], "handR": [-20.8, 39, 44.4],
+    "hipR": [-9, 80, 0], "kneeR": [-14, 36.6, 5.2], "ankleR": [-14, 7, -26], "toeR": [-18, 3, -7.3],
+    "shoulderL": [18.8, 105.5, 43], "elbowL": [21.5, 72.6, 42.6], "wristL": [20.8, 48, 51], "handL": [20.8, 45.2, 58],
+    "hipL": [9, 80, 0], "kneeL": [12.9, 49, 31], "ankleL": [13, 7, 22], "toeL": [15.7, 3, 40.9]
+  },
+  "palms": { "R": [10, 0, 0], "L": [0, -9.3, -3.7] },
+  "props": [
+    { "type": "pad", "from": [-29.2, 40, 55], "to": [60.8, 40, 55], "thickness": 8, "width": 28, "widthAxis": [0, 0, 1] },
+    { "type": "frame", "from": [-15.2, 36, 55], "to": [-15.2, 0, 55], "width": 3 },
+    { "type": "frame", "from": [48.8, 36, 55], "to": [48.8, 0, 55], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
+  ]
+}

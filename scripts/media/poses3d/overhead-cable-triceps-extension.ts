@@ -40,7 +40,9 @@ function lifter(o: Opt): Figure {
     .shoulder('both', { elevate: 8 })
     .arm('both', { elev: o.elev ?? 158, plane: o.plane ?? 84, elbow: o.elbow, rot: o.rot ?? 0 })
     .legTo('R', [-11, 7, -24], { foot: 'flat' })
-    .legTo('L', [11, 7, 26], { foot: 'flat' });
+    .legTo('L', [11, 7, 26], { foot: 'flat' })
+    // Rope grip: palms facing each other.
+    .palm('both', 'neutral');
 }
 const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [...MACHINE, ...ROPE], marks });
 

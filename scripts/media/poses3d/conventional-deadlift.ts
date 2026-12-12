@@ -58,7 +58,8 @@ function place(s: Setup): Figure {
 }
 
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'], dy: -3 }, plates: 'large' };
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: [BAR] });
+/** Overhand grip, arms hanging: palms facing back toward the legs. */
+const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.palm('both', 'back').pose(view, { note, props: [BAR] });
 
 const START: Setup = { pitch: 66, spine: [-2, 0, 0], head: -14, bar: [BAR_FLOOR, BAR_Z], lead: 5, protract: 4 };
 const MID: Setup = { pitch: 46, spine: [-2, 0, 0], head: -10, bar: [50, BAR_Z + 1], lead: 4 };
@@ -81,11 +82,15 @@ const awayRight = pose(midF, 'side', 'Bar at knee height, touching the legs, ove
 const leanWrong = pose(place({ pitch: -4, spine: [-12, -9, -2], head: 6, bar: [76.3, 16], lead: -24, protract: -8 }), 'side', 'Lockout with the hips pushed forward and the upper body leaning back, lower back arched.');
 const leanRight = pose(endF, 'side', 'Lockout standing tall: hips and knees straight, ribs down.');
 
-const varSumo = pose(
-  place({ pitch: 38, spine: [-2, 0, 0], head: -12, bar: [BAR_FLOOR, BAR_Z], lead: 4, stance: 38, toeOut: 38, grip: 17 }),
+// Sumo: a full rep from the front, where the wide stance and the hands inside the knees show.
+const SUMO = { stance: 38, toeOut: 38, grip: 17 };
+const varSumoStart = pose(
+  place({ pitch: 38, spine: [-2, 0, 0], head: -12, bar: [BAR_FLOOR, BAR_Z], lead: 4, ...SUMO }),
   'front',
   'Sumo, start: feet very wide, toes turned out, hands inside the knees, torso more upright.',
 );
+const varSumoMid = pose(place({ pitch: 24, spine: [-2, 0, 0], head: -8, bar: [46, BAR_Z + 1], lead: 3, ...SUMO }), 'front', 'Sumo, bar passing the knees: knees pushed out over the toes, torso upright.');
+const varSumoEnd = pose(place({ pitch: 1, head: 0, bar: [74, 10], lead: -9, protract: -6, ...SUMO }), 'front', 'Sumo, lockout: standing tall with the feet still wide, hips and knees straight.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -97,5 +102,7 @@ export default (): Record<string, Pose> => ({
   'bar-away-right': awayRight,
   'leaning-back-at-top-wrong': leanWrong,
   'leaning-back-at-top-right': leanRight,
-  'var-sumo': varSumo,
+  'var-sumo-start': varSumoStart,
+  'var-sumo-mid': varSumoMid,
+  'var-sumo-end': varSumoEnd,
 });

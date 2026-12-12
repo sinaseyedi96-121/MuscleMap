@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["wrist-flexors"], "secondary": [] },
       "explanation": "With the palms up, the flexors on the palm side of the forearm lift the bar.",
       "evidence": "strong",
-      "evidenceNote": "Basic anatomy: the wrist flexors bend the wrist toward the palm."
+      "evidenceNote": "Basic anatomy: the wrist flexors bend the wrist toward the palm.",
+      "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" }
     },
     {
       "id": "palms-down",
@@ -46,7 +47,7 @@
       "explanation": "With the palms down, the extensors on the back of the forearm lift the bar; the flexors still grip it. Use much less weight.",
       "evidence": "strong",
       "evidenceNote": "Basic anatomy: the wrist extensors pull the hand back (wrist extension).",
-      "pose": "barbell-wrist-curl/var-palms-down"
+      "animation": { "start": "barbell-wrist-curl/var-palms-down-start", "end": "barbell-wrist-curl/var-palms-down-end" }
     },
     {
       "id": "bar-in-palm",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["wrist-flexors"], "secondary": [] },
       "explanation": "Keeping a full grip the whole time trains the wrist part of the movement only.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy; the two ranges have not been compared for growth."
+      "evidenceNote": "Follows from anatomy; the two ranges have not been compared for growth.",
+      "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" }
     },
     {
       "id": "roll-to-fingers",
@@ -65,7 +67,7 @@
       "explanation": "Letting the bar roll down to the fingers and closing the hand again adds finger-flexor work over a longer range, which helps grip strength.",
       "evidence": "limited",
       "evidenceNote": "Follows from anatomy (the finger flexors close the hand); not compared directly for growth or grip strength.",
-      "pose": "barbell-wrist-curl/var-roll-to-fingers"
+      "animation": { "start": "barbell-wrist-curl/var-roll-to-fingers-start", "end": "barbell-wrist-curl/end" }
     }
   ],
   "mistakes": [

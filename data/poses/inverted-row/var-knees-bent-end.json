@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Knees bent about 90°, end: chest at the bar, shins about vertical, straight line from shoulders to knees.",
+  "joints": {
+    "head": [0, 102.9, -124.7], "neck": [0, 94, -109.1], "thorax": [0, 84.7, -88.1], "lumbar": [0, 76.2, -73.3], "pelvis": [0, 69.6, -59.9],
+    "shoulderR": [-18.5, 88.7, -106], "elbowR": [-42.5, 74.1, -88.6], "wristR": [-30, 96.8, -90.9], "handR": [-30, 103.4, -94.5],
+    "hipR": [-9, 69.6, -59.9], "kneeR": [-9.9, 50, -20.5], "ankleR": [-10.5, 7, -20.5], "toeR": [-12.9, 6, -1.2],
+    "shoulderL": [18.5, 88.7, -106], "elbowL": [42.5, 74.1, -88.6], "wristL": [30, 96.8, -90.9], "handL": [30, 103.4, -94.5],
+    "hipL": [9, 69.6, -59.9], "kneeL": [9.9, 50, -20.5], "ankleL": [10.5, 7, -20.5], "toeL": [12.9, 6, -1.2]
+  },
+  "palms": { "R": [0, 4.7, 8.8], "L": [0, 4.7, 8.8] },
+  "props": [
+    { "type": "bar", "at": [0, 100, -90.9], "length": 140 },
+    { "type": "frame", "from": [-62, 0, -90.9], "to": [-62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [62, 0, -90.9], "to": [62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [-62, 2, -125.9], "to": [-62, 2, -55.9], "width": 5 },
+    { "type": "frame", "from": [62, 2, -125.9], "to": [62, 2, -55.9], "width": 5 }
+  ]
+}

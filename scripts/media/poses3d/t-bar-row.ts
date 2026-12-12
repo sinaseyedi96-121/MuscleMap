@@ -1,6 +1,6 @@
-import type { Pose, Prop } from '../../../src/schema/pose';
+import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { add3, madd3, mul3, norm3, sub3, type Figure, type V3 } from '../fk3d';
-import { hangArms, hinge, rowArms, type Hinge } from './barbell-bent-over-row';
+import { hangArms, hinge, rowArms, torsoArc, type Hinge } from './barbell-bent-over-row';
 
 /*
  * T-bar row with a landmine: one end of the barbell sits in a pivot on the floor behind the lifter (z = −115), the
@@ -29,7 +29,9 @@ function props(grip: Grip): Prop[] {
 }
 
 /** Pose with the bar drawn from the pivot to just above the hands and the plates on its end. */
-function pose(f: Figure, view: Pose['view'], note: string, grip: Grip = 'v'): Pose {
+function pose(f: Figure, view: Pose['view'], note: string, grip: Grip = 'v', marks?: Mark[]): Pose {
+  // V-handle: palms facing each other; wide handles: overhand, palms back toward the legs (hands point down).
+  f.palm('both', grip === 'v' ? 'in' : 'back');
   const j = f.joints();
   const hands = mul3(add3(add3(j.wristR, j.handR), add3(j.wristL, j.handL)), 0.25);
   const onBar = add3(hands, [0, 5, 0]);
@@ -46,6 +48,7 @@ function pose(f: Figure, view: Pose['view'], note: string, grip: Grip = 'v'): Po
       // Handle yoke: from the grip(s) up to the bar.
       { type: 'frame', from: hands, to: onBar, width: 3 },
     ],
+    marks,
   });
 }
 
@@ -68,12 +71,14 @@ const heaveWrong = pose(
 );
 const heaveRight = pose(endF, 'side', 'End: torso still at about 45°, handle at the lower chest.');
 
-const varWide = pose(rowArms(hinge(PULL), GRIP_X.wide, 26, 15, [-1, 0.8, -0.3]), 'three-quarter', 'Wide handles, palms down, end: hands about 1.5 times shoulder width, elbows out about 65° from the torso.', 'wide');
-const varLow = pose(
-  hangArms(hinge({ pitch: 68, spine: [-2, 0, 0], head: -12, reach: 81, shZ: 6, stance: 17, toeOut: 12, protract: 6 }), GRIP_X.v, { pole: [-0.3, 0, -1] }),
-  'side',
-  'Torso lower, start: torso about 20° above the floor, knees bent a little more.',
-);
+// ---- variations: full reps on the same landmine.
+const varWideStart = pose(hangArms(hinge(SET), GRIP_X.wide, { pole: [-0.8, 0, -0.6] }), 'three-quarter', 'Wide handles, palms down, start: hands about 1.5 times shoulder width, arms hanging.', 'wide');
+const varWideEnd = pose(rowArms(hinge(PULL), GRIP_X.wide, 26, 15, [-1, 0.8, -0.3]), 'three-quarter', 'Wide handles, palms down, end: elbows out about 65° from the torso, handle to the lower chest.', 'wide');
+const LOW: Hinge = { pitch: 68, spine: [-2, 0, 0], head: -12, reach: 81, shZ: 6, stance: 17, toeOut: 12, protract: 6 };
+const lowStartF = hangArms(hinge(LOW), GRIP_X.v, { pole: [-0.3, 0, -1] });
+const lowEndF = rowArms(hinge({ ...LOW, protract: -14 }), GRIP_X.v, 30, 15, V_POLE);
+const varLowStart = pose(lowStartF, 'side', 'Torso lower, start: torso about 25° above the floor, knees bent a little more, arms hanging.', 'v', torsoArc(lowStartF));
+const varLowEnd = pose(lowEndF, 'side', 'Torso lower, end: handle pulled to the chest, torso still about 25° above the floor.', 'v', torsoArc(lowEndF));
 
 export default (): Record<string, Pose> => ({
   start,
@@ -82,6 +87,8 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'standing-up-wrong': heaveWrong,
   'standing-up-right': heaveRight,
-  'var-wide-overhand': varWide,
-  'var-torso-low': varLow,
+  'var-wide-overhand-start': varWideStart,
+  'var-wide-overhand-end': varWideEnd,
+  'var-torso-low-start': varLowStart,
+  'var-torso-low-end': varLowEnd,
 });

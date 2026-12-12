@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { figure, norm3, reject3, sub3, type Figure, type PalmDir, type V3 } from '../fk3d';
 
 /*
  * Standing hammer curl, both arms together, palms facing in (thumbs up) all the way. Feet hip-width, soft knees, torso tall,
@@ -14,7 +14,7 @@ const sg = (s: 'R' | 'L') => (s === 'R' ? -1 : 1);
 
 type Arms = (f: Figure) => void;
 
-function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]; pelvis?: V3; head?: number } = {}): Figure {
+function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]; pelvis?: V3; head?: number; palm?: PalmDir } = {}): Figure {
   const f = figure({ pelvis: o.pelvis ?? [0, 92.8, 0], pitch: o.pitch ?? 1 })
     .spine({ flex: o.flex ?? [0, 1, 1] })
     .head({ flex: o.head ?? -4 })
@@ -22,6 +22,7 @@ function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]
     .legTo('R', ANKLE_R, { foot: 'flat' })
     .legTo('L', ANKLE_L, { foot: 'flat' });
   arms(f);
+  f.palm('both', o.palm ?? 'neutral');
   return f;
 }
 
@@ -59,8 +60,12 @@ const swingRight = pose(endF, 'side', 'Top: torso upright and still, hips under 
 const fwdWrong = pose(lifter(curl(45, 125, 85)), 'side', 'Top: elbows drifted well in front of the torso, upper arms about 45° forward.');
 const fwdRight = pose(endF, 'side', 'Top: elbows by the sides, forearms close to vertical.');
 
+// Palms down (reverse curl) with dumbbells: handles side to side, knuckles forward. Three-quarter view for the grip.
+const varDownStart = pose(lifter(hang(24, 4), { palm: 'pronated' }), 'three-quarter', 'Reverse curl, bottom: palms facing back, knuckles forward, arms straight.', { pref: [1, 0, 0] });
+const varDownEnd = pose(lifter(curl(8, 135), { palm: 'pronated' }), 'three-quarter', 'Reverse curl, top: palms down and forward, wrists straight, elbows by the sides.', { pref: [1, 0, 0] });
+
 // Variation: across the body. Right upper arm still by the side, forearm turned in so the dumbbell ends in front of the
-// left shoulder; left arm hanging.
+// left shoulder; left arm hanging. The loop starts from the main bottom figure.
 const crossF = lifter((f) => {
   f.arm('R', { elev: 10, plane: 80, elbow: 128, rot: 58 });
   f.armTo('L', [24, 85, 2], { pole: [0.2, 0.2, -1] });
@@ -74,5 +79,7 @@ export default (): Record<string, Pose> => ({
   'swinging-right': swingRight,
   'elbows-forward-wrong': fwdWrong,
   'elbows-forward-right': fwdRight,
-  'var-cross-body': varCross,
+  'var-palms-down-start': varDownStart,
+  'var-palms-down-end': varDownEnd,
+  'var-cross-body-end': varCross,
 });

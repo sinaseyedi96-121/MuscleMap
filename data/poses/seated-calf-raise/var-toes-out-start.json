@@ -1,0 +1,27 @@
+{
+  "view": "front",
+  "note": "Heels lowered, feet turned out about 35-40°.",
+  "joints": {
+    "head": [0, 130.8, -40.4], "neck": [0, 112.9, -42.1], "thorax": [0, 89.9, -41.9], "lumbar": [0, 73, -43.5], "pelvis": [0, 58, -44],
+    "shoulderR": [-18.8, 107.9, -41], "elbowR": [-41.9, 85.5, -33.7], "wristR": [-25, 82.9, -14.1], "handR": [-25, 81.4, -6.8],
+    "hipR": [-9, 58, -44], "kneeR": [-17.9, 55.1, -1], "ankleR": [-10, 13.1, 3.7], "toeR": [-22, 14.5, 19],
+    "shoulderL": [18.8, 107.9, -41], "elbowL": [41.9, 85.5, -33.7], "wristL": [25, 82.9, -14.1], "handL": [25, 81.4, -6.8],
+    "hipL": [9, 58, -44], "kneeL": [17.9, 55.1, -1], "ankleL": [10, 13.1, 3.7], "toeL": [22, 14.5, 19]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "box", "at": [0, 0, 12], "size": [64, 12, 30] },
+    { "type": "pad", "from": [0, 46, -70], "to": [0, 46, -20], "thickness": 8, "width": 40 },
+    { "type": "frame", "from": [0, 42, -46], "to": [0, 0, -46], "width": 5 },
+    { "type": "frame", "from": [0, 0, -70], "to": [0, 0, 50], "width": 5 },
+    { "type": "frame", "from": [0, 0, 46], "to": [0, 64, 46], "width": 6 },
+    { "type": "pad", "from": [0, 69.4, -4.4], "to": [0, 70.4, -19.8], "thickness": 12, "width": 46 },
+    { "type": "frame", "from": [0, 75.9, -12.1], "to": [0, 64, 46], "width": 4 },
+    { "type": "frame", "from": [-25, 73.9, -14.1], "to": [-25, 84.9, -14.1], "width": 3.5 },
+    { "type": "frame", "from": [25, 73.9, -14.1], "to": [25, 84.9, -14.1], "width": 3.5 },
+    { "type": "plates", "at": [-30, 66, 40], "plates": "medium" }
+  ],
+  "marks": [
+    { "type": "label", "at": { "mid": ["toeR", "toeL"], "dy": -12 }, "text": "toes out", "anchor": "middle" }
+  ]
+}

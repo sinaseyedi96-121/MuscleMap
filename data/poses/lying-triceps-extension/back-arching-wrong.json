@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 108, "pitch": 14 },
   "note": "Hips lifted and the lower back arched off the bench.",
   "joints": {
     "head": [0, 56, -71.5], "neck": [0, 54.5, -53.6], "thorax": [0, 64.6, -32.9], "lumbar": [0, 73.6, -18.5], "pelvis": [0, 71, -3.7],
@@ -8,6 +9,7 @@
     "shoulderL": [18.8, 56.4, -49], "elbowL": [18.8, 86.1, -63.4], "wristL": [18.8, 87.9, -89.4], "handL": [18.8, 88.4, -96.9],
     "hipL": [9, 71, -3.7], "kneeL": [23.6, 49.5, 31.8], "ankleL": [22, 7, 38], "toeL": [26.9, 3, 56.4]
   },
+  "palms": { "R": [0, 10, 0.7], "L": [0, 10, 0.7] },
   "props": [
     { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
     { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 3 },

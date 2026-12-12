@@ -69,6 +69,8 @@ function build(s: Setup): Figure {
     const sh = j0[`shoulder${side}`];
     f.armTo(side, [sgn * 25, sh[1] + 3, sh[2] + 11], { pole: [sgn * 0.3, -1, 0.1], hand: [0, 1, 0.3] });
   }
+  // Handles in front of the shoulder pads: palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -108,6 +110,9 @@ const slumpRight = pose({ foot: 10 }, 'side', 'Standing tall and braced, body in
 
 // Seen from the front: from above the shoulders and pads hide the feet.
 const toeLabel = (text: string): Mark[] => [{ type: 'label', at: { mid: ['toeR', 'toeL'], dy: -12 }, text, anchor: 'middle' }];
+// Each loops heels down -> top.
+const varOutStart = pose({ ...START, toes: 38 }, 'front', 'Heels lowered, feet turned out about 35-40°.', toeLabel('toes out'));
+const varInStart = pose({ ...START, toes: -28 }, 'front', 'Heels lowered, feet turned in about 30°.', toeLabel('toes in'));
 const varOut = pose({ ...END, toes: 38 }, 'front', 'Top of the raise: feet turned out about 35-40°.', toeLabel('toes out'));
 const varIn = pose({ ...END, toes: -28 }, 'front', 'Top of the raise: feet turned in about 30°.', toeLabel('toes in'));
 
@@ -121,7 +126,8 @@ export default (): Record<string, Pose> => ({
   'knees-locked-back-right': lockRight,
   'slumped-back-wrong': slumpWrong,
   'slumped-back-right': slumpRight,
-  'var-toes-out': varOut,
-  'var-toes-in': varIn,
-  // The exercise points this variation at seated-calf-raise/end; the pose plan still lists it, so it is written here too.
+  'var-toes-out-start': varOutStart,
+  'var-toes-out-end': varOut,
+  'var-toes-in-start': varInStart,
+  'var-toes-in-end': varIn,
 });

@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Sumo, lockout: standing tall with the feet still wide, hips and knees straight.",
+  "joints": {
+    "head": [0, 161.6, 3.2], "neck": [0, 143.7, 1.8], "thorax": [0, 120.7, 2.4], "lumbar": [0, 103.7, 1.1], "pelvis": [0, 88.7, 0.9],
+    "shoulderR": [-18.8, 138.6, 1], "elbowR": [-18.8, 105.7, 2.8], "wristR": [-17, 80.8, 10], "handR": [-16.5, 73.6, 12.1],
+    "hipR": [-9, 88.7, 0.9], "kneeR": [-25.7, 48.1, 3.3], "ankleR": [-38, 7, 0], "toeR": [-49.8, 3, 15],
+    "shoulderL": [18.8, 138.6, 1], "elbowL": [18.8, 105.7, 2.8], "wristL": [17, 80.8, 10], "handL": [16.5, 73.6, 12.1],
+    "hipL": [9, 88.7, 0.9], "kneeL": [25.7, 48.1, 3.3], "ankleL": [38, 7, 0], "toeL": [49.8, 3, 15]
+  },
+  "palms": { "R": [0.2, -2.8, -9.6], "L": [-0.2, -2.8, -9.6] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"], "dy": -3 }, "plates": "large" }
+  ]
+}

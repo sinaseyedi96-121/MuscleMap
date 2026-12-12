@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "Palms facing up from bottom to top gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare grips for muscle growth."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare grips for muscle growth.",
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
     },
     {
       "id": "supinating",
@@ -47,7 +48,7 @@
       "explanation": "Starting with the palm facing your thigh and turning it up as you curl uses both jobs of the biceps: bending the elbow and turning the palm up. The brachioradialis helps more early in the lift.",
       "evidence": "limited",
       "evidenceNote": "Based on the biceps' known role in turning the palm up; whether the twist adds anything for growth has not been tested.",
-      "pose": "dumbbell-curl/var-supinating"
+      "animation": { "start": "dumbbell-curl/var-supinating-start", "end": "dumbbell-curl/end" }
     },
     {
       "id": "standing",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "erector-spinae"] },
       "explanation": "Standing is the usual version. The trunk holds you steady, and it is easier to cheat by swinging.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; standing and seated curls have not been compared for muscle growth."
+      "evidenceNote": "Coaching experience; standing and seated curls have not been compared for muscle growth.",
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
     },
     {
       "id": "seated",
@@ -66,7 +68,7 @@
       "explanation": "Sitting upright makes it harder to swing the weights with your hips, so the arm muscles do the lifting. The muscles are the same.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; standing and seated curls have not been compared for muscle growth.",
-      "pose": "dumbbell-curl/var-seated"
+      "animation": { "start": "dumbbell-curl/var-seated-start", "end": "dumbbell-curl/var-seated-end" }
     }
   ],
   "mistakes": [

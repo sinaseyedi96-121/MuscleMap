@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Concentration curl, right arm. Seated on the end of a flat bench (pad top at y = 44) facing +z, feet wide and flat.
@@ -40,6 +40,7 @@ function seated(o: Opt): Figure {
   const h = f.j('hipL');
   const on: V3 = [h[0] + (k[0] - h[0]) * 0.7, h[1] + (k[1] - h[1]) * 0.7 + 8, h[2] + (k[2] - h[2]) * 0.7];
   f.armTo('L', on, { pole: [1, 0, -0.6], hand: [-0.3, -0.5, 1] });
+  f.palm('R', 'supinated').palm('L', 'down');
   if (o.wrist) {
     // Wrist curled in (flexed) toward the palm side, i.e. toward the shoulder.
     const fore = norm3(sub3(f.j('wristR'), f.j('elbowR')));
@@ -78,8 +79,17 @@ const wristPose = (f: Figure, note: string): Pose =>
 const wristWrong = wristPose(seated({ elbow: 125, wrist: 70 }), 'Top: wrist bent strongly toward the forearm (curled in).');
 const wristRight = wristPose(seated({ elbow: 125 }), 'Top: wrist straight, knuckles in line with the forearm.');
 
-// Thumb up (hammer grip): the handle turns to point up and down along the curl's path.
-const varThumb = pose(endF, 'front', 'Top with the thumb up: palm facing the body, the dumbbell upright in the hand.', [1, 0, 0]);
+// Thumb up (hammer grip): the palm a quarter turn from palm-up toward palm-down (facing the body), the handle across it.
+function thumbUp(f: Figure, note: string): Pose {
+  const sup = f.pose('front').palms!.R!;
+  const fore = norm3(sub3(f.j('wristR'), f.j('elbowR')));
+  const neutral = norm3(cross3(sup, fore));
+  f.palm('R', neutral);
+  const axis = norm3(cross3(fore, neutral));
+  return f.pose('front', { note, props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis }] });
+}
+const varThumbStart = thumbUp(seated({ elbow: 4 }), 'Bottom with the thumb up: arm hanging against the inner thigh, palm facing the body.');
+const varThumbEnd = thumbUp(seated({ elbow: 138 }), 'Top with the thumb up: palm facing the body, the dumbbell upright in the hand.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -88,5 +98,6 @@ export default (): Record<string, Pose> => ({
   'torso-heaving-right': heaveRight,
   'wrist-curling-wrong': wristWrong,
   'wrist-curling-right': wristRight,
-  'var-thumb-up': varThumb,
+  'var-thumb-up-start': varThumbStart,
+  'var-thumb-up-end': varThumbEnd,
 });

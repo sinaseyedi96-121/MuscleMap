@@ -76,6 +76,8 @@ function lifter(o: Opt): Figure {
     if (dist3(sh, w) > 58.6) throw new Error(`woodchop: ${s} hand out of reach (${dist3(sh, w).toFixed(1)} cm)`);
     f.armTo(s, w, { pole: [sg(s) * Math.abs(pole[0]), pole[1], pole[2]], hand: [-sg(s) * 0.3, -0.2, 1] });
   }
+  // Both hands wrapped around the one handle, palms facing each other.
+  f.palm('both', 'in');
   return f;
 }
 const pose = (f: Figure, view: Pose['view'], note: string, pulley: V3 = HIGH): Pose => f.pose(view, { note, props: props(pulley) });
@@ -95,13 +97,20 @@ const twistRight = pose(endF, 'top', 'End, seen from above: back foot pivoted, h
 const armsWrong = pose(lifter({ yaw: -8, twist: [-2, -4, -4], hands: { dir: [-0.1, -0.35, 1], reach: 30 }, pole: [1, -0.6, -0.3] }), 'top', 'Mid-pull, seen from above: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.');
 const armsRight = pose(lifter({ yaw: 8, twist: [2, 4, 4], pitch: 6, hands: { dir: [0.15, -0.35, 1] }, pole: [0.3, -1, 0.3] }), 'top', 'Mid-pull, seen from above: arms long, the handle moved by turning the shoulders and hips.');
 
-const varLow = pose(
+const varLowStart = pose(
   lifter({ yaw: -28, twist: [-4, -8, -8], pitch: 16, flex: [4, 6, 4], pelvis: [-2, 84, 0], hands: { dir: [-0.4, -0.8, 0.45] }, pivotL: true, pole: [0.6, 0, -1] }),
   'front',
-  'Low to high, start: low pulley, hands outside the right knee in a slight squat; the handle finishes above the left shoulder.',
+  'Low to high, start: low pulley, hands outside the right knee in a slight squat.',
   LOW,
 );
-const varSquare = pose(lifter({ yaw: 0, twist: [8, 12, 12], pitch: 8, flex: [2, 4, 2], hands: { dir: [0.45, -0.6, 0.7] }, pole: [0.6, -0.3, -1] }), 'top', 'End with the hips square: feet planted and hips facing forward, only the shoulders turned (about 30–40°).');
+const varLowEnd = pose(
+  lifter({ yaw: 16, twist: [6, 10, 10], hands: { dir: [0.4, 0.85, 0.3] }, pivotR: true, pole: [0.3, -1, 0.4] }),
+  'front',
+  'Low to high, end: standing tall, handle lifted up and across to above the left shoulder, right foot pivoted.',
+  LOW,
+);
+const varSquareStart = pose(lifter({ yaw: 0, twist: [-8, -12, -12], hands: { dir: [-0.4, 0.85, 0.3] }, pole: [0.3, -1, 0.4] }), 'top', 'Start with the hips square: feet planted and hips facing forward, only the shoulders turned toward the pulley.');
+const varSquareEnd = pose(lifter({ yaw: 0, twist: [8, 12, 12], pitch: 8, flex: [2, 4, 2], hands: { dir: [0.45, -0.6, 0.7] }, pole: [0.6, -0.3, -1] }), 'top', 'End with the hips square: feet planted and hips facing forward, only the shoulders turned (about 30–40°).');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -110,6 +119,8 @@ export default (): Record<string, Pose> => ({
   'twisting-lower-back-right': twistRight,
   'pulling-with-arms-wrong': armsWrong,
   'pulling-with-arms-right': armsRight,
-  'var-low-to-high': varLow,
-  'var-hips-square': varSquare,
+  'var-low-to-high-start': varLowStart,
+  'var-low-to-high-end': varLowEnd,
+  'var-hips-square-start': varSquareStart,
+  'var-hips-square-end': varSquareEnd,
 });

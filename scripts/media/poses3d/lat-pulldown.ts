@@ -91,8 +91,10 @@ function handleProps(grip: Grip): Prop[] {
     { type: 'bar', at, length: grip === 'wide' ? 120 : 110 },
   ];
 }
-const pose = (f: Figure, view: Pose['view'], note: string, grip: Grip = 'wide', marks?: Mark[]): Pose =>
-  f.pose(view, { note, props: [...MACHINE, ...handleProps(grip)], marks });
+/** Hands point up along the cable: overhand palms face forward, underhand toward the lifter, V-handle each other. */
+const PALM: Record<Grip, 'forward' | 'back' | 'in'> = { wide: 'forward', underhand: 'back', 'close-neutral': 'in' };
+const pose = (f: Figure, view: Pose['view'], note: string, grip: Grip = 'wide', marks?: Mark[], camera?: Pose['camera']): Pose =>
+  f.palm('both', PALM[grip]).pose(view, { note, props: [...MACHINE, ...handleProps(grip)], marks, ...(camera ? { camera } : {}) });
 
 const START: Seat = { pitch: -6, spine: [-2, -1, 0], head: 0, elevate: 6 };
 const END: Seat = { pitch: -15, spine: [-3, -6, -2], head: 4, elevate: -8, protract: -12 };
@@ -119,17 +121,24 @@ const leanF = toChest(seated({ pitch: -32, spine: [-12, -8, -2], head: 10, eleva
 const leanWrong = pose(leanF, 'side', 'Torso leaning back about 45°, lower back arched, bar pulled to the stomach.');
 const leanRight = pose(endF, 'side', 'Small lean back (about 10-20°), torso still, bar at the upper chest.');
 
-// ---- grip variations (end keyframe, front view)
-const varClose = pose(
-  toChest(seated({ ...END, pitch: -14 }), 'close-neutral', 16, 15, [0, 1, 0]),
-  'front',
-  'Close neutral grip (V-handle), end: hands together, palms facing each other, elbows in front of the ribs.',
+// ---- grip variations: full reps (arms overhead -> bar at the chest), front view like the main animation.
+const varCloseStart = pose(
+  overhead(seated(START), 'close-neutral', 57.8, 10),
+  'three-quarter',
+  'Close neutral grip (V-handle), start: arms straight overhead, hands together, palms facing each other.',
   'close-neutral',
 );
-const varUnder = pose(
+const varCloseEnd = pose(
+  toChest(seated({ ...END, pitch: -14 }), 'close-neutral', 16, 15, [0, 1, 0]),
+  'three-quarter',
+  'Close neutral grip (V-handle), end: handle at the lower chest, palms facing each other, elbows in front of the ribs.',
+  'close-neutral',
+);
+const varUnderStart = pose(overhead(seated(START), 'underhand'), 'front', 'Underhand grip, start: arms straight overhead, palms facing you, hands about shoulder-width.', 'underhand');
+const varUnderEnd = pose(
   toChest(seated(END), 'underhand', 10, 13, [0, 1, -0.15]),
   'front',
-  'Underhand grip, end: palms facing you, hands about shoulder-width, elbows close to the sides.',
+  'Underhand grip, end: bar at the upper chest, palms facing you, elbows close to the sides.',
   'underhand',
 );
 
@@ -140,6 +149,8 @@ export default (): Record<string, Pose> => ({
   'behind-the-neck-right': behindRight,
   'leaning-far-back-wrong': leanWrong,
   'leaning-far-back-right': leanRight,
-  'var-close-neutral': varClose,
-  'var-underhand': varUnder,
+  'var-close-neutral-start': varCloseStart,
+  'var-close-neutral-end': varCloseEnd,
+  'var-underhand-start': varUnderStart,
+  'var-underhand-end': varUnderEnd,
 });

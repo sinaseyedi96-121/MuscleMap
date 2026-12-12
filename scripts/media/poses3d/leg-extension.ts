@@ -22,6 +22,8 @@ interface Setup {
   lift?: number;
   /** Hip rotation: + toes in, − toes out. */
   rot?: number;
+  /** Feet turned about the shins (degrees, + out). Default 4. */
+  toeOut?: number;
 }
 
 /** Distance of a point in front of the backrest's surface plane (the pad surface is 12 cm behind the hip line). */
@@ -39,7 +41,7 @@ function build(s: Setup): Figure {
     // Thighs flat on the seat.
     f = figure({ pelvis: [0, HIP_Y, s.forward ?? 0], pitch })
       .head({ flex: 0 })
-      .leg('both', { flex: 90 + pitch, knee: 90 - s.shin, ankle: -20, rot: s.rot ?? 0, toeOut: 4 });
+      .leg('both', { flex: 90 + pitch, knee: 90 - s.shin, ankle: -20, rot: s.rot ?? 0, toeOut: s.toeOut ?? 4 });
   } else {
     // Hips pushed up and forward off the seat; the shins stay under the pad (ankles where they are with the hips
     // down, knees bending a little), the upper back stays against the backrest and the lower back arches away from
@@ -85,6 +87,8 @@ function build(s: Setup): Figure {
     if (dl > 58) w = madd3(sh, d, 58 / dl);
     f.armTo(side, w, { pole: [sgn, 0.2, -0.6], hand: [0, -0.3, 1] });
   }
+  // Upright handles beside the seat: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -134,10 +138,19 @@ const offRight = pose({ shin: 30 }, 'side', 'Knee joint level with the pivot, pa
 const liftWrong = pose({ shin: 86, lift: 9 }, 'side', 'Top: hips pushed up off the seat, lower back arched away from the backrest.');
 const liftRight = pose(END, 'side', 'Top: hips down on the seat, hands on the handles.');
 
+// ---- variations (each a looping rep: knees bent -> straight)
+const varReclineStart = pose({ shin: 0, recline: 30 }, 'side', 'Seat reclined about 30° behind vertical, start: knees bent about 90°.');
 const varRecline = pose({ shin: 86, recline: 30 }, 'side', 'Seat reclined about 30° behind vertical (hips more open), legs straight.');
 // Seen from above, where the turn of the feet shows (from the front the feet are end-on).
+// At the start the shin pad holds the ankles, so the feet turn at the shins; straight, the whole leg turns.
+const varInStart = pose({ shin: 0, toeOut: -26 }, 'top', 'Knees bent, toes turned in about 30°.', [
+  { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes in', anchor: 'middle' },
+]);
 const varIn = pose({ shin: 86, rot: 30 }, 'top', 'Legs straight, toes turned in about 30°.', [
   { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes in', anchor: 'middle' },
+]);
+const varOutStart = pose({ shin: 0, toeOut: 34 }, 'top', 'Knees bent, toes turned out about 30°.', [
+  { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes out', anchor: 'middle' },
 ]);
 const varOut = pose({ shin: 86, rot: -30 }, 'top', 'Legs straight, toes turned out about 30°.', [
   { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes out', anchor: 'middle' },
@@ -150,7 +163,10 @@ export default (): Record<string, Pose> => ({
   'knee-off-pivot-right': offRight,
   'hips-lifting-wrong': liftWrong,
   'hips-lifting-right': liftRight,
-  'var-seat-reclined': varRecline,
-  'var-toes-in': varIn,
-  'var-toes-out': varOut,
+  'var-seat-reclined-start': varReclineStart,
+  'var-seat-reclined-end': varRecline,
+  'var-toes-in-start': varInStart,
+  'var-toes-in-end': varIn,
+  'var-toes-out-start': varOutStart,
+  'var-toes-out-end': varOut,
 });

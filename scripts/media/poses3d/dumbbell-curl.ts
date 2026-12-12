@@ -22,6 +22,7 @@ function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]
     .legTo('R', ANKLE_R, { foot: 'flat' })
     .legTo('L', ANKLE_L, { foot: 'flat' });
   arms(f);
+  f.palm('both', 'supinated');
   return f;
 }
 
@@ -60,20 +61,26 @@ const fwdWrong = pose(lifter(curl(45, 125, 85)), 'side', 'Top: elbows drifted we
 const fwdRight = pose(endF, 'side', 'Top: elbows by the sides, forearms close to vertical.');
 
 // Variations.
-const varSupinating = pose(lifter(hang(24, 2)), 'front', 'Bottom: palms facing the thighs; they turn up as the curl starts.', { pref: [0, 0, 1] });
+// Supinating: starts with the palms facing the thighs; the loop runs to the main top figure, so the palms turn up.
+const supF = lifter(hang(24, 2));
+supF.palm('both', 'in');
+const varSupinatingStart = pose(supF, 'front', 'Bottom: palms facing the thighs; they turn up as the curl starts.', { pref: [0, 0, 1] });
 const BENCH: Prop[] = [
   { type: 'pad', from: [0, 40, -42], to: [0, 40, 16], thickness: 8, width: 28 },
   { type: 'frame', from: [0, 36, -30], to: [0, 0, -30], width: 3 },
   { type: 'frame', from: [0, 36, 4], to: [0, 0, 4], width: 3 },
 ];
-const seatedF = figure({ pelvis: [0, 53, -6], pitch: 1 })
-  .spine({ flex: [0, 1, 1] })
-  .head({ flex: -4 })
-  .shoulder('both', { protract: -6 })
-  .arm('both', { elev: 8, plane: 82, elbow: 140 })
-  .legTo('R', [-15, 7, 38], { foot: 'flat', toeOut: 12 })
-  .legTo('L', [15, 7, 38], { foot: 'flat', toeOut: 12 });
-const varSeated = pose(seatedF, 'side', 'Top, seated upright on the end of a flat bench, feet flat: elbows by the sides, dumbbells curled.', { props: BENCH });
+const seated = (elev: number, elbow: number, plane: number): Figure =>
+  figure({ pelvis: [0, 53, -6], pitch: 1 })
+    .spine({ flex: [0, 1, 1] })
+    .head({ flex: -4 })
+    .shoulder('both', { protract: -6 })
+    .arm('both', { elev, plane, elbow })
+    .legTo('R', [-15, 7, 38], { foot: 'flat', toeOut: 12 })
+    .legTo('L', [15, 7, 38], { foot: 'flat', toeOut: 12 })
+    .palm('both', 'supinated');
+const varSeatedStart = pose(seated(10, 4, 20), 'side', 'Bottom, seated upright on the end of a flat bench, feet flat: arms straight beside the bench, palms forward.', { props: BENCH });
+const varSeatedEnd = pose(seated(8, 140, 82), 'side', 'Top, seated upright on the end of a flat bench, feet flat: elbows by the sides, dumbbells curled.', { props: BENCH });
 
 export default (): Record<string, Pose> => ({
   start,
@@ -82,6 +89,7 @@ export default (): Record<string, Pose> => ({
   'swinging-right': swingRight,
   'elbows-forward-wrong': fwdWrong,
   'elbows-forward-right': fwdRight,
-  'var-supinating': varSupinating,
-  'var-seated': varSeated,
+  'var-supinating-start': varSupinatingStart,
+  'var-seated-start': varSeatedStart,
+  'var-seated-end': varSeatedEnd,
 });

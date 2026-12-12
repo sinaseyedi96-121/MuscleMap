@@ -1,5 +1,6 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { cross3, dot3, figure, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import type { PalmDir } from '../fk3d';
 
 /*
  * Standing barbell curl. Feet hip-width, soft knees, torso tall, shoulder blades set back. Underhand grip about
@@ -38,15 +39,15 @@ function wristBack(f: Figure, s: 'R' | 'L', back: number): V3 {
 }
 
 /** Bottom: wrists on the bar in front of the thighs, elbows pointing back. */
-const hang = (grip = GRIP, z = 12): Arms => (f) => {
+const hang = (grip = GRIP, z = 12, palm: PalmDir = 'supinated'): Arms => (f) => {
   for (const s of ['R', 'L'] as const) {
     const sg = s === 'R' ? -1 : 1;
     f.armTo(s, [sg * grip, 86, z], { pole: [0, 0.2, -1] });
   }
-  f.palm('both', 'supinated');
+  f.palm('both', palm);
 };
 /** Upper arm `elev` forward, elbow bent `elbow`; wrist bent back `back` degrees. */
-const curl = (elev: number, elbow: number, back = 0, grip = GRIP): Arms => (f) => {
+const curl = (elev: number, elbow: number, back = 0, grip = GRIP, palm: PalmDir = 'supinated'): Arms => (f) => {
   f.arm('both', { elev, plane: 90, elbow });
   for (const s of ['R', 'L'] as const) {
     const sg = s === 'R' ? -1 : 1;
@@ -56,7 +57,7 @@ const curl = (elev: number, elbow: number, back = 0, grip = GRIP): Arms => (f) =
     f.armTo(s, [sg * grip, w[1], w[2]], { pole: [sg * 0.15, -1, -0.15 + (elev > 30 ? 0.4 : 0)] });
     void sh;
   }
-  f.palm('both', 'supinated');
+  f.palm('both', palm);
   if (back) for (const s of ['R', 'L'] as const) f.armTo(s, f.j(`wrist${s}`), { pole: [s === 'R' ? -0.15 : 0.15, -1, -0.15], hand: wristBack(f, s, back) });
 };
 
@@ -87,12 +88,52 @@ const wristsRightF = lifter(curl(8, 92));
 const wristsWrong = wristsWrongF.pose('side', { note: 'Halfway up: wrists bent back so the bar sits behind the line of the forearms.', props: [BAR], marks: FORE_LINE, camera: WRIST_CAM });
 const wristsRight = wristsRightF.pose('side', { note: 'Halfway up: wrists straight, knuckles in line with the forearms.', props: [BAR], marks: FORE_LINE, camera: WRIST_CAM });
 
-// Grip variations (front view, bottom).
-const varClose = pose(lifter(hang(9, 13)), 'front', 'Close grip, bottom: hands about 18 cm apart, well inside the shoulders.');
-const varWide = pose(lifter(hang(29, 11)), 'front', 'Wide grip, bottom: hands outside the shoulders, about 1.5 times shoulder width.');
-const varPalmsDown = pose(lifter(curl(8, 135)), 'side', 'Reverse curl, top: overhand grip, knuckles facing forward and up, wrists straight.', [
-  { type: 'label', at: { mid: ['handR', 'handL'], dy: 12 }, text: 'palms down', anchor: 'middle' },
-]);
+// Grip variations: a full rep each. Width from the front; the reverse grip at three-quarter, where the backs of the
+// hands and the straight wrists show.
+const varCloseStart = pose(lifter(hang(9, 13)), 'front', 'Close grip, bottom: hands about 18 cm apart, well inside the shoulders.');
+const varCloseEnd = pose(lifter(curl(10, 145, 0, 9)), 'front', 'Close grip, top: hands still about 18 cm apart, elbows by the sides.');
+const varWideStart = pose(lifter(hang(29, 11)), 'front', 'Wide grip, bottom: hands outside the shoulders, about 1.5 times shoulder width.');
+const varWideEnd = pose(lifter(curl(10, 145, 0, 29)), 'front', 'Wide grip, top: hands still outside the shoulders, elbows by the sides.');
+const varPalmsDownStart = pose(lifter(hang(GRIP, 12, 'pronated')), 'three-quarter', 'Reverse curl, bottom: overhand grip, knuckles forward, bar against the thighs.');
+const varPalmsDownEnd = pose(lifter(curl(8, 135, 0, GRIP, 'pronated')), 'three-quarter', 'Reverse curl, top: overhand grip, knuckles facing forward and up, wrists straight.');
+
+/*
+ * EZ bar: the hands hold the outer angled parts, palms turned ~27° from palms-up toward thumbs-up. The bar is drawn
+ * with tubes whose bends lie in the plane across the forearms, so it turns with the hands; a mid keyframe (forearms
+ * level) keeps it turning the right way.
+ */
+const EZ_W = 6; // cm: height of the bends
+const EZ_A = Math.atan2(EZ_W, 12) / DEG;
+function ezPalm(f: Figure, s: 'R' | 'L'): V3 {
+  const el = f.j(`elbow${s}`);
+  const fore = norm3(sub3(f.j(`wrist${s}`), el));
+  let ant = reject3(sub3(f.j(`shoulder${s}`), el), fore);
+  if (dot3(norm3(sub3(el, f.j(`shoulder${s}`))), fore) > Math.cos(15 * DEG)) ant = reject3([0, 0, 1], fore);
+  ant = norm3(ant);
+  let med = norm3(cross3(fore, ant));
+  if (med[0] * (s === 'R' ? 1 : -1) < 0) med = [-med[0], -med[1], -med[2]];
+  const a = EZ_A * DEG;
+  return norm3([ant[0] * Math.cos(a) + med[0] * Math.sin(a), ant[1] * Math.cos(a) + med[1] * Math.sin(a), ant[2] * Math.cos(a) + med[2] * Math.sin(a)]);
+}
+function ezBar(f: Figure): Prop[] {
+  const fore = norm3(sub3(f.j('wristR'), f.j('elbowR')));
+  const v = norm3([0, -fore[2], fore[1]]);
+  const G = ['wristR', 'handR', 'wristL', 'handL'] as const;
+  const pt = (x: number, h: number) => ({ mid: [...G], dx: x, dy: (h - EZ_W / 2) * v[1], dz: (h - EZ_W / 2) * v[2] });
+  const path: [number, number][] = [[-75, 0], [-26, 0], [-14, EZ_W], [-5, 0], [5, 0], [14, EZ_W], [26, 0], [75, 0]];
+  const props: Prop[] = [];
+  for (let i = 0; i + 1 < path.length; i++) props.push({ type: 'frame', from: pt(...path[i]), to: pt(...path[i + 1]), width: 2.8 });
+  for (const x of [-62, 62]) props.push({ type: 'plates', at: pt(x, 0), axis: [1, 0, 0], plates: 'small' });
+  return props;
+}
+function ezPose(arms: Arms, note: string): Pose {
+  const f = lifter(arms);
+  f.palm('R', ezPalm(f, 'R')).palm('L', ezPalm(f, 'L'));
+  return f.pose('three-quarter', { note, props: ezBar(f), camera: { yaw: 35, pitch: 30 } });
+}
+const varEzStart = ezPose(hang(), 'EZ bar, bottom: hands on the outer bends, palms turned partly toward each other.');
+const varEzMid = ezPose(curl(4, 90), 'EZ bar, halfway: forearms level, palms angled up and in.');
+const varEzEnd = ezPose(curl(10, 145), 'EZ bar, top: elbows by the sides, palms angled toward the face.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -101,7 +142,13 @@ export default (): Record<string, Pose> => ({
   'leaning-back-right': leanRight,
   'wrists-bent-back-wrong': wristsWrong,
   'wrists-bent-back-right': wristsRight,
-  'var-palms-down': varPalmsDown,
-  'var-close-grip': varClose,
-  'var-wide-grip': varWide,
+  'var-palms-down-start': varPalmsDownStart,
+  'var-palms-down-end': varPalmsDownEnd,
+  'var-close-grip-start': varCloseStart,
+  'var-close-grip-end': varCloseEnd,
+  'var-wide-grip-start': varWideStart,
+  'var-wide-grip-end': varWideEnd,
+  'var-ez-bar-start': varEzStart,
+  'var-ez-bar-mid': varEzMid,
+  'var-ez-bar-end': varEzEnd,
 });

@@ -40,7 +40,8 @@
       "emphasis": { "primary": ["iliopsoas", "rectus-abdominis"], "secondary": ["rectus-femoris", "external-oblique", "internal-oblique"] },
       "explanation": "Bending the knees shortens the lever, so the legs are lighter to lift and it is easier to curl the pelvis at the top. With the knee bent, the rectus femoris is less effective as a hip flexor, so the iliopsoas does more of the lifting.",
       "evidence": "limited",
-      "evidenceNote": "Based on lever mechanics and the anatomy of the rectus femoris, which crosses both the hip and the knee, rather than on direct comparisons of the two versions."
+      "evidenceNote": "Based on lever mechanics and the anatomy of the rectus femoris, which crosses both the hip and the knee, rather than on direct comparisons of the two versions.",
+      "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/end" }
     },
     {
       "id": "straight-legs",
@@ -50,7 +51,7 @@
       "explanation": "Straight legs make a longer lever, so the hip flexors must produce more force and the abs must work harder to hold the pelvis. With a straight knee the rectus femoris helps more. Tight hamstrings can stop you short of the top.",
       "evidence": "limited",
       "evidenceNote": "That straight legs are harder follows from lever mechanics; how the work shifts between muscles is based on anatomy rather than direct comparisons of the two versions.",
-      "pose": "hanging-leg-raise/var-straight-legs"
+      "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/var-straight-legs-end" }
     },
     {
       "id": "pelvis-still",
@@ -60,7 +61,7 @@
       "explanation": "If the legs rise only to about hip height and the pelvis does not roll up, the hip flexors do the lifting. The abs work hard, but mostly to hold the pelvis and keep the lower back from arching.",
       "evidence": "strong",
       "evidenceNote": "Basic functional anatomy: the hip flexors cross the hip joint and lift the legs; the abs do not cross it. The two styles have not been compared directly.",
-      "pose": "hanging-leg-raise/var-pelvis-still"
+      "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/var-pelvis-still-end" }
     },
     {
       "id": "pelvis-curled",
@@ -69,7 +70,8 @@
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "internal-oblique"], "secondary": ["iliopsoas", "rectus-femoris"] },
       "explanation": "Lifting the knees or feet above hip height and rolling the pelvis up toward the ribs adds flexion of the lower spine, which is the abs' job, so the abs do more of the moving instead of only holding.",
       "evidence": "strong",
-      "evidenceNote": "Basic functional anatomy: only the abs can curl the pelvis toward the ribs. The two styles have not been compared directly."
+      "evidenceNote": "Basic functional anatomy: only the abs can curl the pelvis toward the ribs. The two styles have not been compared directly.",
+      "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/end" }
     }
   ],
   "mistakes": [

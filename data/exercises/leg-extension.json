@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["rectus-femoris"] },
       "explanation": "With the seat upright the hip is bent, so the rectus femoris works at a shorter length and the vasti take a larger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research."
+      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research.",
+      "animation": { "start": "leg-extension/start", "end": "leg-extension/end" }
     },
     {
       "id": "seat-reclined",
@@ -47,7 +48,7 @@
       "explanation": "Reclining the seat straightens the hip, which lengthens the rectus femoris so it works at a longer length.",
       "evidence": "limited",
       "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research.",
-      "pose": "leg-extension/var-seat-reclined"
+      "animation": { "start": "leg-extension/var-seat-reclined-start", "end": "leg-extension/var-seat-reclined-end" }
     },
     {
       "id": "toes-in",
@@ -57,7 +58,7 @@
       "explanation": "Turning the toes in is often said to shift work to the outer quad. Any effect is small.",
       "evidence": "limited",
       "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown.",
-      "pose": "leg-extension/var-toes-in"
+      "animation": { "start": "leg-extension/var-toes-in-start", "end": "leg-extension/var-toes-in-end" }
     },
     {
       "id": "toes-out",
@@ -67,7 +68,7 @@
       "explanation": "Turning the toes out is often said to shift work to the inner \"teardrop\" quad. Any effect is small.",
       "evidence": "limited",
       "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown.",
-      "pose": "leg-extension/var-toes-out"
+      "animation": { "start": "leg-extension/var-toes-out-start", "end": "leg-extension/var-toes-out-end" }
     }
   ],
   "mistakes": [

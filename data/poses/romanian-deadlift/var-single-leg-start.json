@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Single leg, start: standing tall on the right leg, left foot just off the floor, dumbbells at the sides.",
+  "joints": {
+    "head": [0, 166.5, 8.3], "neck": [0, 148.6, 6.3], "thorax": [0, 125.6, 6.1], "lumbar": [0, 108.7, 4.2], "pelvis": [0, 93.7, 3.5],
+    "shoulderR": [-18.6, 143.6, 9.3], "elbowR": [-21.7, 111, 5.3], "wristR": [-22, 85.3, 9.3], "handR": [-22, 77.8, 9.6],
+    "hipR": [-9, 93.7, 3.5], "kneeR": [-8.3, 49.7, 4.6], "ankleR": [-7, 7, 0], "toeR": [-9.7, 3, 18.9],
+    "shoulderL": [18.6, 143.6, 9.3], "elbowL": [21.7, 111, 5.3], "wristL": [22, 85.3, 9.3], "handL": [22, 77.8, 9.6],
+    "hipL": [9, 93.7, 3.5], "kneeL": [10.5, 49.8, 4.2], "ankleL": [11.6, 18.8, -25.6], "toeL": [14.7, 0.6, -19.4]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

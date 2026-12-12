@@ -50,6 +50,8 @@ function build(s: Setup): Figure {
     } else f.legTo('L', [10, 7, 0], { foot: 'flat', toeOut: 5 });
   } else if (left === 'box') f.legTo('L', [10, h + 7, EDGE_Z + 14], { foot: 'flat', toeOut: 5 });
   else f.leg('L', left);
+  // Dumbbells at the sides, handles front to back: palms facing the thighs.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -75,9 +77,19 @@ const TOES: Setup = { ...START, hip: [93, 4], pitch: 10, toesOnly: true };
 const heelWrong = pose(build(TOES), TOES, 'side', 'Start: only the ball of the right foot on the box edge, heel hanging off, knee pushed far forward.');
 const heelRight = pose(startF, START, 'side', 'Start: whole right foot on the box.');
 
-// ---- variations
+// ---- variations. Each loops top (standing on the box) -> bottom, so the still (the end keyframe) shows what the
+// variation changes: box height or torso angle at the start of the step.
+const topOn = (box: number): Setup => ({ hip: [box + 93.85, EDGE_Z + 14], box, pitch: 1, head: 0, left: 'box' });
+const LOW: Setup = { hip: [93, -1], box: 28, pitch: 8, head: -8 };
+const varLowTop = pose(build(topOn(28)), topOn(28), 'side', 'Lower box (about mid-shin), top: standing tall on the box.');
+const varLow = pose(build(LOW), LOW, 'side', 'Lower box (about mid-shin), start: right knee bent only about 60°.');
+const varHighTop = pose(build(topOn(50)), topOn(50), 'side', 'High box (about knee height), top: standing tall on the box.');
 const HIGH: Setup = { hip: [86, -6], box: 50, pitch: 14, head: -12, leftHeel: 10 };
 const varHigh = pose(build(HIGH), HIGH, 'side', 'High box (about knee height), start: right thigh above level, hip bent more than 90°.');
+const UPRIGHT: Setup = { hip: [92, -5], pitch: 2, head: -2 };
+const varUprightTop = pose(build(END), END, 'side', 'Upright torso, top: standing tall on the box.');
+const varUpright = pose(build(UPRIGHT), UPRIGHT, 'side', 'Upright torso, start: chest tall over the hips, right foot flat on the box.');
+const varLeanTop = pose(build(END), END, 'side', 'Forward lean, top: standing tall on the box.');
 const LEAN: Setup = { hip: [90, 4], pitch: 30, head: -16 };
 const varLean = pose(build(LEAN), LEAN, 'side', 'Forward lean, start: torso leaning about 30° forward, chest over the right knee.');
 
@@ -88,6 +100,12 @@ export default (): Record<string, Pose> => ({
   'knee-caving-right': caveRight,
   'heel-lifting-wrong': heelWrong,
   'heel-lifting-right': heelRight,
-  'var-high-box': varHigh,
-  'var-forward-lean': varLean,
+  'var-low-box-start': varLowTop,
+  'var-low-box-end': varLow,
+  'var-high-box-start': varHighTop,
+  'var-high-box-end': varHigh,
+  'var-upright-start': varUprightTop,
+  'var-upright-end': varUpright,
+  'var-forward-lean-start': varLeanTop,
+  'var-forward-lean-end': varLean,
 });

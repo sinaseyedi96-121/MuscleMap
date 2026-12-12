@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer to your hips bend the knees more, so the quads help more and the hamstrings less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way."
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "animation": { "start": "barbell-hip-thrust/var-feet-closer-start", "end": "barbell-hip-thrust/var-feet-closer-end" }
     },
     {
       "id": "feet-farther",
@@ -46,7 +47,7 @@
       "explanation": "Feet farther away straighten the knees more, so the hamstrings help more and the quads less.",
       "evidence": "limited",
       "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
-      "pose": "barbell-hip-thrust/var-feet-farther"
+      "animation": { "start": "barbell-hip-thrust/var-feet-farther-start", "end": "barbell-hip-thrust/var-feet-farther-end" }
     },
     {
       "id": "two-legs",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Both feet on the floor share the load; the standard version and the one to load heavy.",
       "evidence": "strong",
-      "evidenceNote": "Simple mechanics: two legs share the load."
+      "evidenceNote": "Simple mechanics: two legs share the load.",
+      "animation": { "start": "barbell-hip-thrust/start", "end": "barbell-hip-thrust/end" }
     },
     {
       "id": "single-leg",
@@ -65,7 +67,7 @@
       "explanation": "Driving through one foot puts the whole load on one side, and the gluteus medius works to keep the pelvis level. Usually done with bodyweight or a light dumbbell.",
       "evidence": "limited",
       "evidenceNote": "The higher load per leg is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level.",
-      "pose": "barbell-hip-thrust/var-single-leg"
+      "animation": { "start": "barbell-hip-thrust/var-single-leg-start", "end": "barbell-hip-thrust/var-single-leg-end" }
     }
   ],
   "mistakes": [

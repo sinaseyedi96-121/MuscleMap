@@ -34,12 +34,15 @@ function lifter(o: Opt): Figure {
       // Hand on the opposite shoulder, forearms crossed on the chest.
       const w = add3(add3(add3(c.o, mul3(c.x, -sg(s) * 9)), mul3(c.y, -9 + (s === 'R' ? 0 : -4))), mul3(c.z, s === 'R' ? 12 : 15));
       f.armTo(s, w, { pole: add3(mul3(c.x, sg(s)), mul3(c.y, -0.8)), hand: add3(mul3(c.x, -sg(s)), mul3(c.y, 0.4)) });
+      f.palm(s, mul3(c.z, -1)); // palm flat on the chest
     } else if (arms === 'beside-head' || arms === 'pulling') {
       const behind = arms === 'pulling';
       const w = add3(add3(h.o, mul3(h.x, sg(s) * (behind ? 5 : 11))), mul3(h.z, behind ? -11 : -2));
       f.armTo(s, w, { pole: add3(mul3(c.x, sg(s)), mul3(c.z, behind ? 0.6 : 0.2)), hand: behind ? mul3(h.x, -sg(s)) : add3(mul3(h.y, 1), mul3(h.z, -0.3)) });
+      // Palms toward the head: on the back of the head (pulling), or fingertips beside it.
+      f.palm(s, behind ? h.z : mul3(h.x, -sg(s)));
     } else {
-      f.arm(s, { elev: 178, plane: 88, elbow: 2 });
+      f.arm(s, { elev: 178, plane: 88, elbow: 2 }).palm(s, 'in');
     }
   }
   return f;
@@ -75,8 +78,10 @@ const sitWrong = pose(
 );
 const sitRight = pose(endF, 'side', 'Only the shoulder blades off the floor, lower back down.');
 
-const varTwist = pose(lifter({ spine: CURL, head: 8, twist: [0, 12, 20] }), 'three-quarter', 'Top, twisting: right shoulder curled up toward the left knee, trunk turned about 25°.');
-const varOverhead = pose(lifter({ spine: CURL, head: 6, arms: 'overhead' }), 'side', 'Top with the arms straight, reaching back past the head in line with the upper trunk.');
+const varTwistStart = pose(startF, 'three-quarter', 'Start: lying on the back, arms crossed on the chest, head on the floor.');
+const varTwistEnd = pose(lifter({ spine: CURL, head: 8, twist: [0, 12, 20] }), 'three-quarter', 'Top, twisting: right shoulder curled up toward the left knee, trunk turned about 25°.');
+const varOverheadStart = pose(lifter({ spine: FLAT, head: -6, arms: 'overhead' }), 'side', 'Start with the arms straight overhead, resting back past the head.');
+const varOverheadEnd = pose(lifter({ spine: CURL, head: 6, arms: 'overhead' }), 'side', 'Top with the arms straight, reaching back past the head in line with the upper trunk.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -85,6 +90,8 @@ export default (): Record<string, Pose> => ({
   'neck-yanking-right': yankRight,
   'sitting-all-the-way-up-wrong': sitWrong,
   'sitting-all-the-way-up-right': sitRight,
-  'var-twisting': varTwist,
-  'var-arms-overhead': varOverhead,
+  'var-twisting-start': varTwistStart,
+  'var-twisting-end': varTwistEnd,
+  'var-arms-overhead-start': varOverheadStart,
+  'var-arms-overhead-end': varOverheadEnd,
 });

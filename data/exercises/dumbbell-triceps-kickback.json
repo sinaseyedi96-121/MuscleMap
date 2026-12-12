@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-posterior"] },
       "explanation": "Supporting yourself on a bench keeps the back flat and the torso still, so you can focus on one arm.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; supported and unsupported kickbacks have not been compared in studies."
+      "evidenceNote": "Coaching experience; supported and unsupported kickbacks have not been compared in studies.",
+      "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end" }
     },
     {
       "id": "standing-hinged",
@@ -46,7 +47,7 @@
       "explanation": "Standing with the hips hinged and both arms working saves time, but your lower back holds the hinge for the whole set. The triceps work the same.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; supported and unsupported kickbacks have not been compared in studies.",
-      "pose": "dumbbell-triceps-kickback/var-standing-hinged"
+      "animation": { "start": "dumbbell-triceps-kickback/var-standing-hinged-start", "end": "dumbbell-triceps-kickback/var-standing-hinged-end" }
     },
     {
       "id": "upper-arm-level",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-posterior"] },
       "explanation": "The standard position: all three heads straighten the elbow, with the rear delt holding the arm up.",
       "evidence": "limited",
-      "evidenceNote": "Standard triceps anatomy; upper-arm angles in the kickback have hardly been studied."
+      "evidenceNote": "Standard triceps anatomy; upper-arm angles in the kickback have hardly been studied.",
+      "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end" }
     },
     {
       "id": "upper-arm-raised",
@@ -65,7 +67,7 @@
       "explanation": "Lifting the upper arm a little higher than the torso shortens the long head further, so the lateral and medial heads take a larger share. The rear delt and lats work harder to hold the arm up.",
       "evidence": "limited",
       "evidenceNote": "Follows from anatomy (the long head crosses the shoulder and is shortened when the arm is held back). Not tested directly for muscle growth.",
-      "pose": "dumbbell-triceps-kickback/var-upper-arm-raised"
+      "animation": { "start": "dumbbell-triceps-kickback/var-upper-arm-raised-start", "end": "dumbbell-triceps-kickback/var-upper-arm-raised-end" }
     }
   ],
   "mistakes": [

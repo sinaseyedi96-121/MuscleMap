@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "The standard grip: palm facing up gives the biceps its best leverage.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end" }
     },
     {
       "id": "thumb-up",
@@ -46,7 +47,7 @@
       "explanation": "Turning the thumb up shifts work to the brachialis and brachioradialis, as in a hammer curl.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
-      "pose": "concentration-curl/var-thumb-up"
+      "animation": { "start": "concentration-curl/var-thumb-up-start", "end": "concentration-curl/var-thumb-up-end" }
     }
   ],
   "mistakes": [

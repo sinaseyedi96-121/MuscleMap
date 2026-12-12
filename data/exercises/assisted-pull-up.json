@@ -44,7 +44,8 @@
           "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
-      ]
+      ],
+      "animation": { "start": "assisted-pull-up/start", "end": "assisted-pull-up/end" }
     },
     {
       "id": "underhand",
@@ -60,7 +61,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
         }
       ],
-      "pose": "assisted-pull-up/var-underhand"
+      "animation": { "start": "assisted-pull-up/var-underhand-start", "end": "assisted-pull-up/var-underhand-end" }
     },
     {
       "id": "neutral",
@@ -70,7 +71,7 @@
       "explanation": "Most machines have parallel handles too: a middle ground that many people find easier on the shoulders and elbows, with more help from the brachioradialis.",
       "evidence": "limited",
       "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up). The comfort benefit is reported by lifters; direct studies are few.",
-      "pose": "assisted-pull-up/var-neutral"
+      "animation": { "start": "assisted-pull-up/var-neutral-start", "end": "assisted-pull-up/var-neutral-end" }
     }
   ],
   "mistakes": [

@@ -38,7 +38,7 @@
       "explanation": "Feet high on the platform bend the hips more and the knees less, so the glutes do a bigger share; the quads still do most of the work.",
       "evidence": "limited",
       "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
-      "pose": "leg-press/var-feet-high"
+      "animation": { "start": "leg-press/var-feet-high-start", "end": "leg-press/var-feet-high-end" }
     },
     {
       "id": "feet-low",
@@ -48,7 +48,7 @@
       "explanation": "Feet low on the platform let the knees bend and travel further forward, so the quads do a bigger share. Keep your heels down.",
       "evidence": "limited",
       "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
-      "pose": "leg-press/var-feet-low"
+      "animation": { "start": "leg-press/var-feet-low-start", "end": "leg-press/var-feet-low-end" }
     },
     {
       "id": "narrow-stance",
@@ -57,7 +57,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus"] },
       "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles; studies on leg-press stance width are few and show the quads doing most of the work at any width."
+      "evidenceNote": "Based on joint angles; studies on leg-press stance width are few and show the quads doing most of the work at any width.",
+      "animation": { "start": "leg-press/var-narrow-stance-start", "end": "leg-press/var-narrow-stance-end" }
     },
     {
       "id": "wide-stance",
@@ -67,7 +68,7 @@
       "explanation": "Feet wide with the toes turned out bring in more of the inner thighs and glutes; the quads still do most of the work.",
       "evidence": "limited",
       "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few.",
-      "pose": "leg-press/var-wide-stance"
+      "animation": { "start": "leg-press/var-wide-stance-start", "end": "leg-press/var-wide-stance-end" }
     }
   ],
   "mistakes": [

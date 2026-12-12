@@ -19,7 +19,7 @@ const ARM = 58.8;
 
 type Arms =
   /** Backswing: wrists between the thighs, `above` cm above the knees. */
-  | { kind: 'between'; above: number }
+  | { kind: 'between'; above: number; one?: boolean }
   /** In front: straight arms raised to `elev` degrees from hanging (relative to the world vertical). */
   | { kind: 'front'; elev: number; one?: boolean };
 
@@ -53,13 +53,17 @@ function build(s: Setup, shin: number): Figure {
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     const sh = j0[`shoulder${side}`];
-    if (a.kind === 'between') {
-      const dx = Math.abs(sh[0]) - 3.5;
+    if (a.kind === 'between' && a.one && side === 'L') {
+      // One-hand backswing: the free arm hangs.
+      f.arm('L', { elev: 55, plane: 80, elbow: 15 });
+    } else if (a.kind === 'between') {
+      const wx = a.one ? -1.5 : sgn * 3.5;
+      const dx = Math.abs(sh[0] - wx);
       // Wrist height: `above` cm above the knees, but no lower than straight arms allow.
       const wy = Math.max(j0.kneeR[1] + a.above, sh[1] - Math.sqrt(ARM * ARM - dx * dx) + 0.5);
       const dy = sh[1] - wy;
       const wz = sh[2] - Math.sqrt(Math.max(0, ARM * ARM - dx * dx - dy * dy));
-      f.armTo(side, [sgn * 3.5, wy, wz], { pole: [sgn * 0.3, 0.3, -1], hand: [0, -1, -0.6] });
+      f.armTo(side, [wx, wy, wz], { pole: [sgn * 0.3, 0.3, -1], hand: [0, -1, -0.6] });
     } else if (a.one && side === 'L') {
       f.arm('L', { elev: 10, plane: 20, elbow: 12 });
     } else {
@@ -69,6 +73,10 @@ function build(s: Setup, shin: number): Figure {
       f.armTo(side, [wx, sh[1] - r * Math.cos(a.elev * DEG), sh[2] + r * Math.sin(a.elev * DEG)], { pole: [sgn * 0.3, -1, 0], hand: [0, -0.3, 1] });
     }
   }
+  // Overhand on the handle: palms toward the body at the top (down), toward the rear in the backswing. A free left
+  // arm hangs with the palm in.
+  f.palm('both', 'pronated');
+  if (a.one) f.palm('L', 'in');
   return f;
 }
 
@@ -102,7 +110,7 @@ function comZ(f: Figure, s: Setup): number {
       [0.0145, mid(j[`ankle${k}`], j[`toe${k}`])],
     );
   }
-  const bell = handle(f, s.arms.kind === 'front' && s.arms.one)[2] + bellDir(f)[2] * 12;
+  const bell = handle(f, !!s.arms.one)[2] + bellDir(f)[2] * 12;
   let m = KB_KG;
   let z = KB_KG * bell;
   for (const [w, p] of parts) {
@@ -124,7 +132,7 @@ function solve(s: Setup): Figure {
 }
 
 const pose = (f: Figure, s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => {
-  const one = s.arms.kind === 'front' && !!s.arms.one;
+  const one = !!s.arms.one;
   const kb: Prop = { type: 'kettlebell', at: handle(f, one), down: bellDir(f) };
   return f.pose(view, { note, props: [kb], marks });
 };
@@ -148,10 +156,15 @@ const ARMSUP: Setup = { pitch: 20, spine: [0, 0, 0], head: -16, knee: 12, arms: 
 const armsWrong = pose(solve(ARMSUP), ARMSUP, 'side', 'Top: hips still bent, shoulders shrugged, arms lifting the bell to eye height.');
 const armsRight = pose(endF, TOP, 'side', 'Top: hips fully straight, arms relaxed, bell at chest height.');
 
-// ---- variations
+// ---- variations. The two style cards loop top -> backswing (same phase, and the still shows the backswing where the
+// styles differ); the one-hand card loops backswing -> top like the two-hand (main) animation it sits beside.
+const varHingeTop = pose(endF, TOP, 'side', 'Top: standing tall, arms straight out at chest height.');
+const varHinge = pose(startF, BACK, 'side', 'Hinge style, backswing: hips pushed far back, knees only softly bent, flat back.');
 const SQUAT: Setup = { pitch: 35, spine: [-4, -2, 0], head: -12, knee: 80, arms: { kind: 'between', above: 8 } };
 const varSquat = pose(solve(SQUAT), SQUAT, 'side', 'Squat style, backswing: knees bent about 80°, hips lower, torso more upright.');
 const ONE: Setup = { ...TOP, arms: { kind: 'front', elev: 85, one: true } };
+const ONE_BACK: Setup = { ...BACK, arms: { kind: 'between', above: 26, one: true } };
+const varOneStart = pose(solve(ONE_BACK), ONE_BACK, 'three-quarter', 'One hand, backswing: the bell in the right hand between the thighs, left arm hanging.');
 const varOne = pose(solve(ONE), ONE, 'three-quarter', 'One hand, top: only the right hand holds the bell at chest height, left arm relaxed at the side.');
 
 export default (): Record<string, Pose> => ({
@@ -163,6 +176,10 @@ export default (): Record<string, Pose> => ({
   'leaning-back-right': leanRight,
   'lifting-with-arms-wrong': armsWrong,
   'lifting-with-arms-right': armsRight,
-  'var-squat-swing': varSquat,
-  'var-one-hand': varOne,
+  'var-hinge-swing-start': varHingeTop,
+  'var-hinge-swing-end': varHinge,
+  'var-squat-swing-start': varHingeTop,
+  'var-squat-swing-end': varSquat,
+  'var-one-hand-start': varOneStart,
+  'var-one-hand-end': varOne,
 });

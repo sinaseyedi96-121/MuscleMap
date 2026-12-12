@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior"] },
       "explanation": "The easiest version: your legs take a good part of your weight.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: the closer and more bent the legs, the more of your weight they support. The muscles are the same in every version."
+      "evidenceNote": "Basic mechanics: the closer and more bent the legs, the more of your weight they support. The muscles are the same in every version.",
+      "animation": { "start": "bench-dip/start", "end": "bench-dip/end" }
     },
     {
       "id": "legs-straight",
@@ -46,7 +47,7 @@
       "explanation": "With the legs straight and the heels far out, the arms carry more of your weight, so the dip is harder.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the farther the feet, the more weight on the arms. The muscles are the same in every version.",
-      "pose": "bench-dip/var-legs-straight"
+      "animation": { "start": "bench-dip/var-legs-straight-start", "end": "bench-dip/var-legs-straight-end" }
     },
     {
       "id": "feet-elevated",
@@ -56,7 +57,7 @@
       "explanation": "Raising the feet to bench height puts even more of your weight on your arms. A plate on your lap adds more still.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the higher the feet, the more weight on the arms. The muscles are the same in every version.",
-      "pose": "bench-dip/var-feet-elevated"
+      "animation": { "start": "bench-dip/var-feet-elevated-start", "end": "bench-dip/var-feet-elevated-end" }
     }
   ],
   "variationNote": "Leg position changes how much of your weight the arms lift, not which muscles do the work. The triceps lead in every version, with the front delts and chest helping.",

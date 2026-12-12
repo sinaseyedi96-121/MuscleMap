@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Knees bent more, bottom: knees bent about 35°, hips lower and further back.",
+  "joints": {
+    "head": [0, 116.6, 38.7], "neck": [0, 106, 24.1], "thorax": [0, 96.1, 3.4], "lumbar": [0, 90.4, -12.6], "pelvis": [0, 85.3, -26.7],
+    "shoulderR": [-18.8, 105.3, 18.9], "elbowR": [-38.9, 98.1, -6.2], "wristR": [-40, 112, 15.8], "handR": [-40, 115.2, 22.5],
+    "hipR": [-9, 85.3, -26.7], "kneeR": [-11.9, 50, -0.6], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 105.3, 18.9], "elbowL": [38.9, 98.1, -6.2], "wristL": [40, 112, 15.8], "handL": [40, 115.2, 22.5],
+    "hipL": [9, 85.3, -26.7], "kneeL": [11.9, 50, -0.6], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0, -9, 4.3], "L": [0, -9, 4.3] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

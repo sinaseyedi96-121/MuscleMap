@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "rhomboids", "trapezius-middle", "biceps-long-head", "biceps-short-head", "brachialis"] },
       "explanation": "Keeping the elbow close to your side and pulling it back toward your hip lines up with the lats' line of pull.",
       "evidence": "limited",
-      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of elbow paths in rows are few."
+      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of elbow paths in rows are few.",
+      "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end" }
     },
     {
       "id": "elbow-flared",
@@ -46,7 +47,7 @@
       "explanation": "Letting the elbow travel out to the side and pulling toward the chest shifts work to the mid traps, rhomboids and rear delt.",
       "evidence": "limited",
       "evidenceNote": "Follows from anatomy: with the elbow out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few.",
-      "pose": "one-arm-dumbbell-row/var-elbow-flared"
+      "animation": { "start": "one-arm-dumbbell-row/var-elbow-flared-start", "end": "one-arm-dumbbell-row/var-elbow-flared-end" }
     },
     {
       "id": "knee-on-bench",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior"] },
       "explanation": "The standard setup: the bench supports your torso, so the lower back has little to hold.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; the two supports have not been compared in studies. The back muscles do the same job."
+      "evidenceNote": "Coaching experience; the two supports have not been compared in studies. The back muscles do the same job.",
+      "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end" }
     },
     {
       "id": "standing-staggered",
@@ -65,7 +67,7 @@
       "explanation": "Standing in a staggered stance with one hand on a bench or rack lets you use a heavier dumbbell and a longer pull, but your legs and lower back work more to hold the hinge.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the two supports have not been compared in studies.",
-      "pose": "one-arm-dumbbell-row/var-standing-staggered"
+      "animation": { "start": "one-arm-dumbbell-row/var-standing-staggered-start", "end": "one-arm-dumbbell-row/var-standing-staggered-end" }
     }
   ],
   "mistakes": [

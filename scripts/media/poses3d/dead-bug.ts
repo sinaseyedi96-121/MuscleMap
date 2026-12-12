@@ -32,7 +32,9 @@ function lifter(o: Opt): Figure {
     .arm('R', { plane: 88, elbow: 3, ...(o.armR ?? UP) })
     .arm('L', UP)
     .leg('R', o.legR ?? TABLE)
-    .leg('L', o.legL ?? TABLE);
+    .leg('L', o.legL ?? TABLE)
+    // Arms reaching, palms facing each other.
+    .palm('both', 'in');
   // Keep the upper back on the floor whatever the pelvis and lower back do.
   const n = f.j('neck');
   if (!o.sacrumDown && n[1] !== 11) f.at('pelvis', [0, 11 - (n[1] - 11), 0]);
@@ -68,6 +70,7 @@ const archRight = pose(lifter({ armR: REACH, legL: { flex: 30, knee: 0, ankle: 1
 const headWrong = pose(lifter({ spine: seg(0, 6, 14), head: 34 }), 'Head and neck lifted off the floor, chin toward the chest.');
 const headRight = pose(startF, 'Head resting on the floor, eyes on the ceiling.');
 
+// Heel tap: the loop runs from the main start figure to this one.
 const varKnee = pose(lifter({ armR: REACH, legLTo: [12, 8, 52] }), 'Heel tap: the lowering leg keeps its knee bent and taps the heel to the floor.');
 
 export default (): Record<string, Pose> => ({
@@ -77,5 +80,5 @@ export default (): Record<string, Pose> => ({
   'back-arching-right': archRight,
   'head-lifting-wrong': headWrong,
   'head-lifting-right': headRight,
-  'var-knee-bent': varKnee,
+  'var-knee-bent-end': varKnee,
 });

@@ -1,0 +1,15 @@
+{
+  "view": "three-quarter",
+  "note": "Underhand grip, start: palms facing forward, hands about shoulder-width, arms hanging.",
+  "joints": {
+    "head": [0, 132.3, 20.9], "neck": [0, 119.6, 8.1], "thorax": [0, 104, -8.8], "lumbar": [0, 93.9, -22.5], "pelvis": [0, 84.3, -34],
+    "shoulderR": [-18.7, 114.5, 6], "elbowR": [-21.2, 81.7, 3.1], "wristR": [-20, 55.9, 6], "handR": [-19.7, 48.5, 6.8],
+    "hipR": [-9, 84.3, -34], "kneeR": [-13, 49.3, -7.5], "ankleR": [-13, 7, 0], "toeR": [-15.7, 3, 18.9],
+    "shoulderL": [18.7, 114.5, 6], "elbowL": [21.2, 81.7, 3.1], "wristL": [20, 55.9, 6], "handL": [19.7, 48.5, 6.8],
+    "hipL": [9, 84.3, -34], "kneeL": [13, 49.3, -7.5], "ankleL": [13, 7, 0], "toeL": [15.7, 3, 18.9]
+  },
+  "palms": { "R": [-0.1, 1.1, 9.9], "L": [0.1, 1.1, 9.9] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

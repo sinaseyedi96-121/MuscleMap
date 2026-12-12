@@ -28,9 +28,14 @@ function lifter(o: { elev: number; elbow: number; bridge?: boolean; flare?: bool
     // Same bar position, elbows pushed out to the sides.
     for (const s of sides) f.armTo(s, f.j(`wrist${s}`), { pole: [sg(s), 0.35, 0.1] });
   }
+  // Overhand grip: palms toward the feet.
+  f.palm('both', 'pronated');
   return f;
 }
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: [...BENCH, BAR] });
+// Side figures: a little from the head end and above, so the near plate does not hide the hands.
+const SIDE_CAM = { yaw: 108, pitch: 14 };
+const pose = (f: Figure, view: Pose['view'], note: string): Pose =>
+  f.pose(view, { note, props: [...BENCH, BAR], ...(view === 'side' ? { camera: SIDE_CAM } : {}) });
 
 const TOP = { elev: 90, elbow: 4 };
 const BOTTOM = { elev: 90, elbow: 108 };
@@ -46,7 +51,8 @@ const MID = { elev: 90, elbow: 60 };
 const archWrong = pose(lifter({ ...MID, bridge: true }), 'side', 'Hips lifted and the lower back arched off the bench.');
 const archRight = pose(lifter(MID), 'side', 'Hips and back on the bench, feet flat on the floor.');
 
-const varBehind = pose(lifter({ elev: 115, elbow: 100 }), 'side', 'Bottom, bar behind the head: upper arms tilted about 35° back from vertical, bar lowered behind the top of the head.');
+const varBehindStart = pose(lifter({ elev: 115, elbow: 4 }), 'side', 'Top, bar behind the head: arms straight, tilted about 35° back from vertical, bar above the top of the head.');
+const varBehindEnd = pose(lifter({ elev: 115, elbow: 100 }), 'side', 'Bottom, bar behind the head: upper arms tilted about 35° back from vertical, bar lowered behind the top of the head.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -55,5 +61,6 @@ export default (): Record<string, Pose> => ({
   'elbows-flaring-right': flareRight,
   'back-arching-wrong': archWrong,
   'back-arching-right': archRight,
-  'var-behind-head': varBehind,
+  'var-behind-head-start': varBehindStart,
+  'var-behind-head-end': varBehindEnd,
 });

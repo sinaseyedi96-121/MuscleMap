@@ -1,0 +1,19 @@
+{
+  "view": "three-quarter",
+  "note": "Underhand grip, start: arms straight, palms facing the head, hands about shoulder-width.",
+  "joints": {
+    "head": [2, 56.8, -152.2], "neck": [2, 50.5, -135.4], "thorax": [2, 44.6, -113.2], "lumbar": [2, 38.5, -97.3], "pelvis": [2, 34, -83],
+    "shoulderR": [-16.3, 53.3, -129.5], "elbowR": [-20.2, 74.8, -104.7], "wristR": [-21, 96.8, -90.9], "handR": [-21, 103.4, -87.3],
+    "hipR": [-7, 34, -83], "kneeR": [-8.5, 20.9, -41], "ankleR": [-10, 8, 0], "toeR": [-12.1, 24.9, 9.5],
+    "shoulderL": [20.4, 53.3, -129.5], "elbowL": [22.1, 74.5, -104.2], "wristL": [21, 96.8, -90.9], "handL": [21, 103.4, -87.3],
+    "hipL": [11, 34, -83], "kneeL": [12.6, 20.9, -41], "ankleL": [14.1, 8, 0], "toeL": [16.2, 24.9, 9.5]
+  },
+  "palms": { "R": [0, 4.7, -8.8], "L": [0, 4.7, -8.8] },
+  "props": [
+    { "type": "bar", "at": [0, 100, -90.9], "length": 140 },
+    { "type": "frame", "from": [-62, 0, -90.9], "to": [-62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [62, 0, -90.9], "to": [62, 180, -90.9], "width": 4 },
+    { "type": "frame", "from": [-62, 2, -125.9], "to": [-62, 2, -55.9], "width": 5 },
+    { "type": "frame", "from": [62, 2, -125.9], "to": [62, 2, -55.9], "width": 5 }
+  ]
+}

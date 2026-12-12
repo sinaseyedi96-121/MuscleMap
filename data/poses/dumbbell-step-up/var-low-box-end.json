@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Lower box (about mid-shin), start: right knee bent only about 60°.",
+  "joints": {
+    "head": [0, 165.4, 7.7], "neck": [0, 147.4, 6.7], "thorax": [0, 124.5, 4.4], "lumbar": [0, 107.9, 1.1], "pelvis": [0, 93, -1],
+    "shoulderR": [-18.8, 142.3, 7.2], "elbowR": [-21.6, 109.6, 4.5], "wristR": [-23.9, 83.7, 5.1], "handR": [-24.5, 76.2, 5.3],
+    "hipR": [-9, 93, -1], "kneeR": [-11.8, 77.8, 40.2], "ankleR": [-10, 35, 36], "toeR": [-11.7, 31, 55],
+    "shoulderL": [18.8, 142.3, 7.2], "elbowL": [21.6, 109.6, 4.5], "wristL": [23.9, 83.7, 5.1], "handL": [24.5, 76.2, 5.3],
+    "hipL": [9, 93, -1], "kneeL": [11.1, 49.6, 5.8], "ankleL": [10, 7, 0], "toeL": [11.7, 3, 19]
+  },
+  "palms": { "R": [10, -0.9, 0], "L": [-10, -0.9, 0] },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 28, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

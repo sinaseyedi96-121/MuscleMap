@@ -59,8 +59,12 @@ function rowR(f: Figure, down: number, below: number, out: number, pole: V3 = [-
 }
 
 const db = (axis: V3 = [0, 0, 1]): Prop => ({ type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis });
+/** Support hand flat on the bench (palm down); the working hand holds the handle front to back, palm facing the bench. */
+function palms(f: Figure, working: 'in' | 'back' = 'in'): Figure {
+  return f.palm('L', 'down').palm('R', working);
+}
 const pose = (f: Figure, view: Pose['view'], note: string, axis?: V3, marks?: Mark[], camera?: { yaw: number; pitch: number }): Pose =>
-  f.pose(view, { note, props: [...BENCH, db(axis)], marks, camera });
+  palms(f, axis && axis[0] !== 0 ? 'back' : 'in').pose(view, { note, props: [...BENCH, db(axis)], marks, camera });
 
 const startF = hangR(kneeling({}));
 const endF = rowR(kneeling({ protractR: -14 }), 34, 9, 20);
@@ -78,25 +82,48 @@ const twistWrong = pose(twistF, 'three-quarter', 'Top of the row: torso twisted 
 const twistRight = pose(endF, 'three-quarter', 'Top of the row: shoulders level, torso square to the bench.');
 
 // ---- variations
+// Elbow flared: handle across (palm facing back toward the feet), elbow travels out to the side. Seen from the front
+// (from above the upper arm hides the hand), where the elbow's path out to the side shows as well.
+const flaredStartF = kneeling({});
+{
+  const sh = flaredStartF.j('shoulderR');
+  flaredStartF.armTo('R', [sh[0] - 4, sh[1] - 58.4, sh[2] + 1], { pole: [-1, 0, -0.2], hand: [0, -1, 0] });
+}
 const flaredF = rowR(kneeling({ protractR: -14 }), 18, 6, 26, [-1, 0.6, 0]);
-const varFlared = pose(flaredF, 'top', 'Elbow flared, end: right elbow out to the side about 70° from the torso, dumbbell pulled toward the chest.', [1, 0, 0]);
+const varFlaredStart = pose(flaredStartF, 'front', 'Elbow flared, start: right arm hanging, handle across, palm facing back.', [1, 0, 0]);
+const varFlaredEnd = pose(flaredF, 'front', 'Elbow flared, end: right elbow out to the side about 70° from the torso, dumbbell pulled toward the chest.', [1, 0, 0]);
 
 // Standing staggered: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench in front.
-const stag = figure({ pelvis: [0, 80, 0], pitch: 60 }).spine({ flex: [-2, 0, 0] }).head({ flex: -8 }).shoulder('R', { protract: -14 });
-stag.legTo('L', [13, 7, 22], { foot: 'flat', pole: [0.1, 0, 1] });
-stag.legTo('R', [-14, 7, -26], { foot: 'flat', toeOut: 12, pole: [-0.1, 0, 1] });
-const shL = stag.j('shoulderL');
-const handL: V3 = [shL[0] + 2, PAD_TOP + 4, shL[2] + 8];
-stag.armTo('L', handL, { pole: [0.3, 0, -1], hand: [0, -0.4, 1] });
-rowR(stag, 34, 9, 20);
-const varStag: Pose = stag.pose('side', {
-  note: 'Standing staggered, end: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench, right arm rowing.',
-  props: [
-    { type: 'pad', from: [handL[0] - 50, PAD_TOP - 4, handL[2] + 4], to: [handL[0] + 40, PAD_TOP - 4, handL[2] + 4], thickness: 8, width: 28, widthAxis: [0, 0, 1] },
-    { type: 'frame', from: [handL[0] - 36, PAD_TOP - 8, handL[2] + 4], to: [handL[0] - 36, 0, handL[2] + 4], width: 3 },
-    { type: 'frame', from: [handL[0] + 28, PAD_TOP - 8, handL[2] + 4], to: [handL[0] + 28, 0, handL[2] + 4], width: 3 },
-    db(),
-  ],
+function staggered(arm: (f: Figure) => Figure): { f: Figure; handL: V3 } {
+  const f = figure({ pelvis: [0, 80, 0], pitch: 60 }).spine({ flex: [-2, 0, 0] }).head({ flex: -8 }).shoulder('R', { protract: -14 });
+  f.legTo('L', [13, 7, 22], { foot: 'flat', pole: [0.1, 0, 1] });
+  f.legTo('R', [-14, 7, -26], { foot: 'flat', toeOut: 12, pole: [-0.1, 0, 1] });
+  const shL = f.j('shoulderL');
+  const handL: V3 = [shL[0] + 2, PAD_TOP + 4, shL[2] + 8];
+  f.armTo('L', handL, { pole: [0.3, 0, -1], hand: [0, -0.4, 1] });
+  arm(f);
+  return { f: palms(f), handL };
+}
+// Bench position is taken from the end figure so it stays put through the rep.
+const stagEnd = staggered((f) => rowR(f, 34, 9, 20));
+const stagStart = staggered((f) => {
+  f.shoulder('R', { protract: 2 });
+  return hangR(f);
+});
+const H = stagEnd.handL;
+const STAG_PROPS: Prop[] = [
+  { type: 'pad', from: [H[0] - 50, PAD_TOP - 4, H[2] + 4], to: [H[0] + 40, PAD_TOP - 4, H[2] + 4], thickness: 8, width: 28, widthAxis: [0, 0, 1] },
+  { type: 'frame', from: [H[0] - 36, PAD_TOP - 8, H[2] + 4], to: [H[0] - 36, 0, H[2] + 4], width: 3 },
+  { type: 'frame', from: [H[0] + 28, PAD_TOP - 8, H[2] + 4], to: [H[0] + 28, 0, H[2] + 4], width: 3 },
+  db(),
+];
+const varStagStart: Pose = stagStart.f.pose('side', {
+  note: 'Standing staggered, start: left foot forward, hinged with the torso about 30° above the floor, left hand on a bench, right arm hanging.',
+  props: STAG_PROPS,
+});
+const varStagEnd: Pose = stagEnd.f.pose('side', {
+  note: 'Standing staggered, end: right elbow pulled back toward the hip, torso still.',
+  props: STAG_PROPS,
 });
 
 export default (): Record<string, Pose> => ({
@@ -106,6 +133,8 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'twisting-wrong': twistWrong,
   'twisting-right': twistRight,
-  'var-elbow-flared': varFlared,
-  'var-standing-staggered': varStag,
+  'var-elbow-flared-start': varFlaredStart,
+  'var-elbow-flared-end': varFlaredEnd,
+  'var-standing-staggered-start': varStagStart,
+  'var-standing-staggered-end': varStagEnd,
 });

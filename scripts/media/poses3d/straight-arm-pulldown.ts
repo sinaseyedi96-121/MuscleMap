@@ -29,7 +29,9 @@ const BAR: Prop[] = [
   { type: 'cable', from: HANDS, to: PULLEY, handle: 'none' },
   { type: 'bar', at: HANDS, length: 62 },
 ];
-const pose = (f: Figure, view: Pose['view'], note: string, handle: Prop[] = BAR): Pose => f.pose(view, { note, props: [...COLUMN, ...handle] });
+/** Straight bar: overhand (palms down, i.e. toward the pulley at the top and toward the thighs at the bottom). */
+const pose = (f: Figure, view: Pose['view'], note: string, handle: Prop[] = BAR): Pose =>
+  f.palm('both', handle === BAR ? 'pronated' : 'in').pose(view, { note, props: [...COLUMN, ...handle] });
 
 const startF = arms(hinge(LEAN), 130);
 const endF = arms(hinge(LEAN), 10, 80);
@@ -45,18 +47,25 @@ const archRight = pose(startF, 'side', 'Start: ribs down, flat back with a sligh
 const shrugWrong = pose(arms(hinge({ ...LEAN, elevate: 26, head: 4 }), 132), 'back', 'Start, seen from behind: shoulders pulled up toward the ears by the cable, neck shortened.');
 const shrugRight = pose(startF, 'back', 'Start, seen from behind: shoulders down, neck long, arms up.');
 
-// Rope: hands finish beside and slightly behind the hips, palms facing in.
+// Rope: the hands start close together under the knot, spread and finish beside and slightly behind the hips, palms
+// facing in.
+const rope = (knot: { dy: number; dz: number }): Prop[] => {
+  const k = { mid: ['handR', 'handL'], ...knot } as const;
+  return [
+    { type: 'frame', from: 'handR', to: k, width: 2.2 },
+    { type: 'frame', from: 'handL', to: k, width: 2.2 },
+    { type: 'cable', from: k, to: PULLEY, handle: 'none' },
+  ];
+};
+const ropeStartF = arms(hinge(LEAN), 130, 94);
 const ropeF = hinge(LEAN).arm('both', { elev: 14, plane: -40, elbow: ELBOW, rot: -10 });
-const KNOT = { mid: ['handR', 'handL'], dy: 22, dz: 26 } as const;
-const ROPE: Prop[] = [
-  { type: 'frame', from: 'handR', to: KNOT, width: 2.2 },
-  { type: 'frame', from: 'handL', to: KNOT, width: 2.2 },
-  { type: 'cable', from: KNOT, to: PULLEY, handle: 'none' },
-];
-const varRope = pose(ropeF, 'three-quarter', 'Rope, end: hands spread and finish beside the hips, slightly behind them.', ROPE);
+const varRopeStart = pose(ropeStartF, 'three-quarter', 'Rope, start: arms up and forward along the cable, hands close together under the knot.', rope({ dy: 9, dz: 9 }));
+const varRopeEnd = pose(ropeF, 'three-quarter', 'Rope, end: hands spread and finish beside the hips, slightly behind them.', rope({ dy: 22, dz: 26 }));
 
-// Hinged to about 45°, arms in line with the torso overhead.
-const varHinged = pose(arms(hinge({ pitch: 45, spine: [0, 0, 0], head: -6, reach: 84.5, shZ: 14, stance: 11 }), 165), 'side', 'Hinged, start: torso about 45° to the floor, arms overhead in line with the torso.');
+// Hinged to about 45°: arms start overhead in line with the torso and sweep down to the thighs.
+const HINGED: Hinge = { pitch: 45, spine: [0, 0, 0], head: -6, reach: 84.5, shZ: 14, stance: 11 };
+const varHingedStart = pose(arms(hinge(HINGED), 165), 'side', 'Hinged, start: torso about 45° to the floor, arms overhead in line with the torso.');
+const varHingedEnd = pose(arms(hinge(HINGED), 22, 80), 'side', 'Hinged, end: bar swept down to the front of the thighs, torso still about 45° to the floor.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -65,6 +74,8 @@ export default (): Record<string, Pose> => ({
   'back-arching-right': archRight,
   'shoulders-shrugging-wrong': shrugWrong,
   'shoulders-shrugging-right': shrugRight,
-  'var-rope': varRope,
-  'var-hinged': varHinged,
+  'var-rope-start': varRopeStart,
+  'var-rope-end': varRopeEnd,
+  'var-hinged-start': varHingedStart,
+  'var-hinged-end': varHingedEnd,
 });

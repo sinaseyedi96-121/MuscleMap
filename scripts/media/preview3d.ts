@@ -131,7 +131,10 @@ function sheet(id: string, rows: Row[]): string {
   let body = '';
   for (const row of rows) {
     body += `<h2>${esc(row.label)}</h2><div class="row">`;
-    for (const [camName, cam] of handsOnly ? [] : CAMS) {
+    // A custom default camera (pose.camera not one of the presets) gets its own outlined card first.
+    const own = row.figures[0].pose.camera;
+    const cams: [string, Camera][] = CAMS.some(([, c]) => sameCamera(c, own)) ? CAMS : [[`default (yaw ${Math.round(own.yaw)}, pitch ${Math.round(own.pitch)})`, own], ...CAMS];
+    for (const [camName, cam] of handsOnly ? [] : cams) {
       // Figures of one row share the framing per camera (as the app does for mistake pairs).
       const bounds = unionBounds(...row.figures.map((f) => poseBounds(f.pose, cam)));
       for (const f of row.figures) {
@@ -174,7 +177,7 @@ function sheet(id: string, rows: Row[]): string {
 }
 
 const browser = await chromium.launch(process.env.CI ? {} : { channel: 'msedge' });
-const page = await browser.newPage({ viewport: { width: (W + 20) * 7 + 50, height: 800 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: (W + 20) * 8 + 50, height: 800 }, deviceScaleFactor: 1 });
 mkdirSync(join(ROOT, '.preview', '3d'), { recursive: true });
 for (const id of ids) {
   const rows = rowsFor(id);

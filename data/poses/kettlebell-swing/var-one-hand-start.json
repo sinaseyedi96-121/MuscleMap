@@ -1,0 +1,15 @@
+{
+  "view": "three-quarter",
+  "note": "One hand, backswing: the bell in the right hand between the thighs, left arm hanging.",
+  "joints": {
+    "head": [0, 138.4, 43], "neck": [0, 123.5, 32.9], "thorax": [0, 108.9, 15.1], "lumbar": [0, 99.5, 0.9], "pelvis": [0, 90.9, -11.3],
+    "shoulderR": [-18.7, 118.6, 30.5], "elbowR": [-10, 95.9, 8.1], "wristR": [-1.5, 75.8, -6.1], "handR": [-1.5, 69.4, -9.9],
+    "hipR": [-9, 90.9, -11.3], "kneeR": [-14.4, 49.8, 3.5], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [18.7, 118.6, 30.5], "elbowL": [23.4, 86, 32.8], "wristL": [26.5, 61.6, 41.3], "handL": [27.3, 54.6, 43.7],
+    "hipL": [9, 90.9, -11.3], "kneeL": [14.4, 49.8, 3.5], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "palms": { "R": [-3.5, 4.8, -8], "L": [-9.9, -1.1, 0.4] },
+  "props": [
+    { "type": "kettlebell", "at": [-1.5, 72.6, -8], "down": [0.3, -0.7, -0.6] }
+  ]
+}

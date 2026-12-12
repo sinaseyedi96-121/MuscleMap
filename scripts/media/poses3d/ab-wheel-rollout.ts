@@ -45,6 +45,8 @@ function wheel(f: Figure, z?: number): void {
   const dy = sh[1] - WHEEL_Y;
   const wz = z ?? (dy < reach ? sh[2] + Math.sqrt(reach * reach - dy * dy) : sh[2]);
   for (const s of sides) f.armTo(s, [sg(s) * GRIP_X, WHEEL_Y, wz], { pole: [sg(s) * 0.2, -0.3, -1], hand: [-sg(s) * 0.2, 0.1, 1] });
+  // Overhand on the handles: palms down, knuckles forward.
+  f.palm('both', 'down');
 }
 const pose = (f: Figure, note: string, marks?: Mark[], props: Prop[] = [PAD, WHEEL]): Pose => f.pose('side', { note, props, marks });
 
@@ -95,7 +97,21 @@ function standingFig(): Figure {
   wheel(f, f.j('shoulderR')[2] + 18);
   return f;
 }
-const varStanding = pose(standingFig(), 'From the feet: legs straight, hips high in a pike, hands on the wheel on the floor.', undefined, [WHEEL]);
+const varStandingStart = pose(standingFig(), 'From the feet: legs straight, hips high in a pike, hands on the wheel on the floor.', undefined, [WHEEL]);
+// Rolled out from the feet: on the toes, body in one line about 12° above the floor from the ankles, arms reaching
+// forward to the wheel.
+function standingOut(): Figure {
+  const th = 12 * DEG;
+  const ankleY = 14;
+  const f = figure({ pelvis: [0, ankleY + 86 * Math.sin(th), -36 + 86 * Math.cos(th)], pitch: 90 - 12 })
+    .spine({ flex: [2, 0, 2] })
+    .head({ flex: -10 })
+    .shoulder('both', { protract: 6, elevate: 4 });
+  for (const s of sides) f.legTo(s, [sg(s) * 11, ankleY, -36], { foot: [0, -0.62, 0.78], pole: [0, -1, 0.2] });
+  wheel(f);
+  return f;
+}
+const varStandingEnd = pose(standingOut(), 'From the feet, rolled out: on the toes, body straight and low, arms reaching forward to the wheel.', undefined, [WHEEL]);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -104,5 +120,6 @@ export default (): Record<string, Pose> => ({
   'back-sagging-right': sagRight,
   'hips-piking-wrong': pikeWrong,
   'hips-piking-right': pikeRight,
-  'var-standing': varStanding,
+  'var-standing-start': varStandingStart,
+  'var-standing-end': varStandingEnd,
 });

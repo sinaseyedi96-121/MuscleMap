@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Long stride, top: front foot farther from the bench, torso inclined forward.",
+  "joints": {
+    "head": [0, 154.3, 19.3], "neck": [0, 136.9, 14.6], "thorax": [0, 115.3, 6.9], "lumbar": [0, 99.9, -0.4], "pelvis": [0, 86, -6],
+    "shoulderR": [-18.8, 131.9, 13.9], "elbowR": [-21.6, 100.7, 3.4], "wristR": [-23.9, 75.5, -2.3], "handR": [-24.5, 68.2, -3.9],
+    "hipR": [-9, 86, -6], "kneeR": [-10.7, 49.9, 19.1], "ankleR": [-10, 7, 16], "toeR": [-12, 3, 35],
+    "shoulderL": [18.8, 131.9, 13.9], "elbowL": [21.6, 100.7, 3.4], "wristL": [23.9, 75.5, -2.3], "handL": [24.5, 68.2, -3.9],
+    "hipL": [9, 86, -6], "kneeL": [9.7, 55.1, -37.3], "ankleL": [9, 50, -80], "toeL": [9, 46.2, -99.1]
+  },
+  "palms": { "R": [10, -0.8, -0.2], "L": [-10, -0.8, -0.2] },
+  "props": [
+    { "type": "pad", "from": [0, 40, -128], "to": [0, 40, -72], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 36, -118], "to": [0, 0, -118], "width": 3 },
+    { "type": "frame", "from": [0, 36, -82], "to": [0, 0, -82], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

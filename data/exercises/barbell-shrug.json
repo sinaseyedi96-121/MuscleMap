@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The standard grip: the arms hang straight down and the upper traps lift the shoulder blades straight up.",
       "evidence": "strong",
-      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy."
+      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy.",
+      "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
     },
     {
       "id": "wide-grip",
@@ -53,7 +54,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/24342452/"
         }
       ],
-      "pose": "barbell-shrug/var-wide-grip"
+      "animation": { "start": "barbell-shrug/var-wide-grip-start", "end": "barbell-shrug/var-wide-grip-end" }
     },
     {
       "id": "bar-in-front",
@@ -62,7 +63,8 @@
       "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The usual position: easy to set up from a rack.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard practice; bar positions have not been compared in studies."
+      "evidenceNote": "Standard practice; bar positions have not been compared in studies.",
+      "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
     },
     {
       "id": "bar-behind",
@@ -72,7 +74,7 @@
       "explanation": "Holding the bar behind your thighs pulls the shoulders slightly back, which some lifters feel more between the shoulder blades. The upper traps still do most of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only; not compared in studies.",
-      "pose": "barbell-shrug/var-bar-behind"
+      "animation": { "start": "barbell-shrug/var-bar-behind-start", "end": "barbell-shrug/var-bar-behind-end" }
     }
   ],
   "mistakes": [

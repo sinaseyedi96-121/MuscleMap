@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "A shorter stride with an upright torso lets the front knee travel further forward, so the quads do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few."
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
+      "animation": { "start": "bulgarian-split-squat/var-short-upright-start", "end": "bulgarian-split-squat/var-short-upright-end" }
     },
     {
       "id": "long-lean",
@@ -46,7 +47,7 @@
       "explanation": "A longer stride with a slight forward lean bends the front hip more, so the glutes and adductors do a bigger share.",
       "evidence": "limited",
       "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "pose": "bulgarian-split-squat/var-long-lean"
+      "animation": { "start": "bulgarian-split-squat/var-long-lean-start", "end": "bulgarian-split-squat/var-long-lean-end" }
     }
   ],
   "mistakes": [

@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["erector-spinae", "gluteus-maximus"], "secondary": ["multifidus", "deltoid-anterior", "external-oblique", "internal-oblique"] },
       "explanation": "The full version: the back extensors and glutes hold the raised limbs, and the trunk resists twisting on two points of support.",
       "evidence": "limited",
-      "evidenceNote": "The roles follow from anatomy and are consistent with small EMG studies of quadruped exercises; no growth data."
+      "evidenceNote": "The roles follow from anatomy and are consistent with small EMG studies of quadruped exercises; no growth data.",
+      "animation": { "start": "bird-dog/start", "end": "bird-dog/end" }
     },
     {
       "id": "leg-only",
@@ -46,7 +47,7 @@
       "explanation": "Lifting only the leg is easier to balance; the glute and back extensors do the work.",
       "evidence": "limited",
       "evidenceNote": "Follows from which muscles lift the leg back (hip extension); not compared directly in studies.",
-      "pose": "bird-dog/var-leg-only"
+      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-leg-only-end" }
     },
     {
       "id": "arm-only",
@@ -56,7 +57,7 @@
       "explanation": "Lifting only the arm is the easiest step: the front delt and lower traps raise it, and the back and trunk muscles have less to hold.",
       "evidence": "limited",
       "evidenceNote": "Follows from which muscles raise the arm overhead; not compared directly in studies.",
-      "pose": "bird-dog/var-arm-only"
+      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-arm-only-end" }
     }
   ],
   "mistakes": [

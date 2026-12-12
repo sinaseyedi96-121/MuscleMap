@@ -48,7 +48,8 @@
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
         }
-      ]
+      ],
+      "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
     },
     {
       "id": "sumo",
@@ -68,7 +69,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/10912892/"
         }
       ],
-      "pose": "conventional-deadlift/var-sumo"
+      "animation": { "start": "conventional-deadlift/var-sumo-start", "mid": "conventional-deadlift/var-sumo-mid", "end": "conventional-deadlift/var-sumo-end" }
     },
     {
       "id": "trap-bar",
@@ -84,7 +85,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
         }
       ],
-      "pose": "trap-bar-deadlift/start"
+      "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
     }
   ],
   "mistakes": [

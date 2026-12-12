@@ -73,6 +73,7 @@ function place(s: Setup, pitch: number): Figure {
     const w: V3 = [sh[0] + sgn * dx, 4.5, sh[2] + Math.sqrt(57.5 ** 2 - dy * dy - dx * dx)];
     f.armTo(side, w, { pole: [sgn, -0.6, 0], hand: [0, -0.15, 1] });
   }
+  f.palm('both', 'down');
   return f;
 }
 
@@ -126,8 +127,12 @@ const caveWrong = pose(solve({ hips: endF.j('pelvis')[1], knees: 'in' }), 'front
 ]);
 const caveRight = pose(endF, 'front', 'Top, seen from the feet: knees in line with the feet, hip-width apart.');
 
-// ---- variations
+// ---- variations (each a looping rep: hips on the floor -> top)
+const varCloseStart = pose(solve({ hips: 'flat', spine: [-2, 0, 0], ankleZ: 38 }), 'side', 'Feet closer to the glutes, bottom: heels near the hips, knees deeply bent.');
+const varClose = pose(solve({ hips: 'line', ankleZ: 38 }), 'side', 'Feet closer to the glutes, top: knees bent more than 90°, shins tilted back.');
+const varFarStart = pose(solve({ hips: 'flat', spine: [-2, 0, 0], ankleZ: 74 }), 'side', 'Feet farther from the glutes, bottom: knees only partly bent.');
 const varFar = pose(solve({ hips: 'line', ankleZ: 74 }), 'side', 'Feet farther from the glutes, top: knees bent less (about 125°), shins angled forward.');
+const varSingleStart = pose(solve({ hips: 'flat', spine: [-2, 0, 0], liftL: { flex: 45, knee: 0, abd: 2 } }), 'side', 'Single leg, bottom: hips on the floor, left leg held straight and raised, right foot flat.');
 const varSingle = pose(solve({ hips: 'line', liftL: { flex: 0, knee: 0, abd: 2 } }), 'side', 'Single leg, top: left leg straight in line with the right thigh, right foot alone on the floor, hips level.');
 
 export default (): Record<string, Pose> => ({
@@ -137,6 +142,10 @@ export default (): Record<string, Pose> => ({
   'overarching-right': archRight,
   'knees-caving-wrong': caveWrong,
   'knees-caving-right': caveRight,
-  'var-feet-farther': varFar,
-  'var-single-leg': varSingle,
+  'var-feet-closer-start': varCloseStart,
+  'var-feet-closer-end': varClose,
+  'var-feet-farther-start': varFarStart,
+  'var-feet-farther-end': varFar,
+  'var-single-leg-start': varSingleStart,
+  'var-single-leg-end': varSingle,
 });

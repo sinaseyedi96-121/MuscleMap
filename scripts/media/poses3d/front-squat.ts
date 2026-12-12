@@ -66,6 +66,8 @@ function build(s: Setup, pitch: number): Figure {
       f.armTo(side, w, { pole, hand: madd3(c.z, c.y, 0.15).map((v) => -v) as V3 });
     }
   }
+  // Clean grip: wrists bent back, palms up under the bar. Crossed arms: hands on top of the bar, palms down.
+  f.palm('both', arms === 'cross' ? 'down' : 'up');
   return f;
 }
 
@@ -110,7 +112,9 @@ const caveRight = pose(solve(MID), MID, 'front', 'Rising from the bottom, knees 
 
 // ---- variations
 const CROSS: Setup = { ...STAND, arms: 'cross' };
-const varCross = pose(solve(CROSS), CROSS, 'three-quarter', 'Arms crossed: each hand on top of the bar at the opposite shoulder, elbows high.');
+const varCrossStart = pose(solve(CROSS), CROSS, 'three-quarter', 'Arms crossed, standing: each hand on top of the bar at the opposite shoulder, elbows high.');
+const CROSS_BOTTOM: Setup = { ...BOTTOM, arms: 'cross' };
+const varCross = pose(solve(CROSS_BOTTOM), CROSS_BOTTOM, 'three-quarter', 'Arms crossed, bottom: elbows kept high so the bar stays on the shoulders.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -119,7 +123,6 @@ export default (): Record<string, Pose> => ({
   'elbows-dropping-right': dropRight,
   'knees-caving-wrong': caveWrong,
   'knees-caving-right': caveRight,
-  'var-cross-arm': varCross,
-  // The exercise points this variation at barbell-back-squat/end; the pose plan still lists it, so the same figure is
-  // written here too (build-poses asks for every plan variation).
+  'var-cross-arm-start': varCrossStart,
+  'var-cross-arm-end': varCross,
 });

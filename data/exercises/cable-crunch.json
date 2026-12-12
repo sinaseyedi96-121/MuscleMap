@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
       "explanation": "Curling straight down toward your thighs is pure spinal flexion, the main job of the rectus abdominis; the obliques on both sides help.",
       "evidence": "limited",
-      "evidenceNote": "Based on functional anatomy rather than direct comparisons of straight and twisting cable crunches."
+      "evidenceNote": "Based on functional anatomy rather than direct comparisons of straight and twisting cable crunches.",
+      "animation": { "start": "cable-crunch/start", "end": "cable-crunch/end" }
     },
     {
       "id": "twisting",
@@ -48,7 +49,7 @@
       "explanation": "Turning as you curl adds trunk rotation, which is the obliques' job: the external oblique on one side works with the internal oblique on the other. Do all reps to one side, then switch.",
       "evidence": "limited",
       "evidenceNote": "Based on functional anatomy rather than direct comparisons with the straight cable crunch; the rectus abdominis still does much of the curling.",
-      "pose": "cable-crunch/var-twisting"
+      "animation": { "start": "cable-crunch/var-twisting-start", "end": "cable-crunch/var-twisting-end" }
     }
   ],
   "mistakes": [

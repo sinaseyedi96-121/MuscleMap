@@ -65,6 +65,8 @@ function build(s: Setup): Figure {
     const sh = base.j(`shoulder${side}`);
     f.armTo(side, add3(madd3(madd3(sh, c.z, 22), c.y, -4), [sgn * 8, 0, 0]), { pole: [sgn, -0.6, -0.3], hand: c.y });
   }
+  // Upright handles: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -114,7 +116,15 @@ const caveWrong = pose({ ...MID, knees: 'in' }, 'front', 'Mid-rep: both knees co
 ]);
 const caveRight = pose(MID, 'front', 'Mid-rep: knees tracking over the toes.');
 
+// ---- variations (each a looping rep: top -> bottom)
+const varLowStart = pose({ t: 0, feet: -8 }, 'side', 'Feet low on the plate, top: feet near the bottom edge of the plate.');
+const varLow = pose({ t: 39, feet: -8 }, 'side', 'Feet low on the plate, bottom: knees travel far forward past the toes, torso stays on the pad.');
+const varHighStart = pose({ t: 8, feet: 14 }, 'side', 'Feet high on the plate, top: legs almost straight.');
 const varHigh = pose({ t: 39, feet: 14 }, 'side', 'Feet high on the plate, bottom: knees bent less, hips bent more.');
+const NARROW = { stance: 10, toeOut: 8 };
+const varNarrowStart = pose({ t: 0, ...NARROW }, 'front', 'Feet narrow (hip-width), top: legs almost straight.');
+const varNarrow = pose({ t: 39, ...NARROW }, 'front', 'Feet narrow (hip-width), bottom: knees straight ahead over the toes.');
+const varWideStart = pose({ t: 0, stance: 26, toeOut: 30 }, 'front', 'Feet wide, top: feet wider than the shoulders, toes out.');
 const varWide = pose({ t: 37, stance: 26, toeOut: 30 }, 'front', 'Feet wide, bottom: feet wider than the shoulders, toes out about 30°, knees out over the toes.');
 
 export default (): Record<string, Pose> => ({
@@ -124,6 +134,12 @@ export default (): Record<string, Pose> => ({
   'hips-curling-right': curlRight,
   'knees-caving-wrong': caveWrong,
   'knees-caving-right': caveRight,
-  'var-feet-high': varHigh,
-  'var-wide-stance': varWide,
+  'var-feet-low-start': varLowStart,
+  'var-feet-low-end': varLow,
+  'var-feet-high-start': varHighStart,
+  'var-feet-high-end': varHigh,
+  'var-narrow-stance-start': varNarrowStart,
+  'var-narrow-stance-end': varNarrow,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
 });

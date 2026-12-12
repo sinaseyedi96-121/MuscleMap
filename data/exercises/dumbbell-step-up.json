@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "A lower box bends the hip and knee less at the start, so the quads do most of the work and the step is easier to control.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; step heights have been compared only in small EMG studies."
+      "evidenceNote": "Based on hip and knee angles; step heights have been compared only in small EMG studies.",
+      "animation": { "start": "dumbbell-step-up/var-low-box-start", "end": "dumbbell-step-up/var-low-box-end" }
     },
     {
       "id": "high-box",
@@ -47,7 +48,7 @@
       "explanation": "A higher box bends the hip more at the start, so the glutes and adductors take a bigger share. Do not go so high that your lower back rounds or you have to push off the back foot.",
       "evidence": "limited",
       "evidenceNote": "Based on hip and knee angles and on squat depth studies; step heights have been compared only in small EMG studies.",
-      "pose": "dumbbell-step-up/var-high-box"
+      "animation": { "start": "dumbbell-step-up/var-high-box-start", "end": "dumbbell-step-up/var-high-box-end" }
     },
     {
       "id": "upright",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "Staying upright keeps the hips behind the front foot, so the knee does more of the work.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from joint angles, as in the split squat; not tested directly in the step-up."
+      "evidenceNote": "Reasoning from joint angles, as in the split squat; not tested directly in the step-up.",
+      "animation": { "start": "dumbbell-step-up/var-upright-start", "end": "dumbbell-step-up/var-upright-end" }
     },
     {
       "id": "forward-lean",
@@ -66,7 +68,7 @@
       "explanation": "Leaning the torso forward from the hips puts the hips over the front foot and brings in more of the glutes.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from joint angles, as in the split squat; not tested directly in the step-up.",
-      "pose": "dumbbell-step-up/var-forward-lean"
+      "animation": { "start": "dumbbell-step-up/var-forward-lean-start", "end": "dumbbell-step-up/var-forward-lean-end" }
     }
   ],
   "mistakes": [

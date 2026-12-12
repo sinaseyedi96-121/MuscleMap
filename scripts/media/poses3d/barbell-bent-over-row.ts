@@ -73,7 +73,17 @@ export function rowArms(f: Figure, gripX: number, down: number, out: number, pol
 
 const GRIP = 25;
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'large' };
-const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [BAR], marks });
+/** Hands point down at the bar: overhand palms face back toward the legs, underhand palms face forward. */
+const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[], palm: 'back' | 'forward' = 'back'): Pose =>
+  f.palm('both', palm).pose(view, { note, props: [BAR], marks });
+
+/** Torso angle above the floor (pelvis to neck), as an arc in the side view. */
+export function torsoArc(f: Figure): Mark[] {
+  const p = f.j('pelvis');
+  const n = f.j('neck');
+  const deg = (Math.atan2(n[1] - p[1], n[2] - p[2]) * 180) / Math.PI;
+  return [{ type: 'angle', at: 'pelvis', a: 'neck', b: { joint: 'pelvis', dz: 30 }, label: `${Math.round(deg / 5) * 5}°` }];
+}
 
 const SET: Hinge = { pitch: 52, spine: [-2, 0, 0], head: -8, reach: 84.5, shZ: 6, protract: 4 };
 const PULL: Hinge = { ...SET, protract: -14 };
@@ -92,13 +102,26 @@ const heaveF = rowArms(hinge({ pitch: 14, spine: [-6, -4, 0], head: -2, reach: 8
 const heaveWrong = pose(heaveF, 'side', 'Bar at the stomach, torso swung up almost to vertical.');
 const heaveRight = pose(endF, 'side', 'Bar at the stomach, torso still at the same angle as at the start.');
 
-// ---- variations
-const varUnder = pose(rowArms(hinge(PULL), 20, 32, 15, [-0.2, 1, -0.8]), 'three-quarter', 'Underhand grip, end: palms facing forward, hands about shoulder-width, elbows close to the body.');
-const varFlat = pose(
-  hangArms(hinge({ pitch: 77, spine: [-2, 0, 0], head: -12, reach: 81, shZ: 7, protract: 4 }), GRIP),
-  'side',
-  'Torso near parallel, start: torso about 10-15° above the floor, knees bent a little more, bar under the shoulders.',
+// ---- variations: full reps with the same bar and stance.
+const UNDER = 20;
+const varUnderStart = pose(hangArms(hinge(SET), UNDER), 'three-quarter', 'Underhand grip, start: palms facing forward, hands about shoulder-width, arms hanging.', undefined, 'forward');
+const varUnderEnd = pose(
+  rowArms(hinge(PULL), UNDER, 32, 15, [-0.2, 1, -0.8]),
+  'three-quarter',
+  'Underhand grip, end: palms facing forward, elbows close to the body, bar at the lower stomach.',
+  undefined,
+  'forward',
 );
+const FLAT: Hinge = { pitch: 77, spine: [-2, 0, 0], head: -12, reach: 81, shZ: 7, protract: 4 };
+const flatStartF = hangArms(hinge(FLAT), GRIP);
+const flatEndF = rowArms(hinge({ ...FLAT, protract: -14 }), GRIP, 30, 16);
+const varFlatStart = pose(flatStartF, 'side', 'Torso near parallel, start: torso about 10-15° above the floor, knees bent a little more, bar under the shoulders.', torsoArc(flatStartF));
+const varFlatEnd = pose(flatEndF, 'side', 'Torso near parallel, end: bar pulled to the lower chest, torso still about 10-15° above the floor.', torsoArc(flatEndF));
+const T45: Hinge = { pitch: 46, spine: [-2, 0, 0], head: -6, reach: 85.5, shZ: 5, protract: 4 };
+const t45StartF = hangArms(hinge(T45), GRIP);
+const t45EndF = rowArms(hinge({ ...T45, protract: -14 }), GRIP, 31, 16);
+const var45Start = pose(t45StartF, 'side', 'Torso at about 45°, start: more upright, knees soft, bar hanging under the shoulders.', torsoArc(t45StartF));
+const var45End = pose(t45EndF, 'side', 'Torso at about 45°, end: bar pulled to the upper stomach, torso angle unchanged.', torsoArc(t45EndF));
 
 export default (): Record<string, Pose> => ({
   start,
@@ -107,6 +130,10 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'standing-up-wrong': heaveWrong,
   'standing-up-right': heaveRight,
-  'var-underhand': varUnder,
-  'var-torso-flat': varFlat,
+  'var-underhand-start': varUnderStart,
+  'var-underhand-end': varUnderEnd,
+  'var-torso-flat-start': varFlatStart,
+  'var-torso-flat-end': varFlatEnd,
+  'var-torso-45-start': var45Start,
+  'var-torso-45-end': var45End,
 });

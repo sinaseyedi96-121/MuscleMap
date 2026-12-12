@@ -14,7 +14,8 @@ const BENCH: Prop[] = [
   { type: 'frame', from: [0, 36, -30], to: [0, 0, -30], width: 3 },
   { type: 'frame', from: [0, 36, 4], to: [0, 0, 4], width: 3 },
 ];
-const pose = (f: Figure, view: Pose['view'], note: string, extra: Prop[] = []): Pose => f.pose(view, { note, props: [...extra, ...dbs()] });
+/** Handles front to back: palms facing in, toward the body. */
+const pose = (f: Figure, view: Pose['view'], note: string, extra: Prop[] = []): Pose => f.palm('both', 'in').pose(view, { note, props: [...extra, ...dbs()] });
 const SIDES = (f: Figure, x = SIDE_X) => hangTo(f, x, 0, { pole: [-0.2, 0, -1], hand: [0, -1, 0] });
 
 const startF = SIDES(shrugFigure({ elevate: -4 }));
@@ -30,9 +31,12 @@ const headWrong = pose(SIDES(shrugFigure({ elevate: 25, spine: [0, 0, 14], head:
 const headRight = pose(SIDES(shrugFigure({ elevate: 25, head: 4 })), 'side', 'Top: head stacked over the shoulders, chin slightly tucked.');
 
 // Arms held about 30° out from the sides, shoulders lifted.
-const varOut = pose(shrugFigure({ elevate: 25 }).arm('both', { elev: 30, plane: 0, elbow: 3, hand: [0, -1, 0] }), 'front', 'Arms out, top: straight arms held about 30° out from the sides, shoulders lifted.');
+const OUT = (f: Figure) => f.arm('both', { elev: 30, plane: 0, elbow: 3, hand: [0, -1, 0] });
+const varOutStart = pose(OUT(shrugFigure({ elevate: -4 })), 'front', 'Arms out, start: straight arms held about 30° out from the sides, shoulders low.');
+const varOutEnd = pose(OUT(shrugFigure({ elevate: 25 })), 'front', 'Arms out, top: straight arms held about 30° out from the sides, shoulders lifted.');
 // Seated on the end of a flat bench, dumbbells hanging beside it.
-const varSeated = pose(SIDES(shrugFigure({ elevate: 25, seated: true }), 28), 'front', 'Seated, top: sitting upright on the end of a flat bench, feet flat, dumbbells beside the bench, shoulders lifted.', BENCH);
+const varSeatedStart = pose(SIDES(shrugFigure({ elevate: -4, seated: true }), 28), 'front', 'Seated, start: sitting upright on the end of a flat bench, feet flat, dumbbells beside the bench, shoulders low.', BENCH);
+const varSeatedEnd = pose(SIDES(shrugFigure({ elevate: 25, seated: true }), 28), 'front', 'Seated, top: shoulders lifted, arms still straight.', BENCH);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -41,6 +45,8 @@ export default (): Record<string, Pose> => ({
   'rolling-shoulders-right': rollRight,
   'head-forward-wrong': headWrong,
   'head-forward-right': headRight,
-  'var-arms-out': varOut,
-  'var-seated': varSeated,
+  'var-arms-out-start': varOutStart,
+  'var-arms-out-end': varOutEnd,
+  'var-seated-start': varSeatedStart,
+  'var-seated-end': varSeatedEnd,
 });

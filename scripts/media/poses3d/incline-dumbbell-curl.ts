@@ -52,6 +52,7 @@ function lifter(o: Opt): Figure {
     const sg = s === 'R' ? -1 : 1;
     f.legTo(s, [sg * 16, 7, pelvis[2] + 44], { foot: 'flat', toeOut: 10 });
   }
+  f.palm('both', 'supinated');
   return f;
 }
 

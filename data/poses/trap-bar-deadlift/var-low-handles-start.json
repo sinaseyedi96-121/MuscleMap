@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Low handles, top: standing tall, bar at arm’s length.",
+  "joints": {
+    "head": [0, 166.4, 5], "neck": [0, 148.4, 4], "thorax": [0, 125.5, 5], "lumbar": [0, 108.5, 4], "pelvis": [0, 93.5, 4],
+    "shoulderR": [-18.6, 142.8, 4], "elbowR": [-27.1, 111, 1.2], "wristR": [-31, 85.7, 6], "handR": [-31, 78.2, 6],
+    "hipR": [-9, 93.5, 4], "kneeR": [-11.5, 49.6, 5.8], "ankleR": [-12, 7, 0], "toeR": [-15.3, 3, 18.8],
+    "shoulderL": [18.6, 142.8, 4], "elbowL": [27.1, 111, 1.2], "wristL": [31, 85.7, 6], "handL": [31, 78.2, 6],
+    "hipL": [9, 93.5, 4], "kneeL": [11.5, 49.6, 5.8], "ankleL": [12, 7, 0], "toeL": [15.3, 3, 18.8]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "trapbar", "at": [0, 82.2, 6], "plates": "large" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Wide overhand (hands about 1.5-2 times shoulder width, elbows out to the sides), halfway: elbows driving down.",
+  "joints": {
+    "head": [0, 211.8, -10.8], "neck": [0, 194, -8], "thorax": [0, 171.7, -2.2], "lumbar": [0, 154.9, 0.3], "pelvis": [0, 140.2, 2.9],
+    "shoulderR": [-18.1, 186.7, -8.4], "elbowR": [-49, 196, -1.3], "wristR": [-46, 221.8, -1], "handR": [-46, 228.4, 2.6],
+    "hipR": [-9, 140.2, 2.9], "kneeR": [-9.8, 97.5, 13.5], "ankleR": [-10.5, 54.5, 15], "toeR": [-11.8, 41.5, 29.5],
+    "shoulderL": [18.1, 186.7, -8.4], "elbowL": [49, 196, -1.3], "wristL": [46, 221.8, -1], "handL": [46, 228.4, 2.6],
+    "hipL": [9, 140.2, 2.9], "kneeL": [9.8, 97.5, 13.5], "ankleL": [10.5, 54.5, 15], "toeL": [11.8, 41.5, 29.5]
+  },
+  "palms": { "R": [0, -4.7, 8.8], "L": [0, -4.7, 8.8] },
+  "props": [
+    { "type": "bar", "at": [0, 225, 0], "length": 130 },
+    { "type": "frame", "from": [-65, 225, 0], "to": [-65, 251, 22], "width": 4 },
+    { "type": "frame", "from": [65, 225, 0], "to": [65, 251, 22], "width": 4 }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "On the hands: arms straight, hands under the shoulders (top of a push-up), body straight from head to heels.",
+  "joints": {
+    "head": [0.9, 76.7, 138.9], "neck": [0.9, 69.2, 122.5], "thorax": [0.9, 60.5, 101.2], "lumbar": [0.9, 54.6, 85.3], "pelvis": [0.9, 49.1, 71.3],
+    "shoulderR": [-17.6, 64, 119.2], "elbowR": [-17.4, 31.5, 113.3], "wristR": [-17.2, 6.5, 120.2], "handR": [-16.5, 5.8, 127.7],
+    "hipR": [-8.1, 49.1, 71.3], "kneeR": [-9.6, 33.5, 30.2], "ankleR": [-11.1, 18.3, -10], "toeR": [-11, 1.5, 0],
+    "shoulderL": [19.4, 64, 119.2], "elbowL": [19.2, 31.5, 113.3], "wristL": [19, 6.5, 120.2], "handL": [18.3, 5.8, 127.7],
+    "hipL": [9.9, 49.1, 71.3], "kneeL": [11.5, 33.5, 30.2], "ankleL": [13, 18.3, -10], "toeL": [12.8, 1.5, 0]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [0.1, -10, -1] }
+}

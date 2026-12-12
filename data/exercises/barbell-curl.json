@@ -46,7 +46,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "The angled grip is often more comfortable for the wrists and elbows; the biceps still does most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Differences in muscle emphasis between a straight bar and an EZ bar appear small; the comfort benefit is mainly reported by lifters."
+      "evidenceNote": "Differences in muscle emphasis between a straight bar and an EZ bar appear small; the comfort benefit is mainly reported by lifters.",
+      "animation": { "start": "barbell-curl/var-ez-bar-start", "mid": "barbell-curl/var-ez-bar-mid", "end": "barbell-curl/var-ez-bar-end" }
     },
     {
       "id": "palms-down",
@@ -56,7 +57,7 @@
       "explanation": "With the palms down the biceps loses leverage, so the brachialis and brachioradialis take over and you will lift noticeably less.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
-      "pose": "barbell-curl/var-palms-down"
+      "animation": { "start": "barbell-curl/var-palms-down-start", "end": "barbell-curl/var-palms-down-end" }
     },
     {
       "id": "close-grip",
@@ -66,7 +67,7 @@
       "explanation": "Lifters often say a close grip works the outer (long) head more. It is a plausible idea from shoulder position, but the effect, if any, is small and not established.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching claim; a reliable difference between the biceps heads with grip width has not been shown.",
-      "pose": "barbell-curl/var-close-grip"
+      "animation": { "start": "barbell-curl/var-close-grip-start", "end": "barbell-curl/var-close-grip-end" }
     },
     {
       "id": "wide-grip",
@@ -76,7 +77,7 @@
       "explanation": "Lifters often say a wide grip works the inner (short) head more. As with the close grip, the effect is not established; choose the width that is comfortable for your wrists and elbows.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching claim; a reliable difference between the biceps heads with grip width has not been shown.",
-      "pose": "barbell-curl/var-wide-grip"
+      "animation": { "start": "barbell-curl/var-wide-grip-start", "end": "barbell-curl/var-wide-grip-end" }
     }
   ],
   "mistakes": [

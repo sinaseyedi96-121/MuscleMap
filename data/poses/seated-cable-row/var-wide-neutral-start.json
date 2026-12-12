@@ -1,0 +1,29 @@
+{
+  "view": "three-quarter",
+  "note": "Wide neutral handle, start: arms straight, palms facing each other, hands a little wider than the shoulders.",
+  "joints": {
+    "head": [0, 122.9, 12.4], "neck": [0, 105.1, 9.5], "thorax": [0, 82.3, 6.5], "lumbar": [0, 65.8, 2.6], "pelvis": [0, 51, 0],
+    "shoulderR": [-18.2, 99.5, 13.7], "elbowR": [-23.8, 91.3, 45.2], "wristR": [-25, 91.5, 71.2], "handR": [-25.3, 91.6, 78.7],
+    "hipR": [-9, 51, 0], "kneeR": [-13.8, 52.9, 43.7], "ankleR": [-14, 27, 78], "toeR": [-15.9, 42.5, 89.6],
+    "shoulderL": [18.2, 99.5, 13.7], "elbowL": [23.8, 91.3, 45.2], "wristL": [25, 91.5, 71.2], "handL": [25.3, 91.6, 78.7],
+    "hipL": [9, 51, 0], "kneeL": [13.8, 52.9, 43.7], "ankleL": [14, 27, 78], "toeL": [15.9, 42.5, 89.6]
+  },
+  "palms": { "R": [10, 0, 0.5], "L": [-10, 0, 0.5] },
+  "props": [
+    { "type": "pad", "from": [0, 38, -45], "to": [0, 38, 28], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 2, -45], "to": [0, 2, 110], "width": 5 },
+    { "type": "frame", "from": [0, 34, -32], "to": [0, 2, -32], "width": 4 },
+    { "type": "frame", "from": [0, 34, 16], "to": [0, 2, 16], "width": 4 },
+    { "type": "pad", "from": [0, 12, 90], "to": [0, 50, 80], "thickness": 4, "width": 50 },
+    { "type": "frame", "from": [0, 2, 92], "to": [0, 30, 86], "width": 4 },
+    { "type": "frame", "from": [0, 0, 100], "to": [0, 170, 100], "width": 6 },
+    { "type": "frame", "from": [0, 44, 100], "to": [0, 44, 96], "width": 4 },
+    { "type": "stack", "at": [0, 0, 118], "h": 100 },
+    { "type": "cable", "from": { "mid": ["handR", "handL"], "dz": 5 }, "to": [0, 44, 96], "handle": "none" },
+    { "type": "bar", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 1, 0], "length": 12 },
+    { "type": "bar", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 1, 0], "length": 12 },
+    { "type": "frame", "from": { "mid": ["wristR", "handR"], "dy": 5, "dx": -1 }, "to": { "mid": ["wristR", "handR"], "dy": 5, "dz": 6 }, "width": 2.5 },
+    { "type": "frame", "from": { "mid": ["wristL", "handL"], "dy": 5, "dx": 1 }, "to": { "mid": ["wristL", "handL"], "dy": 5, "dz": 6 }, "width": 2.5 },
+    { "type": "frame", "from": { "mid": ["wristR", "handR"], "dy": 5, "dz": 6 }, "to": { "mid": ["wristL", "handL"], "dy": 5, "dz": 6 }, "width": 2.5 }
+  ]
+}

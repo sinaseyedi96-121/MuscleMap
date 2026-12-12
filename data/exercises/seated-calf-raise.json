@@ -42,7 +42,8 @@
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
-      ]
+      ],
+      "animation": { "start": "seated-calf-raise/start", "end": "seated-calf-raise/end" }
     },
     {
       "id": "knees-straight",
@@ -58,7 +59,7 @@
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
         }
       ],
-      "pose": "standing-calf-raise/end"
+      "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end" }
     },
     {
       "id": "toes-out",
@@ -68,7 +69,7 @@
       "explanation": "Turning the toes out may shift a little of the remaining calf work to the inner gastrocnemius head; the soleus still does most of the work.",
       "evidence": "limited",
       "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller.",
-      "pose": "seated-calf-raise/var-toes-out"
+      "animation": { "start": "seated-calf-raise/var-toes-out-start", "end": "seated-calf-raise/var-toes-out-end" }
     },
     {
       "id": "toes-in",
@@ -78,7 +79,7 @@
       "explanation": "Turning the toes in may shift a little of the remaining calf work to the outer gastrocnemius head; the soleus still does most of the work.",
       "evidence": "limited",
       "evidenceNote": "The supporting studies used straight-knee calf raises and found small differences; with the knees bent the gastrocnemius does little, so the effect here is likely even smaller.",
-      "pose": "seated-calf-raise/var-toes-in"
+      "animation": { "start": "seated-calf-raise/var-toes-in-start", "end": "seated-calf-raise/var-toes-in-end" }
     }
   ],
   "mistakes": [

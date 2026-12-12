@@ -43,7 +43,8 @@
           "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
           "url": "https://doi.org/10.1080/17461391.2022.2100279"
         }
-      ]
+      ],
+      "animation": { "start": "overhead-cable-triceps-extension/start", "end": "overhead-cable-triceps-extension/end" }
     },
     {
       "id": "arms-at-sides",
@@ -59,7 +60,7 @@
           "url": "https://doi.org/10.1080/17461391.2022.2100279"
         }
       ],
-      "pose": "cable-triceps-pushdown/end"
+      "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
     }
   ],
   "mistakes": [

@@ -41,6 +41,9 @@ function hanging(o: Opt): Figure {
   }
   const f = make((lo + hi) / 2);
   for (const s of sides) f.armTo(s, [sg(s) * GRIP[0], GRIP[1], GRIP[2]], { pole: [sg(s) * 0.3, 0, -1], hand: [0, 0.3, 1] });
+  // Overhand grip: the hand runs forward over the top of the bar, palm down on it (a forearm-relative 'pronated'
+  // would use the straight arm's front, which overhead points the wrong way).
+  f.palm('both', 'down');
   return f;
 }
 const pose = (f: Figure, note: string, marks?: Mark[]): Pose => f.pose('side', { note, props: [BAR], marks, floor: false });
@@ -58,6 +61,7 @@ const LINE: Mark[] = [{ type: 'line', from: { joint: 'neck', dy: 10 }, to: { joi
 const archWrong = pose(hanging({ pitch: 6, flex: [-16, -8, 0], leg: { flex: -16, knee: 8 }, head: -10 }), 'Legs dropped behind the line of the body, lower back arched.', LINE);
 const archRight = pose(startF, 'Legs lowered under control to just in front of the body, ribs down.', LINE);
 
+// Variations: the loops run from the main start figure to these.
 const varStraight = pose(hanging({ pitch: -22, flex: [10, 4, 0], leg: { flex: 96, knee: 0, ankle: 30 }, head: 4 }), 'Straight legs raised to a little above hip height.');
 const varStill = pose(hanging({ pitch: -10, flex: [0, 0, 0], leg: { flex: 90, knee: 90 } }), 'Knees raised only to hip height (thighs level), pelvis not rolled up, lower back neutral.');
 
@@ -68,6 +72,6 @@ export default (): Record<string, Pose> => ({
   'swinging-right': swingRight,
   'arching-back-wrong': archWrong,
   'arching-back-right': archRight,
-  'var-straight-legs': varStraight,
-  'var-pelvis-still': varStill,
+  'var-straight-legs-end': varStraight,
+  'var-pelvis-still-end': varStill,
 });

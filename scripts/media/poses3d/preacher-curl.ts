@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { cross3, figure, madd3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, madd3, norm3, reject3, sub3, type Figure, type PalmDir, type V3 } from '../fk3d';
 
 /*
  * Preacher curl with a barbell, underhand grip about shoulder width. Seated (seat top y = 56), torso leaning a little
@@ -10,7 +10,7 @@ const DEG = Math.PI / 180;
 const sides = ['R', 'L'] as const;
 const UPPER_ELEV = 63; // upper arm ~45° below horizontal in the world (the upper trunk leans ~18° forward)
 
-function lifter(elbow: number, wristBack = 0): Figure {
+function lifter(elbow: number, wristBack = 0, palm: PalmDir = 'supinated'): Figure {
   const f = figure({ pelvis: [0, 64, -4], pitch: 8 })
     .spine({ flex: [3, 6, 4] })
     .head({ flex: 4 })
@@ -29,6 +29,7 @@ function lifter(elbow: number, wristBack = 0): Figure {
       f.armTo(s, f.j(`wrist${s}`), { pole: sub3(f.j(`elbow${s}`), f.j(`shoulder${s}`)), hand });
     }
   }
+  f.palm('both', palm);
   return f;
 }
 
@@ -49,7 +50,10 @@ const BENCH: Prop[] = [
   { type: 'frame', from: [0, 0, -30], to: [0, 0, padMid[2] + 10], width: 4 },
 ];
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'small', length: 150 };
-const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [...BENCH, BAR], marks });
+// Side figures from the right and a little behind, so the near plate does not hide the hands.
+const SIDE_CAM = { yaw: 125, pitch: 18 };
+const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose =>
+  f.pose(view, { note, props: [...BENCH, BAR], marks, ...(view === 'side' ? { camera: SIDE_CAM } : {}) });
 
 const startF = lifter(15);
 const endF = lifter(124);
@@ -76,10 +80,9 @@ const dbs = (f: Figure): Prop[] =>
     const fore = norm3(sub3(f.j(`hand${s}`), f.j(`elbow${s}`)));
     return { type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: norm3(cross3([1, 0, 0], fore)) } as Prop;
   });
-const varNeutral: Pose = endF.pose('three-quarter', {
-  note: 'Top with dumbbells, thumbs up (palms facing each other), upper arms on the pad.',
-  props: [...BENCH, ...dbs(endF)],
-});
+const neutralPose = (f: Figure, note: string): Pose => f.pose('three-quarter', { note, props: [...BENCH, ...dbs(f)] });
+const varNeutralStart = neutralPose(lifter(15, 0, 'neutral'), 'Bottom with dumbbells, thumbs up (palms facing each other), arms almost straight on the pad.');
+const varNeutralEnd = neutralPose(lifter(124, 0, 'neutral'), 'Top with dumbbells, thumbs up (palms facing each other), upper arms on the pad.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -88,5 +91,6 @@ export default (): Record<string, Pose> => ({
   'dropping-to-lockout-right': lockRight,
   'wrists-bent-back-wrong': wristWrong,
   'wrists-bent-back-right': wristRight,
-  'var-neutral': varNeutral,
+  'var-neutral-start': varNeutralStart,
+  'var-neutral-end': varNeutralEnd,
 });

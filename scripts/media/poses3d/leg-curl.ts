@@ -36,6 +36,8 @@ interface Lying {
   forward?: number;
   /** Hips raised off the pad (fault). */
   hipsUp?: boolean;
+  /** Ankle: + toes pointed, − toes pulled toward the shins. */
+  ankle?: number;
 }
 
 function lying(s: Lying): Figure {
@@ -50,7 +52,7 @@ function lying(s: Lying): Figure {
     f.at('neck', base.j('neck'));
   }
   const kneeAt: V3 = [-9, PIVOT[1], PIVOT[2] + fw];
-  f.leg('both', { flex: thighFlex(f, kneeAt), knee: s.knee, ankle: 10, toeOut: 4 });
+  f.leg('both', { flex: thighFlex(f, kneeAt), knee: s.knee, ankle: s.ankle ?? 10, toeOut: 4 });
   const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
@@ -61,6 +63,8 @@ function lying(s: Lying): Figure {
     if (dl > 57) w = madd3(sh, d, 57 / dl);
     f.armTo(side, w, { pole: [sgn * 0.6, -0.6, -0.3], hand: [0, -1, 0.2] });
   }
+  // Upright handles at the front of the bench: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -101,38 +105,52 @@ const offRight = lyingPose({ knee: 60 }, 'Knee joint level with the pivot, pad j
 // ---- seated leg curl: hips bent about 90°, thigh pad on the thighs, knees bent about 100° at the end.
 const SEAT_HIP: V3 = [0, 58, 0];
 const SEAT_PIVOT: V3 = [-32, 58, 44];
-const seatedF = figure({ pelvis: SEAT_HIP, pitch: -8 })
-  .spine({ flex: [0, 0, 0] })
-  .head({ flex: 0 })
-  .leg('both', { flex: 82, knee: 100, ankle: 0, toeOut: 4 });
-{
-  const j0 = seatedF.joints();
+function seatedFig(knee: number): Figure {
+  const f = figure({ pelvis: SEAT_HIP, pitch: -8 })
+    .spine({ flex: [0, 0, 0] })
+    .head({ flex: 0 })
+    .leg('both', { flex: 82, knee, ankle: 0, toeOut: 4 });
+  const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     const sh = j0[`shoulder${side}`];
-    seatedF.armTo(side, [sgn * 22, sh[1] - 40, 36], { pole: [sgn, -0.3, -0.5], hand: [0, -0.2, 1] });
+    f.armTo(side, [sgn * 22, sh[1] - 40, 36], { pole: [sgn, -0.3, -0.5], hand: [0, -0.2, 1] });
   }
+  // Handles beside the thigh pad: neutral grip, palms facing in.
+  f.palm('both', 'in');
+  return f;
 }
-const sr = calfPoint(seatedF, 0.86, 12.5);
-const src: V3 = [0, sr[1], sr[2]];
 const back: V3 = [0, Math.sin(-8 * (Math.PI / 180)), -Math.cos(-8 * (Math.PI / 180))];
 const pb = madd3(SEAT_HIP, back, 16);
-const varSeated = seatedF.pose('side', {
-  note: 'Seated leg curl, end: sitting upright (hips bent about 90°), thigh pad on top of the thighs, knees bent about 100°.',
-  props: [
-    { type: 'pad', from: [0, 46, -24], to: [0, 46, 34], thickness: 8, width: 44 },
-    { type: 'pad', from: madd3(pb, [0, 1, 0.14], -2), to: madd3(pb, [0, 1, 0.14], 60), thickness: 8, width: 42 },
-    { type: 'pad', from: [0, 74, 22], to: [0, 74, 40], thickness: 7, width: 44 },
-    { type: 'frame', from: [-30, 74, 31], to: [-30, 58, 31], width: 3.5 },
-    { type: 'frame', from: [0, 42, -10], to: [0, 0, -10], width: 5 },
-    { type: 'frame', from: [0, 0, -30], to: [0, 0, 60], width: 5 },
-    { type: 'frame', from: [-32, 0, 52], to: SEAT_PIVOT, width: 5 },
-    { type: 'frame', from: add3(SEAT_PIVOT, [-4, 0, 0]), to: add3(SEAT_PIVOT, [5, 0, 0]), width: 8 },
-    { type: 'frame', from: SEAT_PIVOT, to: [-32, src[1], src[2]], width: 4 },
-    { type: 'frame', from: [-32, src[1], src[2]], to: [-22, src[1], src[2]], width: 3 },
-    { type: 'roller', at: src, r: 6, length: 44 },
-  ],
-});
+function seatedPose(knee: number, note: string): Pose {
+  const f = seatedFig(knee);
+  const sr = calfPoint(f, 0.86, 12.5);
+  const src: V3 = [0, sr[1], sr[2]];
+  return f.pose('side', {
+    note,
+    props: [
+      { type: 'pad', from: [0, 46, -24], to: [0, 46, 34], thickness: 8, width: 44 },
+      { type: 'pad', from: madd3(pb, [0, 1, 0.14], -2), to: madd3(pb, [0, 1, 0.14], 60), thickness: 8, width: 42 },
+      { type: 'pad', from: [0, 74, 22], to: [0, 74, 40], thickness: 7, width: 44 },
+      { type: 'frame', from: [-30, 74, 31], to: [-30, 58, 31], width: 3.5 },
+      { type: 'frame', from: [0, 42, -10], to: [0, 0, -10], width: 5 },
+      { type: 'frame', from: [0, 0, -30], to: [0, 0, 60], width: 5 },
+      { type: 'frame', from: [-32, 0, 52], to: SEAT_PIVOT, width: 5 },
+      { type: 'frame', from: add3(SEAT_PIVOT, [-4, 0, 0]), to: add3(SEAT_PIVOT, [5, 0, 0]), width: 8 },
+      { type: 'frame', from: SEAT_PIVOT, to: [-32, src[1], src[2]], width: 4 },
+      { type: 'frame', from: [-32, src[1], src[2]], to: [-22, src[1], src[2]], width: 3 },
+      { type: 'roller', at: src, r: 6, length: 44 },
+    ],
+  });
+}
+const varSeatedStart = seatedPose(12, 'Seated leg curl, start: sitting upright, thigh pad on the thighs, legs almost straight out in front.');
+const varSeated = seatedPose(100, 'Seated leg curl, end: sitting upright (hips bent about 90°), thigh pad on top of the thighs, knees bent about 100°.');
+
+// ---- foot position (lying)
+const varFlexedStart = lyingPose({ knee: 6, ankle: -15 }, 'Feet flexed, start: toes pulled toward the shins, legs almost straight.');
+const varFlexed = lyingPose({ knee: 118, ankle: -15 }, 'Feet flexed, top: toes kept pulled toward the shins.');
+const varPointedStart = lyingPose({ knee: 6, ankle: 40 }, 'Feet pointed, start: toes pointed away, legs almost straight.');
+const varPointed = lyingPose({ knee: 118, ankle: 40 }, 'Feet pointed, top: toes kept pointed.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -141,5 +159,10 @@ export default (): Record<string, Pose> => ({
   'hips-lifting-right': hipsRight,
   'knee-off-pivot-wrong': offWrong,
   'knee-off-pivot-right': offRight,
-  'var-seated': varSeated,
+  'var-seated-start': varSeatedStart,
+  'var-seated-end': varSeated,
+  'var-feet-flexed-start': varFlexedStart,
+  'var-feet-flexed-end': varFlexed,
+  'var-feet-pointed-start': varPointedStart,
+  'var-feet-pointed-end': varPointed,
 });

@@ -23,15 +23,18 @@ interface Setup {
   open?: number;
   abd?: number;
   ankle?: number;
+  /** Stand this much closer to the machine (the upright torso needs it to reach the bar). */
+  z?: number;
 }
 
 function build(s: Setup): Figure {
   const open = s.open ?? 0;
   // Standing leg: left ankle under the hip, soft knee (pelvis height set for about 10° of knee bend).
-  const f = figure({ pelvis: [0, 93.2, -4], pitch: s.hinge, yaw: open, roll: -open * 0.5 })
+  const z = s.z ?? 0;
+  const f = figure({ pelvis: [0, 93.2, -4 + z], pitch: s.hinge, yaw: open, roll: -open * 0.5 })
     .spine({ flex: s.spine ?? [0, 0, 0], twist: [-open * 0.4, -open * 0.3, -open * 0.2] })
     .head({ flex: s.head ?? -s.hinge * 0.5 });
-  f.legTo('L', [10, 7, -2], { foot: 'flat', toeOut: 6 });
+  f.legTo('L', [10, 7, -2 + z], { foot: 'flat', toeOut: 6 });
   f.leg('R', { flex: s.flex, knee: s.knee ?? 8, ankle: s.ankle ?? 15, abd: s.abd ?? 3, rot: open ? -15 : 0, toeOut: 4 });
   const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
@@ -43,6 +46,8 @@ function build(s: Setup): Figure {
     if (dl > 57.5) w = madd3(sh, d, 57.5 / dl);
     f.armTo(side, w, { pole: [sgn * 0.5, -1, -0.3], hand: [0, -0.3, 1] });
   }
+  // Overhand on the grab bar: palms down.
+  f.palm('both', 'down');
   return f;
 }
 
@@ -69,7 +74,15 @@ const archRight = pose(END, 'side', 'End: hip just past straight, lower back neu
 const openWrong = pose({ ...END, open: 24, flex: -22, abd: 24 }, 'back', 'End, seen from behind: pelvis turned open toward the working side, leg swinging up and out.');
 const openRight = pose(END, 'back', 'End, seen from behind: hips square to the machine, leg straight back.');
 
+// ---- variations (each a looping rep: leg in front -> leg pushed back)
+const varStraightStart = pose({ hinge: 18, flex: 24, knee: 10, ankle: 0 }, 'side', 'Leg straight, start: right leg just in front of the hip, knee nearly straight.');
+const varStraight = pose({ ...END, knee: 4 }, 'side', 'Leg straight, end: right leg pushed back with the knee nearly straight.');
+const varBentStart = pose({ hinge: 18, flex: 34, knee: 90, ankle: 0 }, 'side', 'Knee bent about 90°, start: thigh in front of the hip, knee kept bent.');
 const varBent = pose({ hinge: 18, flex: -14, knee: 90 }, 'side', 'Knee bent about 90°: the sole of the foot faces up and back.');
+const UP = { hinge: 4, z: 10, head: -2 };
+const varUprightStart = pose({ ...START, ...UP }, 'side', 'Torso upright, start: standing tall close to the machine, right leg in front of the hip.');
+const varUpright = pose({ ...END, ...UP, flex: -24, knee: 16, ankle: 30 }, 'side', 'Torso upright, end: right leg back, hip just past straight; less range than when hinged.');
+const varHingedEnd = pose({ hinge: 40, flex: -10, knee: 8, head: -14 }, 'side', 'Torso hinged about 40° forward, end: right leg pushed back in line with the torso.');
 const varHinged = pose({ hinge: 40, flex: 60, knee: 48, ankle: 0, head: -14 }, 'side', 'Torso hinged about 40° forward, right hip bent about 60° at the start.');
 
 export default (): Record<string, Pose> => ({
@@ -79,6 +92,12 @@ export default (): Record<string, Pose> => ({
   'overarching-right': archRight,
   'hip-rotating-wrong': openWrong,
   'hip-rotating-right': openRight,
-  'var-knee-bent': varBent,
-  'var-hinged': varHinged,
+  'var-knee-straight-start': varStraightStart,
+  'var-knee-straight-end': varStraight,
+  'var-knee-bent-start': varBentStart,
+  'var-knee-bent-end': varBent,
+  'var-upright-start': varUprightStart,
+  'var-upright-end': varUpright,
+  'var-hinged-start': varHinged,
+  'var-hinged-end': varHingedEnd,
 });

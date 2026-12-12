@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Half squat, bottom: knees bent to about 90°, thighs well above parallel.",
+  "joints": {
+    "head": [0, 131.5, 22.3], "neck": [0, 115.9, 13.3], "thorax": [0, 96.4, 1.1], "lumbar": [0, 82.6, -8.9], "pelvis": [0, 70, -17],
+    "shoulderR": [-18.8, 111.1, 11.5], "elbowR": [-39, 91.7, -6], "wristR": [-40, 115.3, 5], "handR": [-40, 121.6, 9],
+    "hipR": [-9, 70, -17], "kneeR": [-21.5, 45.7, 17.5], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 111.1, 11.5], "elbowL": [39, 91.7, -6], "wristL": [40, 115.3, 5], "handL": [40, 121.6, 9],
+    "hipL": [9, 70, -17], "kneeL": [21.5, 45.7, 17.5], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
+  },
+  "palms": { "R": [0, -5.3, 8.5], "L": [0, -5.3, 8.5] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

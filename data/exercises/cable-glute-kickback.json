@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": [] },
       "explanation": "Kicking back with a nearly straight knee lets the hamstrings help the glute straighten the hip.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in this exercise."
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in this exercise.",
+      "animation": { "start": "cable-glute-kickback/var-knee-straight-start", "end": "cable-glute-kickback/var-knee-straight-end" }
     },
     {
       "id": "knee-bent",
@@ -47,7 +48,7 @@
       "explanation": "With the knee bent, the hamstrings are already short and help less at the hip, so the glute does a bigger share.",
       "evidence": "limited",
       "evidenceNote": "Follows from the anatomy of the two-joint hamstrings (they lose force when shortened at the knee); not compared directly in this exercise.",
-      "pose": "cable-glute-kickback/var-knee-bent"
+      "animation": { "start": "cable-glute-kickback/var-knee-bent-start", "end": "cable-glute-kickback/var-knee-bent-end" }
     },
     {
       "id": "upright",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Standing tall makes the movement short: the leg starts straight under you and can only go a little behind.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the range of hip extension; torso angles have not been compared for growth."
+      "evidenceNote": "Follows from the range of hip extension; torso angles have not been compared for growth.",
+      "animation": { "start": "cable-glute-kickback/var-upright-start", "end": "cable-glute-kickback/var-upright-end" }
     },
     {
       "id": "hinged",
@@ -66,7 +68,7 @@
       "explanation": "Leaning forward about 30 to 45 degrees starts the hip from a more bent position, so the glute works over a longer range and from a more stretched position.",
       "evidence": "limited",
       "evidenceNote": "The longer range follows from the torso angle; whether it builds more glute has not been tested for this exercise.",
-      "pose": "cable-glute-kickback/var-hinged"
+      "animation": { "start": "cable-glute-kickback/var-hinged-start", "end": "cable-glute-kickback/var-hinged-end" }
     }
   ],
   "mistakes": [

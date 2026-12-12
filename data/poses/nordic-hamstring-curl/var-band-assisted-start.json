@@ -1,0 +1,21 @@
+{
+  "view": "side",
+  "note": "Band-assisted, start: kneeling upright, a band from a high anchor behind looped around the chest.",
+  "joints": {
+    "head": [0, 127.8, 2.3], "neck": [0, 109.9, 0], "thorax": [0, 87, 1], "lumbar": [0, 70, 0], "pelvis": [0, 55, 0],
+    "shoulderR": [-18.8, 105, 1.2], "elbowR": [-20.4, 78.8, 21.2], "wristR": [-15.4, 101.4, 33.1], "handR": [-14, 107.9, 36.5],
+    "hipR": [-9, 55, 0], "kneeR": [-9.1, 11, 0], "ankleR": [-10, 10, -43], "toeR": [-10, 5.8, -62],
+    "shoulderL": [18.8, 105, 1.2], "elbowL": [20.4, 78.8, 21.2], "wristL": [15.4, 101.4, 33.1], "handL": [14, 107.9, 36.5],
+    "hipL": [9, 55, 0], "kneeL": [9.1, 11, 0], "ankleL": [10, 10, -43], "toeL": [10, 5.8, -62]
+  },
+  "palms": { "R": [-1.1, -4.4, 8.9], "L": [1.1, -4.4, 8.9] },
+  "props": [
+    { "type": "pad", "from": [0, 2.5, -58], "to": [0, 2.5, 16], "thickness": 5, "width": 44 },
+    { "type": "roller", "at": [0, 20, -46], "r": 5, "length": 40 },
+    { "type": "frame", "from": [-21, 0, -46], "to": [-21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [21, 0, -46], "to": [21, 20, -46], "width": 4 },
+    { "type": "frame", "from": [0, 0, -95], "to": [0, 205, -95], "width": 6 },
+    { "type": "frame", "from": [-25, 0, -95], "to": [25, 0, -95], "width": 5 },
+    { "type": "cable", "from": [0, 96, 0.6], "to": [0, 190, -92], "handle": "none" }
+  ]
+}

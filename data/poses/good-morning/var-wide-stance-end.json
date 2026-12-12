@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Wide stance, bottom: feet about 1.5-2 times shoulder width, toes out.",
+  "joints": {
+    "head": [0, 118.5, 39.7], "neck": [0, 107.9, 25.1], "thorax": [0, 98, 4.3], "lumbar": [0, 92.3, -11.7], "pelvis": [0, 87.2, -25.8],
+    "shoulderR": [-18.8, 107.3, 19.9], "elbowR": [-38.9, 100, -5.3], "wristR": [-40, 113.9, 16.7], "handR": [-40, 117.1, 23.4],
+    "hipR": [-9, 87.2, -25.8], "kneeR": [-20.5, 48.5, -8.3], "ankleR": [-28, 7, 0], "toeR": [-36.1, 3, 17.3],
+    "shoulderL": [18.8, 107.3, 19.9], "elbowL": [38.9, 100, -5.3], "wristL": [40, 113.9, 16.7], "handL": [40, 117.1, 23.4],
+    "hipL": [9, 87.2, -25.8], "kneeL": [20.5, 48.5, -8.3], "ankleL": [28, 7, 0], "toeL": [36.1, 3, 17.3]
+  },
+  "palms": { "R": [0, -9, 4.3], "L": [0, -9, 4.3] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Squat style, backswing: knees bent about 80°, hips lower, torso more upright.",
+  "joints": {
+    "head": [0, 137.1, 22.4], "neck": [0, 120.3, 16.1], "thorax": [0, 99.7, 5.9], "lumbar": [0, 85.3, -3.2], "pelvis": [0, 72.5, -10.9],
+    "shoulderR": [-18.7, 114.8, 16], "elbowR": [-10.7, 83.4, 9.4], "wristR": [-3.5, 58.4, 8.5], "handR": [-3.5, 52, 4.6],
+    "hipR": [-9, 72.5, -10.9], "kneeR": [-17.9, 44.2, 21.5], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [18.7, 114.8, 16], "elbowL": [10.7, 83.4, 9.4], "wristL": [3.5, 58.4, 8.5], "handL": [3.5, 52, 4.6],
+    "hipL": [9, 72.5, -10.9], "kneeL": [17.9, 44.2, 21.5], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "palms": { "R": [-2.3, 5, -8.3], "L": [2.3, 5, -8.3] },
+  "props": [
+    { "type": "kettlebell", "at": [0, 55.2, 6.5], "down": [0.3, -1, -0.1] }
+  ]
+}

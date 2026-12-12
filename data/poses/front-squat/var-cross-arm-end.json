@@ -1,0 +1,15 @@
+{
+  "view": "three-quarter",
+  "note": "Arms crossed, bottom: elbows kept high so the bar stays on the shoulders.",
+  "joints": {
+    "head": [0, 122.6, -6.6], "neck": [0, 104.6, -5.7], "thorax": [0, 81.6, -7.1], "lumbar": [0, 64.9, -9.9], "pelvis": [0, 50, -12],
+    "shoulderR": [-18.9, 100.7, -3], "elbowR": [-7.8, 106.9, 27.5], "wristR": [12, 104.6, 10.8], "handR": [19.2, 102.4, 10.7],
+    "hipR": [-9, 50, -12], "kneeR": [-24.4, 39, 27.7], "ankleR": [-17, 7, 0], "toeR": [-23.5, 3, 17.9],
+    "shoulderL": [18.9, 100.7, -3], "elbowL": [5.6, 102.2, 27.2], "wristL": [-12, 104.7, 8.3], "handL": [-19.2, 102.6, 8.2],
+    "hipL": [9, 50, -12], "kneeL": [24.4, 39, 27.7], "ankleL": [17, 7, 0], "toeL": [23.5, 3, 17.9]
+  },
+  "palms": { "R": [-2.9, -9.6, 0.1], "L": [2.9, -9.6, 0.1] },
+  "props": [
+    { "type": "barbell", "at": [0, 99.9, 6], "plates": "large" }
+  ]
+}

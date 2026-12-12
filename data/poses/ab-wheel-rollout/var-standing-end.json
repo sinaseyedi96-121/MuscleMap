@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "From the feet, rolled out: on the toes, body straight and low, arms reaching forward to the wheel.",
+  "joints": {
+    "head": [0, 45.2, 119.8], "neck": [0, 40.6, 102.4], "thorax": [0, 36.4, 79.8], "lumbar": [0, 34.5, 62.9], "pelvis": [0, 31.9, 48.1],
+    "shoulderR": [-18.9, 37, 99.3], "elbowR": [-15.9, 20.4, 127.7], "wristR": [-13, 10, 151.3], "handR": [-11.5, 10.7, 158.6],
+    "hipR": [-9, 31.9, 48.1], "kneeR": [-10, 16.5, 6.9], "ankleR": [-11, 14, -36], "toeR": [-11, 1.9, -20.7],
+    "shoulderL": [18.9, 37, 99.3], "elbowL": [15.9, 20.4, 127.7], "wristL": [13, 10, 151.3], "handL": [11.5, 10.7, 158.6],
+    "hipL": [9, 31.9, 48.1], "kneeL": [10, 16.5, 6.9], "ankleL": [11, 14, -36], "toeL": [11, 1.9, -20.7]
+  },
+  "palms": { "R": [0.2, -10, 1], "L": [-0.2, -10, 1] },
+  "props": [
+    { "type": "wheel", "at": { "mid": ["wristR", "wristL"] }, "axis": [1, 0, 0] }
+  ]
+}

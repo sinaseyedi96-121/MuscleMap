@@ -61,6 +61,8 @@ function build(s: Setup, pitch: number): Figure {
     const c = f.frame('chest');
     f.armTo(side, [sgn * GRIP, bar[1] - 4, bar[2] - 1], { pole: add3([sgn * 0.3, 0, 0], madd3([0, 0, 0], c.y, -1)), hand: c.y });
   }
+  // Overhand grip on the bar behind the neck: palms face forward, thumbs around the bar.
+  f.palm('both', 'forward');
   return f;
 }
 
@@ -106,18 +108,28 @@ const caveWrong = pose(solve({ ...MID, knees: 'in' }), 'front', 'Coming up from 
 ]);
 const caveRight = pose(solve(MID), 'front', 'Coming up, knees tracking in line with the toes.');
 
-// ---- variations
+// ---- variations (each a looping rep: standing -> bottom)
+const varLowBarStart = pose(solve({ ...STAND, low: true }), 'side', 'Low bar, standing: bar across the rear delts, a few centimetres lower than high bar.');
 const varLowBar = pose(
   solve({ ...BOTTOM, pelvis: [52, -27], low: true }),
   'side',
   'Low bar, bottom: bar across the rear delts, more forward lean, hips further back, knees less far forward.',
 );
+// Stance: both stance cards in the front view so the width compares at a glance.
+const varNormalStart = pose(solve(STAND), 'front', 'Hip- to shoulder-width stance, standing: toes turned out a little.');
+const varNormal = pose(endF, 'front', 'Hip- to shoulder-width stance, bottom: knees out over the toes.');
+const varWideStart = pose(solve({ ...STAND, pelvis: [88.5, -1.5], stance: 27, toeOut: 38 }), 'front', 'Wide stance, standing: feet about 1.5-2 times shoulder width, toes turned out.');
 const varWide = pose(
   solve({ ...BOTTOM, pelvis: [52, -14], stance: 27, toeOut: 38 }),
   'front',
   'Wide stance, bottom: feet about 1.5-2 times shoulder width, toes turned out ~35-40°, knees out over the toes.',
 );
+const startF = solve(STAND);
+const varHalfStart = pose(startF, 'side', 'Standing tall before the half squat.');
 const varHalf = pose(solve({ pelvis: [70, -17], spine: [-4, 0, 2], head: -8 }), 'side', 'Half squat, bottom: knees bent to about 90°, thighs well above parallel.');
+
+const varFullStart = pose(startF, 'side', 'Standing tall before the full-depth squat.');
+const varFull = pose(solve({ pelvis: [43, -20], spine: [-4, 0, 3], head: -16 }), 'side', 'Full depth, bottom: hip crease below the top of the knees, chest up, heels down.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -128,7 +140,14 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'heels-lifting-wrong': heelWrong,
   'heels-lifting-right': heelRight,
-  'var-low-bar': varLowBar,
-  'var-wide-stance': varWide,
-  'var-half-squat': varHalf,
+  'var-low-bar-start': varLowBarStart,
+  'var-low-bar-end': varLowBar,
+  'var-normal-stance-start': varNormalStart,
+  'var-normal-stance-end': varNormal,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
+  'var-half-squat-start': varHalfStart,
+  'var-half-squat-end': varHalf,
+  'var-full-squat-start': varFullStart,
+  'var-full-squat-end': varFull,
 });

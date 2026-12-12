@@ -59,7 +59,9 @@ function dumbbell(f: Figure): Prop {
   const d = norm3(add3(hands, mul3(sh, -1)));
   return { type: 'dumbbell', at: madd3(hands, d, -11), axis: d };
 }
-const pose = (f: Figure, view: Pose['view'], note: string, bench: Prop[] = BENCH): Pose => f.pose(view, { note, props: [...bench, dumbbell(f)] });
+/** Both hands wrapped around the handle under the top plate: palms facing each other (toward the midline). */
+const pose = (f: Figure, view: Pose['view'], note: string, bench: Prop[] = BENCH): Pose =>
+  f.palm('both', 'in').pose(view, { note, props: [...bench, dumbbell(f)] });
 
 const startF = hold(lifter(), 80);
 const endF = hold(lifter(), 168);
@@ -88,10 +90,11 @@ function arched(): Figure {
 const flareWrong = pose(hold(arched(), 172), 'side', 'End: lower back arched off the bench, ribs lifted.');
 const flareRight = pose(endF, 'side', 'End: lower back on the bench in its natural curve, ribs down.');
 
-const varOut = pose(hold(lifter(), 165, 4, 46), 'top', 'Elbows out, end: elbows flared out wider than the shoulders.');
+const varOutStart = pose(hold(lifter(), 80, 4, 46), 'top', 'Elbows out, start: dumbbell over the chest, elbows bent more and pointing out to the sides.');
+const varOutEnd = pose(hold(lifter(), 165, 4, 46), 'top', 'Elbows out, end: elbows flared out wider than the shoulders.');
 
 // Across the bench: only the upper back on it, hips lower, knees about 90°, feet flat. The bench runs along x.
-function across(): Figure {
+function across(elev: number): Figure {
   const f = figure({ pelvis: [0, 40, 0], pitch: -74 }).spine({ flex: [2, -6, 0] }).head({ flex: 18 });
   f.at('thorax', [0, 56, -30]);
   const pel = f.j('pelvis');
@@ -99,16 +102,17 @@ function across(): Figure {
     const sgn = s === 'R' ? -1 : 1;
     f.legTo(s, [sgn * 18, 7, pel[2] + 44], { foot: 'flat', toeOut: 12, pole: [sgn * 0.2, 1, 0.3] });
   }
-  return hold(f, 80);
+  return hold(f, elev);
 }
-const acrossF = across();
+const acrossF = across(80);
 const tz = acrossF.j('thorax')[2];
 const ACROSS_BENCH: Prop[] = [
   { type: 'pad', from: [-55, 40, tz - 3], to: [55, 40, tz - 3], thickness: 8, width: 28, widthAxis: [0, 0, 1] },
   { type: 'frame', from: [-42, 36, tz - 3], to: [-42, 0, tz - 3], width: 3 },
   { type: 'frame', from: [42, 36, tz - 3], to: [42, 0, tz - 3], width: 3 },
 ];
-const varAcross = pose(acrossF, 'side', 'Across the bench, start: only the upper back on the bench, hips lower, knees about 90°, feet flat.', ACROSS_BENCH);
+const varAcrossStart = pose(acrossF, 'side', 'Across the bench, start: only the upper back on the bench, hips lower, knees about 90°, feet flat.', ACROSS_BENCH);
+const varAcrossEnd = pose(across(168), 'side', 'Across the bench, end: dumbbell lowered behind the head, hips still low and steady.', ACROSS_BENCH);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -117,6 +121,8 @@ export default (): Record<string, Pose> => ({
   'too-far-back-right': deepRight,
   'ribs-flaring-wrong': flareWrong,
   'ribs-flaring-right': flareRight,
-  'var-elbows-out': varOut,
-  'var-across-bench': varAcross,
+  'var-elbows-out-start': varOutStart,
+  'var-elbows-out-end': varOutEnd,
+  'var-across-bench-start': varAcrossStart,
+  'var-across-bench-end': varAcrossEnd,
 });

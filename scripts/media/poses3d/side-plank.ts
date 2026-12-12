@@ -23,6 +23,8 @@ const SH_Y = 37;
 function handOnHip(f: Figure): void {
   const h = f.j('hipL');
   f.armTo('L', [h[0] - 6, h[1] + 7, h[2] + 4], { pole: [-0.3, 1, -0.6], hand: [0.6, -0.4, 0.6] });
+  // Left palm resting on the hip; right hand flat on the floor in front of the elbow.
+  f.palm('L', 'down').palm('R', 'down');
 }
 
 /** Pose solved by bisection on the whole-body roll so the right shoulder sits at SH_Y with `contact` on the floor. */
@@ -56,13 +58,13 @@ const FOOT: V3 = [70, 4.5, 0];
 
 const holdF = sideLying({}, 'ankleR', FOOT);
 // Start: hips on the floor, trunk side-bent up onto the forearm.
-const startF = (() => {
+const lyingStart = (knee = 0, ankle = 10): Figure => {
   const build = (s: number) => {
     const f = figure({ pelvis: [0, 20, 0], roll: 90 })
       .spine({ side: [0.3 * s, 0.4 * s, 0.3 * s] })
       .head({ side: 4 - s * 0.2 })
       .shoulder('R', { elevate: -4 })
-      .leg('both', { abd: -4, ankle: 10, toeOut: 0 })
+      .leg('both', { abd: -4, knee, ankle, toeOut: 0 })
       .arm('L', { elev: 12, plane: 0, elbow: 30 });
     f.at('hipR', [9, 11, 0]);
     return f;
@@ -79,7 +81,8 @@ const startF = (() => {
   f.armTo('R', [sh[0], 4, sh[2] + 25], { pole: [0, -1, -0.2], hand: [0.15, -0.1, 1] });
   handOnHip(f);
   return f;
-})();
+};
+const startF = lyingStart();
 
 const LINE: Mark[] = [{ type: 'line', from: 'ankleR', to: 'shoulderR', dashed: true }];
 const pose = (f: Figure, note: string, marks?: Mark[]): Pose => f.pose('front', { note, marks });
@@ -93,7 +96,9 @@ const sagRight = pose(holdF, 'Hold: a straight line from head to feet.', LINE);
 const sinkWrong = pose(sideLying({ shoulderR: { elevate: 22, protract: 12 }, elbowShift: 12, head: 14 }, 'ankleR', FOOT), 'Hold: right shoulder hiked toward the ear, torso sunk between the shoulder blades, elbow not under the shoulder.');
 const sinkRight = pose(holdF, 'Hold: elbow under the shoulder, shoulder pushed away from the ear.');
 
+const varKneesStart = pose(lyingStart(90, 30), 'Knees bent about 90°, start: lying on the right side, hips on the floor, right forearm down.');
 const varKnees = pose(sideLying({ legR: { abd: -2, knee: 90, ankle: 30 }, legL: { abd: -8, knee: 90, ankle: 30 } }, 'kneeR', [44, 6, 0]), 'Knees bent about 90°, feet behind: a straight line from head to knees, supported on the right knee.');
+// Top leg: the loop starts from the main hold figure and lifts the leg.
 const varTopLeg = pose(sideLying({ legL: { abd: 34 } }, 'ankleR', FOOT), 'Hold with the top (left) leg raised about 35° and straight.');
 
 export default (): Record<string, Pose> => ({
@@ -103,6 +108,7 @@ export default (): Record<string, Pose> => ({
   'hips-sagging-right': sagRight,
   'shoulder-sinking-wrong': sinkWrong,
   'shoulder-sinking-right': sinkRight,
-  'var-knees-bent': varKnees,
-  'var-top-leg-lifted': varTopLeg,
+  'var-knees-bent-start': varKneesStart,
+  'var-knees-bent-end': varKnees,
+  'var-top-leg-lifted-end': varTopLeg,
 });

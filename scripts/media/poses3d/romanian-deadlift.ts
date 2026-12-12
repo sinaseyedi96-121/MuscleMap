@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { figure, type Figure, type LegSpec, type V3 } from '../fk3d';
 
 /*
  * Romanian deadlift, overhand grip, hands just outside the legs, feet hip-width. Medium plates (the bar never
@@ -28,6 +28,8 @@ interface Setup {
   gap?: number;
   /** Single-leg version: stand on the right leg, left leg straight back in line with the torso, dumbbells. */
   single?: boolean;
+  /** Single leg: the free (left) leg. Default: straight back in line with the torso. */
+  free?: LegSpec;
 }
 
 /** Hip position from the ankle for a shin angle `s` (forward lean, degrees) and knee bend `k`. */
@@ -56,7 +58,7 @@ function build(s: Setup, shin: number): Figure {
     .head({ flex: s.head ?? 0 })
     .shoulder('both', { protract: s.single ? 6 : -4 });
   f.legTo('R', ankleR, { foot: 'flat', pole: [-0.1, 0, 1] });
-  if (s.single) f.leg('L', { flex: 0, knee: 3, ankle: 15, abd: 2 });
+  if (s.single) f.leg('L', s.free ?? { flex: 0, knee: 3, ankle: 15, abd: 2 });
   else f.legTo('L', [ANKLE_X, 7, 0], { foot: 'flat', pole: [0.1, 0, 1] });
   // Straight arms: swing them (angle a from straight down, + forward) until the bar meets the legs.
   const sh = f.j('shoulderR');
@@ -78,6 +80,8 @@ function build(s: Setup, shin: number): Figure {
     f.armTo(side, [sgn * (s.single ? 22 : GRIP), w[1], w[2]], { pole: [sgn * 0.3, 0.2, -1], hand: [0, -1, 0.05] });
     void shs;
   }
+  // Barbell: overhand, palms toward the legs. Dumbbells (handles front to back): palms facing in.
+  f.palm('both', s.single ? 'in' : 'pronated');
   return f;
 }
 
@@ -145,10 +149,15 @@ const awayWrong = pose(solve({ ...BOTTOM, gap: 16 }), 'Bottom: bar hanging well 
 const awayRight = pose(endF, 'Bottom: bar sliding down close to the legs.');
 
 // ---- single leg: on the right leg, left leg back in line with the torso, dumbbells under the shoulders.
+const dumbbells = (): Prop[] => (['R', 'L'] as const).map((sd) => ({ type: 'dumbbell', at: { mid: [`wrist${sd}`, `hand${sd}`] }, axis: [0, 0, 1] }) as Prop);
+const varSingleStart = solve({ pitch: 3, head: 0, knee: 8, single: true, free: { flex: 4, knee: 45, ankle: 15, abd: 2 } }).pose('side', {
+  note: 'Single leg, start: standing tall on the right leg, left foot just off the floor, dumbbells at the sides.',
+  props: dumbbells(),
+});
 const singleF = solve({ pitch: 80, spine: [-3, -2, 0], head: -30, knee: 18, single: true });
 const varSingle = singleF.pose('side', {
   note: 'Single leg, bottom: standing on the right leg with a soft knee, left leg straight back in line with the torso, dumbbells hanging under the shoulders.',
-  props: (['R', 'L'] as const).map((sd) => ({ type: 'dumbbell', at: { mid: [`wrist${sd}`, `hand${sd}`] }, axis: [0, 0, 1] }) as Prop),
+  props: dumbbells(),
 });
 
 export default (): Record<string, Pose> => ({
@@ -158,5 +167,6 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'bar-away-wrong': awayWrong,
   'bar-away-right': awayRight,
-  'var-single-leg': varSingle,
+  'var-single-leg-start': varSingleStart,
+  'var-single-leg-end': varSingle,
 });

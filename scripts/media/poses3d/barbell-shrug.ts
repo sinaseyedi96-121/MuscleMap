@@ -43,7 +43,9 @@ export function hangTo(f: Figure, x: number, z: number, o: { reach?: number; pol
 }
 
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'large' };
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: [BAR] });
+/** Overhand grip, arms hanging: palms facing back (toward the thighs in front, away from them behind the back). */
+const pose = (f: Figure, view: Pose['view'], note: string, camera?: Pose['camera']): Pose =>
+  f.palm('both', 'back').pose(view, { note, props: [BAR], ...(camera ? { camera } : {}) });
 const FRONT = (f: Figure, x = 23) => hangTo(f, x, 12);
 
 const startF = FRONT(shrugFigure({ elevate: -4 }));
@@ -58,9 +60,14 @@ const rollRight = pose(endF, 'side', 'Top: shoulders lifted straight up, upper b
 const headWrong = pose(FRONT(shrugFigure({ elevate: 25, spine: [0, 0, 14], head: 22 })), 'side', 'Top: head pushed forward, chin jutting ahead of the chest.');
 const headRight = pose(FRONT(shrugFigure({ elevate: 25, head: 4 })), 'side', 'Top: head stacked over the shoulders, chin slightly tucked.');
 
-const varWide = pose(hangTo(shrugFigure({ elevate: -4 }), 44, 10, { pole: [-1, 0, -0.4] }), 'front', 'Wide grip, start: hands about 1.5-2 times shoulder width, arms angled out from the sides.');
-// Bar behind the thighs, palms facing back.
-const varBehind = pose(hangTo(shrugFigure({ elevate: 25, protract: -6 }), 23, -14, { pole: [-0.4, 0, -1] }), 'three-quarter', 'Bar behind the back, top: bar held behind the thighs, palms facing back, shoulders lifted.');
+const WIDE = (f: Figure) => hangTo(f, 44, 10, { pole: [-1, 0, -0.4] });
+const varWideStart = pose(WIDE(shrugFigure({ elevate: -4 })), 'front', 'Wide grip, start: hands about 1.5-2 times shoulder width, arms angled out from the sides.');
+const varWideEnd = pose(WIDE(shrugFigure({ elevate: 25 })), 'front', 'Wide grip, top: shoulders lifted, arms still angled out.');
+// Bar behind the thighs, palms facing back; seen from behind and to the right so the hands are not hidden.
+const BEHIND = (f: Figure) => hangTo(f, 23, -14, { pole: [-0.4, 0, -1] });
+const BEHIND_CAM = { yaw: 145, pitch: 15 };
+const varBehindStart = pose(BEHIND(shrugFigure({ elevate: -4, protract: -6 })), 'back', 'Bar behind the back, start: bar held behind the thighs, palms facing back, shoulders low.', BEHIND_CAM);
+const varBehindEnd = pose(BEHIND(shrugFigure({ elevate: 25, protract: -6 })), 'back', 'Bar behind the back, top: shoulders lifted, arms still straight.', BEHIND_CAM);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -69,6 +76,8 @@ export default (): Record<string, Pose> => ({
   'rolling-shoulders-right': rollRight,
   'head-forward-wrong': headWrong,
   'head-forward-right': headRight,
-  'var-wide-grip': varWide,
-  'var-bar-behind': varBehind,
+  'var-wide-grip-start': varWideStart,
+  'var-wide-grip-end': varWideEnd,
+  'var-bar-behind-start': varBehindStart,
+  'var-bar-behind-end': varBehindEnd,
 });

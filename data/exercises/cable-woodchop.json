@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["external-oblique", "internal-oblique", "rectus-abdominis"], "secondary": ["latissimus-dorsi", "gluteus-maximus"] },
       "explanation": "Pulling from a high pulley down across the body adds some forward bending to the turn, so the rectus abdominis helps more.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from the direction of the pull and the abs' roles; the two directions have been compared only in small EMG studies, if at all."
+      "evidenceNote": "Reasoning from the direction of the pull and the abs' roles; the two directions have been compared only in small EMG studies, if at all.",
+      "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" }
     },
     {
       "id": "low-to-high",
@@ -46,7 +47,7 @@
       "explanation": "Lifting from a low pulley up across the body adds some straightening of the trunk and hips, so the glutes and back muscles help more.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from the direction of the pull; not compared directly in studies.",
-      "pose": "cable-woodchop/var-low-to-high"
+      "animation": { "start": "cable-woodchop/var-low-to-high-start", "end": "cable-woodchop/var-low-to-high-end" }
     },
     {
       "id": "hips-turn",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["external-oblique", "internal-oblique", "gluteus-maximus"], "secondary": ["gluteus-medius", "rectus-abdominis"] },
       "explanation": "Pivoting the back foot lets the hips share the rotation, which gives a larger, more athletic movement.",
       "evidence": "limited",
-      "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies."
+      "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies.",
+      "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" }
     },
     {
       "id": "hips-square",
@@ -65,7 +67,7 @@
       "explanation": "Keeping the feet planted and the hips facing forward limits the turn to the trunk, so the obliques work harder over a smaller range.",
       "evidence": "limited",
       "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies.",
-      "pose": "cable-woodchop/var-hips-square"
+      "animation": { "start": "cable-woodchop/var-hips-square-start", "end": "cable-woodchop/var-hips-square-end" }
     }
   ],
   "mistakes": [

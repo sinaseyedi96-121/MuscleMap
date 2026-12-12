@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { add3, figure, madd3, type Figure, type LegSpec, type V3 } from '../fk3d';
+import { add3, figure, madd3, sub3, type Figure, type LegSpec, type V3 } from '../fk3d';
 
 /*
  * Barbell hip thrust. Lifter lying face up (head toward −z), upper back across a flat bench that stands sideways
@@ -72,6 +72,7 @@ function solve(s: Setup): Figure {
       const sgn = side === 'R' ? -1 : 1;
       f.armTo(side, [sgn * 56, EDGE_Y + 5, PAD_Z + 4], { pole: [0, -0.3, -1], hand: [sgn, 0, -0.2] });
     }
+    f.palm('both', 'down');
   } else {
     const b = barOf(f);
     const pf = f.frame('pelvis');
@@ -87,6 +88,8 @@ function solve(s: Setup): Figure {
         w = madd3(sh, [(w[0] - sh[0]) / d, (w[1] - sh[1]) / d, (w[2] - sh[2]) / d], 57.5);
       }
       f.armTo(side, w, { pole: [sgn, -0.4, 0], hand: add3(pf.y, pf.z) .map((v) => -v) as V3 });
+      // Overhand, the hand wrapped over the bar: the palm faces the bar.
+      f.palm(side, sub3([sgn * GRIP, b[1], b[2]], w));
     }
   }
   return f;
@@ -120,8 +123,17 @@ const archRight = pose(endF, 'Top: ribs down, chin tucked, hips straight in line
 const neckWrong = pose(solve({ ...TOP, head: -45 }), 'Top: head tipped back over the bench, looking behind.');
 const neckRight = pose(endF, 'Top: chin tucked, eyes forward toward the knees.');
 
-// ---- variations
+// ---- variations (each a looping rep: bottom -> top)
+const BOTTOM: Setup = { pelvisY: 31, spine: [4, 2, 0], head: 22 };
+const varCloseStart = pose(solve({ ...BOTTOM, ankleZ: 33 }), 'Feet closer to the bench, bottom: heels near the hips, knees deeply bent.');
+const varClose = pose(solve({ ...TOP, ankleZ: 33 }), 'Feet closer, top: knees bent more than 90°, shins tilted back toward the bench.');
+const varFarStart = pose(solve({ ...BOTTOM, ankleZ: 56 }), 'Feet farther from the bench, bottom: knees only partly bent.');
 const varFar = pose(solve({ ...TOP, ankleZ: 56 }), 'Feet farther from the bench, top: knees bent only about 115°, shins angled forward.');
+const varSingleStart = pose(
+  solve({ ...BOTTOM, liftL: { flex: 110, knee: 95, abd: 2 }, noBar: true }),
+  'Single leg, bottom: hips lowered toward the floor on the right foot, left knee pulled up, no bar.',
+  { bar: false },
+);
 const varSingle = pose(
   solve({ ...TOP, liftL: { flex: 85, knee: 90, abd: 2 }, noBar: true }),
   'Single leg, top: upper back on the bench, right foot on the floor, left knee pulled up, hips level, no bar.',
@@ -135,6 +147,10 @@ export default (): Record<string, Pose> => ({
   'overarching-right': archRight,
   'neck-cranked-wrong': neckWrong,
   'neck-cranked-right': neckRight,
-  'var-feet-farther': varFar,
-  'var-single-leg': varSingle,
+  'var-feet-closer-start': varCloseStart,
+  'var-feet-closer-end': varClose,
+  'var-feet-farther-start': varFarStart,
+  'var-feet-farther-end': varFar,
+  'var-single-leg-start': varSingleStart,
+  'var-single-leg-end': varSingle,
 });

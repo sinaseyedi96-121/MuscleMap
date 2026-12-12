@@ -45,6 +45,8 @@ function prone(b: Body, contact: PoseJoint, at: (s: 'R' | 'L') => V3, shoulderY:
     if (arms === 'forearms') f.armTo(s, [sg(s) * 11, 4, sh[2] + 24], { pole: [sg(s) * 0.2, -1, -0.3], hand: [-sg(s) * 0.2, -0.15, 1] });
     else f.armTo(s, [sh[0] * 0.98, 6.5, sh[2] + 1], { pole: [0, 0, -1], hand: [-sg(s) * 0.1, -0.1, 1] });
   }
+  // Hands flat on the floor (palms down, fingers forward) on the forearms and on straight arms.
+  f.palm('both', 'down');
   return f;
 }
 const TOES = (s: 'R' | 'L'): V3 => [sg(s) * 11, 1.5, 0];
@@ -66,7 +68,9 @@ const sagRight = pose(fullF, 'Straight line from head to heels, abs and glutes t
 const headWrong = pose(prone({ head: 45 }, 'toeR', TOES, SH_Y, 'forearms'), 'Head hanging toward the floor.');
 const headRight = pose(fullF, 'Head in line with the spine, eyes on the floor just in front of the hands.');
 
-const varStraight = pose(prone({ protract: 8 }, 'toeR', TOES, 64, 'hands'), 'On the hands: arms straight, hands under the shoulders (top of a push-up), body straight from head to heels.');
+// On the hands: like the main animation, from the knees into the full hold.
+const varStraightStart = pose(prone({ protract: 8, knee: 95, ankle: 10 }, 'kneeR', KNEES, 64, 'hands'), 'On the hands and knees: arms straight, hands under the shoulders, body straight from knees to head.');
+const varStraightEnd = pose(prone({ protract: 8 }, 'toeR', TOES, 64, 'hands'), 'On the hands: arms straight, hands under the shoulders (top of a push-up), body straight from head to heels.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -75,5 +79,6 @@ export default (): Record<string, Pose> => ({
   'sagging-hips-right': sagRight,
   'head-dropping-wrong': headWrong,
   'head-dropping-right': headRight,
-  'var-straight-arms': varStraight,
+  'var-straight-arms-start': varStraightStart,
+  'var-straight-arms-end': varStraightEnd,
 });

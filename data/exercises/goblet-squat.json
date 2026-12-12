@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
       "explanation": "The standard stance: the quads and glutes share most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Back-squat EMG studies found quad activity about the same at every stance width; the goblet squat itself has not been studied this way."
+      "evidenceNote": "Back-squat EMG studies found quad activity about the same at every stance width; the goblet squat itself has not been studied this way.",
+      "animation": { "start": "goblet-squat/var-normal-stance-start", "end": "goblet-squat/var-normal-stance-end" }
     },
     {
       "id": "wide-stance",
@@ -46,7 +47,7 @@
       "explanation": "A wide stance with the toes turned out asks more of the glutes and probably the inner thighs; the quads still work hard.",
       "evidence": "limited",
       "evidenceNote": "Based on back-squat EMG studies, which found more glute activity with a wide stance and mixed results for the inner thigh; not studied in the goblet squat itself.",
-      "pose": "goblet-squat/var-wide-stance"
+      "animation": { "start": "goblet-squat/var-wide-stance-start", "end": "goblet-squat/var-wide-stance-end" }
     },
     {
       "id": "heels-flat",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
       "explanation": "Feet flat on the floor: the standard version, with the quads and glutes sharing the work.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles; studies comparing heel height in the goblet squat are lacking."
+      "evidenceNote": "Based on joint angles; studies comparing heel height in the goblet squat are lacking.",
+      "animation": { "start": "goblet-squat/start", "end": "goblet-squat/end" }
     },
     {
       "id": "heels-raised",
@@ -65,7 +67,7 @@
       "explanation": "Heels on a small plate or wedge let the knees travel further forward and the torso stay more upright, which shifts more of the work to the quads.",
       "evidence": "limited",
       "evidenceNote": "Follows from the change in knee and hip angles; direct studies on muscle activity or growth are lacking.",
-      "pose": "goblet-squat/var-heels-raised"
+      "animation": { "start": "goblet-squat/var-heels-raised-start", "end": "goblet-squat/var-heels-raised-end" }
     }
   ],
   "mistakes": [

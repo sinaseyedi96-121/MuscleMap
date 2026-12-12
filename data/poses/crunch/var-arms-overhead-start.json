@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start with the arms straight overhead, resting back past the head.",
+  "joints": {
+    "head": [0, 10.9, -73], "neck": [0, 11, -55], "thorax": [0, 11, -32], "lumbar": [0, 11, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 13.3, -50], "elbowR": [-18.7, 14.5, -83], "wristR": [-18.7, 14.5, -109], "handR": [-18.7, 14.5, -116.5],
+    "hipR": [-9, 11, 0], "kneeR": [-16.9, 41.5, 30.7], "ankleR": [-13, 7, 56], "toeR": [-15, 3, 75],
+    "shoulderL": [18.7, 13.3, -50], "elbowL": [18.7, 14.5, -83], "wristL": [18.7, 14.5, -109], "handL": [18.7, 14.5, -116.5],
+    "hipL": [9, 11, 0], "kneeL": [16.9, 41.5, 30.7], "ankleL": [13, 7, 56], "toeL": [15, 3, 75]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] }
+}

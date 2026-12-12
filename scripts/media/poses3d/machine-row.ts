@@ -89,8 +89,9 @@ function handles(kind: 'vertical' | 'horizontal'): Prop[] {
     ] as Prop[];
   });
 }
+/** Vertical handles: palms facing each other; horizontal handles: palms down. */
 const pose = (f: Figure, view: Pose['view'], note: string, kind: 'vertical' | 'horizontal' = 'vertical'): Pose =>
-  f.pose(view, { note, props: [...MACHINE, ...handles(kind)] });
+  f.palm('both', kind === 'vertical' ? 'in' : 'down').pose(view, { note, props: [...MACHINE, ...handles(kind)] });
 
 const START: Seat = { pitch: 2, spine: [-2, 0, 2], head: -2, protract: 14 };
 const END: Seat = { pitch: 0, spine: [-2, -2, 0], head: -2, protract: -14 };
@@ -115,17 +116,25 @@ const shrugWrong = pose(rowed({ ...END, elevate: 24, head: 4 }), 'side', 'End: s
 const shrugRight = pose(endF, 'side', 'End: shoulders down, elbows back.');
 
 // Wide horizontal handles, palms down, elbows out.
+const wideStartF = seated(START);
+for (const s of ['R', 'L'] as const) grip(wideStartF, s, { z: reachZ(wideStartF, s, 58.2, 33), x: 33, pole: [-1, -0.3, 0], hand: [0, 0, 1] });
 const wideF = seated(END);
 for (const s of ['R', 'L'] as const) grip(wideF, s, { z: 9, x: 33, pole: [-1, 0.25, -0.3], hand: [0, 0, 1] });
-const varWide = pose(wideF, 'top', 'Wide horizontal handles, palms down, end: elbows out about 80° from the torso.', 'horizontal');
+const varWideStart = pose(wideStartF, 'top', 'Wide horizontal handles, palms down, start: arms straight forward, hands wide.', 'horizontal');
+const varWideEnd = pose(wideF, 'top', 'Wide horizontal handles, palms down, end: elbows out about 80° from the torso.', 'horizontal');
 
-// One arm: right rowed back, left straight forward on its handle.
-const oneF = seated({ ...START, protract: 0, spine: [-2, 0, 0] });
-oneF.shoulder('R', { protract: -14 });
-oneF.shoulder('L', { protract: 14 });
-grip(oneF, 'R', { z: END_Z });
-grip(oneF, 'L', { z: reachZ(oneF, 'L'), pole: [-0.4, -1, 0] });
-const varOne = pose(oneF, 'three-quarter', 'One arm, end: right arm rowed back, left arm straight forward holding its handle.');
+// One arm: right arm rows while the left holds its handle with the arm straight forward.
+const oneArm = (rowed: boolean) => {
+  const f = seated({ ...START, protract: 0, spine: [-2, 0, 0] });
+  f.shoulder('R', { protract: rowed ? -14 : 14 });
+  f.shoulder('L', { protract: 14 });
+  if (rowed) grip(f, 'R', { z: END_Z });
+  else grip(f, 'R', { z: reachZ(f, 'R'), pole: [-0.4, -1, 0] });
+  grip(f, 'L', { z: reachZ(f, 'L'), pole: [-0.4, -1, 0] });
+  return f;
+};
+const varOneStart = pose(oneArm(false), 'three-quarter', 'One arm, start: both arms straight forward on the handles.');
+const varOneEnd = pose(oneArm(true), 'three-quarter', 'One arm, end: right arm rowed back, left arm straight forward holding its handle.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -134,6 +143,8 @@ export default (): Record<string, Pose> => ({
   'chest-off-pad-right': offRight,
   'shrugging-wrong': shrugWrong,
   'shrugging-right': shrugRight,
-  'var-wide-handles': varWide,
-  'var-one-arm': varOne,
+  'var-wide-handles-start': varWideStart,
+  'var-wide-handles-end': varWideEnd,
+  'var-one-arm-start': varOneStart,
+  'var-one-arm-end': varOneEnd,
 });

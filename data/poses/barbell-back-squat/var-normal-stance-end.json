@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Hip- to shoulder-width stance, bottom: knees out over the toes.",
+  "joints": {
+    "head": [0, 109.9, 21.4], "neck": [0, 93.9, 13.1], "thorax": [0, 75.2, -0.3], "lumbar": [0, 62.1, -11.2], "pelvis": [0, 50, -20],
+    "shoulderR": [-18.8, 89.3, 11], "elbowR": [-39.1, 71, -7.6], "wristR": [-40, 93.8, 5], "handR": [-40, 99.9, 9.4],
+    "hipR": [-9, 50, -20], "kneeR": [-23.7, 43.5, 21], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 89.3, 11], "elbowL": [39.1, 71, -7.6], "wristL": [40, 93.8, 5], "handL": [40, 99.9, 9.4],
+    "hipL": [9, 50, -20], "kneeL": [23.7, 43.5, 21], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
+  },
+  "palms": { "R": [0, -5.8, 8.1], "L": [0, -5.8, 8.1] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

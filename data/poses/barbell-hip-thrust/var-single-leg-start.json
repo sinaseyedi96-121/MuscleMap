@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Single leg, bottom: hips lowered toward the floor on the right foot, left knee pulled up, no bar.",
+  "joints": {
+    "head": [0, 77, -54], "neck": [0, 61.5, -44.8], "thorax": [0, 49.4, -25.3], "lumbar": [0, 39, -11.8], "pelvis": [0, 31, 0.8],
+    "shoulderR": [-18.8, 59.7, -40.1], "elbowR": [-35.9, 47.5, -65.5], "wristR": [-56, 47, -49], "handR": [-63.4, 47, -50.5],
+    "hipR": [-9, 31, 0.8], "kneeR": [-16.3, 49.7, 40], "ankleR": [-12, 7, 43], "toeR": [-15.3, 3, 61.8],
+    "shoulderL": [18.8, 59.7, -40.1], "elbowL": [35.9, 47.5, -65.5], "wristL": [56, 47, -49], "handL": [63.4, 47, -50.5],
+    "hipL": [9, 31, 0.8], "kneeL": [10.5, 74.5, 7.2], "ankleL": [10.4, 64.6, 49], "toeL": [13.7, 82, 57.3]
+  },
+  "palms": { "R": [0, -10, 0], "L": [0, -10, 0] },
+  "props": [
+    { "type": "pad", "from": [-62, 38, -53], "to": [62, 38, -53], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [-48, 34, -53], "to": [-48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [48, 34, -53], "to": [48, 0, -53], "width": 4 },
+    { "type": "frame", "from": [-48, 12, -53], "to": [48, 12, -53], "width": 3 }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Standing tall before the half squat.",
+  "joints": {
+    "head": [0, 161.9, 20], "neck": [0, 144.9, 14], "thorax": [0, 122.6, 8.5], "lumbar": [0, 106.6, 2.7], "pelvis": [0, 92.2, -1.5],
+    "shoulderR": [-18.8, 139.8, 13.8], "elbowR": [-38.7, 116, 2.6], "wristR": [-40, 141.9, 5], "handR": [-40, 149.1, 6.8],
+    "hipR": [-9, 92.2, -1.5], "kneeR": [-14.8, 49.4, 7], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 139.8, 13.8], "elbowL": [38.7, 116, 2.6], "wristL": [40, 141.9, 5], "handL": [40, 149.1, 6.8],
+    "hipL": [9, 92.2, -1.5], "kneeL": [14.8, 49.4, 7], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
+  },
+  "palms": { "R": [0, -2.4, 9.7], "L": [0, -2.4, 9.7] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

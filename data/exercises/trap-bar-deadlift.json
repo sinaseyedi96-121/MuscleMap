@@ -43,7 +43,8 @@
           "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
         }
-      ]
+      ],
+      "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
     },
     {
       "id": "straight-bar",
@@ -59,7 +60,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
         }
       ],
-      "pose": "conventional-deadlift/start"
+      "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
     },
     {
       "id": "low-handles",
@@ -68,7 +69,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "erector-spinae", "adductor-magnus"] },
       "explanation": "The low handles give the full range, starting as deep as a straight-bar deadlift.",
       "evidence": "strong",
-      "evidenceNote": "Simple geometry: lower handles mean a longer pull. The working muscles are the same."
+      "evidenceNote": "Simple geometry: lower handles mean a longer pull. The working muscles are the same.",
+      "animation": { "start": "trap-bar-deadlift/var-low-handles-start", "end": "trap-bar-deadlift/var-low-handles-end" }
     },
     {
       "id": "high-handles",
@@ -78,7 +80,7 @@
       "explanation": "The high handles start you a few centimeters higher, so the hips and knees bend less at the bottom. Useful if you cannot reach the low handles with a flat back; you will usually lift more.",
       "evidence": "strong",
       "evidenceNote": "Simple geometry: higher handles mean a shorter pull. Whether the shorter range changes muscle growth has not been tested.",
-      "pose": "trap-bar-deadlift/var-high-handles"
+      "animation": { "start": "trap-bar-deadlift/var-high-handles-start", "end": "trap-bar-deadlift/var-high-handles-end" }
     }
   ],
   "mistakes": [

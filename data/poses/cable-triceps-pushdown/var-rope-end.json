@@ -1,0 +1,22 @@
+{
+  "view": "front",
+  "camera": { "yaw": 32, "pitch": 8 },
+  "note": "Bottom with a rope: palms facing each other, rope ends spread apart beside the thighs.",
+  "joints": {
+    "head": [0, 164.3, 8.2], "neck": [0, 146.3, 7.2], "thorax": [0, 123.4, 5], "lumbar": [0, 106.8, 1.3], "pelvis": [0, 92, -1],
+    "shoulderR": [-18.8, 141.4, 5.8], "elbowR": [-21, 108.9, 0.8], "wristR": [-22, 83.1, 4], "handR": [-22.3, 75.7, 4.9],
+    "hipR": [-9, 92, -1], "kneeR": [-12.2, 49.1, 8.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 141.4, 5.8], "elbowL": [21, 108.9, 0.8], "wristL": [22, 83.1, 4], "handL": [22.3, 75.7, 4.9],
+    "hipL": [9, 92, -1], "kneeL": [12.2, 49.1, 8.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [9.9, -0.5, -1], "L": [-9.9, -0.5, -1] },
+  "props": [
+    { "type": "stack", "at": [0, 0, 52], "h": 60 },
+    { "type": "frame", "from": [-18, 0, 52], "to": [-18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [18, 0, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [-18, 215, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [0, 205, 52], "to": [0, 205, 40], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [0, 205, 40], "handle": "rope" },
+    { "type": "cable", "from": { "mid": ["wristL", "handL"] }, "to": [0, 205, 40], "handle": "rope" }
+  ]
+}

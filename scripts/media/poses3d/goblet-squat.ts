@@ -61,6 +61,8 @@ function build(s: Setup, pitch: number): Figure {
     const sgn = side === 'R' ? -1 : 1;
     f.armTo(side, add3(db, [sgn * 6.5, 1.5, 0.5]), { pole: [sgn * 0.35, -1, 0.1], hand: [-sgn * 0.45, 0.85, 0.25] });
   }
+  // Palms cupped against the underside of the top head, facing in toward the dumbbell.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -129,11 +131,17 @@ const caveWrong = pose(solve(CAVE), CAVE, 'front', 'Coming up, knees collapsing 
 });
 const caveRight = pose(solve(MID), MID, 'front', 'Coming up, knees tracking in line with the toes.');
 
-// ---- variations
+// ---- variations (each a looping rep: standing -> bottom)
+const varNormalStart = pose(solve(STAND), STAND, 'front', 'Shoulder-width stance, standing: toes turned out a little.');
+const varNormal = pose(endF, BOTTOM, 'front', 'Shoulder-width stance, bottom: knees out over the toes, elbows inside the knees.');
+const WIDE_STAND: Setup = { ...STAND, pelvis: [90.5, -1], stance: 26, toeOut: 30 };
+const varWideStart = pose(solve(WIDE_STAND), WIDE_STAND, 'front', 'Wide stance, standing: feet about 1.5 times shoulder width, toes out.');
 const WIDE: Setup = { ...BOTTOM, pelvis: [48, -10], stance: 26, toeOut: 30 };
 const varWide = pose(solve(WIDE), WIDE, 'front', 'Wide stance, bottom: feet about 1.5 times shoulder width, toes out about 30°, knees over the toes.');
 const HEEL: Setup = { ...BOTTOM, pelvis: [46, -8], spine: [-3, 1, 2], heel: 4 };
 const heelPlates: Prop[] = [-1, 1].map((sgn) => ({ type: 'box', at: [sgn * (STANCE + 1), 0, -3], size: [12, 4, 11] }) as Prop);
+const HEEL_STAND: Setup = { ...STAND, pelvis: [96, -1], heel: 4 };
+const varHeelsStart = pose(solve(HEEL_STAND), HEEL_STAND, 'side', 'Heels raised on small plates, standing tall.', { props: heelPlates });
 const varHeels = pose(solve(HEEL), HEEL, 'side', 'Heels raised on small plates (about 4 cm), bottom: knees further forward, torso more upright.', { props: heelPlates });
 
 export default (): Record<string, Pose> => ({
@@ -143,6 +151,10 @@ export default (): Record<string, Pose> => ({
   'knees-caving-right': caveRight,
   'chest-dropping-wrong': dropWrong,
   'chest-dropping-right': dropRight,
-  'var-wide-stance': varWide,
-  'var-heels-raised': varHeels,
+  'var-normal-stance-start': varNormalStart,
+  'var-normal-stance-end': varNormal,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
+  'var-heels-raised-start': varHeelsStart,
+  'var-heels-raised-end': varHeels,
 });

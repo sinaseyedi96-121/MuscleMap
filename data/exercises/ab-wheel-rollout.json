@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "latissimus-dorsi"] },
       "explanation": "The standard version: the body pivots at the knees, so the lever is shorter and the load manageable.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: a shorter body lever means less load. The same muscles work in both versions."
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load. The same muscles work in both versions.",
+      "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end" }
     },
     {
       "id": "standing",
@@ -46,7 +47,7 @@
       "explanation": "Starting from the feet makes the body lever much longer, so the abs and lats work far harder. An advanced version.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a longer body lever means more load. The same muscles work in both versions.",
-      "pose": "ab-wheel-rollout/var-standing"
+      "animation": { "start": "ab-wheel-rollout/var-standing-start", "end": "ab-wheel-rollout/var-standing-end" }
     }
   ],
   "variationNote": "Kneeling, standing and partial-range versions change how hard the rollout is, not which muscles do the work.",

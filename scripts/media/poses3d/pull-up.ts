@@ -54,6 +54,9 @@ export function hang(h: Hang, grip: Grip = 'overhand'): Figure {
     const sgn = s === 'R' ? -1 : 1;
     f.armTo(s, [sgn * g.x, BAR - 3.2, g.z], { pole: [sgn * -g.pole[0], g.pole[1], g.pole[2]], hand: g.hand });
   }
+  // World directions (the hands point up over the bar): overhand palms face forward, underhand toward the lifter,
+  // neutral toward each other.
+  f.palm('both', grip === 'underhand' ? 'back' : grip === 'neutral' ? 'in' : 'forward');
   return f;
 }
 
@@ -123,20 +126,30 @@ const craneWrong = pose(
 );
 const craneRight = pose(endF, 'side', 'Top: neck long, chest pulled up toward the bar, chin just over it.');
 
-// ---- grip variations (end keyframe, front view)
-const varUnder = pose(
-  hang({ ...TOP, neck: [217, -10] }, 'underhand'),
-  'front',
-  'Chin-up, top: palms facing you, hands about shoulder-width, elbows in front of the ribs.',
+// ---- grip variations: full reps (start hang, halfway, top), front view like the main animation.
+function gripRep(grip: Grip, top: Hang, half: Hang, what: string): Record<string, Pose> {
+  const st = { ...START, z: top.neck[1] + 11 };
+  return {
+    start: pose(hang({ ...st, neck: [neckForReach(st, 57.8, grip), st.z] }, grip), 'front', `${what}, start: hanging with straight arms.`, grip),
+    mid: pose(hang(half, grip), 'front', `${what}, halfway: elbows driving down.`, grip),
+    end: pose(hang(top, grip), 'front', `${what}, top: chin over the bar.`, grip),
+  };
+}
+const varUnder = gripRep(
   'underhand',
+  { ...TOP, neck: [217, -10] },
+  { ...MID, neck: [196, -7] },
+  'Chin-up (palms facing you, hands about shoulder-width, elbows in front of the ribs)',
 );
-const varNeutral = pose(hang({ ...TOP, neck: [217, -11] }, 'neutral'), 'front', 'Neutral grip, top: palms facing each other on parallel handles.', 'neutral');
-const varWide = pose(
-  hang({ ...TOP, neck: [214, -10], pitch: -8 }, 'wide'),
-  'front',
-  'Wide overhand, top: hands about 1.5-2 times shoulder width, elbows out to the sides.',
+const varNeutral = gripRep('neutral', { ...TOP, neck: [217, -11] }, { ...MID, neck: [196, -8] }, 'Neutral grip (palms facing each other on parallel handles)');
+const varWide = gripRep(
   'wide',
+  { ...TOP, neck: [214, -10], pitch: -8 },
+  { ...MID, neck: [194, -8] },
+  'Wide overhand (hands about 1.5-2 times shoulder width, elbows out to the sides)',
 );
+const vars = (id: string, r: Record<string, Pose>): Record<string, Pose> =>
+  Object.fromEntries(Object.entries(r).map(([k, v]) => [`var-${id}-${k}`, v]));
 
 export default (): Record<string, Pose> => ({
   start,
@@ -146,7 +159,7 @@ export default (): Record<string, Pose> => ({
   'swinging-right': swingRight,
   'neck-craning-wrong': craneWrong,
   'neck-craning-right': craneRight,
-  'var-underhand': varUnder,
-  'var-neutral': varNeutral,
-  'var-wide-overhand': varWide,
+  ...vars('underhand', varUnder),
+  ...vars('neutral', varNeutral),
+  ...vars('wide-overhand', varWide),
 });

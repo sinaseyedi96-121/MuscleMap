@@ -1,0 +1,16 @@
+{
+  "view": "back",
+  "camera": { "yaw": 145, "pitch": 15 },
+  "note": "Bar behind the back, top: shoulders lifted, arms still straight.",
+  "joints": {
+    "head": [0, 165.7, 1.3], "neck": [0, 147.7, 0], "thorax": [0, 124.7, 0.6], "lumbar": [0, 107.8, -0.7], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-19.2, 151.1, -1.1], "elbowR": [-22.6, 120, -11.4], "wristR": [-23, 94.1, -14], "handR": [-23.1, 86.6, -14.7],
+    "hipR": [-9, 92.8, -1], "kneeR": [-11.7, 49.5, 6.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [19.2, 151.1, -1.1], "elbowL": [22.6, 120, -11.4], "wristL": [23, 94.1, -14], "handL": [23.1, 86.6, -14.7],
+    "hipL": [9, 92.8, -1], "kneeL": [11.7, 49.5, 6.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0, 1, -10], "L": [0, 1, -10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

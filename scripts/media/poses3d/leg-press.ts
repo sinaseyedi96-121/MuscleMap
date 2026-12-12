@@ -75,6 +75,8 @@ function build(s: Setup): Figure {
     const sgn = side === 'R' ? -1 : 1;
     f.armTo(side, [sgn * 27, 40, 4], { pole: [sgn, 0, -0.4], hand: [0, -0.2, 1] });
   }
+  // Upright handles beside the seat: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -150,8 +152,15 @@ const caveWrong = pose({ ...MID, knees: 'in' }, 'back', 'Seen from behind the he
 const caveRight = pose(MID, 'back', 'Seen from behind the head, down the legs: knees in line with the toes.', { camera: TOP_BACK });
 
 // ---- variations: feet moved on the plate; the bottom is where the knees reach their usual bend for that foot spot.
+// Each variation loops top -> bottom.
+const varHighStart = pose({ bend: 12, feet: 13 }, 'side', 'Feet high on the plate, top: legs almost straight.');
 const varHigh = pose({ bend: 80, feet: 13 }, 'side', 'Feet high on the plate, bottom: knees bent less (about 100°), hips bent more.');
+const varLowStart = pose({ bend: 12, feet: -12 }, 'side', 'Feet low on the plate, top: legs almost straight.');
 const varLow = pose({ bend: 108, feet: -12 }, 'side', 'Feet low on the plate, bottom: knees bent more and far forward over the toes, heels still down.');
+const NARROW = { stance: 9, toeOut: 6 };
+const varNarrowStart = pose({ bend: 12, ...NARROW }, 'back', 'Feet narrow (hip-width), top, seen down the legs: legs almost straight.', { camera: TOP_BACK });
+const varNarrow = pose({ bend: 95, ...NARROW }, 'back', 'Feet narrow (hip-width), bottom: knees straight ahead over the toes.', { camera: TOP_BACK });
+const varWideStart = pose({ bend: 12, stance: 27, toeOut: 30 }, 'back', 'Feet wide, top, seen down the legs: feet wider than the shoulders, toes out.', { camera: TOP_BACK });
 const varWide = pose({ bend: 95, stance: 27, toeOut: 30 }, 'back', 'Feet wide, bottom: feet wider than the shoulders, toes out about 30°, knees over the toes.', { camera: TOP_BACK });
 
 export default (): Record<string, Pose> => ({
@@ -163,7 +172,12 @@ export default (): Record<string, Pose> => ({
   'locking-knees-right': lockRight,
   'knees-caving-wrong': caveWrong,
   'knees-caving-right': caveRight,
-  'var-feet-high': varHigh,
-  'var-feet-low': varLow,
-  'var-wide-stance': varWide,
+  'var-feet-high-start': varHighStart,
+  'var-feet-high-end': varHigh,
+  'var-feet-low-start': varLowStart,
+  'var-feet-low-end': varLow,
+  'var-narrow-stance-start': varNarrowStart,
+  'var-narrow-stance-end': varNarrow,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
 });

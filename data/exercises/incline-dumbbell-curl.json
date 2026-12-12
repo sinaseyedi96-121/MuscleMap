@@ -35,7 +35,8 @@
       "emphasis": { "primary": ["biceps-long-head"], "secondary": ["biceps-short-head", "brachialis", "brachioradialis"] },
       "explanation": "With the arms hanging behind your body, the long head of the biceps, which starts above the shoulder joint, is stretched more and works at a longer length.",
       "evidence": "limited",
-      "evidenceNote": "That the long head is lengthened with the arm behind the body is basic anatomy. Whether this builds more long-head muscle than a standing curl has little direct research."
+      "evidenceNote": "That the long head is lengthened with the arm behind the body is basic anatomy. Whether this builds more long-head muscle than a standing curl has little direct research.",
+      "animation": { "start": "incline-dumbbell-curl/start", "end": "incline-dumbbell-curl/end" }
     },
     {
       "id": "standing",
@@ -45,7 +46,7 @@
       "explanation": "With the arms at your sides, both heads share the work in the usual way and you can lift more weight.",
       "evidence": "limited",
       "evidenceNote": "Based on anatomy; studies comparing muscle growth between incline and standing curls are few.",
-      "pose": "dumbbell-curl/start"
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
     }
   ],
   "mistakes": [

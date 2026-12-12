@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["gluteus-maximus", "adductor-magnus"] },
       "explanation": "Keeping the knees nearly straight stretches the hamstrings most, so they do a large share of the work.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; knee angles in the good morning have hardly been studied."
+      "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; knee angles in the good morning have hardly been studied.",
+      "animation": { "start": "good-morning/start", "end": "good-morning/end" }
     },
     {
       "id": "bent-knees",
@@ -47,7 +48,7 @@
       "explanation": "Bending the knees more lets the hips sit back further and slackens the hamstrings a little, so the glutes take a bigger share and you can usually go deeper.",
       "evidence": "limited",
       "evidenceNote": "Follows from the anatomy of the two-joint hamstrings; not compared directly in studies.",
-      "pose": "good-morning/var-bent-knees"
+      "animation": { "start": "good-morning/var-bent-knees-start", "end": "good-morning/var-bent-knees-end" }
     },
     {
       "id": "hip-width",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["erector-spinae", "adductor-magnus"] },
       "explanation": "The standard stance: the hamstrings and glutes share the work.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; stance widths have not been compared in the good morning."
+      "evidenceNote": "Coaching experience; stance widths have not been compared in the good morning.",
+      "animation": { "start": "good-morning/var-hip-width-start", "end": "good-morning/var-hip-width-end" }
     },
     {
       "id": "wide-stance",
@@ -66,7 +68,7 @@
       "explanation": "A wider stance brings in more of the inner thighs and often lets you hinge with a flatter back.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience and reasoning from sumo deadlift and wide-stance squat studies; not tested in the good morning.",
-      "pose": "good-morning/var-wide-stance"
+      "animation": { "start": "good-morning/var-wide-stance-start", "end": "good-morning/var-wide-stance-end" }
     }
   ],
   "mistakes": [

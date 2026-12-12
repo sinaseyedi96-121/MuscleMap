@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
       "explanation": "A straight bar keeps both hands fixed and the path simple; the movement stops when the bar meets your thighs.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; attachments for this exercise have not been compared in studies."
+      "evidenceNote": "Coaching experience; attachments for this exercise have not been compared in studies.",
+      "animation": { "start": "straight-arm-pulldown/start", "end": "straight-arm-pulldown/end" }
     },
     {
       "id": "rope",
@@ -46,7 +47,7 @@
       "explanation": "A rope lets your hands spread and travel past your hips, so the arms can move a little further back at the end. The same muscles do the work.",
       "evidence": "anecdotal",
       "evidenceNote": "The longer range follows from the setup; whether it adds anything for muscle growth has not been tested.",
-      "pose": "straight-arm-pulldown/var-rope"
+      "animation": { "start": "straight-arm-pulldown/var-rope-start", "end": "straight-arm-pulldown/var-rope-end" }
     },
     {
       "id": "slight-lean",
@@ -55,7 +56,8 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
       "explanation": "Standing almost upright with a small lean, the pull runs from in front of the face down to the thighs.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard coaching setup; torso angles have not been compared in studies."
+      "evidenceNote": "Standard coaching setup; torso angles have not been compared in studies.",
+      "animation": { "start": "straight-arm-pulldown/start", "end": "straight-arm-pulldown/end" }
     },
     {
       "id": "hinged",
@@ -65,7 +67,7 @@
       "explanation": "Hinging further forward lets the arms start more overhead relative to your torso, so the lats begin from a longer, more stretched position. Your back muscles also hold the hinge.",
       "evidence": "limited",
       "evidenceNote": "The longer range follows from the torso angle. Whether starting from a more stretched position builds more lat muscle has not been tested for this exercise.",
-      "pose": "straight-arm-pulldown/var-hinged"
+      "animation": { "start": "straight-arm-pulldown/var-hinged-start", "end": "straight-arm-pulldown/var-hinged-end" }
     }
   ],
   "mistakes": [

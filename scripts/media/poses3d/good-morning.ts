@@ -59,6 +59,7 @@ function build(s: Setup, shin: number): Figure {
       hand: c.y,
     });
   }
+  f.palm('both', c.z); // overhand grip on the bar behind the neck: palms face the front of the trunk
   return f;
 }
 
@@ -117,8 +118,12 @@ const kneeArc = (label: string): Mark[] => [{ type: 'angle', at: 'kneeR', a: 'hi
 const lockedWrong = pose(solve({ pitch: 62, spine: [18, 14, 6], head: -6, knee: -4 }), 'side', 'Bottom: knees pushed fully straight, lower back rounding to reach depth.', kneeArc('180°'));
 const lockedRight = pose(endF, 'side', 'Bottom: soft, fixed knee bend, back flat.', kneeArc('165°'));
 
-// ---- variations
+// ---- variations (each a looping rep: standing -> bottom)
+const varBentStart = pose(startF, 'side', 'Standing tall before the bent-knee good morning.');
 const varBent = pose(solve({ ...BOTTOM, knee: 36 }), 'side', 'Knees bent more, bottom: knees bent about 35°, hips lower and further back.');
+const varHipStart = pose(startF, 'front', 'Feet hip-width, standing: bar on the upper back.');
+const varHip = pose(endF, 'front', 'Feet hip-width, bottom: hinged forward, knees softly bent.');
+const varWideStart = pose(solve({ ...STAND, stance: 28, toeOut: 25 }), 'front', 'Wide stance, standing: feet about 1.5-2 times shoulder width, toes out.');
 const varWide = pose(solve({ ...BOTTOM, stance: 28, toeOut: 25 }), 'front', 'Wide stance, bottom: feet about 1.5-2 times shoulder width, toes out.');
 
 export default (): Record<string, Pose> => ({
@@ -128,6 +133,10 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'knees-locked-wrong': lockedWrong,
   'knees-locked-right': lockedRight,
-  'var-bent-knees': varBent,
-  'var-wide-stance': varWide,
+  'var-bent-knees-start': varBentStart,
+  'var-bent-knees-end': varBent,
+  'var-hip-width-start': varHipStart,
+  'var-hip-width-end': varHip,
+  'var-wide-stance-start': varWideStart,
+  'var-wide-stance-end': varWide,
 });

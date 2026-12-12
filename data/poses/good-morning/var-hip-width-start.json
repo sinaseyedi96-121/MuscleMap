@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Feet hip-width, standing: bar on the upper back.",
+  "joints": {
+    "head": [0, 165.7, 10.3], "neck": [0, 147.8, 9], "thorax": [0, 124.8, 9.6], "lumbar": [0, 107.9, 8.3], "pelvis": [0, 92.9, 8],
+    "shoulderR": [-18.8, 142.8, 7.5], "elbowR": [-38.9, 116.9, 3.9], "wristR": [-40, 142.6, 0.1], "handR": [-40, 150.1, -0.1],
+    "hipR": [-9, 92.9, 8], "kneeR": [-10.8, 48.9, 9.6], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.8, 7.5], "elbowL": [38.9, 116.9, 3.9], "wristL": [40, 142.6, 0.1], "handL": [40, 150.1, -0.1],
+    "hipL": [9, 92.9, 8], "kneeL": [10.8, 48.9, 9.6], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0, 0.3, 10], "L": [0, 0.3, 10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "brachioradialis", "brachialis", "teres-major"] },
       "explanation": "Palms facing your legs, hands a little wider than shoulder-width: the elbows tend to travel out a bit, bringing in more upper-back and rear-delt work.",
       "evidence": "limited",
-      "evidenceNote": "Follows from forearm anatomy and the usual elbow path; few studies compare row grips directly."
+      "evidenceNote": "Follows from forearm anatomy and the usual elbow path; few studies compare row grips directly.",
+      "animation": { "start": "barbell-bent-over-row/start", "end": "barbell-bent-over-row/end" }
     },
     {
       "id": "underhand",
@@ -48,7 +49,7 @@
       "explanation": "Palms facing forward, about shoulder-width: the elbows stay closer to your sides and the biceps help more.",
       "evidence": "limited",
       "evidenceNote": "Follows from forearm anatomy (the biceps has better leverage with the palms up) and the closer elbow path; few studies compare row grips directly.",
-      "pose": "barbell-bent-over-row/var-underhand"
+      "animation": { "start": "barbell-bent-over-row/var-underhand-start", "end": "barbell-bent-over-row/var-underhand-end" }
     },
     {
       "id": "torso-flat",
@@ -58,7 +59,7 @@
       "explanation": "A torso nearly parallel to the floor gives the back muscles the longest pull, but the lower back and hamstrings work harder to hold the position.",
       "evidence": "limited",
       "evidenceNote": "Based on joint angles and lever lengths; the effect of torso angle on muscle growth has not been studied directly.",
-      "pose": "barbell-bent-over-row/var-torso-flat"
+      "animation": { "start": "barbell-bent-over-row/var-torso-flat-start", "end": "barbell-bent-over-row/var-torso-flat-end" }
     },
     {
       "id": "torso-45",
@@ -67,7 +68,8 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["trapezius-upper", "teres-major", "biceps-long-head", "biceps-short-head"] },
       "explanation": "A more upright torso shortens the pull and usually lets you lift more; the upper traps help more and the lower back works less hard.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and coaching experience; the effect of torso angle has not been studied directly."
+      "evidenceNote": "Based on joint angles and coaching experience; the effect of torso angle has not been studied directly.",
+      "animation": { "start": "barbell-bent-over-row/var-torso-45-start", "end": "barbell-bent-over-row/var-torso-45-end" }
     }
   ],
   "mistakes": [

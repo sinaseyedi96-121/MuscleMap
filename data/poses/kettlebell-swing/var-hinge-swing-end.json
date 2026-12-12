@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Hinge style, backswing: hips pushed far back, knees only softly bent, flat back.",
+  "joints": {
+    "head": [0, 138.6, 44.2], "neck": [0, 123.7, 34.1], "thorax": [0, 109.1, 16.4], "lumbar": [0, 99.7, 2.2], "pelvis": [0, 91.1, -10.1],
+    "shoulderR": [-18.7, 118.7, 31.7], "elbowR": [-11.1, 96, 9.1], "wristR": [-3.5, 75.8, -5.4], "handR": [-3.5, 69.3, -9.3],
+    "hipR": [-9, 91.1, -10.1], "kneeR": [-14.4, 49.8, 4.1], "ankleR": [-16, 7, 0], "toeR": [-20, 3, 18.7],
+    "shoulderL": [18.7, 118.7, 31.7], "elbowL": [11.1, 96, 9.1], "wristL": [3.5, 75.8, -5.4], "handL": [3.5, 69.3, -9.3],
+    "hipL": [9, 91.1, -10.1], "kneeL": [14.4, 49.8, 4.1], "ankleL": [16, 7, 0], "toeL": [20, 3, 18.7]
+  },
+  "palms": { "R": [-3.5, 4.8, -8], "L": [3.5, 4.8, -8] },
+  "props": [
+    { "type": "kettlebell", "at": [0, 72.6, -7.4], "down": [0.3, -0.7, -0.6] }
+  ]
+}

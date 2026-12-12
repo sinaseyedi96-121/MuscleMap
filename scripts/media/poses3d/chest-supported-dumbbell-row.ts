@@ -54,7 +54,9 @@ const BENCH: Prop[] = [
 ];
 
 const db = (axis: V3): Prop[] => (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis }) as Prop);
-const pose = (f: Figure, view: Pose['view'], note: string, axis: V3 = [0, 0, 1]): Pose => f.pose(view, { note, props: [...BENCH, ...db(axis)] });
+/** Handles front to back: palms facing each other; handles across (elbows out): palms facing back toward the feet. */
+const pose = (f: Figure, view: Pose['view'], note: string, axis: V3 = [0, 0, 1]): Pose =>
+  f.palm('both', axis[0] !== 0 ? 'back' : 'in').pose(view, { note, props: [...BENCH, ...db(axis)] });
 
 const startF = hangArms(lying({ protract: 4 }), GRIP, { pole: [-0.3, 0, -1] });
 const ROW_POLE: V3 = [-0.25, 1, -0.7];
@@ -70,7 +72,18 @@ const offRight = pose(endF, 'side', 'End: chest on the pad at the top of the row
 const craneWrong = pose(hangArms(lying({ protract: 4, head: -42 }), GRIP, { pole: [-0.3, 0, -1] }), 'side', 'Head lifted to look forward, neck bent sharply back.');
 const craneRight = pose(startF, 'side', 'Neck in line with the spine, eyes down at the floor in front of the bench.');
 
-const varOut = pose(rowArms(lying({ protract: -14 }), 25, 16, 4, [-1, 0.7, -0.1]), 'three-quarter', 'Elbows out, end: palms facing the feet, elbows about 80° from the torso, dumbbells beside the chest.', [1, 0, 0]);
+const varOutStart = pose(
+  hangArms(lying({ protract: 4 }), 25, { pole: [-1, 0, -0.3] }),
+  'three-quarter',
+  'Elbows out, start: arms hanging straight, handles across, palms facing the feet.',
+  [1, 0, 0],
+);
+const varOutEnd = pose(
+  rowArms(lying({ protract: -14 }), 25, 16, 4, [-1, 0.7, -0.1]),
+  'three-quarter',
+  'Elbows out, end: palms facing the feet, elbows about 80° from the torso, dumbbells beside the chest.',
+  [1, 0, 0],
+);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -79,5 +92,6 @@ export default (): Record<string, Pose> => ({
   'chest-off-pad-right': offRight,
   'neck-craning-wrong': craneWrong,
   'neck-craning-right': craneRight,
-  'var-elbows-out': varOut,
+  'var-elbows-out-start': varOutStart,
+  'var-elbows-out-end': varOutEnd,
 });

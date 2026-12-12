@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
       "explanation": "Palms down on a bar: all three heads work and you can usually lift the most weight.",
       "evidence": "limited",
-      "evidenceNote": "Differences between pushdown attachments appear small; claims that one attachment targets a specific head rest mainly on lifters' experience."
+      "evidenceNote": "Differences between pushdown attachments appear small; claims that one attachment targets a specific head rest mainly on lifters' experience.",
+      "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
     },
     {
       "id": "rope",
@@ -46,7 +47,7 @@
       "explanation": "Spreading the rope ends at the bottom lets the wrists turn freely. Lifters often say they feel the outer (lateral) head more, but the muscles used are about the same as with a bar.",
       "evidence": "anecdotal",
       "evidenceNote": "The feeling of more outer-head work comes from lifters' experience; it has not been shown to change which head grows.",
-      "pose": "cable-triceps-pushdown/var-rope"
+      "animation": { "start": "cable-triceps-pushdown/var-rope-start", "end": "cable-triceps-pushdown/var-rope-end" }
     },
     {
       "id": "reverse-grip",
@@ -56,7 +57,7 @@
       "explanation": "Palms up on a bar: the forearm muscles must work harder to hold on, so you will use less weight. Claims that it targets the medial head are not established.",
       "evidence": "limited",
       "evidenceNote": "The extra grip demand follows from the hand position; head-specific claims rest mainly on lifters' experience.",
-      "pose": "cable-triceps-pushdown/var-reverse-grip"
+      "animation": { "start": "cable-triceps-pushdown/var-reverse-grip-start", "end": "cable-triceps-pushdown/var-reverse-grip-end" }
     }
   ],
   "variationNote": "Attachments change comfort, grip and how much weight you can use more than which triceps head does the work; the differences between heads are small.",

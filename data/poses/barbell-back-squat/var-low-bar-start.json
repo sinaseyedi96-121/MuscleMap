@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Low bar, standing: bar across the rear delts, a few centimetres lower than high bar.",
+  "joints": {
+    "head": [0, 159.9, 25.5], "neck": [0, 143.5, 18.2], "thorax": [0, 121.7, 10.9], "lumbar": [0, 106.2, 3.9], "pelvis": [0, 92.2, -1.5],
+    "shoulderR": [-18.8, 138.4, 17.5], "elbowR": [-32.8, 111.2, 5.3], "wristR": [-40, 136.2, 5], "handR": [-40, 143.3, 7.4],
+    "hipR": [-9, 92.2, -1.5], "kneeR": [-14.8, 49.4, 7], "ankleR": [-15, 7, 0], "toeR": [-21.5, 3, 17.9],
+    "shoulderL": [18.8, 138.4, 17.5], "elbowL": [32.8, 111.2, 5.3], "wristL": [40, 136.2, 5], "handL": [40, 143.3, 7.4],
+    "hipL": [9, 92.2, -1.5], "kneeL": [14.8, 49.4, 7], "ankleL": [15, 7, 0], "toeL": [21.5, 3, 17.9]
+  },
+  "palms": { "R": [0, -3.2, 9.5], "L": [0, -3.2, 9.5] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ]
+}

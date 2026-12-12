@@ -43,6 +43,8 @@ function build(s: Setup, hipZ: number, pitch: number): Figure {
     const sgn = side === 'R' ? -1 : 1;
     f.armTo(side, [sgn * HANDLE_X, hy, HANDLE_Z], { pole: [sgn * 0.4, 0, -1], hand: [0, -1, 0] });
   }
+  // Handles run front to back: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -114,6 +116,7 @@ for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     endF.armTo(side, [sgn * HANDLE_X, wy, HANDLE_Z], { pole: [sgn * 0.4, 0, -1], hand: [0, -1, 0] });
   }
+  endF.palm('both', 'in');
 }
 const end = pose(endF, 'side', 'Top: standing tall, hips and knees straight, bar hanging at arm’s length beside the thighs.');
 
@@ -139,15 +142,27 @@ const caveRight = pose(solve(MID), 'front', 'Mid-lift: knees in line with the to
 // ---- high handles: the grips sit 6 cm above the frame (drawn as raised handles on the hexagon).
 const RAISE = 6;
 const highF = solve({ hipY: 70, handleY: FLOOR_Y + RAISE, spine: [-3, -2, 0], head: -12, ahead: 3 });
-const raised: Prop[] = [-1, 1].flatMap((sgn) => [
-  { type: 'frame', from: [sgn * HANDLE_X, FLOOR_Y + RAISE, HANDLE_Z - 10], to: [sgn * HANDLE_X, FLOOR_Y + RAISE, HANDLE_Z + 10], width: 3.2 } as Prop,
-  { type: 'frame', from: [sgn * HANDLE_X, FLOOR_Y, HANDLE_Z - 10], to: [sgn * HANDLE_X, FLOOR_Y + RAISE, HANDLE_Z - 10], width: 3 } as Prop,
-  { type: 'frame', from: [sgn * HANDLE_X, FLOOR_Y, HANDLE_Z + 10], to: [sgn * HANDLE_X, FLOOR_Y + RAISE, HANDLE_Z + 10], width: 3 } as Prop,
-]);
+/** Trap bar whose frame centre is at `frameY`, with raised grips RAISE cm above it. */
+const raisedBar = (frameY: number): Prop[] => [
+  { type: 'trapbar', at: [0, frameY, HANDLE_Z], plates: 'large' },
+  ...[-1, 1].flatMap((sgn) => [
+    { type: 'frame', from: [sgn * HANDLE_X, frameY + RAISE, HANDLE_Z - 10], to: [sgn * HANDLE_X, frameY + RAISE, HANDLE_Z + 10], width: 3.2 } as Prop,
+    { type: 'frame', from: [sgn * HANDLE_X, frameY, HANDLE_Z - 10], to: [sgn * HANDLE_X, frameY + RAISE, HANDLE_Z - 10], width: 3 } as Prop,
+    { type: 'frame', from: [sgn * HANDLE_X, frameY, HANDLE_Z + 10], to: [sgn * HANDLE_X, frameY + RAISE, HANDLE_Z + 10], width: 3 } as Prop,
+  ]),
+];
 const varHigh = highF.pose('side', {
   note: 'High handles, start: hands on the raised handles (about 6 cm higher), hips and knees bent less, torso a little more upright.',
-  props: [{ type: 'trapbar', at: [0, FLOOR_Y, HANDLE_Z], plates: 'large' }, ...raised],
+  props: raisedBar(FLOOR_Y),
 });
+const varHighTop = endF.pose('side', {
+  note: 'High handles, top: standing tall, the bar (raised handles) at arm’s length.',
+  props: raisedBar(endF.j('wristR')[1] - 3.5 - RAISE),
+});
+// Handle height: both cards loop top -> start position, so the still (the end keyframe) shows the start position,
+// where the handle height matters.
+const varLowTop = pose(endF, 'side', 'Low handles, top: standing tall, bar at arm’s length.');
+const varLow = pose(startF, 'side', 'Low handles, start: hands on the handles level with the frame, hips back and knees bent.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -158,5 +173,8 @@ export default (): Record<string, Pose> => ({
   'hips-shooting-up-right': shootRight,
   'knees-caving-wrong': caveWrong,
   'knees-caving-right': caveRight,
-  'var-high-handles': varHigh,
+  'var-low-handles-start': varLowTop,
+  'var-low-handles-end': varLow,
+  'var-high-handles-start': varHighTop,
+  'var-high-handles-end': varHigh,
 });

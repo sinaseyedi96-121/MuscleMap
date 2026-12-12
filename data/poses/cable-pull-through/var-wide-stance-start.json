@@ -1,0 +1,20 @@
+{
+  "view": "front",
+  "note": "Wide stance, standing: feet about 1.5 times shoulder width, toes out.",
+  "joints": {
+    "head": [0, 164.4, 11.8], "neck": [0, 146.5, 10.1], "thorax": [0, 123.5, 10.3], "lumbar": [0, 106.6, 8.7], "pelvis": [0, 91.6, 8.2],
+    "shoulderR": [-18.7, 141.5, 12.5], "elbowR": [-10.8, 109.6, 14.4], "wristR": [-3.5, 85.2, 20], "handR": [-3.5, 78.5, 16.7],
+    "hipR": [-9, 91.6, 8.2], "kneeR": [-19.2, 48.9, 5.9], "ankleR": [-27, 7, 0], "toeR": [-36.5, 3, 16.5],
+    "shoulderL": [18.7, 141.5, 12.5], "elbowL": [10.8, 109.6, 14.4], "wristL": [3.5, 85.2, 20], "handL": [3.5, 78.5, 16.7],
+    "hipL": [9, 91.6, 8.2], "kneeL": [19.2, 48.9, 5.9], "ankleL": [27, 7, 0], "toeL": [36.5, 3, 16.5]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "frame", "from": [0, 0, -98], "to": [0, 205, -98], "width": 7 },
+    { "type": "frame", "from": [-28, 0, -105], "to": [28, 0, -105], "width": 5 },
+    { "type": "frame", "from": [0, 205, -98], "to": [0, 205, -85], "width": 5 },
+    { "type": "stack", "at": [0, 2, -115], "h": 70 },
+    { "type": "frame", "from": [0, 14, -98], "to": [0, 14, -91], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 14, -90], "handle": "rope" }
+  ]
+}

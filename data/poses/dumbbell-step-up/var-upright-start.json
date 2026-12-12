@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Upright torso, top: standing tall on the box.",
+  "joints": {
+    "head": [0, 208.7, 38.3], "neck": [0, 190.8, 37], "thorax": [0, 167.8, 37.6], "lumbar": [0, 150.8, 36.3], "pelvis": [0, 135.9, 36],
+    "shoulderR": [-18.8, 185.8, 38.1], "elbowR": [-21.6, 153, 39.5], "wristR": [-23.9, 127.3, 43.2], "handR": [-24.5, 119.9, 44.3],
+    "hipR": [-9, 135.9, 36], "kneeR": [-9.7, 91.9, 38.5], "ankleR": [-10, 49, 36], "toeR": [-11.7, 45, 55],
+    "shoulderL": [18.8, 185.8, 38.1], "elbowL": [21.6, 153, 39.5], "wristL": [23.9, 127.3, 43.2], "handL": [24.5, 119.9, 44.3],
+    "hipL": [9, 135.9, 36], "kneeL": [10.1, 91.9, 38.4], "ankleL": [10, 49, 36], "toeL": [11.7, 45, 55]
+  },
+  "palms": { "R": [10, -0.8, 0.1], "L": [-10, -0.8, 0.1] },
+  "props": [
+    { "type": "box", "at": [0, 0, 47], "size": [64, 42, 50] },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

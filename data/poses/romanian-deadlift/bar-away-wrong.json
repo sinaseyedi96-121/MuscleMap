@@ -8,6 +8,7 @@
     "shoulderL": [18.8, 112.5, 15.3], "elbowL": [22.9, 79.8, 14.7], "wristL": [24, 54.4, 20.4], "handL": [24, 46.9, 20.8],
     "hipL": [9, 87.9, -28.2], "kneeL": [10.7, 49.4, -6.9], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
   },
+  "palms": { "R": [-3.3, -0.5, -9.4], "L": [3.3, -0.5, -9.4] },
   "props": [
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
   ],

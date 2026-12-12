@@ -39,6 +39,8 @@ function build(s: Setup, hip: [number, number]): Figure {
   f.legTo('R', FRONT, { foot: 'flat', toeOut: 6, pole: s.frontKnee === 'in' ? [0.45, 0, 1] : [-0.08, 0, 1] });
   const b = backAnkle(s);
   f.legTo('L', b.ankle, { foot: b.foot, pole: [0.05, -1, 0.35] });
+  // Dumbbells at the sides, handles front to back: palms facing the thighs.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -90,7 +92,11 @@ const slamWrong = pose(solve({ ...BOTTOM, kneeY: 6, footDeg: 56 }), 'side', 'Bot
 ]);
 const slamRight = pose(endF, 'side', 'Bottom: back knee lowered under control to just above the floor.');
 
-// ---- long step with a forward lean.
+// ---- variations (each a looping rep: top -> bottom)
+const SHORT = { backToeZ: -70, pitch: 0, head: 0 };
+const varShortStart = pose(solve({ hip: [82, -32], footDeg: 55, ...SHORT }), 'side', 'Short step, top: feet closer together, torso upright.');
+const varShort = pose(solve({ hip: 'bottom', kneeY: 11, footDeg: 52, ...SHORT }), 'side', 'Short step, bottom: torso upright, front knee travels forward over the toes.');
+const varLongStart = pose(solve({ hip: [74, -52], footDeg: 50, backToeZ: -100, pitch: 25, head: -14 }), 'side', 'Long step, top: feet far apart, torso inclined forward.');
 const varLong = pose(
   solve({ hip: 'bottom', kneeY: 11, footDeg: 40, backToeZ: -100, pitch: 30, spine: [0, 0, 0], head: -18 }),
   'side',
@@ -104,5 +110,8 @@ export default (): Record<string, Pose> => ({
   'knee-caving-right': caveRight,
   'back-knee-slamming-wrong': slamWrong,
   'back-knee-slamming-right': slamRight,
-  'var-long-lean': varLong,
+  'var-short-upright-start': varShortStart,
+  'var-short-upright-end': varShort,
+  'var-long-lean-start': varLongStart,
+  'var-long-lean-end': varLong,
 });

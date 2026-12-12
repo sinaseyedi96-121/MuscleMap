@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Heel tap: the lowering leg keeps its knee bent and taps the heel to the floor.",
+  "joints": {
+    "head": [0, 10.9, -73], "neck": [0, 11, -55], "thorax": [0, 11, -32], "lumbar": [0, 11, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 13.3, -50], "elbowR": [-18.8, 17.9, -82.7], "wristR": [-18.9, 20.2, -108.6], "handR": [-18.9, 20.8, -116.1],
+    "hipR": [-9, 11, 0], "kneeR": [-12.1, 54.9, 0], "ankleR": [-12.1, 54.9, 43], "toeR": [-13.3, 72.9, 50.3],
+    "shoulderL": [18.7, 13.3, -50], "elbowL": [19.8, 46.3, -50], "wristL": [20.7, 72.2, -51.4], "handL": [20.9, 79.7, -51.8],
+    "hipL": [9, 11, 0], "kneeL": [13.5, 44.1, 28.7], "ankleL": [12, 8, 52], "toeL": [12, 18.6, 68.4]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0.3, 0] }
+}

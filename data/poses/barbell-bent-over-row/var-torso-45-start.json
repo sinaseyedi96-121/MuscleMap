@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Torso at about 45°, start: more upright, knees soft, bar hanging under the shoulders.",
+  "joints": {
+    "head": [0, 139.4, 18.4], "neck": [0, 125.9, 6.6], "thorax": [0, 108.6, -8.7], "lumbar": [0, 97.1, -21.2], "pelvis": [0, 86.3, -31.6],
+    "shoulderR": [-18.7, 120.6, 5], "elbowR": [-24, 88.2, 2.1], "wristR": [-25, 62.3, 5], "handR": [-25.3, 54.9, 5.8],
+    "hipR": [-9, 86.3, -31.6], "kneeR": [-12.6, 49.2, -8.3], "ankleR": [-13, 7, 0], "toeR": [-15.7, 3, 18.9],
+    "shoulderL": [18.7, 120.6, 5], "elbowL": [24, 88.2, 2.1], "wristL": [25, 62.3, 5], "handL": [25.3, 54.9, 5.8],
+    "hipL": [9, 86.3, -31.6], "kneeL": [12.6, 49.2, -8.3], "ankleL": [13, 7, 0], "toeL": [15.7, 3, 18.9]
+  },
+  "palms": { "R": [0, -1.1, -9.9], "L": [0, -1.1, -9.9] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "pelvis", "a": "neck", "b": { "joint": "pelvis", "dz": 30 }, "label": "45°" }
+  ]
+}

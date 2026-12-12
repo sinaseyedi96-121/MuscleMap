@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Torso near parallel, start: torso about 10-15° above the floor, knees bent a little more, bar under the shoulders.",
+  "joints": {
+    "head": [0, 97.6, 27.5], "neck": [0, 90.4, 11.1], "thorax": [0, 83.4, -10.9], "lumbar": [0, 80, -27.5], "pelvis": [0, 76.1, -42],
+    "shoulderR": [-18.7, 86.7, 7], "elbowR": [-24, 54.2, 4.1], "wristR": [-25, 28.4, 7], "handR": [-25.3, 20.9, 7.8],
+    "hipR": [-9, 76.1, -42], "kneeR": [-14.2, 49.3, -7.5], "ankleR": [-13, 7, 0], "toeR": [-15.7, 3, 18.9],
+    "shoulderL": [18.7, 86.7, 7], "elbowL": [24, 54.2, 4.1], "wristL": [25, 28.4, 7], "handL": [25.3, 20.9, 7.8],
+    "hipL": [9, 76.1, -42], "kneeL": [14.2, 49.3, -7.5], "ankleL": [13, 7, 0], "toeL": [15.7, 3, 18.9]
+  },
+  "palms": { "R": [0, -1.1, -9.9], "L": [0, -1.1, -9.9] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "pelvis", "a": "neck", "b": { "joint": "pelvis", "dz": 30 }, "label": "15°" }
+  ]
+}

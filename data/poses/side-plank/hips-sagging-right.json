@@ -8,6 +8,7 @@
     "shoulderL": [-50.3, 71.8, 1.3], "elbowL": [-19.2, 75.7, -9.1], "wristL": [-13.3, 54, 4], "handL": [-8.5, 50.8, 8.8],
     "hipL": [-7.3, 47, 0], "kneeL": [31.9, 27, 0], "ankleL": [70.2, 7.5, 0], "toeL": [76.7, 4.1, 18.1]
   },
+  "palms": { "R": [-0.1, -10, -1], "L": [-3, -9, -3] },
   "marks": [
     { "type": "line", "from": "ankleR", "to": "shoulderR", "dashed": true }
   ]

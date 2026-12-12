@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
       "explanation": "Lowering all the way to the floor with no help is the hardest version.",
       "evidence": "strong",
-      "evidenceNote": "Simple mechanics: the further you lean, the longer the lever the hamstrings must resist. The muscles are the same in every version."
+      "evidenceNote": "Simple mechanics: the further you lean, the longer the lever the hamstrings must resist. The muscles are the same in every version.",
+      "animation": { "start": "nordic-hamstring-curl/start", "end": "nordic-hamstring-curl/end" }
     },
     {
       "id": "band-assisted",
@@ -47,7 +48,7 @@
       "explanation": "A band attached high behind you and looped around your chest takes part of your weight, so you can control a longer range.",
       "evidence": "strong",
       "evidenceNote": "Simple mechanics: the band supports part of the body's weight. The muscles are the same in every version.",
-      "pose": "nordic-hamstring-curl/var-band-assisted"
+      "animation": { "start": "nordic-hamstring-curl/var-band-assisted-start", "end": "nordic-hamstring-curl/var-band-assisted-end" }
     }
   ],
   "variationNote": "The variations change how hard the exercise is, not which muscles do the work: the hamstrings lead in every version, helped by the calves.",

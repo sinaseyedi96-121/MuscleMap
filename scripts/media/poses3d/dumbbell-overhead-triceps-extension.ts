@@ -1,5 +1,5 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, norm3, sub3, type Figure, type PalmDir, type V3 } from '../fk3d';
 
 /*
  * Seated dumbbell overhead triceps extension. Bench with an upright back pad (seat top y = 46, pad up to the shoulder
@@ -20,6 +20,8 @@ type Arms = (f: Figure) => void;
 /** Wrists `out` cm either side of the middle at `y`/`z`; elbows toward `pole` (x mirrored). */
 const hold = (y: number, z: number, pole: V3, out = 3.5): Arms => (f) => {
   for (const s of sides) f.armTo(s, [sg(s) * out, y, z], { pole: [sg(s) * pole[0], pole[1], pole[2]], hand: [-sg(s) * 0.3, 0.9, z < 0 ? -0.3 : 0.1] });
+  // Both palms around the handle, under the top plate.
+  f.palm('both', 'in');
 };
 const TOP = hold(160, 2, [0.2, 0, 1]);
 const BOTTOM = hold(127, -21, [0.25, 1, 0.35]);
@@ -60,17 +62,24 @@ const archRight = pose(botF, 'side', 'Bottom: back against the pad, ribs down, u
 const flareWrong = pose(seated(FLARED), 'front', 'Bottom: elbows flared wide apart, much wider than the shoulders.');
 const flareRight = pose(botF, 'front', 'Bottom: elbows pointing forward, about shoulder-width apart.');
 
-// Variations.
-const varStanding = pose(standing(hold(127 + 38.8, -15, [0.25, 1, 0.35])), 'side', 'Standing, feet hip-width, same arm position: dumbbell lowered behind the head.', false);
-// One arm: right elbow pointing straight up, dumbbell behind the head; left hand resting on the left hip.
-const oneF = seated((f) => {
-  f.arm('R', { elev: 172, plane: 70, elbow: 112, rot: 10 });
-  f.armTo('L', [19, 64, -4], { pole: [1, 0.1, -0.6], hand: [-0.4, -0.6, 0.5] });
-});
-const varOne: Pose = oneF.pose('three-quarter', {
-  note: 'One arm: right elbow pointing straight up, dumbbell lowered behind the head, left hand resting on the hip.',
-  props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: [0, 0, 1] }],
-});
+// Variations. Standing: same arm positions, the figure 38.8 cm higher and 6 cm further forward.
+const varStandingStart = pose(standing(hold(160 + 38.8, 8, [0.2, 0, 1])), 'side', 'Standing, feet hip-width: dumbbell held overhead, arms straight.', false);
+const varStandingEnd = pose(standing(hold(127 + 38.8, -15, [0.25, 1, 0.35])), 'side', 'Standing, feet hip-width, same arm position: dumbbell lowered behind the head.', false);
+// One arm: right elbow pointing straight up, dumbbell in a neutral grip; left hand resting on the left hip.
+const one = (elbow: number, palm: PalmDir = 'neutral'): Figure =>
+  seated((f) => {
+    f.arm('R', { elev: 172, plane: 70, elbow, rot: 10 });
+    f.armTo('L', [19, 64, -4], { pole: [1, 0.1, -0.6], hand: [-0.4, -0.6, 0.5] });
+    f.palm('R', palm).palm('L', 'in');
+  });
+/** The handle runs across the palm (perpendicular to the hand and to the palm). */
+function onePose(f: Figure, note: string): Pose {
+  const palm = f.pose('three-quarter').palms!.R!;
+  const axis = norm3(cross3(sub3(f.j('handR'), f.j('wristR')), palm));
+  return f.pose('three-quarter', { note, props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis }] });
+}
+const varOneStart = onePose(one(6, 'in'), 'One arm, top: right arm straight overhead, palm facing the head, left hand resting on the hip.');
+const varOneEnd = onePose(one(112), 'One arm: right elbow pointing straight up, dumbbell lowered behind the head, left hand resting on the hip.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -79,7 +88,8 @@ export default (): Record<string, Pose> => ({
   'arching-back-right': archRight,
   'elbows-flaring-wrong': flareWrong,
   'elbows-flaring-right': flareRight,
-  'var-standing': varStanding,
-  'var-one-arm': varOne,
-  // The exercise shows cable-triceps-pushdown/end for this variation; the pose plan still lists it, so it is kept here.
+  'var-standing-start': varStandingStart,
+  'var-standing-end': varStandingEnd,
+  'var-one-arm-start': varOneStart,
+  'var-one-arm-end': varOneEnd,
 });

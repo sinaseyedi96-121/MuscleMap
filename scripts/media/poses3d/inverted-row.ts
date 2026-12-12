@@ -47,13 +47,14 @@ function arms(f: Figure, grip: Grip, barZ: number): Figure {
     const sgn = s === 'R' ? -1 : 1;
     f.armTo(s, [sgn * g.x, BAR_Y - 3.2, barZ], { pole: [-sgn * g.pole[0], g.pole[1], g.pole[2]], hand: g.hand });
   }
-  return f;
+  // Hands point up over the bar: overhand palms face the feet (+z), underhand palms face the head.
+  return f.palm('both', grip === 'overhand' ? 'forward' : 'back');
 }
 
 /** Heels on `heel`; body angle solved so that the right shoulder is `reach` cm from the right wrist on the bar. */
-function hangFrom(heel: V3, reach: number, b: Body, barZ: number, grip: Grip = 'overhand'): Figure {
+function hangFrom(heel: V3, reach: number, b: Body, barZ: number, grip: Grip = 'overhand', legs: 'straight' | 'bent' = 'straight'): Figure {
   const wrist: V3 = [-GRIPS[grip].x, BAR_Y - 3.2, barZ];
-  const build = (a: number) => body(a, b).at('ankleR', [-STANCE, heel[1], heel[2]]);
+  const build = (a: number) => body(a, b, legs).at('ankleR', [-STANCE, heel[1], heel[2]]);
   let lo = -10;
   let hi = 60;
   for (let i = 0; i < 40; i++) {
@@ -64,10 +65,10 @@ function hangFrom(heel: V3, reach: number, b: Body, barZ: number, grip: Grip = '
   return arms(build((lo + hi) / 2), grip, barZ);
 }
 /** Chest at the bar (`short` cm below it), heels on the floor: body angle solved for the heel height. */
-function chestTo(b: Body, barZ: number, grip: Grip = 'overhand', short = 0): Figure {
+function chestTo(b: Body, barZ: number, grip: Grip = 'overhand', short = 0, legs: 'straight' | 'bent' = 'straight', heelY = HEEL[1]): Figure {
   const target: V3 = [0, BAR_Y - 2 - short, barZ];
   const build = (a: number) => {
-    const f = body(a, b);
+    const f = body(a, b, legs);
     const shift = sub3(target, chestPoint(f));
     return f.at('pelvis', madd3(f.j('pelvis'), shift, 1));
   };
@@ -75,7 +76,7 @@ function chestTo(b: Body, barZ: number, grip: Grip = 'overhand', short = 0): Fig
   let hi = 80;
   for (let i = 0; i < 40; i++) {
     const m = (lo + hi) / 2;
-    if (build(m).j('ankleR')[1] > HEEL[1]) lo = m;
+    if (build(m).j('ankleR')[1] > heelY) lo = m;
     else hi = m;
   }
   return arms(build((lo + hi) / 2), grip, barZ);
@@ -110,41 +111,64 @@ const sagRight = pose(endFig, 'side', 'End: a straight line from head to heels.'
 const craneWrong = pose(chestTo({ ...END, head: -38, spine: [0, 0, 6] }, barZ, 'overhand', 9), 'side', 'End: chin pushed up toward the bar, head bent back, chest still short of the bar.');
 const craneRight = pose(endFig, 'side', 'End: head in line with the body, chest at the bar.');
 
-// ---- variations
-const varUnder = pose(chestTo(END, barZ, 'underhand'), 'three-quarter', 'Underhand grip, end: palms facing the head, hands about shoulder-width, elbows close to the body.');
+// ---- variations: full reps. The feet stay where the end pose puts them; the start hangs from the same spot.
+const underEnd = chestTo(END, barZ, 'underhand');
+const underStart = hangFrom([0, HEEL[1], underEnd.j('ankleR')[2]], 58.3, { protract: 10 }, barZ, 'underhand');
+const varUnderStart = pose(underStart, 'three-quarter', 'Underhand grip, start: arms straight, palms facing the head, hands about shoulder-width.');
+const varUnderEnd = pose(underEnd, 'three-quarter', 'Underhand grip, end: chest at the bar, elbows close to the body.');
 
-// Knees bent ~90°, feet flat: straight line from shoulders to knees, shoulders under the bar.
-function kneesBent(): Figure {
-  const wrist: V3 = [-GRIPS.overhand.x, BAR_Y - 3.2, barZ];
+// Knees bent, feet flat: a straight line from shoulders to knees, shins about vertical at the top. The body turns
+// about the knees (hips lower at the bottom, knees opening a little); the feet stay put.
+const SHIN = dist3(body(0, {}).j('kneeR'), body(0, {}).j('ankleR'));
+const kneesEndRaw = (() => {
+  const target: V3 = [0, BAR_Y - 2, barZ];
   const build = (a: number) => {
-    const f = body(a, { protract: 10 }, 'bent');
-    const ank = f.j('ankleR');
-    // Feet on the floor; shoulders straight under the bar.
-    const sh = f.j('shoulderR');
-    return f.at('pelvis', madd3(f.j('pelvis'), [0, 7 - ank[1], barZ - sh[2]], 1));
+    const f = body(a, END);
+    return f.at('pelvis', madd3(f.j('pelvis'), sub3(target, chestPoint(f)), 1));
   };
+  let lo = -10;
+  let hi = 80;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (build(m).j('kneeR')[1] > 7 + SHIN) lo = m;
+    else hi = m;
+  }
+  return build((lo + hi) / 2);
+})();
+const KNEE_R = kneesEndRaw.j('kneeR');
+const KNEE_L = kneesEndRaw.j('kneeL');
+const FEET: Record<'R' | 'L', V3> = { R: [KNEE_R[0], 7, KNEE_R[2]], L: [KNEE_L[0], 7, KNEE_L[2]] };
+function onFeet(f: Figure): Figure {
+  for (const s of ['R', 'L'] as const) f.legTo(s, FEET[s], { foot: [s === 'R' ? -0.12 : 0.12, -0.05, 1], pole: [0, 1, 1] });
+  return f;
+}
+const kneesEnd = arms(onFeet(kneesEndRaw), 'overhand', barZ);
+const kneesStart = (() => {
+  const wrist: V3 = [-GRIPS.overhand.x, BAR_Y - 3.2, barZ];
+  const build = (a: number) => body(a, { protract: 10 }).at('kneeR', KNEE_R);
   let lo = -30;
-  let hi = 40;
+  let hi = 60;
   for (let i = 0; i < 40; i++) {
     const m = (lo + hi) / 2;
     if (dist3(build(m).j('shoulderR'), wrist) > 58.3) lo = m;
     else hi = m;
   }
-  const f = build((lo + hi) / 2);
-  // Feet flat, toes pointing away from the head (+z).
-  for (const s of ['R', 'L'] as const) f.legTo(s, f.j(`ankle${s}`), { foot: [s === 'R' ? -0.12 : 0.12, -0.21, 1], pole: [s === 'R' ? -0.2 : 0.2, 1, 0] });
-  return arms(f, 'overhand', barZ);
-}
-const varKnees = pose(kneesBent(), 'side', 'Knees bent about 90°, feet flat on the floor, straight line from shoulders to knees.');
+  return arms(onFeet(build((lo + hi) / 2)), 'overhand', barZ);
+})();
+const varKneesStart = pose(kneesStart, 'side', 'Knees bent, start: feet flat on the floor, arms straight, straight line from shoulders to knees.');
+const varKneesEnd = pose(kneesEnd, 'side', 'Knees bent about 90°, end: chest at the bar, shins about vertical, straight line from shoulders to knees.');
 
 // Feet raised on a flat bench (pad top 44 cm): body about horizontal.
-const raisedF = hangFrom([0, 51, 0], 58.3, { protract: 10 }, barZ);
-const heelZr = raisedF.j('ankleR')[2];
-const varRaised = pose(raisedF, 'side', 'Feet raised: heels on a bench, body about horizontal, arms straight.', [
+const raisedEnd = chestTo(END, barZ, 'overhand', 0, 'straight', 51);
+const heelZr = raisedEnd.j('ankleR')[2];
+const raisedStart = hangFrom([0, 51, heelZr], 58.3, { protract: 10 }, barZ);
+const BENCH: Prop[] = [
   { type: 'pad', from: [0, 40, heelZr - 25], to: [0, 40, heelZr + 30], thickness: 8, width: 28 },
   { type: 'frame', from: [0, 36, heelZr - 15], to: [0, 0, heelZr - 15], width: 3 },
   { type: 'frame', from: [0, 36, heelZr + 20], to: [0, 0, heelZr + 20], width: 3 },
-]);
+];
+const varRaisedStart = pose(raisedStart, 'side', 'Feet raised, start: heels on a bench, body about horizontal, arms straight.', BENCH);
+const varRaisedEnd = pose(raisedEnd, 'side', 'Feet raised, end: chest pulled to the bar, body still straight.', BENCH);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -153,7 +177,10 @@ export default (): Record<string, Pose> => ({
   'sagging-hips-right': sagRight,
   'neck-craning-wrong': craneWrong,
   'neck-craning-right': craneRight,
-  'var-underhand': varUnder,
-  'var-knees-bent': varKnees,
-  'var-feet-elevated': varRaised,
+  'var-underhand-start': varUnderStart,
+  'var-underhand-end': varUnderEnd,
+  'var-knees-bent-start': varKneesStart,
+  'var-knees-bent-end': varKneesEnd,
+  'var-feet-elevated-start': varRaisedStart,
+  'var-feet-elevated-end': varRaisedEnd,
 });

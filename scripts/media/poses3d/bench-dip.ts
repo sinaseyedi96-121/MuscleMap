@@ -35,6 +35,8 @@ function lifter(o: Opt): Figure {
   if (o.legs) o.legs(f);
   else for (const s of sides) f.legTo(s, [sg(s) * 12, 7, FEET], { foot: 'flat', toeOut: 6, pole: [sg(s) * 0.15, 1, 0.5] });
   for (const s of sides) f.armTo(s, HAND(s), { pole: [sg(s) * 0.15, 0.1, -1], hand: [0, -0.35, 1] });
+  // Palms flat on the bench edge, fingers forward.
+  f.palm('both', 'down');
   return f;
 }
 const pose = (f: Figure, note: string, extra: Prop[] = []): Pose => f.pose('side', { note, props: [...BENCH, ...extra] });
@@ -54,9 +56,11 @@ const driftRight = pose(endF, 'Bottom: hips close to the bench, torso upright, u
 const straightLegs = (y: number, z: number) => (f: Figure) => {
   for (const s of sides) f.legTo(s, [sg(s) * 11, y, z], { foot: [0, 0.75, 0.66], pole: [0, 1, 0.2] });
 };
-const varStraight = pose(lifter({ pelvis: [0, 52, 4], legs: straightLegs(7, 77) }), 'Top with the legs straight, heels on the floor far in front.');
+const varStraightStart = pose(lifter({ pelvis: [0, 52, 4], legs: straightLegs(7, 77) }), 'Top with the legs straight, heels on the floor far in front.');
+const varStraightEnd = pose(lifter({ pelvis: [0, 30, 5], pitch: 6, legs: straightLegs(7, 77) }), 'Bottom with the legs straight: elbows about 90°, heels still far in front.');
 // Heels on a second bench of the same height.
-const varElevated = pose(lifter({ pelvis: [0, 52, 4], legs: straightLegs(49, 84) }), 'Top with the legs straight and the heels resting on a second bench of the same height.', benchAt(90));
+const varElevatedStart = pose(lifter({ pelvis: [0, 52, 4], legs: straightLegs(49, 84) }), 'Top with the legs straight and the heels resting on a second bench of the same height.', benchAt(90));
+const varElevatedEnd = pose(lifter({ pelvis: [0, 30, 5], pitch: 6, legs: straightLegs(49, 84) }), 'Bottom with the heels on the second bench: elbows about 90°, hips just in front of the bench.', benchAt(90));
 
 export default (): Record<string, Pose> => ({
   start,
@@ -65,6 +69,8 @@ export default (): Record<string, Pose> => ({
   'too-deep-right': deepRight,
   'hips-drifting-wrong': driftWrong,
   'hips-drifting-right': driftRight,
-  'var-legs-straight': varStraight,
-  'var-feet-elevated': varElevated,
+  'var-legs-straight-start': varStraightStart,
+  'var-legs-straight-end': varStraightEnd,
+  'var-feet-elevated-start': varElevatedStart,
+  'var-feet-elevated-end': varElevatedEnd,
 });

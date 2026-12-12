@@ -59,8 +59,9 @@ function allFours(o: Opt): Figure {
   for (const s of sides) {
     const which = s === 'R' ? o.armR : o.armL;
     const sh = f.j(`shoulder${s}`);
-    if (which === 'reach') f.arm(s, { elev: 180 - tilt, plane: 90, elbow: 2 });
-    else f.armTo(s, [sh[0] * 0.95, 5, sh[2] + 1], { pole: [0, 0.1, -1], hand: [-sg(s) * 0.15, -0.15, 1] });
+    // Reaching arm: thumb up (palm facing in). Supporting hand: flat on the floor, fingers forward.
+    if (which === 'reach') f.arm(s, { elev: 180 - tilt, plane: 90, elbow: 2 }).palm(s, 'in');
+    else f.armTo(s, [sh[0] * 0.95, 5, sh[2] + 1], { pole: [0, 0.1, -1], hand: [-sg(s) * 0.15, -0.15, 1] }).palm(s, 'down');
   }
   for (const s of sides) {
     const which = s === 'L' ? o.legL : o.legR;
@@ -93,6 +94,7 @@ const HIP_LINE: Mark[] = [{ type: 'line', from: { joint: 'hipR', dx: -26 }, to: 
 const rotWrong = pose(allFours({ armR: 'reach', legL: { flex: LEVEL, abd: 18 }, hipTurn: 22 }), 'back', 'Left hip rotated up and out, pelvis tilted, leg drifting out to the side.', HIP_LINE, BEHIND);
 const rotRight = pose(endF, 'back', 'Hips level, leg reaching straight back.', HIP_LINE, BEHIND);
 
+// Leg only / arm only: the loop runs from the main start figure to these.
 const varLeg = pose(allFours({ legL: { flex: LEVEL } }), 'side', 'Leg only: left leg straight back at hip height, both hands on the floor.');
 const varArm = pose(allFours({ armR: 'reach' }), 'side', 'Arm only: right arm reached forward at shoulder height, both knees on the floor.');
 
@@ -103,6 +105,6 @@ export default (): Record<string, Pose> => ({
   'back-arching-right': archRight,
   'hips-rotating-wrong': rotWrong,
   'hips-rotating-right': rotRight,
-  'var-leg-only': varLeg,
-  'var-arm-only': varArm,
+  'var-leg-only-end': varLeg,
+  'var-arm-only-end': varArm,
 });

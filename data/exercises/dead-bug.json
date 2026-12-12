@@ -37,7 +37,7 @@
       "explanation": "Lowering the leg with the knee bent and tapping the heel to the floor keeps the lever short; the easiest version.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a bent leg is a shorter lever on the pelvis. The same muscles work in every version.",
-      "pose": "dead-bug/var-knee-bent"
+      "animation": { "start": "dead-bug/start", "end": "dead-bug/var-knee-bent-end" }
     },
     {
       "id": "leg-straight",
@@ -46,7 +46,8 @@
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis", "iliopsoas"] },
       "explanation": "Straightening the leg until it hovers just above the floor makes the lever long, so the abs work much harder to keep the lower back down.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: a straight leg is a longer lever on the pelvis. The same muscles work in every version."
+      "evidenceNote": "Basic mechanics: a straight leg is a longer lever on the pelvis. The same muscles work in every version.",
+      "animation": { "start": "dead-bug/start", "end": "dead-bug/end" }
     }
   ],
   "variationNote": "The versions change how hard the abs must work, not which muscles do the job. Arm-only and leg-only versions are easier steps toward the full movement.",

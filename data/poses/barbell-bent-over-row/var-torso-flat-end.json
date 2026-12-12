@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Torso near parallel, end: bar pulled to the lower chest, torso still about 10-15° above the floor.",
+  "joints": {
+    "head": [0, 98.7, 29.3], "neck": [0, 91.4, 12.8], "thorax": [0, 84.5, -9.1], "lumbar": [0, 81.1, -25.7], "pelvis": [0, 77.2, -40.2],
+    "shoulderR": [-18.5, 93.3, 7], "elbowR": [-33.7, 89, -22], "wristR": [-25, 67.1, -11], "handR": [-22.5, 60.8, -7.8],
+    "hipR": [-9, 77.2, -40.2], "kneeR": [-14.2, 49.5, -6.4], "ankleR": [-13, 7, 0], "toeR": [-15.7, 3, 18.9],
+    "shoulderL": [18.5, 93.3, 7], "elbowL": [33.7, 89, -22], "wristL": [25, 67.1, -11], "handL": [22.5, 60.8, -7.8],
+    "hipL": [9, 77.2, -40.2], "kneeL": [14.2, 49.5, -6.4], "ankleL": [13, 7, 0], "toeL": [15.7, 3, 18.9]
+  },
+  "palms": { "R": [1.6, -3.9, -9.1], "L": [-1.6, -3.9, -9.1] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "large" }
+  ],
+  "marks": [
+    { "type": "angle", "at": "pelvis", "a": "neck", "b": { "joint": "pelvis", "dz": 30 }, "label": "15°" }
+  ]
+}

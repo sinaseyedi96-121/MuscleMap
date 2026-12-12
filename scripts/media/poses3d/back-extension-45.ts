@@ -31,7 +31,8 @@ function body(b: Body): Figure {
     const w = madd3(madd3(madd3(c.o, c.y, -9), c.z, 13), c.x, -sgn * 9);
     f.armTo(s, w, { pole: add3(add3(mul3(c.y, -1), mul3(c.z, 0.6)), mul3(c.x, sgn * 0.6)), hand: add3(c.x, mul3(c.y, 0.3)).map((v) => -sgn * v) as V3 });
   }
-  return f;
+  // Hands flat on the chest: palms facing it.
+  return f.palm('both', mul3(c.z, -1));
 }
 
 // Bench from the top pose (legs are the same in every pose).
@@ -67,7 +68,10 @@ const overRight = pose(endF, 'side', 'Top: body in one straight line from head t
 const neckWrong = pose(body({ trunk: LEG_PITCH, head: -42 }), 'side', 'Top: head tipped back to look forward.');
 const neckRight = pose(body({ trunk: LEG_PITCH, head: 10 }), 'side', 'Top: head in line with the spine, eyes toward the floor.');
 
-const varCurl = pose(body({ trunk: 112, spine: [14, 18, 12], head: 18 }), 'side', 'Spine curl, bottom: the whole back rounded forward, chin toward the chest, hips bent as in the usual bottom.');
+// Spine curl: from the top, the back rounds slowly down to the bottom and uncurls on the way up. The start is the top
+// so that the end keyframe (the card's still) shows the curl.
+const varCurlStart = pose(body({ trunk: LEG_PITCH, head: 4 }), 'side', 'Spine curl, top: one straight line from head to heels.');
+const varCurlEnd = pose(body({ trunk: 112, spine: [14, 18, 12], head: 18 }), 'side', 'Spine curl, bottom: the whole back rounded forward, chin toward the chest, hips bent as in the usual bottom.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -76,5 +80,6 @@ export default (): Record<string, Pose> => ({
   'overextending-right': overRight,
   'neck-cranked-wrong': neckWrong,
   'neck-cranked-right': neckRight,
-  'var-spine-curl': varCurl,
+  'var-spine-curl-start': varCurlStart,
+  'var-spine-curl-end': varCurlEnd,
 });

@@ -35,7 +35,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "Turning the palms up makes it a regular dumbbell curl: the biceps get their best leverage and do the biggest share of the work.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
     },
     {
       "id": "neutral",
@@ -44,7 +45,8 @@
       "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "With the thumbs up, the brachioradialis has its best leverage and the brachialis works hard; the biceps still help.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end" }
     },
     {
       "id": "palms-down",
@@ -53,7 +55,8 @@
       "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head", "wrist-extensors"] },
       "explanation": "With the palms down the biceps lose leverage, so the brachialis and brachioradialis take over and the wrist extensors work to hold the wrist; you will lift less.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "animation": { "start": "hammer-curl/var-palms-down-start", "end": "hammer-curl/var-palms-down-end" }
     },
     {
       "id": "beside-body",
@@ -62,7 +65,8 @@
       "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "The standard path: the dumbbell rises in front of the shoulder with the thumb up.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard practice; the two arm paths have not been compared in studies."
+      "evidenceNote": "Standard practice; the two arm paths have not been compared in studies.",
+      "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end" }
     },
     {
       "id": "cross-body",
@@ -72,7 +76,7 @@
       "explanation": "Curling the dumbbell up toward the opposite shoulder is a popular change that many lifters find comfortable. The same elbow flexors do the work.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only; any difference in muscle emphasis has not been shown.",
-      "pose": "hammer-curl/var-cross-body"
+      "animation": { "start": "hammer-curl/start", "end": "hammer-curl/var-cross-body-end" }
     }
   ],
   "mistakes": [

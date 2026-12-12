@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Wide overhand (hands about 1.5-2 times shoulder width, elbows out to the sides), start: hanging with straight arms.",
+  "joints": {
+    "head": [0, 192.4, 0.7], "neck": [0, 174.4, 1], "thorax": [0, 151.5, 3.6], "lumbar": [0, 134.5, 3.8], "pelvis": [0, 119.5, 4.8],
+    "shoulderR": [-19.1, 170.7, 1.1], "elbowR": [-39.4, 196.7, 1], "wristR": [-46, 221.8, -1], "handR": [-46, 228.4, 2.6],
+    "hipR": [-9, 119.5, 4.8], "kneeR": [-9.8, 76, 11], "ankleR": [-10.5, 33, 10.9], "toeR": [-11.8, 19.5, 24.9],
+    "shoulderL": [19.1, 170.7, 1.1], "elbowL": [39.4, 196.7, 1], "wristL": [46, 221.8, -1], "handL": [46, 228.4, 2.6],
+    "hipL": [9, 119.5, 4.8], "kneeL": [9.8, 76, 11], "ankleL": [10.5, 33, 10.9], "toeL": [11.8, 19.5, 24.9]
+  },
+  "palms": { "R": [0, -4.7, 8.8], "L": [0, -4.7, 8.8] },
+  "props": [
+    { "type": "bar", "at": [0, 225, 0], "length": 130 },
+    { "type": "frame", "from": [-65, 225, 0], "to": [-65, 251, 22], "width": 4 },
+    { "type": "frame", "from": [65, 225, 0], "to": [65, 251, 22], "width": 4 }
+  ]
+}

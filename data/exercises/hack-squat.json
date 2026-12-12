@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
       "explanation": "Feet low let the knees bend more and travel further forward, so the quads do a bigger share. Keep your heels down.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; studies on hack squat foot position are few, and the quads dominate in every position."
+      "evidenceNote": "Based on hip and knee angles; studies on hack squat foot position are few, and the quads dominate in every position.",
+      "animation": { "start": "hack-squat/var-feet-low-start", "end": "hack-squat/var-feet-low-end" }
     },
     {
       "id": "feet-high",
@@ -48,7 +49,7 @@
       "explanation": "Feet high bend the hips more and the knees less, so the glutes and adductors do a bigger share; the quads still do most of the work.",
       "evidence": "limited",
       "evidenceNote": "Based on hip and knee angles; studies on hack squat foot position are few.",
-      "pose": "hack-squat/var-feet-high"
+      "animation": { "start": "hack-squat/var-feet-high-start", "end": "hack-squat/var-feet-high-end" }
     },
     {
       "id": "narrow-stance",
@@ -57,7 +58,8 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus"] },
       "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and squat studies; studies on hack squat stance width are few."
+      "evidenceNote": "Based on joint angles and squat studies; studies on hack squat stance width are few.",
+      "animation": { "start": "hack-squat/var-narrow-stance-start", "end": "hack-squat/var-narrow-stance-end" }
     },
     {
       "id": "wide-stance",
@@ -67,7 +69,7 @@
       "explanation": "A wide stance with the toes turned out brings in more of the inner thighs and glutes; the quads still do most of the work.",
       "evidence": "limited",
       "evidenceNote": "By analogy with barbell squat EMG studies, which found stance width changing glute and inner-thigh activity but not the quads. Not tested on the hack squat.",
-      "pose": "hack-squat/var-wide-stance"
+      "animation": { "start": "hack-squat/var-wide-stance-start", "end": "hack-squat/var-wide-stance-end" }
     }
   ],
   "mistakes": [

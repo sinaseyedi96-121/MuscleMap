@@ -1,0 +1,18 @@
+{
+  "view": "front",
+  "floor": false,
+  "note": "Chin-up (palms facing you, hands about shoulder-width, elbows in front of the ribs), start: hanging with straight arms.",
+  "joints": {
+    "head": [0, 185.7, 0.7], "neck": [0, 167.7, 1], "thorax": [0, 144.9, 3.6], "lumbar": [0, 127.9, 3.8], "pelvis": [0, 112.9, 4.8],
+    "shoulderR": [-19.1, 164, 1.1], "elbowR": [-22.2, 196.4, 6.7], "wristR": [-21, 221.8, 1.2], "handR": [-21, 228.4, -2.4],
+    "hipR": [-9, 112.9, 4.8], "kneeR": [-9.8, 69.3, 11], "ankleR": [-10.5, 26.3, 10.9], "toeR": [-11.8, 12.8, 24.9],
+    "shoulderL": [19.1, 164, 1.1], "elbowL": [22.2, 196.4, 6.7], "wristL": [21, 221.8, 1.2], "handL": [21, 228.4, -2.4],
+    "hipL": [9, 112.9, 4.8], "kneeL": [9.8, 69.3, 11], "ankleL": [10.5, 26.3, 10.9], "toeL": [11.8, 12.8, 24.9]
+  },
+  "palms": { "R": [0, -4.7, -8.8], "L": [0, -4.7, -8.8] },
+  "props": [
+    { "type": "bar", "at": [0, 225, 0], "length": 130 },
+    { "type": "frame", "from": [-65, 225, 0], "to": [-65, 251, 22], "width": 4 },
+    { "type": "frame", "from": [65, 225, 0], "to": [65, 251, 22], "width": 4 }
+  ]
+}

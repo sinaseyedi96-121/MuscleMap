@@ -55,6 +55,8 @@ function build(s: Setup): Figure {
     if (dl > 57) w = madd3(sh, d, 57 / dl);
     f.armTo(side, w, { pole: [sgn, -0.5, -0.3], hand: [0, -0.2, 1] });
   }
+  // Upright handles on the pad ends: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -118,6 +120,9 @@ const rockRight = pose({ foot: 22 }, 'side', 'Sitting tall, only the ankles move
 
 // Seen from the front: from above the knees and the pad hide the feet.
 const toeLabel = (text: string): Mark[] => [{ type: 'label', at: { mid: ['toeR', 'toeL'], dy: -12 }, text, anchor: 'middle' }];
+// Each loops heels down -> top.
+const varOutStart = pose({ ...START, toes: 38 }, 'front', 'Heels lowered, feet turned out about 35-40°.', toeLabel('toes out'));
+const varInStart = pose({ ...START, toes: -28 }, 'front', 'Heels lowered, feet turned in about 30°.', toeLabel('toes in'));
 const varOut = pose({ ...END, toes: 38 }, 'front', 'Top of the raise: feet turned out about 35-40°.', toeLabel('toes out'));
 const varIn = pose({ ...END, toes: -28 }, 'front', 'Top of the raise: feet turned in about 30°.', toeLabel('toes in'));
 
@@ -131,7 +136,8 @@ export default (): Record<string, Pose> => ({
   'pad-on-kneecaps-right': kneeRight,
   'rocking-torso-wrong': rockWrong,
   'rocking-torso-right': rockRight,
-  'var-toes-out': varOut,
-  'var-toes-in': varIn,
-  // The exercise points this variation at standing-calf-raise/end; the pose plan still lists it, so it is written here too.
+  'var-toes-out-start': varOutStart,
+  'var-toes-out-end': varOut,
+  'var-toes-in-start': varInStart,
+  'var-toes-in-end': varIn,
 });

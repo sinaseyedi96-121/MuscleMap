@@ -43,7 +43,8 @@
           "citation": "Marchetti PH, Uchida MC (2011). Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG. J Appl Biomech 27(4):380-384.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/"
         }
-      ]
+      ],
+      "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end" }
     },
     {
       "id": "elbows-out",
@@ -53,7 +54,7 @@
       "explanation": "Coaches often say that flaring the elbows out turns the pullover into more of a lat exercise. It is a plausible idea from the lats' line of pull, but it has not been shown.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only. The EMG study cited with the narrow version measured a standard barbell pullover and found the chest more active than the lats.",
-      "pose": "dumbbell-pullover/var-elbows-out"
+      "animation": { "start": "dumbbell-pullover/var-elbows-out-start", "end": "dumbbell-pullover/var-elbows-out-end" }
     },
     {
       "id": "along-bench",
@@ -62,7 +63,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
       "explanation": "Your whole back and head rest on the bench, which makes it easy to keep your ribs down and the lower back still.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; the two body positions have not been compared in studies."
+      "evidenceNote": "Coaching experience; the two body positions have not been compared in studies.",
+      "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end" }
     },
     {
       "id": "across-bench",
@@ -72,7 +74,7 @@
       "explanation": "Only your upper back rests on the bench and your hips hang lower. The glutes and abs work to hold the bridge; the same chest and lat muscles move the arms.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the two body positions have not been compared in studies.",
-      "pose": "dumbbell-pullover/var-across-bench"
+      "animation": { "start": "dumbbell-pullover/var-across-bench-start", "end": "dumbbell-pullover/var-across-bench-end" }
     }
   ],
   "mistakes": [

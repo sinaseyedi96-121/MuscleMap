@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Short step, top: feet closer together, torso upright.",
+  "joints": {
+    "head": [0, 154.9, -31], "neck": [0, 136.9, -32], "thorax": [0, 114, -31], "lumbar": [0, 97, -32], "pelvis": [0, 82, -32],
+    "shoulderR": [-18.8, 132, -30.8], "elbowR": [-21.6, 99.2, -28.8], "wristR": [-23.9, 73.6, -24.6], "handR": [-24.5, 66.2, -23.4],
+    "hipR": [-9, 82, -32], "kneeR": [-10.7, 50, -1.9], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 132, -30.8], "elbowL": [21.6, 99.2, -28.8], "wristL": [23.9, 73.6, -24.6], "handL": [24.5, 66.2, -23.4],
+    "hipL": [9, 82, -32], "kneeL": [10.3, 39.6, -43.7], "ankleL": [10, 18.5, -81.2], "toeL": [10, 2.5, -70]
+  },
+  "palms": { "R": [10, -0.8, 0.1], "L": [-10, -0.8, 0.1] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

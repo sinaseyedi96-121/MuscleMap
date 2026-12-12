@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["infraspinatus", "teres-minor", "deltoid-posterior"], "secondary": ["trapezius-middle", "trapezius-lower", "rhomboids"] },
       "explanation": "Pulling the rope apart and turning your arms back until your hands are beside your ears adds work for the outward rotators of the shoulder.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what these muscles do (the infraspinatus and teres minor turn the arm outward); EMG comparisons of face-pull styles are scarce."
+      "evidenceNote": "Follows from what these muscles do (the infraspinatus and teres minor turn the arm outward); EMG comparisons of face-pull styles are scarce.",
+      "animation": { "start": "face-pull/start", "mid": "face-pull/mid", "end": "face-pull/end" }
     },
     {
       "id": "without-rotation",
@@ -46,7 +47,7 @@
       "explanation": "Pulling the rope straight toward your face with the elbows high, like a high row, keeps the focus on the rear delts, mid traps and rhomboids.",
       "evidence": "limited",
       "evidenceNote": "Follows from what these muscles do; EMG comparisons of face-pull styles are scarce.",
-      "pose": "face-pull/var-without-rotation"
+      "animation": { "start": "face-pull/var-without-rotation-start", "end": "face-pull/var-without-rotation-end" }
     }
   ],
   "mistakes": [

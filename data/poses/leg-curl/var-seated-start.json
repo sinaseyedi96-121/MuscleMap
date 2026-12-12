@@ -1,0 +1,25 @@
+{
+  "view": "side",
+  "note": "Seated leg curl, start: sitting upright, thigh pad on the thighs, legs almost straight out in front.",
+  "joints": {
+    "head": [0, 130.4, -9.1], "neck": [0, 112.4, -7.6], "thorax": [0, 89.8, -3.5], "lumbar": [0, 72.9, -2.1], "pelvis": [0, 58, 0],
+    "shoulderR": [-18.8, 107.7, -5.7], "elbowR": [-25.5, 83.4, 15.6], "wristR": [-22, 67.7, 36], "handR": [-22, 66.2, 43.4],
+    "hipR": [-9, 58, 0], "kneeR": [-9, 58, 44], "ankleR": [-9, 49.1, 86.1], "toeR": [-10.3, 66.8, 94],
+    "shoulderL": [18.8, 107.7, -5.7], "elbowL": [25.5, 83.4, 15.6], "wristL": [22, 67.7, 36], "handL": [22, 66.2, 43.4],
+    "hipL": [9, 58, 0], "kneeL": [9, 58, 44], "ankleL": [9, 49.1, 86.1], "toeL": [10.3, 66.8, 94]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "pad", "from": [0, 46, -24], "to": [0, 46, 34], "thickness": 8, "width": 44 },
+    { "type": "pad", "from": [0, 53.8, -16.1], "to": [0, 115.8, -7.4], "thickness": 8, "width": 42 },
+    { "type": "pad", "from": [0, 74, 22], "to": [0, 74, 40], "thickness": 7, "width": 44 },
+    { "type": "frame", "from": [-30, 74, 31], "to": [-30, 58, 31], "width": 3.5 },
+    { "type": "frame", "from": [0, 42, -10], "to": [0, 0, -10], "width": 5 },
+    { "type": "frame", "from": [0, 0, -30], "to": [0, 0, 60], "width": 5 },
+    { "type": "frame", "from": [-32, 0, 52], "to": [-32, 58, 44], "width": 5 },
+    { "type": "frame", "from": [-36, 58, 44], "to": [-27, 58, 44], "width": 8 },
+    { "type": "frame", "from": [-32, 58, 44], "to": [-32, 38.1, 77.6], "width": 4 },
+    { "type": "frame", "from": [-32, 38.1, 77.6], "to": [-22, 38.1, 77.6], "width": 3 },
+    { "type": "roller", "at": [0, 38.1, 77.6], "r": 6, "length": 44 }
+  ]
+}

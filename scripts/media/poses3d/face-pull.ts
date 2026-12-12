@@ -47,7 +47,8 @@ const ROPE: Prop[] = [
   { type: 'frame', from: 'handL', to: KNOT, width: 2.2 },
   { type: 'cable', from: KNOT, to: PULLEY, handle: 'none' },
 ];
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: [...COLUMN, ...ROPE] });
+/** Neutral grip on the rope ends: palms facing each other (toward the midline) all through the pull. */
+const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.palm('both', 'in').pose(view, { note, props: [...COLUMN, ...ROPE] });
 
 // Start: arms straight forward toward the pulley (slightly up), thumbs up.
 const startF = wrists(standing({ protract: 12 }), (sh) => [9, sh[1] + 8, sh[2] + 56.5], [-0.6, -1, 0], [0.4, 0, 1]);
@@ -74,7 +75,8 @@ const lowRight = pose(endF, 'side', 'End: elbows at about shoulder height, hands
 
 // Without rotation (high row): hands in front of the face, elbows high and out, forearms pointing forward.
 const highF = wrists(standing({ protract: -14 }), (sh) => [15, sh[1] + 6, sh[2] + 24], [-1, 0.1, -0.45], [0.2, 0.3, 1]);
-const varHigh = pose(highF, 'top', 'Without rotation, end: rope pulled to the face, elbows high and out, forearms pointing forward, hands in front of the face.');
+const varHighStart = pose(startF, 'top', 'Without rotation, start: arms straight toward the pulley, holding the rope ends.');
+const varHighEnd = pose(highF, 'top', 'Without rotation, end: rope pulled to the face, elbows high and out, forearms pointing forward, hands in front of the face.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -84,5 +86,6 @@ export default (): Record<string, Pose> => ({
   'leaning-back-right': leanRight,
   'elbows-low-wrong': lowWrong,
   'elbows-low-right': lowRight,
-  'var-without-rotation': varHigh,
+  'var-without-rotation-start': varHighStart,
+  'var-without-rotation-end': varHighEnd,
 });

@@ -85,6 +85,8 @@ function hands(f: Figure): Figure {
     if (dl > 57) w = madd3(shj, d, 57 / dl);
     f.armTo(side, w, { pole: [sgn, -0.4, -0.6], hand: [0, -0.2, 1] });
   }
+  // Upright handles beside the seat: neutral grip, palms facing in.
+  f.palm('both', 'in');
   return f;
 }
 
@@ -141,7 +143,12 @@ const rockRight = pose({ abd: MID }, 'side', 'Back supported against the pad, to
 const slumpWrong = pose({ abd: MID, slump: 13, head: 8 }, 'side', 'Pelvis tucked under, lower back rounded, slumped in the seat.');
 const slumpRight = pose({ abd: MID }, 'side', 'Sitting tall with a natural curve in the lower back.');
 
-const varLean = pose({ abd: 35, pitch: 30, spine: [-2, 0, 0], head: -14 }, 'three-quarter', 'Leaning forward about 30° from the hips, thighs open.');
+// ---- variations (each a looping rep in the three-quarter view, which shows both the torso angle and the thighs)
+const LEAN: Setup = { abd: 1, pitch: 30, spine: [-2, 0, 0], head: -14 };
+const varUprightStart = pose(START, 'three-quarter', 'Sitting upright, start: back on the pad, knees together.');
+const varUpright = pose(END, 'three-quarter', 'Sitting upright, end: knees pushed out, back still on the pad.');
+const varLeanStart = pose(LEAN, 'three-quarter', 'Leaning forward about 30° from the hips, start: knees together.');
+const varLean = pose({ ...LEAN, abd: 35 }, 'three-quarter', 'Leaning forward about 30° from the hips, thighs open.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -150,5 +157,8 @@ export default (): Record<string, Pose> => ({
   'rocking-right': rockRight,
   'slumped-wrong': slumpWrong,
   'slumped-right': slumpRight,
-  'var-lean-forward': varLean,
+  'var-upright-start': varUprightStart,
+  'var-upright-end': varUpright,
+  'var-lean-forward-start': varLeanStart,
+  'var-lean-forward-end': varLean,
 });

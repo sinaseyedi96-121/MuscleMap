@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Bottom with the legs straight: elbows about 90°, heels still far in front.",
+  "joints": {
+    "head": [0, 102.5, 13.1], "neck": [0, 84.6, 11.1], "thorax": [0, 61.7, 9.3], "lumbar": [0, 44.9, 6.6], "pelvis": [0, 30, 5],
+    "shoulderR": [-18.4, 78.4, 9.7], "elbowR": [-23, 68.7, -21.5], "wristR": [-21, 46, -9], "handR": [-21, 43.5, -1.9],
+    "hipR": [-9, 30, 5], "kneeR": [-10.1, 38.8, 48.1], "ankleR": [-11, 7, 77], "toeR": [-11, 21.6, 89.9],
+    "shoulderL": [18.4, 78.4, 9.7], "elbowL": [23, 68.7, -21.5], "wristL": [21, 46, -9], "handL": [21, 43.5, -1.9],
+    "hipL": [9, 30, 5], "kneeL": [10.1, 38.8, 48.1], "ankleL": [11, 7, 77], "toeL": [11, 21.6, 89.9]
+  },
+  "palms": { "R": [0, -9.4, -3.3], "L": [0, -9.4, -3.3] },
+  "props": [
+    { "type": "pad", "from": [-55, 40, -20], "to": [55, 40, -20], "thickness": 8, "width": 28, "widthAxis": [0, 0, 1] },
+    { "type": "frame", "from": [-42, 36, -20], "to": [-42, 0, -20], "width": 3 },
+    { "type": "frame", "from": [42, 36, -20], "to": [42, 0, -20], "width": 3 }
+  ]
+}

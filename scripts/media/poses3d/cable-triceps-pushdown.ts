@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { dist3, figure, type Figure, type V3 } from '../fk3d';
+import { dist3, figure, type Figure, type PalmDir, type V3 } from '../fk3d';
 
 /*
  * Cable triceps pushdown with a straight bar at a high pulley, standing close to the column and facing it, feet
@@ -40,6 +40,7 @@ interface Opt {
   head?: number;
   protract?: number;
   pelvis?: V3;
+  palm?: PalmDir;
 }
 function lifter(o: Opt): Figure {
   const f = figure({ pelvis: o.pelvis ?? [0, 92, -1], pitch: o.pitch ?? 9 })
@@ -58,6 +59,7 @@ function lifter(o: Opt): Figure {
     while (dist3(sh, t) > 58.6) t[1] += 0.2;
     f.armTo(s, t, { pole: [sg(s) * 0.1, -1, -0.5] });
   }
+  f.palm('both', o.palm ?? 'pronated');
   return f;
 }
 const pose = (f: Figure, view: Pose['view'], note: string, x: { marks?: Mark[]; handle?: Prop[]; camera?: { yaw: number; pitch: number } } = {}): Pose =>
@@ -74,10 +76,14 @@ const driftRight = pose(startF, 'side', 'Top: elbows pinned at the sides, forear
 const hunchWrong = pose(lifter({ pitch: 14, flex: [2, 8, 15], head: -6, protract: 12, elev: 8, elbow: 60, pelvis: [0, 91, -4] }), 'side', 'Torso bent far forward with the upper back rounded, leaning onto the bar.');
 const hunchRight = pose(lifter({ elbow: 60 }), 'side', 'Chest up, back flat, slight forward lean from the hips.');
 
-const varRope = pose(lifter({ elbow: 4, grip: 22 }), 'front', 'Bottom with a rope: palms facing each other, rope ends spread apart beside the thighs (seen from the front, a little to the side of the column).', { handle: ROPE, camera: { yaw: 32, pitch: 8 } });
-const varReverse = pose(endF, 'side', 'Bottom with an underhand grip: palms facing up/forward on a straight bar, elbows at the sides.', {
-  marks: [{ type: 'label', at: { joint: 'handR', dy: -4, dz: 14 }, text: 'palms up', anchor: 'start' }],
-});
+// Rope: palms facing each other, hands close at the top, rope ends spread beside the thighs at the bottom (seen from
+// the front, a little to the side of the column).
+const ROPE_CAM = { yaw: 32, pitch: 8 };
+const varRopeStart = pose(lifter({ elbow: 95, grip: 8, palm: 'neutral' }), 'front', 'Top with a rope: elbows at the sides, hands close together, palms facing each other.', { handle: ROPE, camera: ROPE_CAM });
+const varRopeEnd = pose(lifter({ elbow: 4, grip: 22, palm: 'neutral' }), 'front', 'Bottom with a rope: palms facing each other, rope ends spread apart beside the thighs.', { handle: ROPE, camera: ROPE_CAM });
+// Reverse grip: palms up on the bar. Three-quarter view so the palms show.
+const varReverseStart = pose(lifter({ elbow: 95, palm: 'supinated' }), 'three-quarter', 'Top with an underhand grip: palms up on a straight bar, elbows at the sides.');
+const varReverseEnd = pose(lifter({ elbow: 4, palm: 'supinated' }), 'three-quarter', 'Bottom with an underhand grip: arms straight, palms facing forward, elbows at the sides.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -86,6 +92,8 @@ export default (): Record<string, Pose> => ({
   'elbows-drifting-right': driftRight,
   'hunched-over-wrong': hunchWrong,
   'hunched-over-right': hunchRight,
-  'var-rope': varRope,
-  'var-reverse-grip': varReverse,
+  'var-rope-start': varRopeStart,
+  'var-rope-end': varRopeEnd,
+  'var-reverse-grip-start': varReverseStart,
+  'var-reverse-grip-end': varReverseEnd,
 });

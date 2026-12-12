@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["gluteus-medius", "gluteus-minimus"], "secondary": ["tensor-fasciae-latae", "gluteus-maximus"] },
       "explanation": "Sitting upright with your back on the pad: the side glutes do most of the work, with help from the TFL.",
       "evidence": "limited",
-      "evidenceNote": "Follows from hip anatomy; few studies compare torso positions on this machine."
+      "evidenceNote": "Follows from hip anatomy; few studies compare torso positions on this machine.",
+      "animation": { "start": "hip-abduction-machine/var-upright-start", "end": "hip-abduction-machine/var-upright-end" }
     },
     {
       "id": "lean-forward",
@@ -46,7 +47,7 @@
       "explanation": "Leaning forward bends the hips more, which many lifters say lets them feel the glute max more. This comes from gym experience, not research.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only. There is a plausible anatomical reason (with the hip bent, the upper glute max fibers help move the thigh outward), but it has not been tested directly.",
-      "pose": "hip-abduction-machine/var-lean-forward"
+      "animation": { "start": "hip-abduction-machine/var-lean-forward-start", "end": "hip-abduction-machine/var-lean-forward-end" }
     }
   ],
   "mistakes": [
