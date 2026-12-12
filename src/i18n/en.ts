@@ -292,7 +292,7 @@ export const en = {
     resetLabel: 'Back to the original view',
     rotateHint: 'Drag to turn the figure.',
     hands: 'Hands',
-    handsLabel: 'Zoom in on the hands and wrists',
+    handsLabel: 'Show the hands and wrists close up',
     palmHint: 'The warm-coloured side of each hand is the palm.',
     stageLabel: (title: string) => `${title}. Drag, or use the arrow keys, to turn the figure; Home resets the view.`,
     marksNote: 'Arrows and angles are shown in the original view only.',

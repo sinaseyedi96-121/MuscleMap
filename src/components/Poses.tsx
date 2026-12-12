@@ -513,12 +513,13 @@ export function VariationTurntable({
   label: string;
   children: ReactNode;
 }) {
-  if (!state.list.length) return <>{children}</>;
   // No drag here: the row itself scrolls sideways on phones. The buttons turn every figure of the row.
+  // The wrapper is always there, so the cards are not rebuilt when the figures finish loading.
   const current = state.camera;
   return (
     <div className="var-stage" role="group" aria-label={label}>
       {children}
+      {state.list.length > 0 && (
       <ViewSwitcher
         current={current}
         defaultCam={state.defaultCam}
@@ -527,6 +528,7 @@ export function VariationTurntable({
         onPick={(v) => state.glide(VIEW_CAMERAS[v], current, state.defaultCam)}
         onReset={() => state.glide(null, current, state.defaultCam)}
       />
+      )}
     </div>
   );
 }
