@@ -30,12 +30,15 @@ interface Setup {
 }
 
 function lifter(t: number, curl = 0): Figure {
-  const f = figure({ pelvis: madd3(TOP_HIP, DOWN, t), pitch: PITCH - curl })
-    .spine({ flex: [curl * 0.75, curl * 0.25, 0] })
+  const at = madd3(TOP_HIP, DOWN, t);
+  if (!curl) return figure({ pelvis: at, pitch: PITCH }).head({ flex: 8 }).shoulder('both', { elevate: -4 });
+  // Hips rolled off the pad: the pelvis comes about 9 cm off the back pad (along its normal) and tilts back by
+  // `curl`; the lower back rounds (mid and upper segments flex) so the upper back stays under the shoulder pads.
+  const n = figure({ pelvis: at, pitch: PITCH }).frame('pelvis').z;
+  return figure({ pelvis: madd3(at, n, 9), pitch: PITCH - curl })
+    .spine({ flex: [0, curl * 0.6, curl * 0.6] })
     .head({ flex: 8 })
     .shoulder('both', { elevate: -4 });
-  if (curl) f.at('neck', lifter(t).j('neck'));
-  return f;
 }
 
 function ankleOf(s: Setup, sgn: number): V3 {
@@ -52,7 +55,7 @@ function build(s: Setup): Figure {
     const a = (PLATE_TILT - 12) * DEG;
     const foot = rotate3([0, Math.sin(a), Math.cos(a)], [0, 1, 0], sgn * toeOut * DEG);
     const toe: V3 = [sgn * Math.sin(toeOut * DEG), 0.2, Math.cos(toeOut * DEG)];
-    f.legTo(side, ankleOf(s, sgn), { foot, pole: s.knees === 'in' ? [-sgn * 0.35, 0.3, 1] : toe });
+    f.legTo(side, ankleOf(s, sgn), { foot, pole: s.knees === 'in' ? [-sgn * 0.07, 0.3, 1] : toe });
   }
   // Hands on the handles just outside and in front of the shoulder pads.
   const base = lifter(s.t);
@@ -101,7 +104,7 @@ const BOTTOM: Setup = { t: 39 };
 const start = pose(TOP, 'side', 'Top: back flat on the pad, shoulders under the pads, legs almost straight, feet shoulder-width on the plate.');
 const end = pose(BOTTOM, 'side', 'Bottom: thighs at least parallel to the footplate, knees forward over the toes, back and hips on the pad.');
 
-const curlWrong = pose({ t: 48, curl: 36 }, 'side', 'Bottom, very deep: hips rolled forward off the back pad, lower back rounded.');
+const curlWrong = pose({ t: 42, curl: 24 }, 'side', 'Bottom, very deep: hips rolled forward off the back pad, lower back rounded.');
 const curlRight = pose(BOTTOM, 'side', 'Bottom: hips and lower back flat on the pad.');
 
 const MID: Setup = { t: 22 };

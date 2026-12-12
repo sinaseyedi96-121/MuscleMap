@@ -63,7 +63,7 @@ const END: Setup = { hinge: 18, flex: -14, knee: 8 };
 const start = pose(START, 'side', 'Start: facing the machine, hands on the frame, torso hinged slightly forward, standing on the left leg; right leg just in front of the hip, cuff to the low pulley.');
 const end = pose(END, 'side', 'End: right leg pushed back, hip a little past straight, knee nearly straight; pelvis and lower back unchanged.');
 
-const archWrong = pose({ hinge: 8, flex: -26, knee: 6, spine: [-18, -12, -2], head: -4 }, 'side', 'End: right leg high behind, lower back clearly arched, chest lifted.');
+const archWrong = pose({ hinge: 38, flex: -30, knee: 6, spine: [-14, -8, 0], head: -9 }, 'side', 'End: right leg high behind, lower back clearly arched, chest lifted.');
 const archRight = pose(END, 'side', 'End: hip just past straight, lower back neutral.');
 
 const openWrong = pose({ ...END, open: 24, flex: -22, abd: 24 }, 'back', 'End, seen from behind: pelvis turned open toward the working side, leg swinging up and out.');

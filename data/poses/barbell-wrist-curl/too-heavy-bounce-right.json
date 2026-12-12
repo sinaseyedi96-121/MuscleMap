@@ -15,6 +15,7 @@
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "none", "length": 130 }
   ],
   "marks": [
-    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.5 }, "dashed": true }
+    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.5 }, "dashed": true },
+    { "type": "label", "at": { "joint": "wristR", "dy": 27, "dz": -6 }, "text": "about 45°", "anchor": "middle" }
   ]
 }

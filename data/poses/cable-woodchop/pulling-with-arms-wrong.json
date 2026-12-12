@@ -1,6 +1,6 @@
 {
-  "view": "front",
-  "note": "Mid-pull: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.",
+  "view": "top",
+  "note": "Mid-pull, seen from above: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.",
   "joints": {
     "head": [-1, 161.6, 7], "neck": [-0.7, 143.7, 5], "thorax": [-0.5, 120.8, 3.2], "lumbar": [-0.1, 104, 0.8], "pelvis": [0, 89, 0],
     "shoulderR": [-18.8, 139, -0.2], "elbowR": [-26.5, 116.6, 22.8], "wristR": [-5.5, 131.7, 25.6], "handR": [-3.3, 130.2, 32.7],

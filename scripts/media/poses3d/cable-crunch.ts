@@ -61,7 +61,7 @@ function lifter(o: Opt): Figure {
   }
   return f;
 }
-const pose = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: PROPS });
+const pose = (f: Figure, view: Pose['view'], note: string, camera?: { yaw: number; pitch: number }): Pose => f.pose(view, { note, props: PROPS, camera });
 
 const TOP = seg(10, 4, 2);
 const CURL = seg(10, 30, 32);
@@ -76,7 +76,8 @@ const yankRight = pose(endF, 'side', 'Hands fixed beside the head, ribs curled t
 const hingeWrong = pose(lifter({ thigh: -30, pitch: 52, spine: seg(2, -2, 2), head: 0 }), 'side', 'Spine straight, torso tipping forward from the hips, hips sitting back behind the knees.');
 const hingeRight = pose(endF, 'side', 'Hips still over the knees, spine curling down.');
 
-const varTwist = pose(lifter({ spine: CURL, head: 6, twist: [0, 12, 18] }), 'three-quarter', 'Bottom, twisting: trunk curled and turned so the right elbow travels toward the left knee.');
+// Seen from behind and above: the turned shoulders show (from the front the weight stack hides the lifter).
+const varTwist = pose(lifter({ spine: CURL, head: 6, twist: [0, 16, 24] }), 'back', 'Bottom, twisting: trunk curled and turned about 40° so the right elbow travels toward the left knee.', { yaw: 180, pitch: 35 });
 
 export default (): Record<string, Pose> => ({
   start,

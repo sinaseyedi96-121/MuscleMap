@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 68, "pitch": 5 },
   "note": "Bottom: thighs about parallel, torso fairly upright, knees forward over the toes, heels down, elbows high.",
   "joints": {
     "head": [0, 122.6, -6.6], "neck": [0, 104.6, -5.7], "thorax": [0, 81.6, -7.1], "lumbar": [0, 64.9, -9.9], "pelvis": [0, 50, -12],

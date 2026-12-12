@@ -68,7 +68,7 @@ const start = pose(startF, 'Start: kneeling, hips over the knees, arms straight,
 const end = pose(endF, 'Rolled out: body nearly straight from knees to shoulders, arms reaching forward, wheel well in front of the head.');
 
 const LINE: Mark[] = [{ type: 'line', from: 'kneeR', to: 'shoulderR', dashed: true }];
-const sagWrong = pose(kneeling({ thigh: 80, pitch: 71, flex: [-16, -6, 2], head: -14 }), 'Hips dropped below the knee–shoulder line, lower back clearly arched.', LINE);
+const sagWrong = pose(kneeling({ thigh: 81, pitch: 90, flex: [-14, -14, -4], head: -16 }), 'Hips dropped below the knee–shoulder line, lower back clearly arched.', LINE);
 const sagRight = pose(endF, 'A straight line from knees to shoulders, pelvis tucked.', LINE);
 
 const pikeWrong = pose(kneeling({ thigh: 14, pitch: 82, flex: [6, 6, 4], head: -6 }), 'Hips pushed back and up, bent about 90°, arms only partly forward.');

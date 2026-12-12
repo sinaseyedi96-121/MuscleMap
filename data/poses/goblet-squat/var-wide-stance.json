@@ -2,13 +2,13 @@
   "view": "front",
   "note": "Wide stance, bottom: feet about 1.5 times shoulder width, toes out about 30°, knees over the toes.",
   "joints": {
-    "head": [0, 119.4, 3.9], "neck": [0, 101.5, 2.6], "thorax": [0, 79, -2.3], "lumbar": [0, 62.7, -7.1], "pelvis": [0, 48, -10],
-    "shoulderR": [-18.8, 96.4, 2.5], "elbowR": [-23.2, 64.8, 10.9], "wristR": [-6.5, 83.8, 16.9], "handR": [-3.1, 90.2, 18.8],
+    "head": [0, 119, 5.9], "neck": [0, 101.1, 4.1], "thorax": [0, 78.8, -1.5], "lumbar": [0, 62.6, -6.7], "pelvis": [0, 48, -10],
+    "shoulderR": [-18.8, 96, 3.9], "elbowR": [-22.9, 64.4, 12.4], "wristR": [-6.5, 83.8, 17.9], "handR": [-3.1, 90.2, 19.8],
     "hipR": [-9, 48, -10], "kneeR": [-32.2, 40.2, 26.6], "ankleR": [-26, 7, 0], "toeR": [-35.5, 3, 16.5],
-    "shoulderL": [18.8, 96.4, 2.5], "elbowL": [23.2, 64.8, 10.9], "wristL": [6.5, 83.8, 16.9], "handL": [3.1, 90.2, 18.8],
+    "shoulderL": [18.8, 96, 3.9], "elbowL": [22.9, 64.4, 12.4], "wristL": [6.5, 83.8, 17.9], "handL": [3.1, 90.2, 19.8],
     "hipL": [9, 48, -10], "kneeL": [32.2, 40.2, 26.6], "ankleL": [26, 7, 0], "toeL": [35.5, 3, 16.5]
   },
   "props": [
-    { "type": "dumbbell", "at": [0, 82.3, 19.9], "axis": [0, 1, 0] }
+    { "type": "dumbbell", "at": [0, 82.3, 17.4], "axis": [0, 1, 0] }
   ]
 }

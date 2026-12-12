@@ -23,6 +23,8 @@ interface Setup {
   bar?: { down: number; out: number };
   knees?: 'in';
   barZ?: number;
+  /** Fixed whole-body lean (degrees) instead of solving it so the bar sits over the middle of the foot. */
+  lean?: number;
 }
 const RACK = { down: 4, out: 12 };
 
@@ -40,7 +42,7 @@ function build(s: Setup, pitch: number): Figure {
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     const toe: V3 = [sgn * Math.sin(TOE_OUT * DEG), 0, Math.cos(TOE_OUT * DEG)];
-    const pole: V3 = s.knees === 'in' ? [-sgn * 0.3, 0, 1] : toe;
+    const pole: V3 = s.knees === 'in' ? [-sgn * 0.09, 0, 1] : toe;
     f.legTo(side, [sgn * STANCE, 7, 0], { pole, foot: 'flat', toeOut: TOE_OUT });
   }
   const c = f.frame('chest');
@@ -68,6 +70,7 @@ function build(s: Setup, pitch: number): Figure {
 }
 
 function solve(s: Setup): Figure {
+  if (s.lean !== undefined) return build(s, s.lean);
   let lo = -20;
   let hi = 70;
   for (let i = 0; i < 40; i++) {
@@ -79,19 +82,22 @@ function solve(s: Setup): Figure {
 }
 
 const barbell = (f: Figure, s: Setup): Prop => ({ type: 'barbell', at: barOf(f, s), plates: 'large' });
-const pose = (f: Figure, s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [barbell(f, s)], marks });
+const pose = (f: Figure, s: Setup, view: Pose['view'], note: string, marks?: Mark[], camera?: { yaw: number; pitch: number }): Pose =>
+  f.pose(view, { note, props: [barbell(f, s)], marks, camera });
+/** Side camera turned a little toward the front, so the see-through end plate does not cover the rack position. */
+const SIDE_TURNED = { yaw: 68, pitch: 5 };
 
 const STAND: Setup = { pelvis: [93.6, -1], spine: [0, 0, 0], head: 0 };
 const BOTTOM: Setup = { pelvis: [50, -12], spine: [-4, -2, 0], head: -12 };
 
-const start = pose(solve(STAND), STAND, 'side', 'Standing tall, bar on the front of the shoulders, fingertips under the bar, elbows high.');
+const start = pose(solve(STAND), STAND, 'side', 'Standing tall, bar on the front of the shoulders, fingertips under the bar, elbows high.', undefined, SIDE_TURNED);
 const endF = solve(BOTTOM);
-const end = pose(endF, BOTTOM, 'side', 'Bottom: thighs about parallel, torso fairly upright, knees forward over the toes, heels down, elbows high.');
+const end = pose(endF, BOTTOM, 'side', 'Bottom: thighs about parallel, torso fairly upright, knees forward over the toes, heels down, elbows high.', undefined, SIDE_TURNED);
 
 // Elbows dropping: upper arms pointing down, upper back rounded, torso tipped forward, bar rolling forward.
-const DROP: Setup = { ...BOTTOM, spine: [4, 12, 16], head: 4, arms: 'dropped', bar: { down: 6, out: 14 } };
-const dropWrong = pose(solve(DROP), DROP, 'side', 'Bottom: elbows dropped, upper back rounded, torso tipped forward, bar rolling forward.');
-const dropRight = pose(endF, BOTTOM, 'side', 'Bottom: elbows high, upper arms near level, chest up.');
+const DROP: Setup = { ...BOTTOM, spine: [2, 12, 18], head: 6, arms: 'dropped', bar: { down: 6, out: 16 }, lean: 4 };
+const dropWrong = pose(solve(DROP), DROP, 'side', 'Bottom: elbows dropped, upper back rounded, torso tipped forward, bar rolling forward.', undefined, SIDE_TURNED);
+const dropRight = pose(endF, BOTTOM, 'side', 'Bottom: elbows high, upper arms near level, chest up.', undefined, SIDE_TURNED);
 
 // Knees caving, front view, rising from the bottom.
 const MID: Setup = { pelvis: [64, -9], spine: [-4, -2, 0], head: -8 };

@@ -1,4 +1,4 @@
-import type { Pose } from '../../../src/schema/pose';
+import type { Pose, Prop } from '../../../src/schema/pose';
 import { add3, figure, mul3, type Figure } from '../fk3d';
 
 /*
@@ -44,7 +44,7 @@ function lifter(o: Opt): Figure {
   }
   return f;
 }
-const pose = (f: Figure, view: Pose['view'], note: string, camera?: { yaw: number; pitch: number }): Pose => f.pose(view, { note, camera });
+const pose = (f: Figure, view: Pose['view'], note: string, camera?: { yaw: number; pitch: number }, props?: Prop[]): Pose => f.pose(view, { note, camera, props });
 /** The near arm hides the head in a pure side view; turn a little toward the front. */
 const NECK_CAM = { yaw: 62, pitch: 14 };
 
@@ -59,7 +59,20 @@ const yankWrong = pose(lifter({ spine: seg(0, 5, 8), head: 46, arms: 'pulling' }
 const yankRight = pose(lifter({ spine: CURL, head: 8, arms: 'beside-head' }), 'side', 'Fingertips light beside the head, a gap between chin and chest, upper back curled.', NECK_CAM);
 
 // Sitting all the way up: pelvis tipped up, hips bent, the whole trunk raised ~75°.
-const sitWrong = pose(lifter({ spine: seg(14, 12, 6), head: 8, pitch: -48 }), 'side', 'Torso raised almost to sitting (about 75°), lower back off the floor, hips bent.');
+// The feet are hooked under a padded bar (the fix asks for the feet free, so the right figure has none).
+const FOOT_ANCHOR: Prop[] = [
+  { type: 'roller', at: [0, 14, 64], r: 5, axis: [1, 0, 0], length: 50 },
+  { type: 'frame', from: [-27, 14, 64], to: [-27, 0, 64], width: 3.5 },
+  { type: 'frame', from: [27, 14, 64], to: [27, 0, 64], width: 3.5 },
+  { type: 'frame', from: [-27, 0, 64], to: [27, 0, 64], width: 3.5 },
+];
+const sitWrong = pose(
+  lifter({ spine: seg(14, 12, 6), head: 8, pitch: -48 }),
+  'side',
+  'Feet hooked under a pad, torso raised almost to sitting (about 75°), lower back off the floor, hips bent.',
+  undefined,
+  FOOT_ANCHOR,
+);
 const sitRight = pose(endF, 'side', 'Only the shoulder blades off the floor, lower back down.');
 
 const varTwist = pose(lifter({ spine: CURL, head: 8, twist: [0, 12, 20] }), 'three-quarter', 'Top, twisting: right shoulder curled up toward the left knee, trunk turned about 25°.');

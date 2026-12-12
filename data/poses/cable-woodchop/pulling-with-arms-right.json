@@ -1,6 +1,6 @@
 {
-  "view": "front",
-  "note": "Mid-pull: arms long, the handle moved by turning the shoulders and hips.",
+  "view": "top",
+  "note": "Mid-pull, seen from above: arms long, the handle moved by turning the shoulders and hips.",
   "joints": {
     "head": [1.5, 161.2, 10.7], "neck": [1.1, 143.4, 7.9], "thorax": [0.7, 120.6, 4.9], "lumbar": [0.2, 103.9, 1.6], "pelvis": [0, 89, 0],
     "shoulderR": [-16.6, 137.8, 13.9], "elbowR": [-10.8, 115.6, 37.6], "wristR": [6.1, 121.4, 56.6], "handR": [8.2, 119.9, 63.6],

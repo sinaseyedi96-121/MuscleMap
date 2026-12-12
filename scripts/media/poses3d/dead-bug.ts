@@ -19,6 +19,10 @@ interface Opt {
   spine?: [number, number, number];
   pelvisTilt?: number;
   head?: number;
+  /** Right leg (default: the 90/90 table). */
+  legR?: LegSpec;
+  /** Keep the pelvis (sacrum) on the floor instead of keeping the upper back down by moving the whole body. */
+  sacrumDown?: boolean;
 }
 function lifter(o: Opt): Figure {
   const f = figure({ pelvis: [0, 11, 0], pitch: -90 + (o.pelvisTilt ?? 0) })
@@ -27,11 +31,11 @@ function lifter(o: Opt): Figure {
     .shoulder('both', { protract: 4 })
     .arm('R', { plane: 88, elbow: 3, ...(o.armR ?? UP) })
     .arm('L', UP)
-    .leg('R', TABLE)
+    .leg('R', o.legR ?? TABLE)
     .leg('L', o.legL ?? TABLE);
   // Keep the upper back on the floor whatever the pelvis and lower back do.
   const n = f.j('neck');
-  if (n[1] !== 11) f.at('pelvis', [0, 11 - (n[1] - 11), 0]);
+  if (!o.sacrumDown && n[1] !== 11) f.at('pelvis', [0, 11 - (n[1] - 11), 0]);
   if (o.legLTo) f.legTo('L', o.legLTo, { pole: [0.1, 1, 0.3], foot: [0, 0.55, 0.85] });
   return f;
 }
@@ -44,9 +48,19 @@ const endF = lifter({ armR: REACH, legL: LOW_LEG });
 const start = pose(startF, 'Start: lying on the back, arms straight up over the shoulders, hips and knees bent 90°, lower back flat.');
 const end = pose(endF, 'Right arm lowered back beside the head, left leg straightened to hover just above the floor, lower back flat.');
 
-// Lower back arched off the floor, pelvis tipped forward, the straight leg low.
+// Lower back arched off the floor: the pelvis tips forward (sacrum and upper back stay down), the lumbar point rises
+// and the mid back bends back down to the floor. The right leg stays in its 90/90 position (hip flexion corrected
+// for the pelvic tilt); the straight left leg is a little lower than in the right figure.
+const TILT = 28;
 const archWrong = pose(
-  lifter({ armR: REACH, legL: { flex: 30, knee: 0, ankle: 15, abd: 2, toeOut: 0 }, pelvisTilt: 24, spine: seg(-34, -6, 2) }),
+  lifter({
+    armR: REACH,
+    pelvisTilt: TILT,
+    sacrumDown: true,
+    spine: [0, -TILT - 26, 28],
+    legR: { ...TABLE, flex: 90 + TILT },
+    legL: { flex: 20 + TILT, knee: 0, ankle: 15, abd: 2, toeOut: 0 },
+  }),
   'Left leg low and straight, lower back clearly arched off the floor, pelvis tipped forward.',
 );
 const archRight = pose(lifter({ armR: REACH, legL: { flex: 30, knee: 0, ankle: 15, abd: 2, toeOut: 0 } }), 'Leg lowered only as far as the lower back stays flat on the floor.');

@@ -2,13 +2,13 @@
   "view": "side",
   "note": "Bottom: deep squat, chest up, elbows inside the knees, whole foot flat.",
   "joints": {
-    "head": [0, 114.8, 7.7], "neck": [0, 97, 4.7], "thorax": [0, 75.2, -2.4], "lumbar": [0, 59.4, -8.8], "pelvis": [0, 45, -13],
-    "shoulderR": [-18.8, 92, 4.1], "elbowR": [-24.6, 60.2, 10.8], "wristR": [-6.5, 77.8, 17], "handR": [-3.1, 84.2, 18.9],
+    "head": [0, 114.2, 9.6], "neck": [0, 96.5, 6.1], "thorax": [0, 74.9, -1.6], "lumbar": [0, 59.3, -8.4], "pelvis": [0, 45, -13],
+    "shoulderR": [-18.8, 91.5, 5.4], "elbowR": [-24, 59.7, 12.5], "wristR": [-6.5, 78, 18.1], "handR": [-3.1, 84.5, 20],
     "hipR": [-9, 45, -13], "kneeR": [-24.4, 39, 27.8], "ankleR": [-17, 7, 0], "toeR": [-23.5, 3, 17.9],
-    "shoulderL": [18.8, 92, 4.1], "elbowL": [24.6, 60.2, 10.8], "wristL": [6.5, 77.8, 17], "handL": [3.1, 84.2, 18.9],
+    "shoulderL": [18.8, 91.5, 5.4], "elbowL": [24, 59.7, 12.5], "wristL": [6.5, 78, 18.1], "handL": [3.1, 84.5, 20],
     "hipL": [9, 45, -13], "kneeL": [24.4, 39, 27.8], "ankleL": [17, 7, 0], "toeL": [23.5, 3, 17.9]
   },
   "props": [
-    { "type": "dumbbell", "at": [0, 76.3, 20], "axis": [0, 1, 0] }
+    { "type": "dumbbell", "at": [0, 76.5, 17.6], "axis": [0, 1, 0] }
   ]
 }

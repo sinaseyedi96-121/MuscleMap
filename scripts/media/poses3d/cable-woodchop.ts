@@ -92,8 +92,8 @@ const twistWrong = pose(
 );
 const twistRight = pose(endF, 'top', 'End, seen from above: back foot pivoted, hips turned with the shoulders, chest up.');
 
-const armsWrong = pose(lifter({ yaw: -8, twist: [-2, -4, -4], hands: { dir: [-0.1, -0.35, 1], reach: 30 }, pole: [1, -0.6, -0.3] }), 'front', 'Mid-pull: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.');
-const armsRight = pose(lifter({ yaw: 8, twist: [2, 4, 4], pitch: 6, hands: { dir: [0.15, -0.35, 1] }, pole: [0.3, -1, 0.3] }), 'front', 'Mid-pull: arms long, the handle moved by turning the shoulders and hips.');
+const armsWrong = pose(lifter({ yaw: -8, twist: [-2, -4, -4], hands: { dir: [-0.1, -0.35, 1], reach: 30 }, pole: [1, -0.6, -0.3] }), 'top', 'Mid-pull, seen from above: elbows bent sharply, hands pulled to the chest, shoulders and hips barely turned.');
+const armsRight = pose(lifter({ yaw: 8, twist: [2, 4, 4], pitch: 6, hands: { dir: [0.15, -0.35, 1] }, pole: [0.3, -1, 0.3] }), 'top', 'Mid-pull, seen from above: arms long, the handle moved by turning the shoulders and hips.');
 
 const varLow = pose(
   lifter({ yaw: -28, twist: [-4, -8, -8], pitch: 16, flex: [4, 6, 4], pelvis: [-2, 84, 0], hands: { dir: [-0.4, -0.8, 0.45] }, pivotL: true, pole: [0.6, 0, -1] }),

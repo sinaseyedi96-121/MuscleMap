@@ -1,11 +1,12 @@
 {
-  "view": "three-quarter",
-  "note": "Bottom, twisting: trunk curled and turned so the right elbow travels toward the left knee.",
+  "view": "back",
+  "camera": { "yaw": 180, "pitch": 35 },
+  "note": "Bottom, twisting: trunk curled and turned about 40° so the right elbow travels toward the left knee.",
   "joints": {
-    "head": [6.2, 85.3, 47.8], "neck": [2.5, 83.4, 30.3], "thorax": [0, 76.9, 8.4], "lumbar": [0, 64.2, -3], "pelvis": [0, 49.6, -6.1],
-    "shoulderR": [-13.3, 72, 30.2], "elbowR": [8.2, 50.5, 43.1], "wristR": [1.8, 75.4, 47.5], "handR": [4.4, 73.6, 54.2],
+    "head": [8.1, 85.8, 47.3], "neck": [3.4, 83.5, 30.1], "thorax": [0, 76.9, 8.4], "lumbar": [0, 64.2, -3], "pelvis": [0, 49.6, -6.1],
+    "shoulderR": [-10.6, 70, 31.1], "elbowR": [14.7, 51.8, 41.8], "wristR": [5.2, 75.3, 47.1], "handR": [8.6, 73.9, 53.7],
     "hipR": [-9, 49.6, -6.1], "kneeR": [-10, 6, 0], "ankleR": [-11, 8, -42.9], "toeR": [-11, 3.3, -61.9],
-    "shoulderL": [19.4, 87.9, 21.7], "elbowL": [29.1, 60.7, 37.7], "wristL": [15.8, 82.2, 43.8], "handL": [18.4, 80.4, 50.6],
+    "shoulderL": [18.7, 90.6, 20.3], "elbowL": [33.5, 64.9, 34.9], "wristL": [17.7, 84.2, 42.5], "handL": [21.1, 82.7, 49],
     "hipL": [9, 49.6, -6.1], "kneeL": [10, 6, 0], "ankleL": [11, 8, -42.9], "toeL": [11, 3.3, -61.9]
   },
   "props": [

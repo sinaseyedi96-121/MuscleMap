@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 68, "pitch": 5 },
   "note": "Standing tall, bar on the front of the shoulders, fingertips under the bar, elbows high.",
   "joints": {
     "head": [0, 166.3, -7.2], "neck": [0, 148.3, -6.4], "thorax": [0, 125.5, -3.2], "lumbar": [0, 108.5, -2.5], "pelvis": [0, 93.6, -1],

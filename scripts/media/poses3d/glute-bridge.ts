@@ -61,7 +61,7 @@ function place(s: Setup, pitch: number): Figure {
       f.leg('L', s.liftL);
       continue;
     }
-    const pole: V3 = s.knees === 'in' ? [-sgn * 0.2, 1, 0.25] : [sgn * 0.12, 1, 0.3];
+    const pole: V3 = s.knees === 'in' ? [-sgn * 0.12, 1, 0.25] : [sgn * 0.12, 1, 0.3];
     f.legTo(side, [sgn * ANKLE_X, 7, az], { foot: flat(sgn), pole });
   }
   // Arms on the floor by the sides, palms down, reaching toward the feet.

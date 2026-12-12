@@ -46,14 +46,13 @@ function travelFor(bend: number, stance = ANKLE_X, feet = 0): number {
 const travelOf = (s: Setup): number => s.travel ?? travelFor(s.bend, s.stance ?? ANKLE_X, s.feet ?? 0);
 
 function lifter(curl = 0): Figure {
-  const f = figure({ pelvis: HIP, pitch: PITCH - curl })
-    .spine({ flex: [curl * 0.75, curl * 0.25, 0] })
-    .head({ flex: 22 });
-  if (curl) {
-    // The upper back stays on the backrest: put the base of the neck where it is without the curl.
-    f.at('neck', lifter(0).j('neck'));
-  }
-  return f;
+  if (!curl) return figure({ pelvis: HIP, pitch: PITCH }).head({ flex: 22 });
+  // Hips rolled up: the pelvis comes about 9 cm off the seat (along the backrest's normal) and tilts back by `curl`;
+  // the lower back rounds (flexion in the mid and upper segments) so the upper back stays on the backrest.
+  const n = figure({ pelvis: HIP, pitch: PITCH }).frame('pelvis').z;
+  return figure({ pelvis: madd3(HIP, n, 9), pitch: PITCH - curl })
+    .spine({ flex: [0, curl * 0.6, curl * 0.6] })
+    .head({ flex: 16 });
 }
 
 function build(s: Setup): Figure {
@@ -67,7 +66,7 @@ function build(s: Setup): Figure {
     // Sole flat on the plate, toes up the plate and turned out.
     const foot = norm3(rotate3(norm3(add3(mul3(P, 19), mul3(D, 4.5))), D, sgn * toeOut * DEG));
     let pole: V3 = [sgn * 0.25, 1, 0.1];
-    if (s.knees === 'in') pole = [-sgn * 0.5, 1, 0.1];
+    if (s.knees === 'in') pole = [-sgn * 0.05, 1, 0.1];
     if (s.knees === 'locked') pole = [0, -1, -0.3]; // knee pushed slightly the wrong way
     f.legTo(side, ankle, { foot, pole });
   }
@@ -89,15 +88,23 @@ function machine(s: Setup): Prop[] {
   const t = travelOf(s);
   const plateC = madd3(madd3(RAIL0, D, t - 7), P, 8);
   const side = norm3(cross3(D, P));
+  // Lower edge of the footplate, on the rail line.
+  const low = madd3(plateC, P, -22);
   return [
     { type: 'pad', from: [0, 30, -14], to: [0, 30, 18], thickness: 8, width: 42 },
     { type: 'pad', from: padLine(-4), to: padLine(68), thickness: 8, width: 44 },
     { type: 'frame', from: [0, 26, 0], to: [0, 0, 0], width: 5 },
     { type: 'frame', from: padLine(20), to: [0, 0, -40], width: 5 },
     { type: 'frame', from: [0, 0, -45], to: [0, 0, 150], width: 5 },
-    // Rails (fixed) from the floor up past the plate.
-    { type: 'frame', from: [-38, 8, 32], to: [-38, 118, 142], width: 4 },
-    { type: 'frame', from: [38, 8, 32], to: [38, 118, 142], width: 4 },
+    // Rails (fixed) from the floor up past the plate, right under the footplate's lower edge, each with a carriage
+    // (a short sleeve) that the footplate rides on.
+    { type: 'frame', from: [-38, 4, -2], to: [-38, 122, 116], width: 4 },
+    { type: 'frame', from: [38, 4, -2], to: [38, 122, 116], width: 4 },
+    { type: 'frame', from: madd3(madd3(low, D, -14), side, -38), to: madd3(madd3(low, D, 10), side, -38), width: 7 },
+    { type: 'frame', from: madd3(madd3(low, D, -14), side, 38), to: madd3(madd3(low, D, 10), side, 38), width: 7 },
+    // Rail feet.
+    { type: 'frame', from: [-38, 0, -6], to: [-38, 6, -2], width: 4 },
+    { type: 'frame', from: [38, 0, -6], to: [38, 6, -2], width: 4 },
     // Footplate (moves with the sled).
     { type: 'pad', from: madd3(plateC, P, -24), to: madd3(plateC, P, 30), thickness: 4, width: 82, widthAxis: side },
     { type: 'plates', at: madd3(madd3(plateC, D, 8), side, -50), axis: side, plates: 'medium' },
@@ -116,29 +123,36 @@ const BOTTOM: Setup = { bend: 95 };
 const start = pose(TOP, 'side', 'Top: legs almost straight with soft knees, back and hips flat on the pads, hands on the handles.');
 const end = pose(BOTTOM, 'side', 'Bottom: knees bent about 95°, hips and lower back still on the pad.');
 
-const curlWrong = pose({ bend: 128, curl: 26 }, 'side', 'Bottom: knees near the chest, hips rolled up off the pad, lower back rounded.');
-const curlRight = pose(BOTTOM, 'side', 'Bottom: lowered only as far as the hips and lower back stay on the pad.');
+const curlWrong = pose({ bend: 118, curl: 24 }, 'side', 'Bottom: knees near the chest, hips rolled up off the pad, lower back rounded.', {
+  marks: [{ type: 'label', at: [0, 12, 34], text: 'hips off the seat', anchor: 'middle' }],
+});
+const curlRight = pose(BOTTOM, 'side', 'Bottom: lowered only as far as the hips and lower back stay on the pad.', {
+  marks: [{ type: 'label', at: [0, 12, 34], text: 'hips on the seat', anchor: 'middle' }],
+});
 
-const lockWrong = pose({ bend: 6, knees: 'locked' }, 'side', 'Top: knees snapped fully straight, bent slightly backward.', {
+const lockWrong = pose({ bend: 3, knees: 'locked' }, 'side', 'Top: knees snapped fully straight, bent slightly backward.', {
   marks: [{ type: 'angle', at: 'kneeR', a: 'hipR', b: 'ankleR', label: 'locked' }],
 });
-const lockRight = pose(TOP, 'side', 'Top: legs almost straight, knees soft.', {
+const lockRight = pose({ bend: 20 }, 'side', 'Top: legs almost straight, knees soft.', {
   marks: [{ type: 'angle', at: 'kneeR', a: 'hipR', b: 'ankleR', label: 'soft' }],
 });
 
 const MID: Setup = { bend: 70 };
-const caveWrong = pose({ ...MID, knees: 'in' }, 'front', 'Seen from the platform: knees collapsing toward each other.', {
+/** From above and behind the head, looking down the legs to the footplate (the plate hides the knees from the front). */
+const TOP_BACK = { yaw: 180, pitch: 55 };
+const caveWrong = pose({ ...MID, knees: 'in' }, 'back', 'Seen from behind the head, down the legs: knees collapsing toward each other.', {
+  camera: TOP_BACK,
   marks: [
     { type: 'arrow', from: { joint: 'kneeR', dx: -22 }, to: { joint: 'kneeR', dx: -7 } },
     { type: 'arrow', from: { joint: 'kneeL', dx: 22 }, to: { joint: 'kneeL', dx: 7 } },
   ],
 });
-const caveRight = pose(MID, 'front', 'Seen from the platform: knees in line with the toes.');
+const caveRight = pose(MID, 'back', 'Seen from behind the head, down the legs: knees in line with the toes.', { camera: TOP_BACK });
 
 // ---- variations: feet moved on the plate; the bottom is where the knees reach their usual bend for that foot spot.
 const varHigh = pose({ bend: 80, feet: 13 }, 'side', 'Feet high on the plate, bottom: knees bent less (about 100°), hips bent more.');
 const varLow = pose({ bend: 108, feet: -12 }, 'side', 'Feet low on the plate, bottom: knees bent more and far forward over the toes, heels still down.');
-const varWide = pose({ bend: 95, stance: 27, toeOut: 30 }, 'front', 'Feet wide, bottom: feet wider than the shoulders, toes out about 30°, knees over the toes.');
+const varWide = pose({ bend: 95, stance: 27, toeOut: 30 }, 'back', 'Feet wide, bottom: feet wider than the shoulders, toes out about 30°, knees over the toes.', { camera: TOP_BACK });
 
 export default (): Record<string, Pose> => ({
   start,

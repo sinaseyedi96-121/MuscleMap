@@ -26,7 +26,7 @@ interface Setup {
   /** Heels on a plate this high (cm). */
   heel?: number;
 }
-const CHEST = { down: 15, out: 21 };
+const CHEST = { down: 15, out: 17.5 };
 
 function dbCentre(f: Figure, s: Setup): V3 {
   const c = f.frame('chest');
@@ -43,7 +43,7 @@ function build(s: Setup, pitch: number): Figure {
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     const toe: V3 = [sgn * Math.sin(toeOut * DEG), 0, Math.cos(toeOut * DEG)];
-    const pole: V3 = s.knees === 'in' ? [-sgn * 0.16, 0, 1] : toe;
+    const pole: V3 = s.knees === 'in' ? [-sgn * 0.09, 0, 1] : toe;
     const heel = s.heel ?? 0;
     const ankle: V3 = [sgn * stance, 7 + heel, 0];
     let foot: V3 | 'flat' = 'flat';
@@ -59,7 +59,7 @@ function build(s: Setup, pitch: number): Figure {
   const db = dbCentre(f, s);
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
-    f.armTo(side, add3(db, [sgn * 6.5, 1.5, -3]), { pole: [sgn * 0.35, -1, 0.1], hand: [-sgn * 0.45, 0.85, 0.25] });
+    f.armTo(side, add3(db, [sgn * 6.5, 1.5, 0.5]), { pole: [sgn * 0.35, -1, 0.1], hand: [-sgn * 0.45, 0.85, 0.25] });
   }
   return f;
 }
@@ -114,7 +114,7 @@ const endF = solve(BOTTOM);
 const end = pose(endF, BOTTOM, 'side', 'Bottom: deep squat, chest up, elbows inside the knees, whole foot flat.');
 
 // Chest dropping: trunk folded toward the thighs, back rounded, the dumbbell sagging away from the chest.
-const SLUMP: Setup = { ...BOTTOM, spine: [18, 20, 18], head: 6, hold: { down: 20, out: 23 } };
+const SLUMP: Setup = { ...BOTTOM, spine: [18, 20, 18], head: 6, hold: { down: 20, out: 19.5 } };
 const dropWrong = pose(solve(SLUMP), SLUMP, 'side', 'Bottom: chest dropped toward the thighs, back rounded.');
 const dropRight = pose(endF, BOTTOM, 'side', 'Bottom: chest up, neutral spine, weight held against the chest.');
 

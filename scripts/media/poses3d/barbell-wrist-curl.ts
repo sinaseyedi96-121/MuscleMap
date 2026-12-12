@@ -52,8 +52,12 @@ const start = pose(startF, 'Bottom: seated, forearms on the thighs, palms up, wr
 const end = pose(endF, 'Top: forearms still on the thighs, wrists curled up about 50°.');
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.5 }, dashed: true }];
-const bounceWrong = pose(lifter({ wrist: -85 }), 'Bottom: heavy bar dropped so the wrists bend back as far as they go, hands nearly vertical.', { marks: FORE_LINE });
-const bounceRight = pose(startF, 'Bottom: wrists bent back about 45°, a comfortable stretch.', { marks: FORE_LINE });
+// The ring sits on the wrist and hides the small hand, so a label above it names the bend.
+const bendMark = (text: string): Mark[] => [...FORE_LINE, { type: 'label', at: { joint: 'wristR', dy: 27, dz: -6 }, text, anchor: 'middle' }];
+const bounceWrong = pose(lifter({ wrist: -85 }), 'Bottom: heavy bar dropped so the wrists bend back as far as they go, hands nearly vertical.', {
+  marks: bendMark('fully back'),
+});
+const bounceRight = pose(startF, 'Bottom: wrists bent back about 45°, a comfortable stretch.', { marks: bendMark('about 45°') });
 
 const liftWrong = pose(lifter({ wrist: 35, lift: [0, 16, -6] }), 'Top: forearms and elbows lifted off the thighs, elbows bent more, the arms lifting the bar.');
 const liftRight = pose(endF, 'Top: forearms on the thighs, only the wrists curled.');

@@ -24,18 +24,55 @@ interface Setup {
   rot?: number;
 }
 
+/** Distance of a point in front of the backrest's surface plane (the pad surface is 12 cm behind the hip line). */
+function padGap(p: V3, recline: number): number {
+  const n: V3 = [0, Math.sin(recline * DEG), Math.cos(recline * DEG)];
+  return (p[1] - HIP_Y) * n[1] + p[2] * n[2] + 12;
+}
+
 function build(s: Setup): Figure {
   const recline = s.recline ?? 10;
-  const lean = s.lift ? 16 : 0;
-  const pitch = -(recline + lean);
+  const pitch = -recline;
   const lift = s.lift ?? 0;
-  // Thighs flat on the seat (or tilted up when the hips lift and the knees stay at the pivot).
-  const hip: V3 = [0, HIP_Y + lift, s.forward ?? 0];
-  const thighDrop = lift ? -Math.asin(lift / 44) / DEG : 0;
-  const f = figure({ pelvis: hip, pitch })
-    .spine({ flex: lift ? [-14, -8, 0] : [0, 0, 0] })
-    .head({ flex: lift ? 12 : 0 })
-    .leg('both', { flex: 90 + pitch + thighDrop, knee: 90 - s.shin + thighDrop, ankle: -20, rot: s.rot ?? 0, toeOut: 4 });
+  let f: Figure;
+  if (!lift) {
+    // Thighs flat on the seat.
+    f = figure({ pelvis: [0, HIP_Y, s.forward ?? 0], pitch })
+      .head({ flex: 0 })
+      .leg('both', { flex: 90 + pitch, knee: 90 - s.shin, ankle: -20, rot: s.rot ?? 0, toeOut: 4 });
+  } else {
+    // Hips pushed up and forward off the seat; the shins stay under the pad (ankles where they are with the hips
+    // down, knees bending a little), the upper back stays against the backrest and the lower back arches away from
+    // it. The trunk angle is solved so that the base of the neck keeps its gap to the pad.
+    const ref = build({ ...s, lift: 0 });
+    const hip: V3 = [0, HIP_Y + lift, 1];
+    const target = padGap(ref.j('neck'), recline);
+    const make = (p: number) => figure({ pelvis: hip, pitch: p }).spine({ flex: [-12, -6, 2] }).head({ flex: 10 });
+    let lo = -80;
+    let hi = 0;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (padGap(make(mid).j('neck'), recline) > target) hi = mid;
+      else lo = mid;
+    }
+    f = make((lo + hi) / 2);
+    // The raised hips pull the legs up: the shin pad swings up about the pivot until the knees are bent ~10°.
+    const swing = (p: V3, a: number): V3 => add3(PIVOT, rotate3(sub3(p, PIVOT), [1, 0, 0], a * DEG));
+    for (const side of ['R', 'L'] as const) {
+      const sgn = side === 'R' ? -1 : 1;
+      const hipJ = f.j(`hip${side}`);
+      let a0 = -40;
+      let a1 = 0;
+      for (let i = 0; i < 40; i++) {
+        const m = (a0 + a1) / 2;
+        if (Math.hypot(...sub3(swing(ref.j(`ankle${side}`), m), hipJ)) > 86.6) a1 = m;
+        else a0 = m;
+      }
+      const ankle = swing(ref.j(`ankle${side}`), a0);
+      const toe = swing(ref.j(`toe${side}`), a0);
+      f.legTo(side, ankle, { pole: [sgn * 0.1, 1, 0.2], foot: sub3(toe, ankle) });
+    }
+  }
   // Hands on the handles beside the seat (just behind the hips' lift when lifting).
   const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
@@ -80,9 +117,9 @@ function machine(f: Figure, s: Setup): Prop[] {
   ];
 }
 
-const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => {
+const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[], camera?: { yaw: number; pitch: number }): Pose => {
   const f = build(s);
-  return f.pose(view, { note, props: machine(f, s), marks });
+  return f.pose(view, { note, props: machine(f, s), marks, camera });
 };
 
 const PIVOT_MARK: Mark[] = [{ type: 'label', at: add3(PIVOT, [0, -16, -6]), text: 'pivot', anchor: 'middle' }];
@@ -94,15 +131,16 @@ const end = pose(END, 'side', 'Top: knees straight or nearly straight, hips down
 const offWrong = pose({ shin: 30, forward: 13 }, 'side', 'Knee joint well in front of the machine’s pivot.', PIVOT_MARK);
 const offRight = pose({ shin: 30 }, 'side', 'Knee joint level with the pivot, pad on the lower shin above the ankle.', PIVOT_MARK);
 
-const liftWrong = pose({ shin: 86, lift: 9 }, 'side', 'Top: hips rising off the seat, torso leaning back.');
+const liftWrong = pose({ shin: 86, lift: 9 }, 'side', 'Top: hips pushed up off the seat, lower back arched away from the backrest.');
 const liftRight = pose(END, 'side', 'Top: hips down on the seat, hands on the handles.');
 
 const varRecline = pose({ shin: 86, recline: 30 }, 'side', 'Seat reclined about 30° behind vertical (hips more open), legs straight.');
-const varIn = pose({ shin: 86, rot: 25 }, 'front', 'Legs straight, toes turned in about 25°.', [
-  { type: 'label', at: { mid: ['toeR', 'toeL'], dy: 16 }, text: 'toes in', anchor: 'middle' },
+// Seen from above, where the turn of the feet shows (from the front the feet are end-on).
+const varIn = pose({ shin: 86, rot: 30 }, 'top', 'Legs straight, toes turned in about 30°.', [
+  { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes in', anchor: 'middle' },
 ]);
-const varOut = pose({ shin: 86, rot: -25 }, 'front', 'Legs straight, toes turned out about 25°.', [
-  { type: 'label', at: { mid: ['toeR', 'toeL'], dy: 16 }, text: 'toes out', anchor: 'middle' },
+const varOut = pose({ shin: 86, rot: -30 }, 'top', 'Legs straight, toes turned out about 30°.', [
+  { type: 'label', at: { mid: ['toeR', 'toeL'], dz: 18 }, text: 'toes out', anchor: 'middle' },
 ]);
 
 export default (): Record<string, Pose> => ({

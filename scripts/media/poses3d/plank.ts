@@ -60,7 +60,7 @@ const pose = (f: Figure, note: string, marks?: Mark[]): Pose => f.pose('side', {
 const start = pose(kneelF, 'Start: on forearms and knees, elbows under the shoulders, body straight from knees to head.');
 const end = pose(fullF, 'Full plank: on forearms and toes, straight line from head to heels.');
 
-const sagWrong = pose(prone({ flex: [-20, -10, 2], hip: -17 }, 'toeR', TOES, SH_Y, 'forearms'), 'Hips dropped below the line, lower back arched.', LINE);
+const sagWrong = pose(prone({ flex: [-12, -6, 2], hip: -10 }, 'toeR', TOES, SH_Y, 'forearms'), 'Hips dropped below the line, lower back arched.', LINE);
 const sagRight = pose(fullF, 'Straight line from head to heels, abs and glutes tight.', LINE);
 
 const headWrong = pose(prone({ head: 45 }, 'toeR', TOES, SH_Y, 'forearms'), 'Head hanging toward the floor.');

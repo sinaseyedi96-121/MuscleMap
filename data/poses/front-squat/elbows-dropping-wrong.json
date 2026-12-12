@@ -1,14 +1,15 @@
 {
   "view": "side",
+  "camera": { "yaw": 68, "pitch": 5 },
   "note": "Bottom: elbows dropped, upper back rounded, torso tipped forward, bar rolling forward.",
   "joints": {
-    "head": [0, 119.8, 2.3], "neck": [0, 103.7, -5.7], "thorax": [0, 81.7, -12.3], "lumbar": [0, 64.8, -14.3], "pelvis": [0, 50, -12],
-    "shoulderR": [-18.9, 99.4, -3.9], "elbowR": [-25, 70.2, 10.4], "wristR": [-29, 95.9, 11.8], "handR": [-29, 96.9, 4.4],
+    "head": [0, 112.6, 21.2], "neck": [0, 99.9, 8.5], "thorax": [0, 80.7, -4.2], "lumbar": [0, 64.9, -10.4], "pelvis": [0, 50, -12],
+    "shoulderR": [-18.9, 95.2, 8.9], "elbowR": [-24.4, 63, 13.8], "wristR": [-29, 86.2, 24.6], "handR": [-29, 89.4, 17.8],
     "hipR": [-9, 50, -12], "kneeR": [-24.4, 39, 27.7], "ankleR": [-17, 7, 0], "toeR": [-23.5, 3, 17.9],
-    "shoulderL": [18.9, 99.4, -3.9], "elbowL": [25, 70.2, 10.4], "wristL": [29, 95.9, 11.8], "handL": [29, 96.9, 4.4],
+    "shoulderL": [18.9, 95.2, 8.9], "elbowL": [24.4, 63, 13.8], "wristL": [29, 86.2, 24.6], "handL": [29, 89.4, 17.8],
     "hipL": [9, 50, -12], "kneeL": [24.4, 39, 27.7], "ankleL": [17, 7, 0], "toeL": [23.5, 3, 17.9]
   },
   "props": [
-    { "type": "barbell", "at": [0, 94, 6], "plates": "large" }
+    { "type": "barbell", "at": [0, 86.1, 18.5], "plates": "large" }
   ]
 }

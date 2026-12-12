@@ -18,9 +18,18 @@ interface Setup {
   head?: number;
   /** Pelvis shifted on the seat (cm, [y, z]). */
   shift?: [number, number];
+  /** Slumped: pelvis slid forward this far (cm) and tucked under; the trunk angle is solved so the upper back rests on the pad. */
+  slump?: number;
+}
+
+/** Distance of a point in front of the back pad's surface. */
+function padGap(p: V3): number {
+  const r = (RECLINE * Math.PI) / 180;
+  return (p[1] - 50) * Math.sin(r) + (p[2] + 18) * Math.cos(r) - 4;
 }
 
 function seated(s: Setup): Figure {
+  if (s.slump) return slumped(s);
   const pitch = -RECLINE + (s.pitch ?? 0);
   const sh = s.shift ?? [0, 0];
   const f = figure({ pelvis: [0, HIP[1] + sh[0], sh[1]], pitch })
@@ -29,6 +38,40 @@ function seated(s: Setup): Figure {
   // Thighs about level on the seat whatever the pelvis does.
   const slope = (Math.asin(sh[0] / 44) * 180) / Math.PI;
   f.leg('both', { flex: 90 + pitch + slope, abd: s.abd, knee: 90 + slope, ankle: 0, toeOut: 4 });
+  if (s.shift || s.pitch) feetOnRests(f, s.abd);
+  return hands(f);
+}
+
+/** Feet stay on the footrests (where they are with the torso still); the knees follow the moved hips. */
+function feetOnRests(f: Figure, abd: number): void {
+  const ref = seated({ abd });
+  for (const side of ['R', 'L'] as const) {
+    const ankle = ref.j(`ankle${side}`);
+    const hip = ref.j(`hip${side}`);
+    const pole = sub3(ref.j(`knee${side}`), madd3(hip, sub3(ankle, hip), 0.5));
+    f.legTo(side, ankle, { pole, foot: sub3(ref.j(`toe${side}`), ankle) });
+  }
+}
+
+/** Slumped: pelvis slid forward and tucked under, lower back rounded away from the pad, upper back resting on it. */
+function slumped(s: Setup): Figure {
+  const slide = s.slump ?? 0;
+  const spine: [number, number, number] = s.spine ?? [16, 12, 4];
+  const target = padGap(seated({ abd: s.abd }).j('neck'));
+  const make = (p: number) => figure({ pelvis: [0, HIP[1] - 3, slide], pitch: p }).spine({ flex: spine }).head({ flex: s.head ?? 0 });
+  let lo = -80;
+  let hi = 0;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (padGap(make(m).j('neck')) > target) hi = m;
+    else lo = m;
+  }
+  const f = make((lo + hi) / 2);
+  feetOnRests(f, s.abd);
+  return hands(f);
+}
+
+function hands(f: Figure): Figure {
   const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
@@ -80,6 +123,7 @@ const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose 
   const f = seated(s);
   return f.pose(view, { note, props: machine(f), marks });
 };
+void norm3;
 
 const START: Setup = { abd: 32 };
 const END: Setup = { abd: 4 };
@@ -90,7 +134,7 @@ const MID = 18;
 const rockWrong = pose({ abd: MID, pitch: 26, spine: [4, 4, 2], head: -10, shift: [0, 2] }, 'side', 'Mid-rep: torso thrown forward about 25° off the back pad.');
 const rockRight = pose({ abd: MID }, 'side', 'Back against the pad, sitting upright.');
 
-const slumpWrong = pose({ abd: MID, pitch: -34, spine: [22, 16, 10], head: 14, shift: [-3, 8] }, 'side', 'Hips slid forward on the seat, lower back rounded, torso slouched.');
+const slumpWrong = pose({ abd: MID, slump: 13, head: 8 }, 'side', 'Hips slid forward on the seat, lower back rounded, torso slouched.');
 const slumpRight = pose({ abd: MID }, 'side', 'Hips back in the seat, sitting tall.');
 
 const varLean = pose({ abd: 4, pitch: 30, spine: [-2, 0, 0], head: -14 }, 'three-quarter', 'Leaning forward about 30° from the hips, hands on the handles, thighs together.');

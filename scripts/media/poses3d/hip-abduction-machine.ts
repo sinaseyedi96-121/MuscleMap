@@ -18,9 +18,18 @@ interface Setup {
   head?: number;
   /** Pelvis shifted on the seat (cm, [y, z]). */
   shift?: [number, number];
+  /** Slumped: pelvis slid forward this far (cm) and tucked under; the trunk angle is solved so the upper back rests on the pad. */
+  slump?: number;
+}
+
+/** Distance of a point in front of the back pad's surface. */
+function padGap(p: V3): number {
+  const r = (RECLINE * Math.PI) / 180;
+  return (p[1] - 50) * Math.sin(r) + (p[2] + 18) * Math.cos(r) - 4;
 }
 
 function seated(s: Setup): Figure {
+  if (s.slump) return slumped(s);
   const pitch = -RECLINE + (s.pitch ?? 0);
   const sh = s.shift ?? [0, 0];
   const f = figure({ pelvis: [0, HIP[1] + sh[0], sh[1]], pitch })
@@ -29,6 +38,43 @@ function seated(s: Setup): Figure {
   // Thighs about level on the seat whatever the pelvis does.
   const slope = (Math.asin(sh[0] / 44) * 180) / Math.PI;
   f.leg('both', { flex: 90 + pitch + slope, abd: s.abd, knee: 90 + slope, ankle: 0, toeOut: 4 });
+  if (s.shift || s.pitch) feetOnRests(f, s.abd);
+  return hands(f);
+}
+
+/** Feet stay on the footrests (where they are with the torso still); the knees follow the moved hips. */
+function feetOnRests(f: Figure, abd: number): void {
+  const ref = seated({ abd });
+  for (const side of ['R', 'L'] as const) {
+    const ankle = ref.j(`ankle${side}`);
+    const hip = ref.j(`hip${side}`);
+    const pole = sub3(ref.j(`knee${side}`), madd3(hip, sub3(ankle, hip), 0.5));
+    f.legTo(side, ankle, { pole, foot: sub3(ref.j(`toe${side}`), ankle) });
+  }
+}
+
+/**
+ * Pelvis slid forward on the seat with the upper back still resting on the pad (trunk angle solved): slumped (spine
+ * rounded, the default) or, with a spine in extension, arching the lower back away from the pad.
+ */
+function slumped(s: Setup): Figure {
+  const slide = s.slump ?? 0;
+  const spine: [number, number, number] = s.spine ?? [16, 12, 4];
+  const target = padGap(seated({ abd: s.abd }).j('neck'));
+  const make = (p: number) => figure({ pelvis: [0, HIP[1] + (s.shift?.[0] ?? -3), slide], pitch: p }).spine({ flex: spine }).head({ flex: s.head ?? 0 });
+  let lo = -80;
+  let hi = 40;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (padGap(make(m).j('neck')) > target) hi = m;
+    else lo = m;
+  }
+  const f = make((lo + hi) / 2);
+  feetOnRests(f, s.abd);
+  return hands(f);
+}
+
+function hands(f: Figure): Figure {
   const j0 = f.joints();
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
@@ -79,6 +125,7 @@ const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose 
   const f = seated(s);
   return f.pose(view, { note, props: machine(f), marks });
 };
+void norm3;
 
 const START: Setup = { abd: 1 };
 const END: Setup = { abd: 35 };
@@ -86,10 +133,12 @@ const start = pose(START, 'front', 'Start: seated tall, back on the pad, knees t
 const end = pose(END, 'front', 'End: knees pushed out to the sides, each thigh about 35° out, torso still.');
 
 const MID = 22;
-const rockWrong = pose({ abd: MID, pitch: 10, spine: [-24, -14, 0], head: 12, shift: [2, 12] }, 'side', 'Torso thrown back with a big lower-back arch while the legs push out.');
+const rockWrong = pose({ abd: MID, slump: 4, spine: [-30, -18, 2], head: 6, shift: [1, 0] }, 'side', 'Legs pushing out, the torso heaved back: lower back arched away from the pad, chest pushed up.', [
+  { type: 'label', at: { joint: 'head', dy: 18 }, text: 'lower back arched off the pad', anchor: 'middle' },
+]);
 const rockRight = pose({ abd: MID }, 'side', 'Back supported against the pad, torso still; only the legs move.');
 
-const slumpWrong = pose({ abd: MID, pitch: -34, spine: [22, 16, 10], head: 14, shift: [-3, 8] }, 'side', 'Pelvis tucked under, lower back rounded, slumped in the seat.');
+const slumpWrong = pose({ abd: MID, slump: 13, head: 8 }, 'side', 'Pelvis tucked under, lower back rounded, slumped in the seat.');
 const slumpRight = pose({ abd: MID }, 'side', 'Sitting tall with a natural curve in the lower back.');
 
 const varLean = pose({ abd: 35, pitch: 30, spine: [-2, 0, 0], head: -14 }, 'three-quarter', 'Leaning forward about 30° from the hips, thighs open.');
