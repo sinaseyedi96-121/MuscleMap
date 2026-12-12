@@ -137,7 +137,7 @@
       }
     ],
     "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" },
-    "cover": { "pose": "conventional-deadlift/start", "view": "three-quarter" }
+    "cover": { "pose": "conventional-deadlift/start", "view": "side" }
   },
   "detailRegion": "lower-back"
 }

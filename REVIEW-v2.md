@@ -235,6 +235,8 @@ The most important findings:
 
 ## Round 2 summary
 
+> **Lead, round 2 fixes:** all 31 findings addressed. Figures V18–V43 were redrawn by two fix agents and checked from all five cameras. Two partial items: V30 (the wrist-curl ring still covers the small hand, so the pair also has "fully back" / "about 45°" labels; the ring stays on the wrist, the joint at risk) and V43 (barbell plates run off the frame in the front and back views of the close-grip figure, by design: the frame follows the body). The deadlift cover now uses the side view, which shows the whole bar. Photos and labels V44–V48: fixed.
+
 **31 findings: 0 critical, 11 major, 9 minor, 11 nit.**
 
 | Area | Critical | Major | Minor | Nit |
@@ -263,7 +265,7 @@ The photos are all correctly licensed, served locally and the same image as the 
 
 ## 5. Pose figures
 
-### V18 · major · open
+### V18 · major · fixed
 - **Location:** wrong figures that lean through equipment. All of these are in the default side camera, and in the three-quarter camera too:
   - `machine-shoulder-press/arching-back-wrong`
   - `seated-dumbbell-shoulder-press/arching-back-wrong`
@@ -281,17 +283,17 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Lat pulldown: either move the column about 25 cm further back in every figure, or reduce the lean to about 35–40°. That is still clearly more than the 23° right figure.
   - A pose-check rule for body points behind a `pad` or `frame` would catch this pattern.
 
-### V19 · major · open
+### V19 · major · fixed
 - **Location:** the `wrists-bent-back` pairs of `barbell-bench-press`, `barbell-overhead-press` and `incline-barbell-bench-press` (side camera, default)
 - **Problem:** The pose data is right: the wrong hand is tipped about 60–65° back and the right hand is straight. But in the exact side view the bar points at the camera, so the see-through end plate (about 45 cm across) is drawn centered over the hands, and the ring sits on top of it. Wrong and right look the same at app size. From the front, back and top the bend lies along the line of sight and cannot be seen either. The whole point of the pair ("the bar sits behind the forearms and levers the wrist backward") is invisible.
 - **Fix:** Give both figures of each pair a camera that moves the plate off the wrist while keeping the wrist nearly in profile, for example `{ "yaw": 60, "pitch": 5 }`. Or shorten the bar (no plates) for these pairs only. Making the bend a little larger, with the knuckles pointing toward the head, also helps.
 
-### V20 · major · open
+### V20 · major · fixed
 - **Location:** `dead-bug/back-arching-wrong` (side, default)
 - **Problem:** The whole pelvis is lifted about 13 cm off the floor (pelvis y = 24 against 11 in the right figure) with both legs in the air. The hips float with nothing under them, and the trunk slopes up toward them like a reverse bridge. The text and plan ask for "the pelvis tips forward and the lower back arches off the floor". The non-working right leg also leaves its 90/90 position.
 - **Fix:** Keep the sacrum and the upper back on the floor (pelvis and thorax y about 11). Tilt the pelvis forward and raise only the lumbar point to about 16–18 cm, so that a gap shows under the lower back. Keep the right leg as in `start`.
 
-### V21 · major · open
+### V21 · major · fixed
 - **Location:** `bench-dip/too-deep-wrong` and `-right` (side, default)
 - **Problem:**
   - The wrong figure's upper arm is about horizontal (about 5° above parallel). That is exactly the depth the fix recommends ("Lower until your upper arms are about parallel to the floor").
@@ -301,22 +303,22 @@ The photos are all correctly licensed, served locally and the same image as the 
   A user comparing the pair learns the wrong limit.
 - **Fix:** In the wrong figure, lower the shoulders relative to the hands so the elbow sits clearly above the shoulder (upper arm about 30–40° above horizontal, elbow bent well past 90°). In the right figure, put the upper arm about parallel.
 
-### V22 · major · open
+### V22 · major · fixed
 - **Location:** `cable-glute-kickback/overarching-wrong` (side, default)
 - **Problem:** The working leg is the same as in the right figure (knee and ankle within 1–2 cm). The only change is the torso thrown back about 25° behind vertical while the hands still hold the frame. This reads as "leaning back", not as the title "Arching the lower back to kick higher" ("the leg can only go higher if the lower back arches").
 - **Fix:** Keep the torso at the right figure's lean, raise the working leg clearly higher behind (thigh 30–40° above the right figure's), and bend the lumbar chain into visible extension.
 
-### V23 · major · open
+### V23 · major · fixed
 - **Location:** `assisted-pull-up/neck-craning-wrong` and `pull-up/neck-craning-wrong` (side, default)
 - **Problem:** In both, the head tilts back only about 13°, against about 9° in the right figure. The visible difference is that the whole body hangs 9–10 cm lower. The figures read as "not pulling high enough", not as "reaching up with the chin … bends the neck sharply backward" (the assisted version's chin is not even over the handles).
 - **Fix:** Keep the body at about the right figure's height. Push the head forward and tip it back about 35–45°, so the chin pokes over the bar or handles while the chest stays well below them.
 
-### V24 · major · open
+### V24 · major · fixed
 - **Location:** `hack-squat/hips-curling-wrong` and `leg-press/hips-curling-wrong` (side, default)
 - **Problem:** The fault ("the hips roll forward off the back pad / up off the seat and round the lower back") is not drawn. In the hack squat the pelvis is only 2.4 cm further from the pad than in the right figure, and the lumbar and thorax points are the same distance from it. In the leg press the pelvis rises 1.4 cm and the lumbar and thorax points are identical. The only difference in both is a deeper knee bend.
 - **Fix:** In the wrong figures, tilt the pelvis backward and move it 5–10 cm off the seat or pad, curving the lumbar segment away from the backrest, with the thorax and shoulders still on the pad. Keep the right figures as they are.
 
-### V25 · major · open
+### V25 · major · fixed
 - **Location:** `front-squat/elbows-dropping-wrong` (side, default); the same camera for `start`, `end` and the right figure
 - **Problem:** The text says the bar "rolls forward on the shoulders and pulls the upper back into a rounded position". In the figure:
   - The thorax moves back only about 5 cm compared with the right figure.
@@ -329,17 +331,17 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Pose: bend the upper spine clearly forward (about 25–30°), tip the trunk to about 20–25°, and move the bar 4–5 cm forward of the shoulders.
   - Camera: use a slightly turned side camera (about yaw 65–70) for this pair and for the side views of `start` and `end`, so the plate no longer covers the rack position.
 
-### V26 · major · open
+### V26 · major · fixed
 - **Location:** `preacher-curl/dropping-to-lockout-wrong` and `-right` (side, default)
 - **Problem:** The two figures are practically identical: elbow 171° in the wrong figure, 165° in the right one (which is the start pose). Nothing else differs. "Letting the weight drop into a locked elbow" against "stop when your arm is almost straight" cannot be seen.
 - **Fix:** Put the wrong elbow fully straight (a few degrees of overextension is allowed in wrong figures) and the right elbow clearly soft (about 145–150°). A short "locked" or "soft" label, as in the leg press, would help.
 
-### V27 · major · open
+### V27 · major · fixed
 - **Location:** `dumbbell-rear-delt-fly/var-seated-bent-over` (three-quarter, default, and side)
 - **Problem:** The knees are 13 cm above the floor with the shins lying flat on it, and the thighs run down from the seat through the bench pad. The figure reads as kneeling on the floor with its legs through the bench, not as "sitting on the end of a bench and leaning your chest toward your thighs".
 - **Fix:** Use the seated legs of `dumbbell-shrug/var-seated` (knees at about seat height, shins about vertical, feet flat), then fold the chest down toward the thighs without passing through them.
 
-### V28 · major · open
+### V28 · major · fixed
 - **Location:**
   - `cable-woodchop/pulling-with-arms` pair (front, default)
   - `leg-press/knees-caving` pair (front, default)
@@ -353,12 +355,12 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Leg press: use the top camera, or draw the platform see-through in this view.
   - Lateral raise: use the side camera for the pivot pair (pivot clearly above the shoulder in the wrong figure, level with it in the right one), and keep the shoulders level in the wrong figure so it does not duplicate the shrug.
 
-### V29 · minor · open
+### V29 · minor · fixed
 - **Location:** the `knees-caving-wrong` figures of `front-squat`, `hack-squat`, `goblet-squat` and `glute-bridge` (front, default)
 - **Problem:** The knees go to or near the midline (front squat x = ±3, hack squat ±2, goblet squat ±7, glute bridge ±5 cm). Given the limb thickness they overlap and pass through each other, and the two red rings merge into one blob. The fault still reads, but the overlap is impossible and untidy.
 - **Fix:** Put the knee centers at about x = ±9–10, still well inside the feet, so they nearly touch without overlapping.
 
-### V30 · minor · open
+### V30 · minor · fixed
 - **Location:**
   - `barbell-curl/wrists-bent-back` pair (all cameras)
   - `preacher-curl/wrists-bent-back` pair (side, default)
@@ -374,7 +376,7 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Use the normal loaded bar in the barbell-curl pair.
   - Optionally, put the ring on the forearm so the hand stays visible.
 
-### V31 · minor · open
+### V31 · minor · fixed
 - **Location:**
   - `cable-crunch/var-twisting` (three-quarter, default)
   - `leg-extension/var-toes-in` and `var-toes-out` (front, default)
@@ -391,7 +393,7 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Leg press: top camera.
   - Push-up: a low camera (about yaw 35, pitch 5) that sees the hands between the arms, or a short "hands under chest" label.
 
-### V32 · minor · open
+### V32 · minor · fixed
 - **Location:** covers of `cable-lateral-raise` (end, three-quarter), `dumbbell-overhead-triceps-extension` (end, three-quarter) and `conventional-deadlift` (start, three-quarter)
 - **Problem:**
   - Cable lateral raise: the raised arm points at the viewer and looks like it hangs down, so the exercise is not recognizable.
@@ -402,22 +404,22 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Overhead extension: `{ "pose": "dumbbell-overhead-triceps-extension/end", "view": "side" }`.
   - Deadlift: include the barbell in the framing bounds.
 
-### V33 · minor · open
+### V33 · minor · fixed
 - **Location:** `leg-press/locking-knees-wrong` and `-right` (side, default)
 - **Problem:** The wrong knee is 174° and the right knee 168°, so only the "locked" and "soft" labels tell them apart. The text says "a knee pushed slightly backward is held at the end of its range" against "straight but soft".
 - **Fix:** Wrong at about 180–185° (slight overextension is allowed in wrong figures), right at about 160°.
 
-### V34 · minor · open
+### V34 · minor · fixed
 - **Location:** `hip-adduction-machine/slumped-wrong` and `hip-abduction-machine/slumped-wrong` (side, default; the two figures are identical)
 - **Problem:** The pelvis slides 8 cm forward and the spine curves only slightly. The torso stays vertical about 12 cm in front of the back pad, with the head poked forward. It reads as "sitting forward away from the pad" rather than "sliding the hips forward and rounding the lower back".
 - **Fix:** Slide the pelvis 12–15 cm forward with a clear backward tilt. Let the upper back rest against the pad (trunk 15–20° behind vertical) with the lower back visibly rounded, so the gap between the lower back and the pad shows the slump.
 
-### V35 · minor · open
+### V35 · minor · fixed
 - **Location:** `dumbbell-rear-delt-fly/start` and `end`, and the right figures that reuse them (front and back cameras; front is the default)
 - **Problem:** The knees bend about 48° but bow outward (knee x = -27 with hip and ankle near -10) and sit behind the ankles. From the front and back the legs form a diamond. Step 2 says "Bend your knees slightly".
 - **Fix:** Bend the knees about 15–20° forward over the toes (knee slightly in front of the ankle, x about ±12).
 
-### V36 · minor · open
+### V36 · minor · fixed
 - **Location:** `plank/sagging-hips-wrong` (side, default); `push-up/var-feet-elevated` (side, default)
 - **Problem:**
   - Plank: the pelvis sinks to the floor (y = 10 cm, knees at 16 cm), so it reads as lying down or a cobra rather than a plank with sagging hips.
@@ -426,37 +428,37 @@ The photos are all correctly licensed, served locally and the same image as the 
   - Plank: lift the pelvis to about 18–22 cm, clearly below the head-to-heel line but off the floor.
   - Push-up: stop the bottom a few cm higher, as in `push-up/end`, where the head is at 18 cm.
 
-### V37 · minor · open
+### V37 · minor · fixed
 - **Location:** every `leg-press` figure (side camera)
 - **Problem:** The sled and platform sit well away from the diagonal rail drawn below them, so the platform reads as floating.
 - **Fix:** Put the rail under the sled, or add a carriage frame from the platform to the rail.
 
-### V38 · nit · open
+### V38 · nit · fixed
 - **Location:** `push-up/elbows-flared-right` (top, default), angle mark
 - **Problem:** The mark says "35°", while the fix says "Keep your elbows about 45 degrees from your body".
 - **Fix:** Draw the right figure at about 45° and label it "45°".
 
-### V39 · nit · open
+### V39 · nit · fixed
 - **Location:** every `dumbbell-triceps-kickback` figure (side, default)
 - **Problem:** The supporting left knee is at y = 41.7, below the pad top (44), so it sinks into the bench. The shin rises toward the ankle instead of lying on the pad.
 - **Fix:** Knee at about y = 49 and the shin along the pad.
 
-### V40 · nit · check · open
+### V40 · nit · check · fixed
 - **Location:** `goblet-squat` figures, side camera (default for most)
 - **Problem:** The vertical dumbbell is drawn a few cm in front of the knuckles (center z = 20, hands z ≈ 17–19), so it seems to float rather than be cupped against the chest. It reads fine from the front and three-quarter cameras.
 - **Fix:** Move the dumbbell 3–4 cm back so its top head sits in the palms against the breastbone.
 
-### V41 · nit · open
+### V41 · nit · fixed
 - **Location:** `hip-abduction-machine/rocking-wrong` and `slumped-wrong` (side and three-quarter)
 - **Problem:** The footrests move with the feet: 12 cm forward and 4 cm up in `rocking-wrong`, and down to the floor in `slumped-wrong`. Footrests are fixed parts of the machine.
 - **Fix:** Keep the footrests where they are in `start`.
 
-### V42 · nit · open
+### V42 · nit · fixed
 - **Location:** `crunch/sitting-all-the-way-up-wrong` (side, default)
 - **Problem:** The title is "…with the feet held" and the text says "Hooking the feet", but the feet simply rest on the floor as in the right figure. The main fault (sitting all the way up) is clear.
 - **Fix:** Add a foot anchor (a `roller` or `bar` prop over the insteps) to the wrong figure, or accept it as it is.
 
-### V43 · nit · open
+### V43 · nit · fixed
 - **Location:** `ab-wheel-rollout/back-sagging-wrong` (side); `barbell-bench-press/var-close-grip` (front and back); the `barbell-wrist-curl` cover
 - **Problem:**
   - Ab wheel: the sag is right in the data, but the trunk is drawn almost straight, so it reads mostly as "shoulders higher".
