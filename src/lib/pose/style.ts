@@ -3,6 +3,8 @@ export const POSE_COLORS = {
   near: '#E6EAF0',
   far: '#9CA4B1',
   torso: '#D3D9E1',
+  /** Palm side of a hand, so the grip reads at a glance. */
+  palm: '#E8B984',
   outline: '#0B0D11',
   metal: '#A3ACB9',
   metalDark: '#5F6976',

@@ -111,6 +111,12 @@ export const PoseSchema = z
     /** Free-text authoring note (not shown in the app). "auto-converted" marks figures lifted from the old 2D format. */
     note: z.string().optional(),
     joints: z.partialRecord(JointSchema, Point3Schema),
+    /**
+     * Which way each palm faces (world direction, any length; only its part across the hand counts). With it the hand
+     * is drawn as a flat hand with a thumb and a warm-coloured palm, so the grip reads from any side. Without it the
+     * hand is a plain stub. Give it for every figure in which the hands hold, push or show something.
+     */
+    palms: z.strictObject({ R: Point3Schema.optional(), L: Point3Schema.optional() }).optional(),
     props: z.array(PropSchema).optional(),
     marks: z.array(MarkSchema).optional(),
   })

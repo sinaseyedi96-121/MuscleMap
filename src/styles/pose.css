@@ -46,6 +46,13 @@
   opacity: 0.45;
   cursor: default;
 }
+.view-hands {
+  margin-left: 6px;
+}
+.view-hands[aria-pressed='true'] {
+  border-color: #e8b984;
+  color: #f3d3ad;
+}
 .view-reset {
   display: inline-flex;
   align-items: center;

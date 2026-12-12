@@ -35,9 +35,9 @@ function wanted(id: string): Set<string> {
     const ex = JSON.parse(readFileSync(exFile, 'utf8')) as {
       media?: { animation?: { start: string; end: string; mid?: string } };
       mistakes?: { figureWrong: string; figureRight: string }[];
-      variations?: { pose?: string }[];
+      variations?: { pose?: string; animation?: { start: string; end: string; mid?: string } }[];
     };
-    const refs = [ex.media?.animation?.start, ex.media?.animation?.end, ex.media?.animation?.mid, ...(ex.mistakes ?? []).flatMap((m) => [m.figureWrong, m.figureRight]), ...(ex.variations ?? []).map((v) => v.pose)];
+    const refs = [ex.media?.animation?.start, ex.media?.animation?.end, ex.media?.animation?.mid, ...(ex.mistakes ?? []).flatMap((m) => [m.figureWrong, m.figureRight]), ...(ex.variations ?? []).flatMap((v) => [v.pose, v.animation?.start, v.animation?.end, v.animation?.mid])];
     for (const r of refs) if (r?.startsWith(`${id}/`)) want.add(r.slice(id.length + 1));
   }
   const planFile = join(ROOT, 'docs', 'build', 'v2', 'pose-plan.json');

@@ -196,7 +196,10 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
       const b = poseView.get(m.figureRight);
       if (a && b && a.view !== b.view) warn('poses', file, `mistakes.${i} (${m.id}): wrong and right figures use different default views (the pair starts in the wrong figure's view)`);
     });
-    ex.variations.forEach((v, i) => v.pose && needPose(v.pose, file, `variations.${i}.pose`));
+    ex.variations.forEach((v, i) => {
+      if (v.pose) needPose(v.pose, file, `variations.${i}.pose`);
+      if (v.animation) for (const k of ['start', 'end', 'mid'] as const) if (v.animation[k]) needPose(v.animation[k], file, `variations.${i}.animation.${k}`);
+    });
   }
   if (plan) {
     // Gives the figure author a to-do list before the exercise files exist.

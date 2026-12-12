@@ -69,6 +69,10 @@ export function checkPose(input: Pose | NormalizedPose, opts: { wrongFigure?: bo
     const k = kneeWrongBend(j, s, limit);
     if (k) out.push(`knee${s} bends the wrong way (${k.toFixed(0)}°)`);
   }
+  for (const s of ['R', 'L'] as const) {
+    const palm = pose.palms[s];
+    if (palm && len3(reject3(palm, norm3(sub3(j[`hand${s}`], j[`wrist${s}`])))) < 0.3) out.push(`palms.${s} points almost along the hand: give the direction the palm faces, across the hand`);
+  }
   if (pose.floor) {
     for (const [name, p] of Object.entries(j)) if (p[1] < -0.5) out.push(`${name} is below the floor (y = ${p[1].toFixed(1)})`);
     for (const prop of pose.props) {

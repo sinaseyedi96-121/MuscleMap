@@ -41,8 +41,14 @@ export const VariationSchema = z.strictObject({
   evidenceNote: z.string().min(10),
   /** Only sources that were actually verified. Leave out otherwise. */
   sources: z.array(SourceSchema).min(1).optional(),
-  /** Optional pose figure illustrating the grip or stance. */
+  /** Still pose figure of the grip, stance or setup (also the still frame of the animation with reduced motion). */
   pose: PoseRef.optional(),
+  /**
+   * Looping movement of this variation, like the exercise's own animation. Convention: "<exercise-id>/var-<id>-start"
+   * and "<exercise-id>/var-<id>" (the still figure doubles as the end). A variation that is the exercise as shown
+   * points at the exercise's own start / end; one that is another exercise points at that exercise's figures.
+   */
+  animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional() }).optional(),
 });
 export type Variation = z.infer<typeof VariationSchema>;
 

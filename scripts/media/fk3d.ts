@@ -22,7 +22,7 @@
 import { POSE_JOINTS, type PoseJoint } from '../../src/schema/constants';
 import type { Mark, Pose, PoseView, Prop } from '../../src/schema/pose';
 import { BONE_LENGTH } from '../../src/lib/pose/skeleton';
-import { add3, cross3, dist3, dot3, len3, madd3, mul3, norm3, reject3, rotate3, sub3, type V3 } from '../../src/lib/pose/vec3';
+import { add3, cross3, dist3, dot3, len3, madd3, mid3, mul3, norm3, reject3, rotate3, sub3, type V3 } from '../../src/lib/pose/vec3';
 
 export type { V3 };
 export { add3, cross3, dist3, dot3, len3, madd3, mul3, norm3, reject3, rotate3, sub3 };
@@ -30,6 +30,8 @@ export { add3, cross3, dist3, dot3, len3, madd3, mul3, norm3, reject3, rotate3, 
 const DEG = Math.PI / 180;
 type Side = 'R' | 'L';
 type Sides = Side | 'both';
+/** See Figure.palm. */
+export type PalmDir = V3 | 'supinated' | 'pronated' | 'neutral' | 'up' | 'down' | 'forward' | 'back' | 'in' | 'out';
 
 /** Orthonormal frame: x = the body's left, y = its up (head-ward), z = its front. */
 export interface Frame {
@@ -167,6 +169,9 @@ export class Figure {
   private arms: Record<Side, ArmState> = { R: { kind: 'fk', spec: { elev: 6, plane: 10, elbow: 5 } }, L: { kind: 'fk', spec: { elev: 6, plane: 10, elbow: 5 } } };
   private legs: Record<Side, LegState> = { R: { kind: 'fk', spec: { abd: 2 } }, L: { kind: 'fk', spec: { abd: 2 } } };
   private shift: V3 = [0, 0, 0];
+  private palmDir: Partial<Record<Side, PalmDir>> = {};
+  /** Front of the forearm when the elbow is straight, from the last solve (FK: the arm's front; IK: away from the pole). */
+  private straightFront: Partial<Record<Side, V3>> = {};
 
   constructor(o: { pelvis: V3 } & Orient) {
     this.origin = o.pelvis;
@@ -206,6 +211,44 @@ export class Figure {
   legTo(side: Side, ankle: V3, o: Ik = {}): this {
     this.legs[side] = { kind: 'ik', ankle, o };
     return this;
+  }
+  /**
+   * Which way the palm faces. Draws a flat hand with a thumb and a warm palm, so the grip shows from every side.
+   * Give it in every figure in which the hands hold, push or show something.
+   *
+   * Forearm-relative (best for moving arms, the grip stays the same through the rep):
+   *   'supinated' = palm toward the front of the forearm (underhand: curl grip, chin-up),
+   *   'pronated'  = palm toward the back of the forearm (overhand: pull-up, bench press, reverse curl),
+   *   'neutral'   = palm toward the body's midline side of the forearm (hammer grip, thumbs up / forward).
+   * World: 'up', 'down', 'forward' (+z), 'back', 'in' (toward the midline), 'out', or any direction vector.
+   * Only the part across the hand counts, so a world direction works whatever the wrist angle, as long as it does
+   * not run along the hand.
+   */
+  palm(side: Sides, dir: PalmDir): this {
+    for (const k of sidesOf(side)) this.palmDir[k] = dir;
+    return this;
+  }
+
+  private palmVector(k: Side, j: Record<PoseJoint, V3>): V3 | null {
+    const dir = this.palmDir[k];
+    if (!dir) return null;
+    const sg = k === 'R' ? 1 : -1; // toward the midline is +x for the right hand
+    if (typeof dir !== 'string') return dir;
+    const world: Record<string, V3> = { up: [0, 1, 0], down: [0, -1, 0], forward: [0, 0, 1], back: [0, 0, -1], in: [sg, 0, 0], out: [-sg, 0, 0] };
+    if (world[dir]) return world[dir];
+    // Front (flexion side) of the forearm: toward the upper arm when the elbow is bent, else opposite the elbow's point.
+    const sh = j[`shoulder${k}`];
+    const el = j[`elbow${k}`];
+    const fore = norm3(sub3(j[`wrist${k}`], el));
+    const upper = norm3(sub3(el, sh));
+    const bent = dot3(upper, fore) < Math.cos(15 * DEG);
+    const ant = bent ? norm3(reject3(sub3(sh, el), fore)) : norm3(reject3(this.straightFront[k] ?? [0, 0, 1], fore));
+    if (dir === 'supinated') return ant;
+    if (dir === 'pronated') return mul3(ant, -1);
+    // Neutral: a quarter turn from supinated toward the midline side of the forearm.
+    const across = norm3(cross3(fore, ant));
+    const medial = sub3(mid3(j.shoulderR, j.shoulderL), sh);
+    return dot3(across, medial) >= 0 ? across : mul3(across, -1);
   }
   /** Moves the whole figure so that `joint` lands on `target` (IK targets stay where they are). */
   at(joint: PoseJoint, target: V3): this {
@@ -273,12 +316,14 @@ export class Figure {
         const k = cross3(down, p);
         let ant = len3(k) < 1e-9 ? up.z : rotate3(up.z, norm3(k), elev * DEG);
         ant = internal(ant, d, mul3(lat, -1), rot);
+        this.straightFront[s] = ant;
         const fore = norm3(add3(mul3(d, Math.cos(elbow * DEG)), mul3(ant, Math.sin(elbow * DEG))));
         j[`elbow${s}`] = madd3(j[`shoulder${s}`], d, L.upperArm);
         j[`wrist${s}`] = madd3(j[`elbow${s}`], fore, L.forearm);
         j[`hand${s}`] = madd3(j[`wrist${s}`], hand ? norm3(hand) : fore, L.hand);
       } else {
         const pole = a.o.pole ?? add3(add3(mul3(up.z, -1), mul3(up.y, -0.4)), mul3(lat, 0.6));
+        this.straightFront[s] = mul3(pole, -1);
         j[`elbow${s}`] = ik(j[`shoulder${s}`], a.wrist, L.upperArm, L.forearm, pole);
         j[`wrist${s}`] = a.wrist;
         const fore = norm3(sub3(a.wrist, j[`elbow${s}`]));
@@ -326,12 +371,22 @@ export class Figure {
     const j = this.joints();
     const joints: Pose['joints'] = {};
     for (const k of POSE_JOINTS) joints[k] = j[k];
+    // Palms: the part across the hand, 10 cm long so that rounding to 0.1 keeps the direction to within a degree.
+    const palms: NonNullable<Pose['palms']> = {};
+    for (const k of ['R', 'L'] as const) {
+      const d = this.palmVector(k, j);
+      if (!d) continue;
+      const across = reject3(d, norm3(sub3(j[`hand${k}`], j[`wrist${k}`])));
+      if (len3(across) < 0.3) throw new Error(`palm(${k}): the direction runs along the hand; give the way the palm faces`);
+      palms[k] = mul3(norm3(across), 10);
+    }
     return {
       view,
       ...(x.camera ? { camera: x.camera } : {}),
       ...(x.floor === false ? { floor: false } : {}),
       ...(x.note ? { note: x.note } : {}),
       joints,
+      ...(palms.R || palms.L ? { palms } : {}),
       ...(x.props?.length ? { props: x.props } : {}),
       ...(x.marks?.length ? { marks: x.marks } : {}),
     };

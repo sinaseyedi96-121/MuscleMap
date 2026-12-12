@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
       "explanation": "Palms facing up gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips."
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
+      "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end" }
     },
     {
       "id": "ez-bar",

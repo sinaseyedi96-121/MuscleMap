@@ -8,6 +8,8 @@ import {
   clampPitch,
   defaultFocus,
   fitAspect,
+  handBounds,
+  hasPalms,
   poseAtPhase,
   poseBounds,
   renderPoseSvg,
@@ -19,6 +21,7 @@ import {
   wrapYaw,
   type Bounds,
   type Camera,
+  type Keyframes,
   type NormalizedPose,
   type Ring,
 } from '../lib/pose';
@@ -31,9 +34,12 @@ const cssAspect = (b: Bounds) => `${b.maxX - b.minX + 2 * PAD} / ${b.maxY - b.mi
 const MIN_ASPECT = 0.62;
 const MAX_ASPECT = 1.7;
 
-/** Union of the bounds of all poses in a camera, grown to the given aspect ratio (so the frame never changes shape). */
-function frameFor(list: NormalizedPose[], cam: Camera, aspect?: number): Bounds {
-  const b = unionBounds(...list.map((p) => poseBounds(p, cam)));
+/**
+ * Union of the bounds of all poses in a camera, grown to the given aspect ratio (so the frame never changes shape).
+ * `hands`: frame only the hands and wrists (the Hands close-up).
+ */
+function frameFor(list: NormalizedPose[], cam: Camera, aspect?: number, hands = false): Bounds {
+  const b = unionBounds(...list.map((p) => (hands ? handBounds(p, cam) : poseBounds(p, cam))));
   if (!aspect) return b;
   // The renderer pads the box by PAD on every side: grow the box so that the padded frame has this aspect.
   const w = b.maxX - b.minX;
@@ -132,7 +138,35 @@ function useOrbit(current: Camera, onChange: (c: Camera) => void, onReset: () =>
 const SWITCH_VIEWS: PoseView[] = ['front', 'side', 'top', 'three-quarter'];
 
 /** Front / Side / Top / 3/4 buttons plus Reset. */
-export function ViewSwitcher({ current, defaultCam, onPick, onReset, small }: { current: Camera; defaultCam: Camera; onPick: (v: PoseView) => void; onReset: () => void; small?: boolean }) {
+/** The Hands close-up toggle of a figure set: `on`, and the switch. Absent when the figures show no palms. */
+export interface HandsZoom {
+  on: boolean;
+  toggle: () => void;
+}
+
+/** Hands close-up state for a set of figures: offered only when some figure says which way its palms face. */
+export function useHandsZoom(list: (NormalizedPose | null | undefined)[]): HandsZoom | undefined {
+  const [on, setOn] = useState(false);
+  const available = list.some((p) => p && hasPalms(p));
+  const toggle = useCallback(() => setOn((x) => !x), []);
+  return available ? { on, toggle } : undefined;
+}
+
+export function ViewSwitcher({
+  current,
+  defaultCam,
+  onPick,
+  onReset,
+  small,
+  hands,
+}: {
+  current: Camera;
+  defaultCam: Camera;
+  onPick: (v: PoseView) => void;
+  onReset: () => void;
+  small?: boolean;
+  hands?: HandsZoom;
+}) {
   const on = viewOf(current);
   const atDefault = sameCamera(current, defaultCam);
   return (
@@ -142,6 +176,11 @@ export function ViewSwitcher({ current, defaultCam, onPick, onReset, small }: { 
           {en.pose.view[v]}
         </button>
       ))}
+      {hands && (
+        <button type="button" className="view-btn view-hands" aria-pressed={hands.on} aria-label={en.pose.handsLabel} title={en.pose.handsLabel} onClick={hands.toggle}>
+          {en.pose.hands}
+        </button>
+      )}
       <button type="button" className="view-btn view-reset" onClick={onReset} disabled={atDefault} aria-label={en.pose.resetLabel} title={en.pose.resetLabel}>
         <span aria-hidden="true">↺</span>
         {!small && <span className="view-reset-text">{en.pose.reset}</span>}
@@ -162,8 +201,10 @@ function Turntable({
   label,
   small,
   className,
+  hands,
   children,
 }: {
+  hands?: HandsZoom;
   defaultCam: Camera;
   cam: Camera | null;
   glide: (to: Camera | null, from: Camera, fallback: Camera) => void;
@@ -181,7 +222,7 @@ function Turntable({
       <div className={['pose-stage', className].filter(Boolean).join(' ')} tabIndex={0} role="group" aria-label={en.pose.stageLabel(label)} {...orbit}>
         {children}
       </div>
-      <ViewSwitcher current={current} defaultCam={defaultCam} small={small} onPick={(v) => glide(VIEW_CAMERAS[v], current, defaultCam)} onReset={reset} />
+      <ViewSwitcher current={current} defaultCam={defaultCam} small={small} hands={hands} onPick={(v) => glide(VIEW_CAMERAS[v], current, defaultCam)} onReset={reset} />
     </>
   );
 }
@@ -233,7 +274,9 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const defaultCam = keyframes?.start.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
   const aspect = useMemo(() => (frames ? aspectFor(frames, defaultCam) : 1), [frames, defaultCam]);
-  const bounds = useMemo(() => (frames ? frameFor(frames, camera, aspect) : null), [frames, camera, aspect]);
+  const hands = useHandsZoom(frames ?? []);
+  const zoom = Boolean(hands?.on);
+  const bounds = useMemo(() => (frames ? frameFor(frames, camera, aspect, zoom) : null), [frames, camera, aspect, zoom]);
   const title = en.exercise.animationLabel(exercise.name);
   const showStatic = reduced && !playing;
 
@@ -279,7 +322,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
   return (
     <div className="pose-anim" ref={boxRef}>
-      <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={title}>
+      <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={title} hands={hands}>
         {showStatic ? (
           <div className="pose-static">
             <figure>
@@ -307,7 +350,10 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           </span>
           {playing ? en.common.pause : en.common.play}
         </button>
-        <span className="hint">{en.pose.rotateHint}</span>
+        <span className="hint">
+          {en.pose.rotateHint}
+          {hands && ` ${en.pose.palmHint}`}
+        </span>
         {reduced && !playing && <span className="hint">{en.exercise.reducedMotionNote}</span>}
       </div>
     </div>
@@ -324,7 +370,9 @@ function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
   const defaultCam = both[0]?.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
   const aspect = useMemo(() => (both.length ? aspectFor(both, defaultCam) : 1), [both, defaultCam]);
-  const bounds = useMemo(() => (both.length ? frameFor(both, camera, aspect) : null), [both, camera, aspect]);
+  const hands = useHandsZoom(both);
+  const zoom = Boolean(hands?.on);
+  const bounds = useMemo(() => (both.length ? frameFor(both, camera, aspect, zoom) : null), [both, camera, aspect, zoom]);
   const rings = (p: NormalizedPose | null | undefined, kind: Ring['kind']): Ring[] =>
     p ? (mistake.focus ?? defaultFocus(mistake.joint, p.view)).map((at) => ({ at, kind })) : [];
   const ringsWrong = useMemo(() => rings(wrong, 'wrong'), [wrong]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -365,7 +413,7 @@ function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
         </span>
       </div>
       {both.length ? (
-        <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={mistake.title} small className="pair-stage">
+        <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={mistake.title} small className="pair-stage" hands={hands}>
           {pair}
         </Turntable>
       ) : (
@@ -394,22 +442,65 @@ export function MistakeList({ exercise }: { exercise: Exercise }) {
 // ------------------------------------------------------------------------------------ variation figures
 
 /**
- * The pose figures of one group of variations (e.g. "Arm path"), sharing one camera so they compare from any side.
- * `children(camera, frame)` renders each card; null camera = each figure's own default view.
+ * Camera and Hands close-up shared by one group of variations (e.g. "Grip"), so the figures compare from any side.
+ * `posesInGroup` are the figures that set the default camera (each card's still pose or end keyframe).
  */
-export function useVariationCamera(posesInGroup: (NormalizedPose | null | undefined)[]) {
+export function useVariationCamera(posesInGroup: (NormalizedPose | null | undefined)[], allPoses: (NormalizedPose | null | undefined)[] = posesInGroup) {
   const list = posesInGroup.filter((p): p is NormalizedPose => !!p);
   const [cam, glide, setCam] = usePoseCamera();
+  const hands = useHandsZoom(allPoses);
   const defaultCam = list[0]?.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
-  return { list, cam, glide, setCam, defaultCam, camera };
+  return { list, cam, glide, setCam, defaultCam, camera, hands };
 }
 
-/** One variation's pose figure, framed on its own in the shared camera. */
-export function VariationPose({ pose, camera, title }: { pose: NormalizedPose; camera: Camera; title: string }) {
+/** One variation's still pose figure, framed on its own in the shared camera. */
+export function VariationPose({ pose, camera, title, hands = false }: { pose: NormalizedPose; camera: Camera; title: string; hands?: boolean }) {
   const aspect = useMemo(() => aspectFor([pose], pose.camera), [pose]);
-  const bounds = useMemo(() => frameFor([pose], camera, aspect), [pose, camera, aspect]);
+  const bounds = useMemo(() => frameFor([pose], camera, aspect, hands), [pose, camera, aspect, hands]);
   return <PoseFigure className="var-pose" pose={pose} bounds={bounds} camera={camera} title={title} />;
+}
+
+/**
+ * One variation's looping movement in the shared camera. Every variation animation on the page runs on the same
+ * clock, so the cards of a row move in step and compare frame by frame. Pauses off screen and in a hidden tab;
+ * with reduced motion it shows the still figure instead.
+ */
+export function VariationAnimation({ keyframes, camera, title, hands = false }: { keyframes: Keyframes; camera: Camera; title: string; hands?: boolean }) {
+  const reduced = useReducedMotion();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boxRef, '40px');
+  const visible = usePageVisible();
+  const frames = useMemo(() => sampleFrames(keyframes), [keyframes]);
+  const aspect = useMemo(() => aspectFor(frames, keyframes.end.camera), [frames, keyframes]);
+  const bounds = useMemo(() => frameFor(frames, camera, aspect, hands), [frames, camera, aspect, hands]);
+  const live = useRef({ camera, bounds });
+  live.current = { camera, bounds };
+
+  useEffect(() => {
+    const host = boxRef.current;
+    if (!host || reduced) return;
+    const draw = (now: number) => {
+      const { camera: c, bounds: b } = live.current;
+      host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, (now % LOOP_MS) / LOOP_MS), { bounds: b, title, camera: c });
+    };
+    draw(performance.now());
+    if (!inView || !visible) return;
+    let raf = 0;
+    let lastDraw = 0;
+    const tick = (now: number) => {
+      if (now - lastDraw >= FRAME_MS) {
+        lastDraw = now;
+        draw(now);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [keyframes, reduced, inView, visible, title, camera, bounds]);
+
+  if (reduced) return <PoseFigure className="var-pose" pose={keyframes.end} bounds={bounds} camera={camera} title={title} />;
+  return <div className="pose var-pose pose-live" ref={boxRef} style={{ aspectRatio: cssAspect(bounds) }} />;
 }
 
 /** Small switcher under a row of variation figures sharing a camera. */
@@ -432,6 +523,7 @@ export function VariationTurntable({
         current={current}
         defaultCam={state.defaultCam}
         small
+        hands={state.hands}
         onPick={(v) => state.glide(VIEW_CAMERAS[v], current, state.defaultCam)}
         onReset={() => state.glide(null, current, state.defaultCam)}
       />

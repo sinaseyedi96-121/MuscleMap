@@ -6,10 +6,10 @@ import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { getMuscle } from '../data/muscles';
 import { poses } from '../data/poses';
 import { useMode } from '../lib/mode';
-import type { Camera, NormalizedPose } from '../lib/pose';
+import type { Camera, Keyframes, NormalizedPose } from '../lib/pose';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
-import { useVariationCamera, VariationPose, VariationTurntable } from './Poses';
+import { useVariationCamera, VariationAnimation, VariationPose, VariationTurntable } from './Poses';
 import { EvidenceBadge, joinNames, RoleSwatch } from './ui';
 
 interface Frame {
@@ -74,7 +74,23 @@ function useFrames(exercise: Exercise): Frame[] | null {
   return frames;
 }
 
-function VariationCard({ v, frames, advanced, pose, camera }: { v: Variation; frames: Frame[] | null; advanced: boolean; pose?: NormalizedPose | null; camera: Camera }) {
+function VariationCard({
+  v,
+  frames,
+  advanced,
+  pose,
+  keyframes,
+  camera,
+  hands,
+}: {
+  v: Variation;
+  frames: Frame[] | null;
+  advanced: boolean;
+  pose?: NormalizedPose | null;
+  keyframes?: Keyframes | null;
+  camera: Camera;
+  hands: boolean;
+}) {
   const roles = useMemo(() => {
     const r: Record<string, Role> = {};
     for (const id of v.emphasis.secondary) r[id] = 'secondary';
@@ -110,7 +126,11 @@ function VariationCard({ v, frames, advanced, pose, camera }: { v: Variation; fr
             </div>
           ))
         )}
-        {pose && <VariationPose pose={pose} camera={camera} title={en.variations.poseLabel(v.label)} />}
+        {keyframes ? (
+          <VariationAnimation keyframes={keyframes} camera={camera} hands={hands} title={en.variations.animationLabel(v.label)} />
+        ) : (
+          pose && <VariationPose pose={pose} camera={camera} hands={hands} title={en.variations.poseLabel(v.label)} />
+        )}
       </div>
       <h4 className="var-label">{v.label}</h4>
       {emphasized.length > 0 && (
@@ -158,8 +178,19 @@ function VariationCard({ v, frames, advanced, pose, camera }: { v: Variation; fr
 
 /** A row of variations. Their pose figures share one camera, so they can be compared from any side. */
 function VariationGroup({ name, items, frames, advanced }: { name: string; items: Variation[]; frames: Frame[] | null; advanced: boolean }) {
-  const loaded = poses.use(items.map((v) => v.pose));
-  const cam = useVariationCamera(loaded);
+  // Per card: still figure (or the end keyframe), then start, end and mid of its animation.
+  const refs = items.flatMap((v) => [v.pose ?? v.animation?.end, v.animation?.start, v.animation?.end, v.animation?.mid]);
+  const all = poses.use(refs);
+  const loaded = items.map((_, i) => all[4 * i]);
+  const keyframes = useMemo(
+    () =>
+      items.map((_, i): Keyframes | null => {
+        const [start, end, mid] = [all[4 * i + 1], all[4 * i + 2], all[4 * i + 3]];
+        return start && end ? { start, end, mid: mid ?? undefined } : null;
+      }),
+    all, // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const cam = useVariationCamera(loaded, all);
   const title = name || en.exercise.variationsTitle;
   return (
     <div className="var-group">
@@ -167,7 +198,16 @@ function VariationGroup({ name, items, frames, advanced }: { name: string; items
       <VariationTurntable state={cam} label={title}>
         <ul className="var-row" aria-label={title}>
           {items.map((v, i) => (
-            <VariationCard key={v.id} v={v} frames={frames} advanced={advanced} pose={loaded[i]} camera={cam.cam ?? loaded[i]?.camera ?? cam.camera} />
+            <VariationCard
+              key={v.id}
+              v={v}
+              frames={frames}
+              advanced={advanced}
+              pose={loaded[i]}
+              keyframes={keyframes[i]}
+              camera={cam.cam ?? loaded[i]?.camera ?? cam.camera}
+              hands={Boolean(cam.hands?.on)}
+            />
           ))}
         </ul>
       </VariationTurntable>

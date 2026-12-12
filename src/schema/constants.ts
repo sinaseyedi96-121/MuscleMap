@@ -71,6 +71,10 @@ export const PHOTO_LICENSES = [
   'CC-BY-SA-2.5',
   'CC-BY-SA-3.0',
   'CC-BY-SA-4.0',
+  // Free stock-photo licenses (not open licenses: free to use and share, no selling unaltered copies). Allowed by the
+  // project owner on 2026-12-12. Credit the photographer anyway, and never use these photos to show a mistake.
+  'Unsplash',
+  'Pexels',
 ] as const;
 export type PhotoLicense = (typeof PHOTO_LICENSES)[number];
 

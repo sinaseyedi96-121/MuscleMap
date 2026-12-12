@@ -74,6 +74,8 @@ function ring3(c: V3, u: V3, v: V3, ru: number, rv: number, n = 16): V3[] {
 const LIGHT = norm3([0.25, 1, 0.45]);
 
 const LIMB_BIAS = 2;
+/** Hands with palms are drawn over bars and handles crossing them (the fingers wrap around), but not over the body. */
+const HAND_BIAS = 7;
 const HEAD_BIAS = 1.5;
 /** Pads, boxes and frames usually sit under or behind the body. */
 const SUPPORT_BIAS = -3;
@@ -295,6 +297,91 @@ const TRAP_HEX: V3[] = [
   [-44, 0, 0],
 ];
 
+// ------------------------------------------------------------------------------------ hands
+
+interface HandShape {
+  /** Palm direction, unit, across the hand. */
+  n: V3;
+  /** 8 corners of the flat hand (a thin wedge from the wrist to the fingertips). */
+  box: V3[];
+  palmFace: V3[];
+  backFace: V3[];
+  knuckles: [V3, V3];
+  /** Thumb base and tip. */
+  thumb: [V3, V3];
+  centre: V3;
+}
+
+/** Half widths (cm) of the flat hand at the wrist and the knuckles, half its thickness, finger length past the knuckles. */
+const HAND = { wrist: 3.3, knuckles: 4.3, thick: 1.5, fingers: 2.5 } as const;
+
+/** Geometry of a hand with a known palm direction, or null (the hand is then a plain stub). */
+function handShape(J: Record<PoseJoint, V3>, palms: NormalizedPose['palms'], side: 'R' | 'L'): HandShape | null {
+  const palm = palms[side];
+  if (!palm) return null;
+  const wr = J[`wrist${side}`];
+  const hd = J[`hand${side}`];
+  const f = norm3(sub3(hd, wr));
+  const across = reject3(palm, f);
+  if (len3(across) < 0.2) return null; // palm along the fingers: no way to draw it
+  const n = norm3(across);
+  // Thumb side: for the right hand f × n (palm forward, fingers down → thumb out to the right, −x); mirrored on the left.
+  const t = side === 'R' ? cross3(f, n) : cross3(n, f);
+  const tip = madd3(hd, f, HAND.fingers);
+  const at = (base: V3, half: number, side2: number, face: number) => madd3(madd3(base, t, side2 * half), n, face * HAND.thick);
+  const palmFace = [at(wr, HAND.wrist, 1, 1), at(tip, HAND.knuckles, 1, 1), at(tip, HAND.knuckles, -1, 1), at(wr, HAND.wrist, -1, 1)];
+  const backFace = [at(wr, HAND.wrist, 1, -1), at(tip, HAND.knuckles, 1, -1), at(tip, HAND.knuckles, -1, -1), at(wr, HAND.wrist, -1, -1)];
+  const kn = madd3(hd, n, -HAND.thick);
+  const base = madd3(madd3(wr, f, 2.2), t, HAND.wrist + 0.6);
+  const thumbTip = madd3(madd3(madd3(base, f, 3.6), t, 1.2), n, 2.2);
+  return {
+    n,
+    box: [...palmFace, ...backFace],
+    palmFace,
+    backFace,
+    knuckles: [madd3(kn, t, HAND.knuckles - 0.8), madd3(kn, t, -(HAND.knuckles - 0.8))],
+    thumb: [base, thumbTip],
+    centre: mid3(wr, tip),
+  };
+}
+
+/** True when the pose says which way at least one palm faces (the hands can then be shown close up). */
+export function hasPalms(pose: NormalizedPose): boolean {
+  return Boolean(pose.palms.R || pose.palms.L);
+}
+
+/**
+ * Close-up framing of the hands and wrists (with the end of the forearm, so a bent wrist shows) in a camera.
+ * Hands more than 45 cm apart are too far apart for a close-up: then only the figure's right hand is framed.
+ */
+export function handBounds(input: Pose | NormalizedPose, camera?: Camera): Bounds {
+  const pose = normalizePose(input);
+  const pr = projector(camera ?? pose.camera);
+  const J = pose.joints;
+  const both = dist3(J.handR, J.handL) <= 45;
+  const b = emptyBounds();
+  const grow = (p: V3, r: number) => {
+    const s = pr.S(p);
+    b.minX = Math.min(b.minX, s[0] - r);
+    b.maxX = Math.max(b.maxX, s[0] + r);
+    b.minY = Math.min(b.minY, -s[1] - r);
+    b.maxY = Math.max(b.maxY, -s[1] + r);
+  };
+  for (const side of both ? (['R', 'L'] as const) : (['R'] as const)) {
+    grow(J[`wrist${side}`], 12);
+    grow(J[`hand${side}`], 12);
+    grow(lerp3(J[`wrist${side}`], J[`elbow${side}`], 0.6), 8);
+  }
+  // At least 40 cm across, so the close-up shows the hand with its surroundings, not just a blob.
+  const grow2 = (lo: number, hi: number): [number, number] => {
+    const extra = Math.max(0, 40 - (hi - lo)) / 2;
+    return [lo - extra, hi + extra];
+  };
+  [b.minX, b.maxX] = grow2(b.minX, b.maxX);
+  [b.minY, b.maxY] = grow2(b.minY, b.maxY);
+  return b;
+}
+
 // ------------------------------------------------------------------------------------ renderer
 
 interface Part {
@@ -343,18 +430,34 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     const wr = J[`wrist${side}`];
     const hd = J[`hand${side}`];
     const d = meanDepth([sh, el, wr, hd]);
-    push(
-      d + LIMB_BIAS,
-      capsules(
-        [
-          [S(sh), S(el), W.upperArm],
-          [S(el), S(wr), W.forearm],
-          [S(wr), S(hd), W.hand],
-        ],
-        [],
-        shadeOf([sh, el, wr, hd]),
-      ),
-    );
+    const hand = handShape(J, pose.palms, side);
+    const segs: Seg[] = [
+      [S(sh), S(el), W.upperArm],
+      [S(el), S(wr), W.forearm],
+    ];
+    if (!hand) segs.push([S(wr), S(hd), W.hand]);
+    push(d + LIMB_BIAS, capsules(segs, [], shadeOf([sh, el, wr, hd])));
+    if (hand) {
+      // The hand is its own part, so it can sit in front of or behind a bar or handle as it should.
+      const fill = shadeOf([wr, hd]);
+      const o = W.outline;
+      const corners = hand.box.map(S);
+      const hull = hullIndices(corners).map((k) => corners[k]);
+      const facing = dot3(hand.n, toCam);
+      let s = polygon(hull, fill, C.outline, 2 * o);
+      // The face turned to the camera: warm for the palm, the limb colour with a knuckle line for the back.
+      if (Math.abs(facing) > 0.12) {
+        const face = (facing > 0 ? hand.palmFace : hand.backFace).map(S);
+        s += polygon(face, facing > 0 ? C.palm : fill, C.outline, o * 0.8);
+        if (facing < 0) s += line(S(hand.knuckles[0]), S(hand.knuckles[1]), 0.7, C.outline);
+      }
+      const thumb = capsules([[S(hand.thumb[0]), S(hand.thumb[1]), 2.6]], [], facing > 0.12 ? C.palm : fill);
+      const handDepth = depth(hand.centre);
+      const thumbDepth = depth(hand.thumb[1]);
+      // Thumb on the far side of the hand: drawn first, so the hand covers it.
+      // A gripping hand wraps the bar or handle, so it goes over held props that cross it (HAND_BIAS).
+      push(handDepth + HAND_BIAS + (thumbDepth < handDepth ? 0.4 : 0), thumbDepth < handDepth ? thumb + s : s + thumb);
+    }
   }
   for (const side of ['R', 'L'] as const) {
     const hp = J[`hip${side}`];

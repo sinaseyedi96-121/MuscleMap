@@ -153,6 +153,8 @@ export const en = {
     'CC-BY-SA-2.5': 'CC BY-SA 2.5',
     'CC-BY-SA-3.0': 'CC BY-SA 3.0',
     'CC-BY-SA-4.0': 'CC BY-SA 4.0',
+    Unsplash: 'Unsplash License',
+    Pexels: 'Pexels License',
   } satisfies Record<PhotoLicense, string>,
 
   a11y: {
@@ -289,6 +291,9 @@ export const en = {
     reset: 'Reset',
     resetLabel: 'Back to the original view',
     rotateHint: 'Drag to turn the figure.',
+    hands: 'Hands',
+    handsLabel: 'Zoom in on the hands and wrists',
+    palmHint: 'The warm-coloured side of each hand is the palm.',
     stageLabel: (title: string) => `${title}. Drag, or use the arrow keys, to turn the figure; Home resets the view.`,
     marksNote: 'Arrows and angles are shown in the original view only.',
     coverLabel: (name: string) => `${name}: figure`,
@@ -325,6 +330,7 @@ export const en = {
     swipeHint: 'Swipe sideways to compare.',
     figureLabel: (label: string) => `Muscles emphasized with ${label}`,
     poseLabel: (label: string) => `Body position: ${label}`,
+    animationLabel: (label: string) => `Movement: ${label}`,
   },
   mistakes: {
     wrong: 'Wrong',

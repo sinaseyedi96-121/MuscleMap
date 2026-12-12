@@ -12,8 +12,15 @@ export interface NormalizedPose {
   camera: Camera;
   floor: boolean;
   joints: Record<PoseJoint, V3>;
+  /** Unit palm directions, when the author gave them (see Pose.palms). */
+  palms: Palms;
   props: Prop[];
   marks: Mark[];
+}
+
+export interface Palms {
+  R?: V3;
+  L?: V3;
 }
 
 export function isNormalized(p: Pose | NormalizedPose): p is NormalizedPose {
@@ -44,6 +51,10 @@ export function normalizePose(pose: Pose | NormalizedPose): NormalizedPose {
     camera: pose.camera ? { ...pose.camera } : { ...VIEW_CAMERAS[pose.view] },
     floor: pose.floor ?? true,
     joints,
+    palms: {
+      ...(pose.palms?.R ? { R: norm3(pose.palms.R) } : {}),
+      ...(pose.palms?.L ? { L: norm3(pose.palms.L) } : {}),
+    },
     props: pose.props ?? [],
     marks: pose.marks ?? [],
   };

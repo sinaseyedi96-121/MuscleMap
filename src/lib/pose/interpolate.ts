@@ -1,6 +1,6 @@
 import { POSE_JOINTS, type PoseJoint } from '../../schema/constants';
 import { lerp, smoothstep } from './geometry';
-import type { NormalizedPose } from './normalize';
+import type { NormalizedPose, Palms } from './normalize';
 import { BONES } from './skeleton';
 import { dist3, len3, lerp3, madd3, mul3, slerp3, sub3, type V3 } from './vec3';
 
@@ -68,6 +68,13 @@ export function interpolatePose(a: NormalizedPose, b: NormalizedPose, t: number,
       queue.push(c);
     }
   }
+  const palms: Palms = {};
+  for (const side of ['R', 'L'] as const) {
+    const pa = a.palms[side];
+    const pb = b.palms[side];
+    if (pa && pb) palms[side] = slerp3(pa, pb, t, sub3(b.joints[`hand${side}`], b.joints[`wrist${side}`]));
+    else if (pa ?? pb) palms[side] = pa ?? pb;
+  }
   const sameProps = a.props.length === b.props.length && a.props.every((p, i) => p.type === b.props[i].type);
   return {
     normalized: true,
@@ -75,6 +82,7 @@ export function interpolatePose(a: NormalizedPose, b: NormalizedPose, t: number,
     camera: a.camera,
     floor: a.floor,
     joints,
+    palms,
     props: sameProps ? a.props.map((p, i) => lerpDeep(p, b.props[i], t)) : a.props,
     marks: t < 0.5 ? a.marks : b.marks,
   };

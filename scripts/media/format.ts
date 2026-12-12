@@ -54,6 +54,7 @@ export function formatPose(input: Pose): string {
       .join(', '),
   ).filter(Boolean);
   const tail: string[] = [];
+  if (p.palms) tail.push(`  "palms": ${inline(p.palms)}`);
   if (p.props?.length) tail.push(`  "props": [\n${p.props.map((x) => `    ${inline(x)}`).join(',\n')}\n  ]`);
   if (p.marks?.length) tail.push(`  "marks": [\n${p.marks.map((x) => `    ${inline(x)}`).join(',\n')}\n  ]`);
   lines.push(`  "joints": {\n${rows.map((r) => `    ${r}`).join(',\n')}\n  }${tail.length ? ',' : ''}`);

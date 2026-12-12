@@ -7,10 +7,13 @@
  *   npx tsx scripts/media/preview3d.ts squat --frames=5                 # also in-between animation frames
  *   npx tsx scripts/media/preview3d.ts squat --yaw=30 --pitch=10        # add a sixth, custom camera
  *   npx tsx scripts/media/preview3d.ts squat --big                      # larger cells
+ *   npx tsx scripts/media/preview3d.ts squat --hands-only               # only the hands close-ups (quick grip check)
  *
  * Rows: animation keyframes (start, [mid], end, or --frames in-between poses), each mistake pair (with the rings
  * of the exercise file, if it exists), then variation figures (var-*), then any other file in the folder.
  * The author's default camera is outlined. Errors from checkPose() are printed under the row.
+ * Figures with palms get two more cards: the hands close up (as the app's Hands button shows them) in the default
+ * camera and in the three-quarter view. Figures without palms are listed in yellow under their row.
  */
 import { chromium } from '@playwright/test';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -18,6 +21,9 @@ import { join } from 'node:path';
 import {
   checkPose,
   defaultFocus,
+  fitAspect,
+  handBounds,
+  hasPalms,
   normalizePose,
   poseAtProgress,
   poseBounds,
@@ -38,6 +44,7 @@ const opt = (k: string) => argv.find((a) => a.startsWith(`--${k}=`))?.split('=')
 const ids = argv.includes('--all') ? readdirSync(PATHS.poses).sort() : argv.filter((a) => !a.startsWith('--'));
 const frames = Number(opt('frames') ?? 0);
 const big = argv.includes('--big');
+const handsOnly = argv.includes('--hands-only');
 const CAMS: [string, Camera][] = Object.entries(VIEW_CAMERAS).map(([k, v]) => [k, v]);
 if (opt('yaw') || opt('pitch')) CAMS.push(['custom', { yaw: Number(opt('yaw') ?? 0), pitch: Number(opt('pitch') ?? 0) }]);
 if (!ids.length) {
@@ -124,7 +131,7 @@ function sheet(id: string, rows: Row[]): string {
   let body = '';
   for (const row of rows) {
     body += `<h2>${esc(row.label)}</h2><div class="row">`;
-    for (const [camName, cam] of CAMS) {
+    for (const [camName, cam] of handsOnly ? [] : CAMS) {
       // Figures of one row share the framing per camera (as the app does for mistake pairs).
       const bounds = unionBounds(...row.figures.map((f) => poseBounds(f.pose, cam)));
       for (const f of row.figures) {
@@ -133,7 +140,23 @@ function sheet(id: string, rows: Row[]): string {
         body += `<div class="card${isDefault ? ' def' : ''}">${svg}<div class="cap">${esc(camName)}${row.figures.length > 1 ? ` · ${esc(f.caption)}` : ''}${isDefault ? ' (default)' : ''}</div></div>`;
       }
     }
+    // Hands close-ups: default camera and three-quarter, the pair sharing one frame.
+    if (row.figures.some((f) => hasPalms(f.pose))) {
+      for (const [camName, camOf] of [
+        ['hands', (p: NormalizedPose) => p.camera],
+        ['hands · 3/4', () => VIEW_CAMERAS['three-quarter']],
+      ] as const) {
+        const cam = camOf(row.figures[0].pose);
+        const bounds = fitAspect(unionBounds(...row.figures.map((f) => handBounds(f.pose, cam))), W / H);
+        for (const f of row.figures) {
+          const svg = renderPoseSvg(f.pose, { camera: cam, bounds, rings: f.rings });
+          body += `<div class="card hands">${svg}<div class="cap">${esc(camName)}${row.figures.length > 1 ? ` · ${esc(f.caption)}` : ''}</div></div>`;
+        }
+      }
+    }
     body += `</div>`;
+    const noPalms = row.figures.filter((f) => !hasPalms(f.pose)).map((f) => f.caption);
+    if (noPalms.length) body += `<div class="warn">no palms: ${esc(noPalms.join(', '))}</div>`;
     if (row.errors.length) body += `<div class="err">${esc([...new Set(row.errors)].join('\n'))}</div>`;
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -142,6 +165,8 @@ function sheet(id: string, rows: Row[]): string {
     .row{display:flex;flex-wrap:wrap;gap:6px}
     .card{background:#171a21;border:1px solid #262b35;border-radius:8px;padding:5px;width:${W}px}
     .card.def{border-color:#46d39a}
+    .card.hands{border-color:#e8b984}
+    .warn{color:#f5c451;font-size:11px;margin-top:4px}
     .card svg{display:block;width:100%;height:${H}px}
     .cap{font-size:10.5px;color:#aab4c3;margin-top:3px}
     .err{color:#ff6b5e;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:11px;margin-top:4px}
@@ -149,7 +174,7 @@ function sheet(id: string, rows: Row[]): string {
 }
 
 const browser = await chromium.launch(process.env.CI ? {} : { channel: 'msedge' });
-const page = await browser.newPage({ viewport: { width: (W + 20) * 5 + 50, height: 800 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: { width: (W + 20) * 7 + 50, height: 800 }, deviceScaleFactor: 1 });
 mkdirSync(join(ROOT, '.preview', '3d'), { recursive: true });
 for (const id of ids) {
   const rows = rowsFor(id);

@@ -43,6 +43,7 @@ const hang = (grip = GRIP, z = 12): Arms => (f) => {
     const sg = s === 'R' ? -1 : 1;
     f.armTo(s, [sg * grip, 86, z], { pole: [0, 0.2, -1] });
   }
+  f.palm('both', 'supinated');
 };
 /** Upper arm `elev` forward, elbow bent `elbow`; wrist bent back `back` degrees. */
 const curl = (elev: number, elbow: number, back = 0, grip = GRIP): Arms => (f) => {
@@ -55,6 +56,7 @@ const curl = (elev: number, elbow: number, back = 0, grip = GRIP): Arms => (f) =
     f.armTo(s, [sg * grip, w[1], w[2]], { pole: [sg * 0.15, -1, -0.15 + (elev > 30 ? 0.4 : 0)] });
     void sh;
   }
+  f.palm('both', 'supinated');
   if (back) for (const s of ['R', 'L'] as const) f.armTo(s, f.j(`wrist${s}`), { pole: [s === 'R' ? -0.15 : 0.15, -1, -0.15], hand: wristBack(f, s, back) });
 };
 
