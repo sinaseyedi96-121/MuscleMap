@@ -44,8 +44,8 @@ const endF = lifter({ pelvis: [0, 30, 5], pitch: 6 });
 const start = pose(startF, 'Top: hands on the bench edge behind the hips, arms straight, knees about 90°, feet flat, back close to the bench.');
 const end = pose(endF, 'Bottom: elbows bent about 90°, upper arms about level and pointing back, hips just in front of the bench.');
 
-const deepWrong = pose(lifter({ pelvis: [0, 17, 6], pitch: 10, protract: 16, elevate: 12, head: 6 }), 'Bottom: hips near the floor, elbows bent well past 90°, upper arms pointing steeply up behind, shoulders rolled forward.');
-const deepRight = pose(endF, 'Bottom: upper arms about level with the floor.');
+const deepWrong = pose(lifter({ pelvis: [0, 11, 1], pitch: 4, flex: [0, 14, 20], protract: 16, elevate: 0, head: 6 }), 'Bottom: hips near the floor, elbows bent well past 90°, upper arms pointing steeply up behind, shoulders rolled forward.');
+const deepRight = pose(lifter({ pelvis: [0, 21, 6], pitch: 6 }), 'Bottom: upper arms about level with the floor.');
 
 const driftWrong = pose(lifter({ pelvis: [0, 34, 30], pitch: -18, protract: 14, elevate: 6, head: 10 }), 'Bottom: hips 25–30 cm in front of the bench, torso leaning back, shoulders pulled behind the body and rolled forward.');
 const driftRight = pose(endF, 'Bottom: hips close to the bench, torso upright, upper arms about level.');

@@ -56,12 +56,19 @@ const endF = lifter(124);
 const start = pose(startF, 'side', 'Bottom: seated, upper arms flat on the pad, arms almost straight, underhand grip.');
 const end = pose(endF, 'side', 'Top: bar curled up, forearms close to vertical, upper arms still on the pad.');
 
-const lockWrong = pose(lifter(-9), 'side', 'Bottom: arm dropped into a locked elbow, bent slightly backward on the pad.');
-const lockRight = pose(startF, 'side', 'Bottom: arm almost straight, lowered under control.');
+// Locked vs soft: the wrong arm is fully straight and bent a little backward over the pad; the right arm stops
+// clearly short of straight (~32°, about 148° at the elbow). A short label under the elbow names each.
+const elbowLabel = (text: string): Mark[] => [{ type: 'label', at: { joint: 'elbowR', dy: -24, dz: -4 }, text, anchor: 'middle' }];
+const lockWrong = pose(lifter(-10), 'side', 'Bottom: arm dropped into a locked elbow, bent slightly backward over the pad.', elbowLabel('locked'));
+const lockRight = pose(lifter(32), 'side', 'Bottom: arm still clearly bent (about 150° at the elbow), lowered under control.', elbowLabel('soft'));
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.55 }, dashed: true }];
-const wristWrong = pose(lifter(55, 60), 'side', 'Halfway: wrists bent back so the bar sits behind the line of the forearms.', FORE_LINE);
-const wristRight = pose(lifter(55), 'side', 'Halfway: wrists straight, knuckles in line with the forearms.', FORE_LINE);
+// Wrist pair: a camera from the right and a little behind keeps the near plate off the hand (in the exact side view
+// it covers it) while the bend stays nearly in profile; the dashed line continues the forearm past the wrist.
+const WRIST_CAM = { yaw: 110, pitch: 5 };
+const wristPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [...BENCH, BAR], marks: FORE_LINE, camera: WRIST_CAM });
+const wristWrong = wristPose(lifter(55, 72), 'Halfway: wrists bent back so the bar sits behind the line of the forearms.');
+const wristRight = wristPose(lifter(55), 'Halfway: wrists straight, knuckles in line with the forearms.');
 
 // Dumbbells with the thumbs up, top: handles perpendicular to the forearm in its plane of motion.
 const dbs = (f: Figure): Prop[] =>

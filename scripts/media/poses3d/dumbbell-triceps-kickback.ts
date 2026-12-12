@@ -23,14 +23,14 @@ interface Opt {
   head?: number;
 }
 function lifter(o: Opt): Figure {
-  const f = figure({ pelvis: [0, 85, -18], pitch: 80 })
+  const f = figure({ pelvis: [0, 88, -18], pitch: 80 })
     .spine({ flex: o.flex ?? [-2, -3, 3] })
     .head({ flex: o.head ?? -10 })
     .shoulder('both', o.shoulders ?? { protract: -4 });
   // Right arm: elevation measured from "hanging along the torso toward the hips".
   f.arm('R', o.arm >= 0 ? { elev: o.arm + 4, plane: -90, elbow: o.elbow } : { elev: -o.arm, plane: 90, elbow: o.elbow });
   // Left knee and shin on the bench, right foot on the floor beside it.
-  f.legTo('L', [10, KNEE_PAD_Y + 7, -52], { pole: [0, -1, 0.15], foot: [0, -0.2, -1] });
+  f.legTo('L', [10, KNEE_PAD_Y + 6, -42], { pole: [0, -1, 0.5], foot: [0, -0.2, -1] });
   f.legTo('R', [-24, 7, -36], { foot: 'flat', toeOut: 10, pole: [-0.2, 0.1, 1] });
   // Left hand on the bench under the shoulder, arm nearly straight.
   f.armTo('L', [16, KNEE_PAD_Y + 2, 40], { pole: [0.4, 0, -1], hand: [0, -0.3, 1] });

@@ -117,9 +117,9 @@ const swingRight = pose(midF, 'side', 'Halfway up: body still and slightly hollo
 
 // ---- neck craning (side view, top)
 const craneWrong = pose(
-  hang({ neck: [207, -10], pitch: -2, spine: [0, 4, 22], head: -40, elevate: 2, protract: 2, hipFlex: 12, knee: 14 }),
+  hang({ neck: [215, -1], pitch: -8, spine: [-2, 2, 22], head: -60, elevate: 2, protract: 2, hipFlex: 12, knee: 14 }),
   'side',
-  'Top: head pushed forward and tipped back, chin jutting over the bar, chest far below it.',
+  'Top: neck pushed forward under the bar and the head tipped far back, chin jutting over the bar, chest well below it.',
 );
 const craneRight = pose(endF, 'side', 'Top: neck long, chest pulled up toward the bar, chin just over it.');
 

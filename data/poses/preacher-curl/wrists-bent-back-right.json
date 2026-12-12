@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 110, "pitch": 5 },
   "note": "Halfway: wrists straight, knuckles in line with the forearms.",
   "joints": {
     "head": [0, 132.3, 20.6], "neck": [0, 116.5, 12.1], "thorax": [0, 94.7, 4.8], "lumbar": [0, 78.7, -1.1], "pelvis": [0, 64, -4],

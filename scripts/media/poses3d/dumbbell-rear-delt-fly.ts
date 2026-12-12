@@ -15,12 +15,13 @@ interface Hinge {
   head?: number;
 }
 function hinger(h: Hinge = {}): Figure {
-  const f = figure({ pelvis: h.pelvis ?? [0, 84, -20], pitch: h.pitch ?? 72 })
+  const f = figure({ pelvis: h.pelvis ?? [0, 89.5, -20], pitch: h.pitch ?? 72 })
     .spine({ flex: h.flex ?? [0, 0, 0] })
     .head({ flex: h.head ?? -18 })
     .shoulder('both', { protract: 0 })
-    .legTo('R', [-12, 7, 0], { foot: 'flat', toeOut: 8 })
-    .legTo('L', [12, 7, 0], { foot: 'flat', toeOut: 8 });
+    // Knees bent slightly forward over the toes (the default pole follows the hinged pelvis and would bow them out).
+    .legTo('R', [-12, 7, 0], { foot: 'flat', toeOut: 8, pole: [-0.15, 0, 1] })
+    .legTo('L', [12, 7, 0], { foot: 'flat', toeOut: 8, pole: [0.15, 0, 1] });
   return f;
 }
 /** Arms hanging straight down (world) under the shoulders, elbows slightly bent. */
@@ -66,11 +67,11 @@ const FLAT_BENCH: Prop[] = [
   { type: 'frame', from: [0, 36, -30], to: [0, 0, -30], width: 3 },
   { type: 'frame', from: [0, 36, 4], to: [0, 0, 4], width: 3 },
 ];
-const seatedF = figure({ pelvis: [0, 53, -8], pitch: 58 })
+const seatedF = figure({ pelvis: [0, 53, -8], pitch: 48 })
   .spine({ flex: [6, 6, 4] })
   .head({ flex: -18 })
-  .legTo('R', [-16, 7, 46], { foot: 'flat', toeOut: 10 })
-  .legTo('L', [16, 7, 46], { foot: 'flat', toeOut: 10 })
+  .legTo('R', [-18, 7, 40], { foot: 'flat', toeOut: 10, pole: [-0.2, 1, 0.5] })
+  .legTo('L', [18, 7, 40], { foot: 'flat', toeOut: 10, pole: [0.2, 1, 0.5] })
   .arm('both', OUT);
 const varSeated = make(seatedF, 'three-quarter', 'Seated on the end of a bench, top: chest leaning down toward the thighs, arms raised out to the sides.', FLAT_BENCH);
 

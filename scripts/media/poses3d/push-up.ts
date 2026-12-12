@@ -62,7 +62,8 @@ const make = (f: Figure, view: Pose['view'], note: string, x: { props?: Prop[]; 
 
 const startF = plant(solve(TOP_Y), W, [-0.6, 0.4, -1]);
 const midF = plant(solve((TOP_Y + BOTTOM_Y) / 2 + 2), W);
-const endF = plant(solve(BOTTOM_Y), W);
+// Elbows about 45° from the torso (seen from above), as the elbows-flared fix says.
+const endF = plant(solve(BOTTOM_Y), W, [-1, 0.4, -1]);
 const start = make(startF, 'side', 'Top: arms straight, body in one line from head to heels, hands under the shoulders.');
 const mid = make(midF, 'side', 'Halfway down: hands planted, body still in one line.');
 const end = make(endF, 'side', 'Bottom: chest just above the floor, elbows about 45° from the torso.');
@@ -89,8 +90,10 @@ const headRight = make(startF, 'side', 'Top: head in line with the spine, eyes o
 
 // ---- variations (bottom)
 const varWide = make(plant(solve(BOTTOM_Y), [-44, WRIST_Y, W[2] + 2], [-0.9, 0.5, -0.6]), 'front', 'Wide hands, bottom: hands about 1.5-2 times shoulder width, elbows bent less.');
-const narrowBody = solve(BOTTOM_Y);
-const varNarrow = make(plant(narrowBody, [-9, WRIST_Y, narrowBody.j('shoulderR')[2] - 12], [-0.25, 0.4, -1]), 'front', 'Narrow hands, bottom: hands close together under the chest, elbows tucked along the body.');
+// Narrow hands, halfway down: at the bottom the head and chest hide the hands from every camera, so this figure stops
+// halfway, where the front view shows the hands close together under the chest, between the tucked elbows.
+const narrowBody = solve((TOP_Y + BOTTOM_Y) / 2 + 2);
+const varNarrow = make(plant(narrowBody, [-9, WRIST_Y, narrowBody.j('shoulderR')[2] - 12], [-0.25, 0.4, -1]), 'front', 'Narrow hands, halfway down: hands close together under the chest, elbows tucked along the body.');
 
 // On the knees: knees pinned on the floor, shins resting on it, body straight from knees to head.
 const KNEE: V3 = [-11, 5, -70];
@@ -106,7 +109,8 @@ const varIncline = make(plant(inclBody, inclW), 'side', 'Hands on a bench (incli
 });
 
 // Feet on a bench (decline): toes on a 45 cm bench, body angled down.
-const declBody = solve(BOTTOM_Y + 2, { pin: { joint: 'toeR', at: [-TOE_X, BENCH_H + 1.2, TOE_Z + 10] } });
+// Bottom stopped a little higher than on the floor, so the head (lower than the shoulders here) stays off the floor.
+const declBody = solve(BOTTOM_Y + 8, { pin: { joint: 'toeR', at: [-TOE_X, BENCH_H + 1.2, TOE_Z + 10] } });
 const varDecline = make(plant(declBody, [-27, WRIST_Y, declBody.j('shoulderR')[2] - 9]), 'side', 'Feet on a bench (decline), bottom: body straight and angled down, more weight on the hands.', {
   props: [{ type: 'box', at: [0, 0, TOE_Z + 2], size: [60, BENCH_H, 40] }],
 });

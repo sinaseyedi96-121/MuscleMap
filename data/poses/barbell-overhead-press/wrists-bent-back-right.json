@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": -60, "pitch": 5 },
   "note": "Start: bar low in the palms, wrists stacked over the forearms.",
   "joints": {
     "head": [0, 165.7, -1.2], "neck": [0, 147.7, -1], "thorax": [0, 124.8, 0], "lumbar": [0, 107.8, -1], "pelvis": [0, 92.8, -1],
@@ -10,5 +11,8 @@
   },
   "props": [
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ],
+  "marks": [
+    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.8 }, "dashed": true }
   ]
 }

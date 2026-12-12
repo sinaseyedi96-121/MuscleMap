@@ -1,4 +1,4 @@
-import type { Pose, Prop } from '../../../src/schema/pose';
+import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { figure, madd3, type Figure, type V3 } from '../fk3d';
 
 /*
@@ -79,9 +79,21 @@ const frontF = (() => {
 const frontWrong = make(frontF, 'side', 'Top: bar well in front of the head, arms angled forward.');
 const frontRight = make(topF, 'side', 'Top: bar over the middle of the foot, head slightly forward through the arms.');
 
-// Wrists bent back at the start: bar in the fingers behind the forearm line.
-const bentWrong = make(RACK(stander({ head: -4 }), GRIP, [0, Math.cos(65 * DEG), -Math.sin(65 * DEG)]), 'side', 'Start: wrists bent far back, bar sitting in the fingers behind the forearms.');
-const bentRight = make(startF, 'side', 'Start: bar low in the palms, wrists stacked over the forearms.');
+// Wrists bent back at the start: bar in the fingers behind the forearm line. Both figures use a camera from the
+// front-left, so the right forearm and hand show in profile beside the chest, clear of the plates (in the exact side
+// view a plate covers them and from the right the hand sits in front of the chest), and a dashed line
+// continues the forearm past the wrist.
+const WRIST_CAM = { yaw: -60, pitch: 5 };
+const FOREARM_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.55 }, to: { along: ['elbowR', 'wristR'], t: 1.75 }, dashed: true }];
+const wristPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [BAR()], marks: FOREARM_LINE, camera: WRIST_CAM });
+// The bent hand would tip back into the chest from the normal rack spot, so the wrists sit a few cm further forward.
+const bentF = (() => {
+  const f = stander({ head: -4 });
+  const n = f.j('neck');
+  return bothTo(f, [GRIP, n[1] - 9, n[2] + 19], [0.25, -1, 0.5], [0, Math.cos(70 * DEG), -Math.sin(70 * DEG)]);
+})();
+const bentWrong = wristPose(bentF, 'Start: wrists bent far back, bar sitting in the fingers behind the forearm line.');
+const bentRight = wristPose(startF, 'Start: bar low in the palms, wrists stacked over the forearms.');
 
 // ---- variations
 const varWide = make(RACK(stander({ head: -4 }), 38, [0, 1, -0.12]), 'front', 'Wide grip, start: hands about 1.5 times shoulder width, forearms angled outward.');

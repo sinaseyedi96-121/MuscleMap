@@ -37,11 +37,11 @@ const endF = press(seatedBody({ head: 6 }), TOP, TOP_POLE);
 const start = make(startF, 'front', 'Start: back against the pad, dumbbells beside the shoulders, palms forward, elbows under the hands and slightly in front of the body.');
 const end = make(endF, 'front', 'Top: arms straight overhead, dumbbells a little closer together, back still on the pad.');
 
-// Arching off the backrest mid-press: hips slid forward, lower back arched, torso leaning back.
+// Arching off the backrest mid-press: hips slid forward, lower back arched away from the pad, upper back still on it.
 const archWrong = make(
-  press(seatedBody({ slide: 8, pitch: -15, flex: [-16, -10, 0], head: 10 }), MID, MID_POLE),
+  press(seatedBody({ slide: 8, flex: [9.6, -28.3, 12.5], head: 10 }), MID, MID_POLE),
   'side',
-  'Pressing with the lower back arched off the backrest and the hips sliding forward.',
+  'Pressing with the hips slid forward and the lower back arched off the backrest, chest pushed up; the upper back stays on the pad.',
 );
 const archRight = make(press(seatedBody(), MID, MID_POLE), 'side', 'Pressing with the back against the pad, ribs down, feet planted.');
 

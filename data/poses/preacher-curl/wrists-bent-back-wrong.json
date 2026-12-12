@@ -1,11 +1,12 @@
 {
   "view": "side",
+  "camera": { "yaw": 110, "pitch": 5 },
   "note": "Halfway: wrists bent back so the bar sits behind the line of the forearms.",
   "joints": {
     "head": [0, 132.3, 20.6], "neck": [0, 116.5, 12.1], "thorax": [0, 94.7, 4.8], "lumbar": [0, 78.7, -1.1], "pelvis": [0, 64, -4],
-    "shoulderR": [-18.7, 111, 12.7], "elbowR": [-20.7, 87.5, 35.8], "wristR": [-20.9, 91.7, 61.4], "handR": [-21.3, 85.9, 66.2],
+    "shoulderR": [-18.7, 111, 12.7], "elbowR": [-20.7, 87.5, 35.8], "wristR": [-20.9, 91.7, 61.4], "handR": [-21.4, 85.1, 64.8],
     "hipR": [-9, 64, -4], "kneeR": [-18.7, 49.6, 36.4], "ankleR": [-15, 7, 32], "toeR": [-18.3, 3, 50.8],
-    "shoulderL": [18.7, 111, 12.7], "elbowL": [20.7, 87.5, 35.8], "wristL": [20.9, 91.7, 61.4], "handL": [21.3, 85.9, 66.2],
+    "shoulderL": [18.7, 111, 12.7], "elbowL": [20.7, 87.5, 35.8], "wristL": [20.9, 91.7, 61.4], "handL": [21.4, 85.1, 64.8],
     "hipL": [9, 64, -4], "kneeL": [18.7, 49.6, 36.4], "ankleL": [15, 7, 32], "toeL": [18.3, 3, 50.8]
   },
   "props": [

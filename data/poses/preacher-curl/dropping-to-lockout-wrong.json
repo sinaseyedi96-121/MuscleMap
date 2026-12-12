@@ -1,11 +1,11 @@
 {
   "view": "side",
-  "note": "Bottom: arm dropped into a locked elbow, bent slightly backward on the pad.",
+  "note": "Bottom: arm dropped into a locked elbow, bent slightly backward over the pad.",
   "joints": {
     "head": [0, 132.3, 20.6], "neck": [0, 116.5, 12.1], "thorax": [0, 94.7, 4.8], "lumbar": [0, 78.7, -1.1], "pelvis": [0, 64, -4],
-    "shoulderR": [-18.7, 111, 12.7], "elbowR": [-20.7, 87.5, 35.8], "wristR": [-22.5, 66.3, 50.8], "handR": [-23, 60.2, 55.1],
+    "shoulderR": [-18.7, 111, 12.7], "elbowR": [-20.7, 87.5, 35.8], "wristR": [-22.5, 66.1, 50.4], "handR": [-23, 59.9, 54.6],
     "hipR": [-9, 64, -4], "kneeR": [-18.7, 49.6, 36.4], "ankleR": [-15, 7, 32], "toeR": [-18.3, 3, 50.8],
-    "shoulderL": [18.7, 111, 12.7], "elbowL": [20.7, 87.5, 35.8], "wristL": [22.5, 66.3, 50.8], "handL": [23, 60.2, 55.1],
+    "shoulderL": [18.7, 111, 12.7], "elbowL": [20.7, 87.5, 35.8], "wristL": [22.5, 66.1, 50.4], "handL": [23, 59.9, 54.6],
     "hipL": [9, 64, -4], "kneeL": [18.7, 49.6, 36.4], "ankleL": [15, 7, 32], "toeL": [18.3, 3, 50.8]
   },
   "props": [
@@ -15,5 +15,8 @@
     { "type": "frame", "from": [0, 48, -6], "to": [0, 0, -6], "width": 4 },
     { "type": "frame", "from": [0, 0, -30], "to": [0, 0, 30.9], "width": 4 },
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "small", "length": 150 }
+  ],
+  "marks": [
+    { "type": "label", "at": { "joint": "elbowR", "dy": -24, "dz": -4 }, "text": "locked", "anchor": "middle" }
   ]
 }

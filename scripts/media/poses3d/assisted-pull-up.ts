@@ -98,9 +98,9 @@ const shrugRight = pose(startF, 'front', 'Bottom: arms straight, shoulders pulle
 
 // Neck craning at the top (side view).
 const craneWrong = pose(
-  hang({ neck: [207, -10], pitch: -2, spine: [0, 4, 22], head: -40, elevate: 2, protract: 2 }),
+  hang({ neck: [215, -1], pitch: -8, spine: [-2, 2, 22], head: -60, elevate: 2, protract: 2 }),
   'side',
-  'Top: head tipped back, chin reaching over the handles, chest well below the hands.',
+  'Top: neck pushed forward and the head tipped far back, chin reaching over the handles, chest well below the hands.',
 );
 const craneRight = pose(endF, 'side', 'Top: head neutral, chest pulled close to the handles.');
 

@@ -69,10 +69,14 @@ const heaveF = seated({ pitch: 14, flex: [2, 3, 2], twist: -14, armElev: 30, arm
 const heaveWrong = pose(heaveF, 'front', 'Top reached by sitting the torso up and twisting it, right shoulder pulled back, upper arm off the thigh.');
 const heaveRight = pose(endF, 'front', 'Top: torso still leaning forward, upper arm resting on the thigh.');
 
-// Wrist curling in at the top.
+// Wrist curling in at the top. The bend runs partly sideways, so the pair's camera looks straight at the plane of
+// the elbow, wrist and knuckles (front-right, yaw 37), where the exact side view foreshortened it.
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.6 }, dashed: true }];
-const wristWrong = pose(seated({ elbow: 125, wrist: 70 }), 'side', 'Top: wrist bent strongly toward the forearm (curled in).', undefined, FORE_LINE);
-const wristRight = pose(seated({ elbow: 125 }), 'side', 'Top: wrist straight, knuckles in line with the forearm.', undefined, FORE_LINE);
+const WRIST_CAM = { yaw: 37, pitch: 5 };
+const wristPose = (f: Figure, note: string): Pose =>
+  f.pose('side', { note, marks: FORE_LINE, camera: WRIST_CAM, props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: handle(f, [0, 0, 1]) }] });
+const wristWrong = wristPose(seated({ elbow: 125, wrist: 70 }), 'Top: wrist bent strongly toward the forearm (curled in).');
+const wristRight = wristPose(seated({ elbow: 125 }), 'Top: wrist straight, knuckles in line with the forearm.');
 
 // Thumb up (hammer grip): the handle turns to point up and down along the curl's path.
 const varThumb = pose(endF, 'front', 'Top with the thumb up: palm facing the body, the dumbbell upright in the hand.', [1, 0, 0]);

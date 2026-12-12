@@ -1,14 +1,18 @@
 {
   "view": "side",
-  "note": "Start: wrists bent far back, bar sitting in the fingers behind the forearms.",
+  "camera": { "yaw": -60, "pitch": 5 },
+  "note": "Start: wrists bent far back, bar sitting in the fingers behind the forearm line.",
   "joints": {
     "head": [0, 165.7, -1.2], "neck": [0, 147.7, -1], "thorax": [0, 124.8, 0], "lumbar": [0, 107.8, -1], "pelvis": [0, 92.8, -1],
-    "shoulderR": [-18.8, 142.8, 0.2], "elbowR": [-22.1, 113, 14], "wristR": [-25, 138.7, 12], "handR": [-25, 141.9, 5.2],
+    "shoulderR": [-18.8, 142.8, 0.2], "elbowR": [-25.6, 113.2, 13.2], "wristR": [-25, 138.7, 18], "handR": [-25, 141.3, 11],
     "hipR": [-9, 92.8, -1], "kneeR": [-12.2, 49.5, 6.3], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
-    "shoulderL": [18.8, 142.8, 0.2], "elbowL": [22.1, 113, 14], "wristL": [25, 138.7, 12], "handL": [25, 141.9, 5.2],
+    "shoulderL": [18.8, 142.8, 0.2], "elbowL": [25.6, 113.2, 13.2], "wristL": [25, 138.7, 18], "handL": [25, 141.3, 11],
     "hipL": [9, 92.8, -1], "kneeL": [12.2, 49.5, 6.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
   },
   "props": [
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ],
+  "marks": [
+    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.8 }, "dashed": true }
   ]
 }

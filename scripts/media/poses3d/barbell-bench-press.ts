@@ -66,8 +66,14 @@ const start = pose(lifter(TOP), 'side', 'Top: arms straight, bar over the should
 const endF = lifter(BOTTOM());
 const end = pose(endF, 'side', 'Bottom: bar on the lower chest, forearms vertical, elbows about 45-60° from the torso.');
 
-// Wrists bent back: same bar spot, hand tipped ~60° toward the head, so the bar sits behind the forearm line.
-const bentBack = pose(lifter(BOTTOM(GRIP, -31, [1, -1, 0.5], 60)), 'side', 'Bar at the chest, wrists bent back about 60°: the bar sits behind the forearms.');
+// Wrists bent back: same bar spot, hand tipped ~78° toward the head, so the bar sits behind the forearm line.
+// Both figures use a camera from the right and toward the head, so the near plate sits clear of the wrist
+// (in the exact side view it covers it), and a dashed line continues the forearm past the wrist.
+const WRIST_CAM = { yaw: 145, pitch: 8 };
+const FOREARM_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.55 }, to: { along: ['elbowR', 'wristR'], t: 1.75 }, dashed: true }];
+const wristPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [...BENCH, BAR], marks: FOREARM_LINE, camera: WRIST_CAM });
+const bentBack = wristPose(lifter(BOTTOM(GRIP, -31, [1, -1, 0.5], 78)), 'Bar at the chest, wrists bent back about 75-80°: the bar sits behind the forearm line.');
+const bentRight = wristPose(endF, 'Bar at the chest, wrists straight: the bar sits over the forearm line.');
 
 // Hips lifted into a bridge vs hips on the bench.
 const hipsWrong = pose(lifter(MIDWAY, { bridge: true }), 'side', 'Pressing with the hips lifted off the bench and the lower back arched hard.');
@@ -98,7 +104,7 @@ export default (): Record<string, Pose> => ({
   'elbows-flared-wrong': flaredWrong,
   'elbows-flared-right': flaredRight,
   'wrists-bent-back-wrong': bentBack,
-  'wrists-bent-back-right': end,
+  'wrists-bent-back-right': bentRight,
   'hips-off-bench-wrong': hipsWrong,
   'hips-off-bench-right': hipsRight,
   'var-wide-grip': varWide,

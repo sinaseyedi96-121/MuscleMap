@@ -1,4 +1,4 @@
-import type { Pose, Prop } from '../../../src/schema/pose';
+import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { figure, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
@@ -62,7 +62,7 @@ function machine(f: Figure, o: { drop?: number; arms?: ('R' | 'L')[] } = {}): Pr
     out.push(
       { type: 'frame', from: [pv[0], pv[1] + 8, POST_Z], to: [pv[0], pv[1], POST_Z], width: 5 },
       { type: 'frame', from: [pv[0], pv[1], POST_Z], to: pv, width: 4 },
-      { type: 'roller', at: pv, r: 4, axis: [0, 0, 1], length: 6 },
+      { type: 'roller', at: pv, r: 5, axis: [0, 0, 1], length: 8 },
     );
     if (!(o.arms ?? ['R', 'L']).includes(s)) continue;
     const pad = padAt(f, s);
@@ -86,10 +86,25 @@ const endF = sitter().arm('both', UP);
 const start = make(startF, 'front', 'Start: seated tall, upper arms at the sides against the pads, elbows bent about 90°, shoulders level with the pivots.');
 const end = make(endF, 'front', 'Top: upper arms raised out to the sides to shoulder height, elbows still bent, shoulders down.');
 
-// Seat too low: pivots well above the shoulders, arms forced up at an awkward angle, shoulders hiked.
-const lowF = sitter({ drop: 11, elevate: 16 }).arm('both', { elev: 104, plane: 8, elbow: 90, rot: 0 });
-const pivotWrong = make(lowF, 'front', 'Seat too low: the pivots sit well above the shoulders, arms pushed up at an awkward angle, shoulders hiked.', { drop: 11 });
-const pivotRight = make(endF, 'front', 'Seat set so the pivots are level with the shoulder joints: arms at shoulder height, shoulders down.');
+// Seat too low: the pivots sit well above the shoulders, so the pads push the arms up past shoulder height. Side view,
+// where the pivot and the shoulder joint are both visible; the shoulders stay level here (hiking them is the separate
+// shrugging mistake). A dashed line runs forward from the right pivot at its height: through the shoulder joint when
+// the seat is right, well above it when the seat is too low.
+const PIVOT_MARKS: Mark[] = [
+  { type: 'line', from: [PIVOTS.R[0], PIVOTS.R[1], PIVOTS.R[2] - 4], to: [PIVOTS.R[0], PIVOTS.R[1], PIVOTS.R[2] + 46], dashed: true },
+  { type: 'label', at: [PIVOTS.R[0], PIVOTS.R[1] + 9, PIVOTS.R[2] - 10], text: 'pivot', anchor: 'middle' },
+];
+const lowF = sitter({ drop: 11 }).arm('both', { elev: 104, plane: 8, elbow: 90, rot: 0 });
+const pivotWrong = lowF.pose('side', {
+  note: 'Seat too low: the pivots sit well above the shoulder joints, so the pads push the arms up at an awkward angle.',
+  props: machine(lowF, { drop: 11 }),
+  marks: PIVOT_MARKS,
+});
+const pivotRight = endF.pose('side', {
+  note: 'Seat set so the pivots are level with the shoulder joints: arms at shoulder height, shoulders down.',
+  props: machine(endF),
+  marks: PIVOT_MARKS,
+});
 
 const shrugWrong = make(sitter({ elevate: 26 }).arm('both', UP), 'front', 'Top: both shoulders hiked up toward the ears, neck shortened.');
 const shrugRight = make(sitter({ elevate: -4 }).arm('both', UP), 'front', 'Top: shoulders down, upper arms at shoulder height.');

@@ -67,15 +67,20 @@ const flaredRight = make(endF, ANGLE, 'front', 'Facing the lifter, bottom: upper
 const archWrong = make(inclineLifter(ANGLE, MIDWAY, { arch: true }), ANGLE, 'side', 'Pressing with the hips and lower back lifted off the seat, a big arch, torso flattened.');
 const archRight = make(inclineLifter(ANGLE, MIDWAY), ANGLE, 'side', 'Pressing with the hips on the seat, upper back on the pad, a moderate arch, feet flat.');
 
-// Wrists bent back at the bottom: hands tipped ~60° toward the head.
+// Wrists bent back at the bottom: hands tipped ~75° toward the head. Both figures use a camera from the right and
+// toward the head, so the near plate sits clear of the wrist (in the exact side view it covers it), and a dashed line
+// continues the forearm past the wrist.
 const DEG = Math.PI / 180;
+const WRIST_CAM = { yaw: 145, pitch: 8 };
+const FOREARM_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.55 }, to: { along: ['elbowR', 'wristR'], t: 1.75 }, dashed: true }];
 const bentWrong = make(
-  inclineLifter(ANGLE, bottom(GRIP, -13, [1, -1, 0.6], [0, Math.cos(60 * DEG), -Math.sin(60 * DEG)])),
+  inclineLifter(ANGLE, bottom(GRIP, -13, [1, -1, 0.6], [0, Math.cos(75 * DEG), -Math.sin(75 * DEG)])),
   ANGLE,
   'side',
-  'Bar at the chest, wrists bent far back: the bar sits behind the forearms.',
+  'Bar at the chest, wrists bent far back: the bar sits behind the forearm line.',
+  { marks: FOREARM_LINE, camera: WRIST_CAM },
 );
-const bentRight = make(endF, ANGLE, 'side', 'Bar at the chest, wrists nearly straight, bar stacked over the forearms.');
+const bentRight = make(endF, ANGLE, 'side', 'Bar at the chest, wrists nearly straight, bar stacked over the forearms.', { marks: FOREARM_LINE, camera: WRIST_CAM });
 
 // Variations.
 const varLow = make(inclineLifter(30, bottom()), 30, 'side', 'Low incline (about 30°), bottom: bar on the upper chest.');

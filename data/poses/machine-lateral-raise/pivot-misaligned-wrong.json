@@ -1,11 +1,11 @@
 {
-  "view": "front",
-  "note": "Seat too low: the pivots sit well above the shoulders, arms pushed up at an awkward angle, shoulders hiked.",
+  "view": "side",
+  "note": "Seat too low: the pivots sit well above the shoulder joints, so the pads push the arms up at an awkward angle.",
   "joints": {
     "head": [0, 120.8, -6.9], "neck": [0, 102.9, -7.9], "thorax": [0, 80, -5.7], "lumbar": [0, 63, -5.8], "pelvis": [0, 48, -5],
-    "shoulderR": [-19.4, 103.3, -6.9], "elbowR": [-51.2, 111.7, -3.2], "wristR": [-46.7, 117.6, 21.7], "handR": [-45.4, 119.4, 28.9],
+    "shoulderR": [-18.8, 98, -6.4], "elbowR": [-50.5, 106.4, -2.7], "wristR": [-46.1, 112.3, 22.2], "handR": [-44.8, 114, 29.4],
     "hipR": [-9, 48, -5], "kneeR": [-20.9, 49.7, 37.3], "ankleR": [-20, 7, 42], "toeR": [-23.3, 3, 60.8],
-    "shoulderL": [19.4, 103.3, -6.9], "elbowL": [51.2, 111.7, -3.2], "wristL": [46.7, 117.6, 21.7], "handL": [45.4, 119.4, 28.9],
+    "shoulderL": [18.8, 98, -6.4], "elbowL": [50.5, 106.4, -2.7], "wristL": [46.1, 112.3, 22.2], "handL": [44.8, 114, 29.4],
     "hipL": [9, 48, -5], "kneeL": [20.9, 49.7, 37.3], "ankleL": [20, 7, 42], "toeL": [23.3, 3, 60.8]
   },
   "props": [
@@ -19,17 +19,21 @@
     { "type": "stack", "at": [0, 2, -58], "h": 60 },
     { "type": "frame", "from": [-18.8, 117, -40], "to": [-18.8, 109, -40], "width": 5 },
     { "type": "frame", "from": [-18.8, 109, -40], "to": [-18.8, 109, -28.4], "width": 4 },
-    { "type": "roller", "at": [-18.8, 109, -28.4], "r": 4, "axis": [0, 0, 1], "length": 6 },
-    { "type": "frame", "from": [-18.8, 109, -28.4], "to": [-42.8, 116.6, -28.4], "width": 4 },
-    { "type": "frame", "from": [-42.8, 116.6, -28.4], "to": [-42.8, 116.6, -5.3], "width": 3.5 },
-    { "type": "roller", "at": [-42.8, 116.6, -5.3], "r": 5, "axis": [0, 0, 1], "length": 20 },
+    { "type": "roller", "at": [-18.8, 109, -28.4], "r": 5, "axis": [0, 0, 1], "length": 8 },
+    { "type": "frame", "from": [-18.8, 109, -28.4], "to": [-42.2, 111.3, -28.4], "width": 4 },
+    { "type": "frame", "from": [-42.2, 111.3, -28.4], "to": [-42.2, 111.3, -4.8], "width": 3.5 },
+    { "type": "roller", "at": [-42.2, 111.3, -4.8], "r": 5, "axis": [0, 0, 1], "length": 20 },
     { "type": "frame", "from": { "joint": "handR", "dy": -6 }, "to": { "joint": "handR", "dy": 6 }, "width": 3 },
     { "type": "frame", "from": [18.8, 117, -40], "to": [18.8, 109, -40], "width": 5 },
     { "type": "frame", "from": [18.8, 109, -40], "to": [18.8, 109, -28.4], "width": 4 },
-    { "type": "roller", "at": [18.8, 109, -28.4], "r": 4, "axis": [0, 0, 1], "length": 6 },
-    { "type": "frame", "from": [18.8, 109, -28.4], "to": [42.8, 116.6, -28.4], "width": 4 },
-    { "type": "frame", "from": [42.8, 116.6, -28.4], "to": [42.8, 116.6, -5.3], "width": 3.5 },
-    { "type": "roller", "at": [42.8, 116.6, -5.3], "r": 5, "axis": [0, 0, 1], "length": 20 },
+    { "type": "roller", "at": [18.8, 109, -28.4], "r": 5, "axis": [0, 0, 1], "length": 8 },
+    { "type": "frame", "from": [18.8, 109, -28.4], "to": [42.2, 111.3, -28.4], "width": 4 },
+    { "type": "frame", "from": [42.2, 111.3, -28.4], "to": [42.2, 111.3, -4.8], "width": 3.5 },
+    { "type": "roller", "at": [42.2, 111.3, -4.8], "r": 5, "axis": [0, 0, 1], "length": 20 },
     { "type": "frame", "from": { "joint": "handL", "dy": -6 }, "to": { "joint": "handL", "dy": 6 }, "width": 3 }
+  ],
+  "marks": [
+    { "type": "line", "from": [-18.8, 109, -32.4], "to": [-18.8, 109, 17.6], "dashed": true },
+    { "type": "label", "at": [-18.8, 118, -38.4], "text": "pivot", "anchor": "middle" }
   ]
 }

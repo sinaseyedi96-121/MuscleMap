@@ -53,8 +53,8 @@ const botF = seated(BOTTOM);
 const start = pose(topF, 'side', 'Top: seated against an upright back pad, dumbbell held overhead in both hands, arms straight, elbows forward.');
 const end = pose(botF, 'side', 'Bottom: upper arms still vertical beside the head, elbows bent about 110°, dumbbell behind the head.');
 
-// Arching: lower back arched away from the pad, ribs flared, torso leaning back.
-const archWrong = pose(seated(hold(124, -24, [0.25, 1, 0.1]), { pitch: -4, flex: [-12, -11, -5], head: 10, pelvis: [0, 54, -3] }), 'side', 'Bottom: ribs flared, lower back arched away from the back pad, torso leaning back.');
+// Arching: hips slid forward, lower back arched away from the pad, ribs flared; shoulder blades stay on the pad.
+const archWrong = pose(seated(hold(126, -19, [0.25, 1, 0.3]), { flex: [7.8, -28.3, 13.8], head: 12, pelvis: [0, 54, 1.3] }), 'side', 'Bottom: hips slid forward, lower back arched away from the back pad, ribs flared; the upper back stays on the pad.');
 const archRight = pose(botF, 'side', 'Bottom: back against the pad, ribs down, upper arms vertical.');
 
 const flareWrong = pose(seated(FLARED), 'front', 'Bottom: elbows flared wide apart, much wider than the shoulders.');

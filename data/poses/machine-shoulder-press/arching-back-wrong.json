@@ -1,12 +1,12 @@
 {
   "view": "side",
-  "note": "Mid-press: lower back arched away from the pad, chest pushed up and forward, torso leaning back.",
+  "note": "Mid-press: hips slid forward and lower back arched away from the pad, chest pushed up; the upper back stays on the pad.",
   "joints": {
-    "head": [0, 117.5, -40.9], "neck": [0, 101.7, -32.2], "thorax": [0, 85.3, -16.1], "lumbar": [0, 72, -5.5], "pelvis": [0, 59, 2],
-    "shoulderR": [-18.8, 98.8, -28], "elbowR": [-31.7, 117.5, -4.1], "wristR": [-30, 138.8, 10.9], "handR": [-30, 146.3, 10.9],
-    "hipR": [-9, 59, 2], "kneeR": [-21.2, 50, 43.3], "ankleR": [-21, 7, 44], "toeR": [-24.3, 3, 62.8],
-    "shoulderL": [18.8, 98.8, -28], "elbowL": [31.7, 117.5, -4.1], "wristL": [30, 138.8, 10.9], "handL": [30, 146.3, 10.9],
-    "hipL": [9, 59, 2], "kneeL": [21.2, 50, 43.3], "ankleL": [21, 7, 44], "toeL": [24.3, 3, 62.8]
+    "head": [0, 129.6, -9.9], "neck": [0, 111.6, -9.9], "thorax": [0, 89.6, -3.3], "lumbar": [0, 74, 3.4], "pelvis": [0, 59, 3],
+    "shoulderR": [-18.8, 107.1, -7.5], "elbowR": [-44.7, 117.3, 10.3], "wristR": [-30, 138.8, 10.9], "handR": [-30, 146.3, 10.9],
+    "hipR": [-9, 59, 3], "kneeR": [-21.3, 50, 44.3], "ankleR": [-21, 7, 44], "toeR": [-24.3, 3, 62.8],
+    "shoulderL": [18.8, 107.1, -7.5], "elbowL": [44.7, 117.3, 10.3], "wristL": [30, 138.8, 10.9], "handL": [30, 146.3, 10.9],
+    "hipL": [9, 59, 3], "kneeL": [21.3, 50, 44.3], "ankleL": [21, 7, 44], "toeL": [24.3, 3, 62.8]
   },
   "props": [
     { "type": "pad", "from": [0, 42, -16], "to": [0, 42, 22], "thickness": 8, "width": 34 },

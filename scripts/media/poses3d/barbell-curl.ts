@@ -60,8 +60,6 @@ const curl = (elev: number, elbow: number, back = 0, grip = GRIP): Arms => (f) =
 
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'small', length: 150 };
 const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[], bar: Prop = BAR): Pose => f.pose(view, { note, props: [bar], marks });
-/** Bar without plates, so the side view shows the hands (plates would cover them). */
-const BARE: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'none', length: 150 };
 
 const startF = lifter(hang());
 const endF = lifter(curl(10, 145));
@@ -78,11 +76,14 @@ const leanRight = pose(endF, 'side', 'Top: standing tall, hips under the shoulde
 ]);
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.55 }, dashed: true }];
-// Wrists, halfway up (forearms level), where the bend is easiest to see.
-const wristsWrongF = lifter(curl(8, 92, 65));
+// Wrists, halfway up (forearms level), where the bend is easiest to see. The pair uses the normal loaded bar and a
+// camera from the right and behind, which keeps the near plate off the hand (in the exact side view it
+// covers it) while the bend stays nearly in profile.
+const WRIST_CAM = { yaw: 130, pitch: 10 };
+const wristsWrongF = lifter(curl(8, 92, 72));
 const wristsRightF = lifter(curl(8, 92));
-const wristsWrong = pose(wristsWrongF, 'side', 'Halfway up: wrists bent back so the bar sits behind the line of the forearms.', FORE_LINE, BARE);
-const wristsRight = pose(wristsRightF, 'side', 'Halfway up: wrists straight, knuckles in line with the forearms.', FORE_LINE, BARE);
+const wristsWrong = wristsWrongF.pose('side', { note: 'Halfway up: wrists bent back so the bar sits behind the line of the forearms.', props: [BAR], marks: FORE_LINE, camera: WRIST_CAM });
+const wristsRight = wristsRightF.pose('side', { note: 'Halfway up: wrists straight, knuckles in line with the forearms.', props: [BAR], marks: FORE_LINE, camera: WRIST_CAM });
 
 // Grip variations (front view, bottom).
 const varClose = pose(lifter(hang(9, 13)), 'front', 'Close grip, bottom: hands about 18 cm apart, well inside the shoulders.');

@@ -61,16 +61,18 @@ function toChest(f: Figure, grip: Grip, down: number, out: number, hand: V3 = [0
   return f;
 }
 
+/** Column of the machine, far enough behind the seat that a lifter leaning far back stays in front of it. */
+const COL_Z = -78;
 const MACHINE: Prop[] = [
   // Seat and its post, the thigh roller on its arm, the column, top beam and weight stack behind.
   { type: 'pad', from: [0, 40, -20], to: [0, 40, 22], thickness: 8, width: 40 },
   { type: 'frame', from: [0, 36, 0], to: [0, 0, 0], width: 5 },
-  { type: 'frame', from: [0, 0, -50], to: [0, 0, 30], width: 5 },
+  { type: 'frame', from: [0, 0, COL_Z], to: [0, 0, 30], width: 5 },
   { type: 'roller', at: [0, 66, 33], r: 6, length: 58 },
   { type: 'frame', from: [0, 66, 33], to: [0, 36, 12], width: 4 },
-  { type: 'frame', from: [0, 0, -50], to: [0, 214, -50], width: 6 },
-  { type: 'frame', from: [0, 214, -50], to: [0, 214, 10], width: 6 },
-  { type: 'stack', at: [0, 0, -66], h: 90 },
+  { type: 'frame', from: [0, 0, COL_Z], to: [0, 214, COL_Z], width: 6 },
+  { type: 'frame', from: [0, 214, COL_Z], to: [0, 214, 10], width: 6 },
+  { type: 'stack', at: [0, 0, COL_Z - 16], h: 90 },
 ];
 function handleProps(grip: Grip): Prop[] {
   const at = { mid: ['wristR', 'handR', 'wristL', 'handL'] } as const;

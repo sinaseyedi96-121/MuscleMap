@@ -116,7 +116,8 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" }
+    "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" },
+    "cover": { "pose": "cable-lateral-raise/end", "view": "front" }
   },
   "detailRegion": "shoulder"
 }

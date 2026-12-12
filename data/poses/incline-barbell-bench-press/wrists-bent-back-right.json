@@ -1,5 +1,6 @@
 {
   "view": "side",
+  "camera": { "yaw": 145, "pitch": 8 },
   "note": "Bar at the chest, wrists nearly straight, bar stacked over the forearms.",
   "joints": {
     "head": [0, 101.4, -59.1], "neck": [0, 90, -45.2], "thorax": [0, 78.7, -25.2], "lumbar": [0, 68.8, -11.3], "pelvis": [0, 59, 0],
@@ -15,5 +16,8 @@
     { "type": "frame", "from": [0, 57.9, -35], "to": [0, 2, -35], "width": 3 },
     { "type": "frame", "from": [0, 2, -45], "to": [0, 2, 30], "width": 4 },
     { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ],
+  "marks": [
+    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.8 }, "dashed": true }
   ]
 }

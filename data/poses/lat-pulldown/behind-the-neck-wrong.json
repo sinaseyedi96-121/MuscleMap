@@ -11,12 +11,12 @@
   "props": [
     { "type": "pad", "from": [0, 40, -20], "to": [0, 40, 22], "thickness": 8, "width": 40 },
     { "type": "frame", "from": [0, 36, 0], "to": [0, 0, 0], "width": 5 },
-    { "type": "frame", "from": [0, 0, -50], "to": [0, 0, 30], "width": 5 },
+    { "type": "frame", "from": [0, 0, -78], "to": [0, 0, 30], "width": 5 },
     { "type": "roller", "at": [0, 66, 33], "r": 6, "length": 58 },
     { "type": "frame", "from": [0, 66, 33], "to": [0, 36, 12], "width": 4 },
-    { "type": "frame", "from": [0, 0, -50], "to": [0, 214, -50], "width": 6 },
-    { "type": "frame", "from": [0, 214, -50], "to": [0, 214, 10], "width": 6 },
-    { "type": "stack", "at": [0, 0, -66], "h": 90 },
+    { "type": "frame", "from": [0, 0, -78], "to": [0, 214, -78], "width": 6 },
+    { "type": "frame", "from": [0, 214, -78], "to": [0, 214, 10], "width": 6 },
+    { "type": "stack", "at": [0, 0, -94], "h": 90 },
     { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 206, 8], "handle": "none" },
     { "type": "bar", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "length": 120 }
   ]

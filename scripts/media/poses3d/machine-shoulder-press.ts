@@ -84,9 +84,9 @@ const end = make(endF, 'side', 'Top: arms pressed straight overhead, hands a lit
 
 // Arching off the pad mid-press.
 const archWrong = make(
-  grip(sitter({ slide: 7, pitch: -14, flex: [-16, -12, 0], head: 10 }), H_MID, [-1, -0.6, 0.3]),
+  grip(sitter({ slide: 8, flex: [9.6, -28.3, 12.5], head: 11 }), H_MID, [-1, -0.6, 0.3]),
   'side',
-  'Mid-press: lower back arched away from the pad, chest pushed up and forward, torso leaning back.',
+  'Mid-press: hips slid forward and lower back arched away from the pad, chest pushed up; the upper back stays on the pad.',
 );
 const archRight = make(grip(sitter(), H_MID, [-1, -0.6, 0.3]), 'side', 'Mid-press: lower back on the pad, ribs down.');
 
