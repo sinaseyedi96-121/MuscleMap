@@ -16,3 +16,4 @@ docs/build/v2/*.md
 docs/build/v2/photo-manifest.json
 docs/build/v3/*.md
 docs/build/v3/photo-manifest.json
+docs/build/v2/pose-plan.json
