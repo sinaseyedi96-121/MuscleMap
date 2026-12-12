@@ -9,8 +9,8 @@ MuscleMap shows which muscles a gym exercise works, how grip and stance change t
 ## What it does
 
 - **Body map.** Tap a muscle on the front or back of the body to see what it does and which exercises train it. Turn on the deep layer to see the muscles underneath.
-- **84 exercises.** Dumbbell, cable and machine versions of a movement are separate exercises, linked to each other. Each one has a cover image and a looping 3D figure that shows how to do it: switch between front, side, top and an angled view, or drag to turn it. It lists the muscles that do the main work, the ones that help, and the ones that hold you steady. You can zoom in on the individual heads of each muscle.
-- **Variations.** What changes with standing or seated, the arm angle, the cable height, a wide or close grip, the stance and so on, many with their own figure. Each variation has an evidence label: strong, moderate, limited or anecdotal.
+- **84 exercises.** Dumbbell, cable and machine versions of a movement are separate exercises, linked to each other. Each one has a cover image and a looping 3D figure that shows how to do it: switch between front, side, top and an angled view, or drag to turn it. The hands show which way the palms face, and a Hands button zooms in on the grip and the wrists. It lists the muscles that do the main work, the ones that help, and the ones that hold you steady. You can zoom in on the individual heads of each muscle.
+- **Variations.** What changes with standing or seated, the arm angle, the cable height, a wide or close grip, the stance and so on, each with its own looping 3D figure, played in step so you can compare them from any side. Each variation has an evidence label: strong, moderate, limited or anecdotal.
 - **Avoid injury.** Common mistakes, each with a wrong-versus-right figure, why it strains a joint, and how to fix it.
 - **Beginner and Advanced.** Advanced mode adds deep muscles, biomechanics and the reason for each evidence label. Your choice is saved in your browser.
 - **Back works as expected.** Back returns to where you were: the same list with your filters, the same muscle, the same scroll position.
@@ -41,8 +41,8 @@ Then open http://localhost:5173/MuscleMap/.
 You don't need to change any code: the app picks up new files by itself.
 
 1. Copy `data/exercises/barbell-curl.json` to `data/exercises/<id>.json` and fill it in. Take muscle IDs from `data/muscles.json`.
-2. Add the 3D pose figures: write `scripts/media/poses3d/<id>.ts` with the kinematics kit in `scripts/media/fk3d.ts` (the other files there are examples) and run `npm run poses:build -- <id>`. It writes `start`, `end`, a `-wrong` and `-right` figure for each mistake, and the variation figures to `data/poses/<id>/`.
-3. Optional: add open-licensed photos as `.webp` files in `data/photos/<id>/` and credit them in `CREDITS.md`.
+2. Add the 3D pose figures: write `scripts/media/poses3d/<id>.ts` with the kinematics kit in `scripts/media/fk3d.ts` (the other files there are examples) and run `npm run poses:build -- <id>`. It writes `start`, `end`, a `-wrong` and `-right` figure for each mistake, and the start and end of each variation to `data/poses/<id>/`. `npx tsx scripts/media/coverage.ts <id>` lists anything still missing.
+3. Optional: add photos (open licenses, or the Unsplash or Pexels License) as `.webp` files in `data/photos/<id>/` and credit them in `CREDITS.md`.
 4. Check the figures from every camera with `npm run poses:preview -- <id>` (it writes `.preview/3d/<id>.png`). Then run `npm run validate` and `npm test`.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full data format: every field, the SVG and pose formats, the color rules, and the rules for evidence labels and sources.

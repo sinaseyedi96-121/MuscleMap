@@ -367,7 +367,7 @@ export const en = {
     licensesTitle: 'Licenses',
     licenseCode: 'Code: MIT License.',
     licenseContent: 'Original illustrations, pose figures, text and data: Creative Commons Attribution 4.0 (CC BY 4.0).',
-    licensePhotos: 'Photos from other people keep their own licenses, listed below.',
+    licensePhotos: 'Photos from other people keep their own licenses (Creative Commons, public domain, or the Unsplash or Pexels License), listed below.',
     mitUrl: 'https://opensource.org/license/mit',
     ccByUrl: 'https://creativecommons.org/licenses/by/4.0/',
     creditsTitle: 'Photo credits',

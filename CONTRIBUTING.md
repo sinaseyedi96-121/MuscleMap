@@ -72,7 +72,7 @@ The schema is `src/schema/exercise.ts`. Field by field:
 | `steps.beginner` | 3 to 10 short imperative steps in plain words ("Stand with your feet hip-width apart."). Always shown. |
 | `steps.advanced` | 2 to 8 extra biomechanics points shown in Advanced mode. Not a rewrite of the steps. |
 | `muscles` | `primary` = prime movers; `secondary` = clearly assist; `stabilizers` = hold a joint or the trunk still. Each muscle in one role only. No percentages. |
-| `variations` | At least 2 that really change which muscles do the work, otherwise fewer plus a `variationNote` that says so honestly. Each has `label`, optional `group` (row heading such as "Stance width"), `emphasis` (muscles this variation emphasizes: recolored in its figure), a one-line `explanation`, `evidence`, `evidenceNote` (why that level) and `sources` only if actually verified. |
+| `variations` | At least 2 that really change which muscles do the work, otherwise fewer plus a `variationNote` that says so honestly. Each has `label`, optional `group` (row heading such as "Stance width"), `emphasis` (muscles this variation emphasizes: recolored in its figure), a one-line `explanation`, `evidence`, `evidenceNote` (why that level), `sources` only if actually verified, and `animation` (its looping movement, see [Pose figures](#pose-figures)). |
 | `mistakes` | 2 to 4. Each has `title`, `joint` (back, shoulder, knee, elbow, wrist or neck), `whyRisky`, `fix`, `figureWrong`, `figureRight` and optional `focus` (skeleton points to circle). |
 | `cues` | Short form cues grouped by `back`, `shoulders`, `knees`, `other`. At least 2 in total. |
 | `media` | `photos` (see [Photos](#photos)) and/or `animation` `{ start, end, mid? }`. At least one of them. |
@@ -160,7 +160,7 @@ Names:
 
 - `start.json`, `end.json` (and `mid.json` if needed): the looping animation, referred to as `"<id>/start"` and `"<id>/end"` (and `"<id>/mid"`).
 - `<mistake-id>-wrong.json` and `<mistake-id>-right.json` for every mistake.
-- `var-<variation-id>.json` for a variation with a figure (`variation.pose`).
+- `var-<variation-id>-start.json` and `var-<variation-id>-end.json`: the looping movement of a variation (`variation.animation`). Every variation has one, shown on its card and played in step with the other cards of its row. A variation that is the exercise exactly as its main animation shows it points at `"<id>/start"` / `"<id>/end"`; one that is another exercise of the app points at that exercise's keyframes. `variation.pose` (an optional still) is only needed for older single-figure variations.
 - The cover image is the `end` keyframe in the 3/4 view unless the exercise sets `media.cover`, e.g. `{ "pose": "plank/start", "view": "side" }`.
 
 Coordinates (centimetres, 178 cm mannequin), every point is `[x, y, z]`:
@@ -170,6 +170,7 @@ Coordinates (centimetres, 178 cm mannequin), every point is `[x, y, z]`:
 - One true length per bone (`BONE_LENGTH` in `src/lib/pose/skeleton.ts`); the validator allows ±1.5 cm. It also rejects elbows and knees bent the wrong way by more than 5° (15° in a `-wrong` figure, where a locked-out joint may be the point) and joints under the floor.
 - `view` is the default camera: `front`, `side` (seen from the figure's right, facing right), `back`, `top` (from above; a standing figure's front points down the screen, a lifter lying face up has the head at the top) or `three-quarter` (front-right, a little from above). `camera: { "yaw": 30, "pitch": 10 }` fine-tunes it (yaw 0 = front, 90 = the figure's right; pitch 90 = from above).
 - `floor: false` hides the floor (hanging figures).
+- `palms: { "R": [x, y, z], "L": [x, y, z] }`: which way each palm faces (only the part across the hand counts). With it the hand is drawn flat, with a thumb and a warm-coloured palm, so the grip reads from every side, and the app offers a **Hands** close-up of the hands and wrists. Give both palms in every figure.
 
 Props (`props`), placed with points that can be coordinates, a joint name, `{ "joint": "wristR", "dx": 0, "dy": 3, "dz": 0 }`, the average of 2–4 joints `{ "mid": ["wristR", "handR", "wristL", "handL"] }` (a bar in both palms), or `{ "along": ["kneeR", "ankleR"], "t": 0.7, "off": -6 }` (a point on a bone, `off` cm to the side in the direction axis × bone, axis default `[-1, 0, 0]`: in the side view positive `off` is 90° counter-clockwise from the bone) so props follow the body:
 `pad` (bench, seat, backrest: centre line `from` → `to`, `thickness`, `width`, `widthAxis`), `frame` (metal tube), `box` (`at` = centre of its bottom, `size` [x, y, z]), `stack` (weight stack), `barbell` (`axis` default x, `length`, `plates`), `trapbar`, `dumbbell` (handle `axis`), `kettlebell` (`down` = direction from the handle to the bell), `plates` (a plate stack on a sleeve, e.g. T-bar), `wheel` (ab wheel), `cable` (hand → pulley, `handle`), `roller` (leg-machine pads, `axis`, `length`), `bar` (fixed bar, `axis`, `length`). Long props are cut into pieces and sorted by depth with the body; plates far in front of the body are drawn see-through.
@@ -193,29 +194,34 @@ f.armTo('R', [-43, 110, -40], { pole: [-1, -1, 0.5], hand: [0, 1, 0] });  // wri
 export default () => ({ end: f.pose('front', { note: '…', props: [{ type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: [0, 0, 1] }] }) });
 ```
 
+Palms: `f.palm(side, grip)` before `.pose()`, with a forearm-relative grip that stays right through the rep: `'supinated'` (underhand), `'pronated'` (overhand), `'neutral'` (palms facing each other); or a world direction: `'up'`, `'down'`, `'forward'`, `'back'`, `'in'` (toward the midline), `'out'`, or a vector. Bend the wrist with the arm option `hand` (the hand's direction).
+
 Also: `leg(side, { flex, abd, rot, knee, ankle, toeOut })`, `f.at(joint, point)` (move the whole figure), `f.j('kneeR')` and `f.frame('pelvis' | 'chest' | 'head')` (to place props). Arm angles are measured in the upper-trunk frame and leg angles in the pelvis frame, so a hip hinge is a forward `pitch` with matching hip `flex`.
 
 ```bash
 npx tsx scripts/media/build-poses.ts <id>      # checks every pose (schema, bones, elbows/knees, floor, names) and writes data/poses/<id>/
 npx tsx scripts/media/preview3d.ts <id>        # .preview/3d/<id>.png: every figure from front, side, back, top and 3/4
 npx tsx scripts/media/preview3d.ts <id> --frames=5 --big
+npx tsx scripts/media/preview3d.ts <id> --hands-only  # just the hands close-ups (default camera and 3/4)
+npx tsx scripts/media/coverage.ts [ids]         # what is still missing: variation animations, palms, photos
 ```
 
 Figures marked `"note": "auto-converted | …"` were lifted automatically from the old 2D format (`scripts/media/convert2d.ts`); replace them with an fk3d module (the old 2D generators in `scripts/media/legacy2d/poses/` explain the intended positions). The converter skips folders that have a `poses3d` module.
 
 Rules:
 
-- Look at every figure from all five cameras before you call it done: feet on the floor, hands on the bar, joints bending the right way, no limb through the body or a bench, the fault obvious at phone size in the default view.
+- Look at every figure from all five cameras and the hands close-ups before you call it done: feet on the floor, hands on the bar, palms facing the right way, joints bending the right way, no limb through the body or a bench, the fault obvious at phone size in the default view.
 - A mistake pair uses the same props and position; only what the mistake is about changes. Both figures always share one camera (the wrong figure's default view first). The app circles the joint at risk (`focus`, or the default for `joint`: back → lumbar, neck → neck, shoulder/elbow/wrist/knee → both sides, or the near (right) side when the default view is `side`).
+- Grip and stance variations: choose the default view in which the change is plain, e.g. grips where the palms and wrists show (not behind a plate), stance width from the front.
 - Choose the default view that shows the fault best: side for spine angle, bar path and depth; front for knees caving in and leaning sideways; top for elbow flare on a bench or the arm path of a raise.
 - Animation keyframes share props. The motion turns each bone (in 3D) around the joint that moves least; if a bone turns more than about 150°, add a `mid` keyframe.
 
 ## Photos
 
-Photos are optional; the pose animation covers exercises without one.
+Photos are optional; the pose animation covers exercises without one. A photo shows correct form only: never use a photo of a person to illustrate a mistake.
 
-- Only files whose license is stated for that specific file and that you have checked yourself on the source page. Prefer public domain and CC0; CC BY and CC BY-SA are fine with full attribution. Accepted values are in `PHOTO_LICENSES` (`src/schema/constants.ts`).
-- Not allowed: unclear or missing licenses, "free to use" without a license, NC or ND licenses, images from `yuhonas/free-exercise-db` / `wrkout/exercises.json` (scraped from commercial sites), and anything hotlinked.
+- Only files whose license is stated for that specific file and that you have checked yourself on the source page. Prefer public domain and CC0; CC BY and CC BY-SA are fine with full attribution. Free photos under the **Unsplash License** (not Unsplash+) or the **Pexels License** are also accepted: credit the photographer anyway. Accepted values are in `PHOTO_LICENSES` (`src/schema/constants.ts`).
+- Not allowed: unclear or missing licenses, other "free to use" site licenses (e.g. Pixabay), NC or ND licenses, images from `yuhonas/free-exercise-db` / `wrkout/exercises.json` (scraped from commercial sites), and anything hotlinked.
 - Download the original, then crop, resize to at most 1200 px wide and convert to WebP (under 250 KB). Store it as `data/photos/<exercise-id>/<name>.webp`.
 - Record each photo in the exercise (`media.photos`: `src`, `alt`, `phase`, `title`, `credit`, `license`, `licenseUrl`, `sourceUrl`, `changes`, plus `creditUrl` when the author asks for a link, such as their website) **and** in `CREDITS.md` with its path, title, author, source URL, license and changes. CC BY-SA photos stay under the same license after your changes.
 
