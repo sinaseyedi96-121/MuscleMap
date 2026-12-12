@@ -76,7 +76,20 @@
     "other": ["Head in line with your spine, eyes on the floor.", "Breathe steadily; do not hold your breath."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "plank/end.webp",
+        "title": "Man Exercising by the Lake",
+        "alt": "Man holding a forearm plank on a paved terrace by a lake, elbows under the shoulders and body in a straight line from head to heels, seen from the side",
+        "phase": "end",
+        "credit": "Atlantic Ambience",
+        "creditUrl": "https://www.pexels.com/@freestockpro/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/man-exercising-by-the-lake-12932673/",
+        "changes": "Downloaded the original from Pexels, cropped (removing a branded water bottle), resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "plank/start", "end": "plank/end" }
   },
   "detailRegion": "core"

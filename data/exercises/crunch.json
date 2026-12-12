@@ -98,7 +98,20 @@
     "other": ["Ribs toward your hips.", "Small gap between chin and chest.", "Breathe out as you curl up."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "crunch/end.webp",
+        "title": "Woman exercising indoors",
+        "alt": "Woman lying on a mat with knees bent and feet flat, fingertips at her head, curling her head and shoulders off the floor",
+        "phase": "end",
+        "credit": "Jonathan Borba",
+        "creditUrl": "https://unsplash.com/@jonathanborba",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/woman-exercising-indoors-lrQPTQs7nQQ",
+        "changes": "Downloaded the original from Unsplash, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "crunch/start", "end": "crunch/end" }
   },
   "detailRegion": "core"

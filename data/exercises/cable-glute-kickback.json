@@ -99,7 +99,20 @@
     "other": ["Lead with your heel.", "Squeeze at the top, then return slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "cable-glute-kickback/end.webp",
+        "title": "A Woman Doing Exercise",
+        "alt": "Woman hinged forward at a low pulley, one hand on the machine frame, kicking one leg straight back against an ankle cable",
+        "phase": "end",
+        "credit": "Amar Preciado",
+        "creditUrl": "https://www.pexels.com/@amar/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-woman-doing-exercise-11121630/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "cable-glute-kickback/start", "end": "cable-glute-kickback/end" }
   },
   "detailRegion": "hip"

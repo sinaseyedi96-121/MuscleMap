@@ -107,7 +107,32 @@
     "other": ["Elbows stay close to your sides.", "Wrists straight, knuckles in line with your forearms.", "Lower the bar under control."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "barbell-curl/other.webp",
+        "title": "Gordon Cowie working out doing a bar curl.",
+        "alt": "Man standing in a gym curling an EZ bar with an underhand grip, elbows at his sides, early in the lift",
+        "phase": "other",
+        "credit": "Gordon Cowie",
+        "creditUrl": "https://unsplash.com/@gcowie",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/man-in-black-tank-top-holding-black-dumbbell-MiELKRwIl-k",
+        "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
+      },
+      {
+        "src": "barbell-curl/end.webp",
+        "title": "A Man Working Out at the Gym",
+        "alt": "Man standing in a gym with a straight barbell curled up to his upper chest, underhand grip, elbows by his sides",
+        "phase": "end",
+        "credit": "Tima Miroshnichenko",
+        "creditUrl": "https://www.pexels.com/@tima-miroshnichenko/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-working-out-at-the-gym-5327456/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end" }
   },
   "detailRegion": "upper-arm"

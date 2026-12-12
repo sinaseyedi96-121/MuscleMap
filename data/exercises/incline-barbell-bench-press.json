@@ -128,7 +128,32 @@
     "other": ["Touch just below the collarbones.", "Bar low in your palms, wrists over elbows.", "Bench at 30 to 45 degrees, not steeper."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "incline-barbell-bench-press/start.webp",
+        "title": "A man with a prosthetic leg lifting weights on an incline bench in a gym setting.",
+        "alt": "Man with a prosthetic leg lying on an incline bench, holding a barbell above his shoulders with straight arms and an overhand grip",
+        "phase": "start",
+        "credit": "ShotPot",
+        "creditUrl": "https://www.pexels.com/@shotpot/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/photo-of-man-lifting-a-barbell-4047156/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      },
+      {
+        "src": "incline-barbell-bench-press/end.webp",
+        "title": "Adult man performing bench press exercise with barbell in a gym setting, showcasing strength and fitness.",
+        "alt": "Man on an incline bench in a rack with the barbell lowered to his upper chest, overhand grip a little wider than his shoulders",
+        "phase": "end",
+        "credit": "Andrea Piacquadio",
+        "creditUrl": "https://www.pexels.com/@olly/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/man-in-black-tank-top-holding-black-barbell-3916762/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "incline-barbell-bench-press/start", "end": "incline-barbell-bench-press/end" }
   },
   "detailRegion": "chest"

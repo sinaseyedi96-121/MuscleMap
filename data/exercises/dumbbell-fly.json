@@ -79,7 +79,20 @@
     "other": ["Slight, fixed bend in the elbows.", "Move in a wide arc, as if hugging a tree."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-fly/start.webp",
+        "title": "a man doing a bench press with a dumbbell",
+        "alt": "Man lying on a flat bench, seen from the side, holding two dumbbells together over his chest with palms facing each other: the top of the fly",
+        "phase": "start",
+        "credit": "Federico Faccipieri",
+        "creditUrl": "https://unsplash.com/@efecubo",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/a-man-doing-a-bench-press-with-a-dumbbell-fGAgXh6QQEU",
+        "changes": "Downloaded the original from Unsplash, cropped (top and the plate lettering at the bottom), resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-fly/start", "end": "dumbbell-fly/end" }
   },
   "detailRegion": "chest"

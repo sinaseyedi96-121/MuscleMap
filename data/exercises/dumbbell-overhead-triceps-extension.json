@@ -120,7 +120,20 @@
     "other": ["Elbows point forward.", "Lower under control to a comfortable stretch."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-overhead-triceps-extension/end.webp",
+        "title": "Woman performing overhead dumbbell extension in a Mexico City gym. Focus on active lifestyle.",
+        "alt": "Woman standing in side view holding one dumbbell by its top plate with both hands behind her head, elbows pointing up beside her head",
+        "phase": "end",
+        "credit": "Miguel González",
+        "creditUrl": "https://www.pexels.com/@mikegles/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/14623619/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-overhead-triceps-extension/start", "end": "dumbbell-overhead-triceps-extension/end" },
     "cover": { "pose": "dumbbell-overhead-triceps-extension/end", "view": "side" }
   },

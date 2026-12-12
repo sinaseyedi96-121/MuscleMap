@@ -99,7 +99,20 @@
     "other": ["Push through your heels.", "Squeeze your glutes at the top for a second."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "glute-bridge/end.webp",
+        "title": "A woman doing a bridge pose on a yoga mat in a serene indoor setting, promoting wellness and flexibility.",
+        "alt": "Woman lying on a mat, seen from the side, with her hips lifted so her shoulders, hips and knees form a line, feet flat and arms along the floor with the hands clasped",
+        "phase": "end",
+        "credit": "Vlada Karpovich",
+        "creditUrl": "https://www.pexels.com/@vlada-karpovich/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/4534632/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "glute-bridge/start", "end": "glute-bridge/end" }
   },
   "detailRegion": "hip"

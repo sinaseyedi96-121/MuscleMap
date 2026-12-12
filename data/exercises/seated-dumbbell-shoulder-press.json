@@ -109,7 +109,20 @@
     "other": ["Wrists stacked over your elbows.", "Press up and slightly in; the dumbbells do not need to touch."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "seated-dumbbell-shoulder-press/start.webp",
+        "title": "A Man Doing a Dumbbell Shoulder Press",
+        "alt": "Man seated against an upright bench back holding two dumbbells beside his shoulders, palms facing forward and elbows under his hands",
+        "phase": "start",
+        "credit": "Alesia Kozik",
+        "creditUrl": "https://www.pexels.com/@alesiakozik/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-doing-a-dumbbell-shoulder-press-7289370/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" }
   },
   "detailRegion": "shoulder"

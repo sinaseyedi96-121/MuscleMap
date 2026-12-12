@@ -113,7 +113,20 @@
     "other": ["Sit down between your heels.", "Drive up through the whole foot."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "front-squat/end.webp",
+        "title": "A woman performs a front squat with a barbell, guided by a trainer in a gym.",
+        "alt": "Woman at the bottom of a barbell front squat between squat stands, bar on the front of her shoulders held with her fingertips, torso upright and thighs about parallel",
+        "phase": "end",
+        "credit": "Vitaly Gariev",
+        "creditUrl": "https://www.pexels.com/@silverkblack/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/39219652/",
+        "changes": "Downloaded the original from Pexels, cropped (trainer removed), resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "front-squat/start", "end": "front-squat/end" }
   },
   "detailRegion": "thigh-front"

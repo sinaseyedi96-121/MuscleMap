@@ -98,7 +98,20 @@
     "other": ["Hold the handles.", "Lower slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "leg-extension/end.webp",
+        "title": "Sesión de entrenamiento en el gimnasio con un entrenador personal, enfocada en el rendimiento y el bienestar físico.",
+        "alt": "Man sitting back on a leg extension machine with his legs straightened at the top of the rep and one hand on the seat handle",
+        "phase": "end",
+        "credit": "Sergio Kian",
+        "creditUrl": "https://unsplash.com/@sergiokian",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/a-man-sitting-on-a-bench-in-a-gym-SgPP-RyGqYw",
+        "changes": "Downloaded the original from Unsplash, blurred the machine maker logo and a small shirt logo, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "leg-extension/start", "end": "leg-extension/end" }
   },
   "detailRegion": "thigh-front"

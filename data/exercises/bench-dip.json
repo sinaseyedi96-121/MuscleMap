@@ -88,7 +88,20 @@
     "other": ["Fingers forward, elbows pointing back.", "Press through your palms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "bench-dip/end.webp",
+        "title": "Strong man training in modern gym",
+        "alt": "Side view of a man doing a bench dip with straight legs: hands on the bench edge behind his hips, elbows bent and hips lowered just in front of the bench",
+        "phase": "end",
+        "credit": "Sinitta Leunen",
+        "creditUrl": "https://www.pexels.com/@sinileunen/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/strong-man-training-in-modern-gym-5496589/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "bench-dip/start", "end": "bench-dip/end" }
   },
   "detailRegion": "upper-arm"

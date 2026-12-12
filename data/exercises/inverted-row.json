@@ -100,7 +100,20 @@
     "other": ["Chest to the bar, not the chin.", "Lower slowly to straight arms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "inverted-row/end.webp",
+        "title": "A man wearing fingerless gloves and a tank top performing an inverted row in a gym.",
+        "alt": "Man in fingerless gloves hanging under a bar with an overhand grip, chest pulled up to the bar and body held in a straight line",
+        "phase": "end",
+        "credit": "KoolShooters",
+        "creditUrl": "https://www.pexels.com/@koolshooters/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-in-white-tank-top-holding-on-a-metal-bar-8519688/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "inverted-row/start", "end": "inverted-row/end" }
   },
   "detailRegion": "upper-back"

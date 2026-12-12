@@ -106,7 +106,20 @@
     "other": ["Thumbs up the whole time, wrists straight.", "Lower slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "hammer-curl/other.webp",
+        "title": "Man working out with dumbbell in gym, showcasing strength and fitness.",
+        "alt": "Man standing in a gym curling a dumbbell with a neutral grip, thumb up and elbow by his side, the other dumbbell hanging at his side",
+        "phase": "other",
+        "credit": "Prithiv Raj",
+        "creditUrl": "https://www.pexels.com/@prithiv-raj-1074343528/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-working-out-in-a-gym-23158705/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end" }
   },
   "detailRegion": "upper-arm"

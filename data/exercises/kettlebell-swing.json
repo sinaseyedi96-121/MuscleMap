@@ -120,7 +120,20 @@
     "other": ["Hike the bell high between your thighs.", "Snap your hips forward and squeeze your glutes."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "kettlebell-swing/end.webp",
+        "title": "Shirtless man focused on kettlebell swing workout indoors.",
+        "alt": "Man standing tall at the top of a kettlebell swing, hips extended and both arms straight with the bell at chest height",
+        "phase": "end",
+        "credit": "Airam Dato-on",
+        "creditUrl": "https://www.pexels.com/@airamdphoto/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-lifting-kettlebell-13106616/",
+        "changes": "Downloaded the original from Pexels, cropped (removing a pillar with gym lettering), resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "kettlebell-swing/start", "end": "kettlebell-swing/end" }
   },
   "detailRegion": "hip"

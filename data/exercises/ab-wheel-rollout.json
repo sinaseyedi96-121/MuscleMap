@@ -79,7 +79,20 @@
     "other": ["Roll out only as far as you can control.", "Hips travel forward with the wheel."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "ab-wheel-rollout/end.webp",
+        "title": "AB Roller",
+        "alt": "Man kneeling on the floor with his body nearly straight from knees to shoulders, arms reaching forward on an ab wheel",
+        "phase": "end",
+        "credit": "Mick Brown",
+        "creditUrl": "https://unsplash.com/@canadianmick",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/man-doing-fitness-exercise-kzQ07CO2Ysg",
+        "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end" },
     "cover": { "pose": "ab-wheel-rollout/end", "view": "side" }
   },

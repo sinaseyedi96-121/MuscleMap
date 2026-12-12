@@ -145,7 +145,32 @@
     "other": ["Head in line with your spine, eyes on the floor just ahead of your hands.", "Your chest reaches the floor first, not your chin or hips."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "push-up/start.webp",
+        "title": "Woman performing a plank exercise on a yoga mat",
+        "alt": "Woman at the top of a push-up on a mat, arms straight with hands under the shoulders and body in one line from head to heels, seen from the side",
+        "phase": "start",
+        "credit": "Margaret Young",
+        "creditUrl": "https://unsplash.com/@wildsoulmagsyogi",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/woman-performing-a-plank-exercise-on-a-yoga-mat-mgC52hk8TeU",
+        "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
+      },
+      {
+        "src": "push-up/end.webp",
+        "title": "Athletic young lady is exercising at home in plank position then doing yoga downward dog asana stretching body on mat. Millennials and sports concept.",
+        "alt": "Woman at the bottom of a push-up on a mat, chest just above the floor and body held straight from head to heels, seen from the side",
+        "phase": "end",
+        "credit": "Vitaly Gariev",
+        "creditUrl": "https://unsplash.com/@silverkblack",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/woman-doing-a-push-up-on-a-yoga-mat-indoors-ChQzCFlNJDE",
+        "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" },
     "cover": { "pose": "push-up/start", "view": "three-quarter" }
   },

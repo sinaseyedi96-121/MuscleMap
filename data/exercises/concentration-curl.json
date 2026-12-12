@@ -77,7 +77,32 @@
     "other": ["Wrist straight.", "Lower slowly to a straight arm."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "concentration-curl/start.webp",
+        "title": "Man Using a Dumbbell",
+        "alt": "Man sitting on a bench outdoors, leaning forward with the upper arm against his inner thigh and the dumbbell hanging low at the start of a concentration curl",
+        "phase": "start",
+        "credit": "RDNE Stock project",
+        "creditUrl": "https://www.pexels.com/@rdne/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/man-using-a-dumbbell-5837271/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      },
+      {
+        "src": "concentration-curl/other.webp",
+        "title": "Man in Red Polo Shirt Holding a Dumbbell",
+        "alt": "Man seated on a gym bench, upper arm braced against his inner thigh and free hand on the other knee, curling a dumbbell halfway up",
+        "phase": "other",
+        "credit": "Uriel Venegas",
+        "creditUrl": "https://www.pexels.com/@uriel-venegas-176524868/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/man-in-red-polo-shirt-holding-a-dumbbell-15216128/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end" }
   },
   "detailRegion": "upper-arm"

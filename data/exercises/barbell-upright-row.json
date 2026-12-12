@@ -106,7 +106,20 @@
     "other": ["Grip at least shoulder-width.", "Bar close to your body on the way up and down."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "barbell-upright-row/end.webp",
+        "title": "Young Man Lifting Barbell in Gym Setting",
+        "alt": "Man standing in a gym holding a barbell at his lower chest with an overhand grip, elbows lifted out to the sides about level with his shoulders",
+        "phase": "end",
+        "credit": "Zeal Creative Studios",
+        "creditUrl": "https://www.pexels.com/@zeal-creative-studios-58866141/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/young-man-lifting-barbell-in-gym-setting-34043578/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "barbell-upright-row/start", "end": "barbell-upright-row/end" }
   },
   "detailRegion": "shoulder"

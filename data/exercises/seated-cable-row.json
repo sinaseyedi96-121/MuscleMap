@@ -97,7 +97,20 @@
     "other": ["Pull to your lower ribs, elbows close to your body.", "Return slowly to straight arms."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "seated-cable-row/end.webp",
+        "title": "a man sitting on a bench in a gym",
+        "alt": "Man sitting upright on a seated cable row bench with his feet on the footplate, pulling a close-grip handle to his lower ribs with his elbows beside his body",
+        "phase": "end",
+        "credit": "sour moha",
+        "creditUrl": "https://unsplash.com/@sour_moha",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/a-man-sitting-on-a-bench-in-a-gym-rb5uiqzCOTo",
+        "changes": "Downloaded the original from Unsplash, blurred a small clothing logo, cropped off a chalkboard with writing, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "seated-cable-row/start", "end": "seated-cable-row/end" }
   },
   "detailRegion": "upper-back"

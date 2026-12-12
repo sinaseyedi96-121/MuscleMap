@@ -98,7 +98,20 @@
     "other": ["Slight bend in the elbows.", "Lower slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-front-raise/end.webp",
+        "title": "Side profile of a muscular man working out with dumbbells in a gym setting.",
+        "alt": "Man seen from the side raising one dumbbell straight in front of him to shoulder height, palm down, while the other hangs at his thigh",
+        "phase": "end",
+        "credit": "foad shariyati",
+        "creditUrl": "https://www.pexels.com/@foadshariyati/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/29793977/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end" }
   },
   "detailRegion": "shoulder"

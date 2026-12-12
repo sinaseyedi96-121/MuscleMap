@@ -107,7 +107,20 @@
     "other": ["Handles level with your mid chest.", "Press until the arms are straight, then return slowly."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "machine-chest-press/end.webp",
+        "title": "Middle-Aged Woman Exercising at Gym",
+        "alt": "Woman seated with her back against the pad of a chest press machine, arms pressed straight forward at chest height on horizontal handles",
+        "phase": "end",
+        "credit": "RDNE Stock project",
+        "creditUrl": "https://www.pexels.com/@rdne/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/healthy-people-woman-women-6539844/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end" }
   },
   "detailRegion": "chest"

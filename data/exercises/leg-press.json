@@ -107,7 +107,20 @@
     "other": ["Push through your whole foot.", "Lock the safety handles before you get out."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "leg-press/end.webp",
+        "title": "Success is usually the culmination of controlling failure.",
+        "alt": "Man on a 45-degree plate-loaded leg press with his feet on the platform, knees bent at the bottom of the rep and hands on the side handles",
+        "phase": "end",
+        "credit": "amol sonar",
+        "creditUrl": "https://unsplash.com/@amoldhl",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/man-in-black-long-sleeve-shirt-sitting-on-black-exercise-equipment-wUyiLNXnNHY",
+        "changes": "Downloaded the original from Unsplash, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "leg-press/start", "end": "leg-press/end" },
     "cover": { "pose": "leg-press/end", "view": "side" }
   },

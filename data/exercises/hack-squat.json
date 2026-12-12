@@ -101,7 +101,20 @@
     "other": ["Push through your whole foot.", "Lower under control."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "hack-squat/end.webp",
+        "title": "Sesión de entrenamiento en el gimnasio con un entrenador personal, enfocada en el rendimiento y el bienestar físico.",
+        "alt": "Man at the bottom of a hack squat machine, back against the pad, shoulders under the shoulder pads, hands on the handles and feet on the platform",
+        "phase": "end",
+        "credit": "Sergio Kian",
+        "creditUrl": "https://unsplash.com/@sergiokian",
+        "license": "Unsplash",
+        "licenseUrl": "https://unsplash.com/license",
+        "sourceUrl": "https://unsplash.com/photos/a-man-sitting-on-a-bench-in-a-gym-C6fJDfsNJtE",
+        "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "hack-squat/start", "end": "hack-squat/end" }
   },
   "detailRegion": "thigh-front"

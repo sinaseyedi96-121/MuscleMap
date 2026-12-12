@@ -108,7 +108,32 @@
     "other": ["Wrists stacked over your elbows.", "Lower slowly to chest level, then press up and slightly together."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "dumbbell-bench-press/start.webp",
+        "title": "A Man Lifting Dumbbells",
+        "alt": "Man lying on a flat bench with feet on the floor, pressing two dumbbells up on straight arms over his shoulders",
+        "phase": "start",
+        "credit": "Alesia Kozik",
+        "creditUrl": "https://www.pexels.com/@alesiakozik/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-lifting-dumbbells-7289232/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      },
+      {
+        "src": "dumbbell-bench-press/end.webp",
+        "title": "A Man Doing a Dumbbell Chest Press",
+        "alt": "Man lying on a flat bench with two dumbbells lowered beside his chest, palms toward his feet and elbows angled out from his body",
+        "phase": "end",
+        "credit": "Alesia Kozik",
+        "creditUrl": "https://www.pexels.com/@alesiakozik/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-doing-a-dumbbell-chest-press-7289250/",
+        "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end" }
   },
   "detailRegion": "chest"

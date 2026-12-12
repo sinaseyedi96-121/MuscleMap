@@ -101,7 +101,20 @@
     "other": ["No swinging: start each rep from a still hang.", "Lower slowly and stop with your legs just in front of your body."]
   },
   "media": {
-    "photos": [],
+    "photos": [
+      {
+        "src": "hanging-leg-raise/other.webp",
+        "title": "A man doing pull-ups on an outdoor bar in a park setting, showcasing athletic strength.",
+        "alt": "Man hanging from an outdoor pull-up bar with straight arms and an overhand grip, knees bent and raised to hip height",
+        "phase": "other",
+        "credit": "Ketut Subiyanto",
+        "creditUrl": "https://www.pexels.com/@ketut-subiyanto/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-exercising-in-a-pull-up-bar-4803683/",
+        "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
+      }
+    ],
     "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/end" }
   },
   "detailRegion": "core"
