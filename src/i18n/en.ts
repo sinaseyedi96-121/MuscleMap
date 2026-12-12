@@ -41,7 +41,7 @@ export const en = {
     machine: 'Machine',
     kettlebell: 'Kettlebell',
     bodyweight: 'Bodyweight',
-    other: 'Other (trap bar, ab wheel)',
+    other: 'Other',
   } satisfies Record<Equipment, string>,
   exerciseRegions: {
     chest: 'Chest',
@@ -229,6 +229,8 @@ export const en = {
     muscle: 'Muscle',
     anyMuscle: 'Any muscle',
     equipment: 'Equipment',
+    /** Filter label for the 'other' equipment value (cards and pages just say "Other"). */
+    equipmentOther: 'Other (trap bar, ab wheel)',
     region: 'Body region',
     difficulty: 'Difficulty',
     clear: 'Clear all',

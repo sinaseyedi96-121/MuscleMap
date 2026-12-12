@@ -136,7 +136,7 @@
         "license": "CC-BY-2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "sourceUrl": "https://www.flickr.com/photos/personaltrainertoronto/51343564666/",
-        "changes": "Cropped and converted to WebP"
+        "changes": "Cropped (including the black band at the bottom) and converted to WebP"
       }
     ],
     "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }

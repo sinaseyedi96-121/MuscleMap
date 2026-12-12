@@ -99,7 +99,7 @@ export function ExercisesPage({ query }: { query: URLSearchParams }) {
           </div>
           <ChipGroup
             label={en.exercises.equipment}
-            options={EQUIPMENT.map((e) => ({ value: e, label: en.equipment[e] }))}
+            options={EQUIPMENT.map((e) => ({ value: e, label: e === 'other' ? en.exercises.equipmentOther : en.equipment[e] }))}
             value={filters.equipment}
             onChange={(equipment) => update({ equipment })}
           />
