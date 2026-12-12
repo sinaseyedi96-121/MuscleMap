@@ -47,7 +47,8 @@ function wanted(id: string): Set<string> {
     if (p?.mid) want.add('mid');
     for (const m of Object.keys(p?.mistakes ?? {})) want.add(`${m}-wrong`).add(`${m}-right`);
     // A variation whose plan entry starts with "Reuses" shows another exercise's figure: nothing to draw here.
-    for (const [v, text] of Object.entries(p?.variations ?? {})) if (!/^Reuses/.test(String(text))) want.add(`var-${v}`);
+    // Once the exercise file exists it decides the variation figures (var-<id>-start / -end since v3), not the plan.
+    if (!existsSync(exFile)) for (const [v, text] of Object.entries(p?.variations ?? {})) if (!/^Reuses/.test(String(text))) want.add(`var-${v}`);
   }
   return want;
 }
