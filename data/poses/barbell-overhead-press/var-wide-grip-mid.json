@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Wide grip, passing the face: head back a little, elbows pointing more to the sides.",
+  "joints": {
+    "head": [0, 164.9, -8.4], "neck": [0, 147.6, -3.2], "thorax": [0, 124.8, -0.6], "lumbar": [0, 107.8, -1], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-18.8, 142.8, -1.6], "elbowR": [-47, 142.5, 15.5], "wristR": [-38, 166.9, 14], "handR": [-38, 174.4, 14],
+    "hipR": [-9, 92.8, -1], "kneeR": [-12.2, 49.5, 6.3], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 142.8, -1.6], "elbowL": [47, 142.5, 15.5], "wristL": [38, 166.9, 14], "handL": [38, 174.4, 14],
+    "hipL": [9, 92.8, -1], "kneeL": [12.2, 49.5, 6.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "palms": { "R": [0, 0, 10], "L": [0, 0, 10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" }
+  ]
+}

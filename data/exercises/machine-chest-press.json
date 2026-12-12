@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "The standard setting: the press runs straight forward from the mid chest, like a flat bench press.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from the flat bench press and from how the seat changes the arm angle; machine seat heights have hardly been compared in studies."
+      "evidenceNote": "Reasoning from the flat bench press and from how the seat changes the arm angle; machine seat heights have hardly been compared in studies.",
+      "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end" }
     },
     {
       "id": "seat-low",
@@ -47,7 +48,7 @@
       "explanation": "Lowering the seat raises the handles relative to your shoulders, so you press forward and slightly up, more like an incline press: the upper chest and front delts take a bigger share.",
       "evidence": "limited",
       "evidenceNote": "By analogy with incline bench press EMG studies, where the upper chest and front delts work more as the press angle rises. Not tested on machines.",
-      "pose": "machine-chest-press/var-seat-low"
+      "animation": { "start": "machine-chest-press/var-seat-low-start", "end": "machine-chest-press/var-seat-low-end" }
     },
     {
       "id": "horizontal-handles",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Palms facing down, elbows angled out about 45 to 60 degrees: the usual bench-press position.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching practice. The difference between handle types on chest press machines has not been studied directly."
+      "evidenceNote": "Coaching practice. The difference between handle types on chest press machines has not been studied directly.",
+      "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end" }
     },
     {
       "id": "vertical-handles",
@@ -66,7 +68,7 @@
       "explanation": "Palms facing each other keep the elbows closer to your sides; many people find this more comfortable for the shoulders, and the triceps may help a little more.",
       "evidence": "anecdotal",
       "evidenceNote": "Based on coaching experience and on comparison with close-grip pressing; not compared directly on machines.",
-      "pose": "machine-chest-press/var-vertical-handles"
+      "animation": { "start": "machine-chest-press/var-vertical-handles-start", "end": "machine-chest-press/var-vertical-handles-end" }
     }
   ],
   "mistakes": [

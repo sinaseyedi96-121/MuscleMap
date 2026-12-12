@@ -42,15 +42,20 @@ function grip(wrist: (f: Figure, s: 'R' | 'L') => V3, pole: V3, wristBack = 0): 
       const sgn = s === 'R' ? -1 : 1;
       f.armTo(s, wrist(f, s), { pole: [sgn * pole[0], pole[1], pole[2]], hand });
     }
+    // Overhand grip on a bar along x: palms toward the feet, turning up as the wrist bends back (bar axis × hand).
+    f.palm('both', [0, Math.sin(wristBack * DEG), Math.cos(wristBack * DEG)]);
   };
 }
 const side = (s: 'R' | 'L') => (s === 'R' ? -1 : 1);
 
-// Lockout: arms straight over the shoulders.
-const TOP = grip((f, s) => {
-  const sh = f.j(`shoulder${s}`);
-  return [side(s) * GRIP, sh[1] + 53.4, sh[2] + 2];
-}, [1, 0, 0.3]);
+// Lockout: arms straight over the shoulders (wider or closer grips reach a little less high).
+const TOP_AT = (gripX = GRIP, pole: V3 = [1, 0, 0.3]) =>
+  grip((f, s) => {
+    const sh = f.j(`shoulder${s}`);
+    const dx = Math.abs(side(s) * gripX - sh[0]);
+    return [side(s) * gripX, sh[1] + Math.sqrt(Math.max(0, 58.4 ** 2 - dx * dx)), sh[2] + 2];
+  }, pole);
+const TOP = TOP_AT();
 // Bottom: bar on the lower chest, forearms vertical.
 const BOTTOM_Y = 70.5; // wrist height at the bottom (bar just above the lower chest)
 const BOTTOM = (gripX = GRIP, z = -31, pole: V3 = [1, -1, 0.5], back = 0) => grip((_f, s) => [side(s) * gripX, BOTTOM_Y, z], pole, back);
@@ -92,11 +97,13 @@ const flaredF = lifter(BOTTOM(46, -47, [1, -0.25, 0]));
 const flaredWrong = pose(flaredF, 'top', 'Seen from above, bottom: upper arms straight out to the sides (about 90°), bar over the upper chest near the neck.', angleMark(flaredF));
 const flaredRight = pose(endF, 'top', 'Seen from above, bottom: upper arms about 45-50° from the torso, elbows toward the hips, bar over the lower chest.', angleMark(endF));
 
-// Grip width, seen from above at the bottom.
-const wideF = lifter(BOTTOM(60, -35, [1, -0.6, 0.3]));
-const varWide = pose(wideF, 'top', 'Wide grip, bottom: hands about twice shoulder width, forearms vertical, elbows bent less.');
-const closeF = lifter(BOTTOM(25, -25, [0.35, -1, 0.9]));
-const varClose = pose(closeF, 'top', 'Close grip, bottom: hands about shoulder width, elbows tucked about 20-30° from the torso, bent more.');
+// Grip width: seen from above and from the feet end, so the grip width and the palms (toward the feet) both show.
+const GRIP_CAM = { yaw: 0, pitch: 58 };
+const gripPose = (f: Figure, note: string): Pose => f.pose('top', { note, props: [...BENCH, BAR], camera: GRIP_CAM });
+const varWideStart = gripPose(lifter(TOP_AT(60, [1, -0.3, 0.3])), 'Wide grip, top: hands about twice shoulder width, arms straight and angled out.');
+const varWideEnd = gripPose(lifter(BOTTOM(60, -35, [1, -0.6, 0.3])), 'Wide grip, bottom: hands about twice shoulder width, forearms vertical, elbows bent less.');
+const varCloseStart = gripPose(lifter(TOP_AT(25, [0.35, -0.3, 0.9])), 'Close grip, top: hands about shoulder width, arms straight over the shoulders.');
+const varCloseEnd = gripPose(lifter(BOTTOM(25, -25, [0.35, -1, 0.9])), 'Close grip, bottom: hands about shoulder width, elbows tucked about 20-30° from the torso, bent more.');
 
 export default (): Record<string, Pose> => ({
   start,
@@ -107,6 +114,8 @@ export default (): Record<string, Pose> => ({
   'wrists-bent-back-right': bentRight,
   'hips-off-bench-wrong': hipsWrong,
   'hips-off-bench-right': hipsRight,
-  'var-wide-grip': varWide,
-  'var-close-grip': varClose,
+  'var-wide-grip-start': varWideStart,
+  'var-wide-grip-end': varWideEnd,
+  'var-close-grip-start': varCloseStart,
+  'var-close-grip-end': varCloseEnd,
 });

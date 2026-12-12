@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
       "explanation": "The standard way: both arms rise together and the machine holds your torso in place.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard practice; the muscles are the same as in the one-arm version."
+      "evidenceNote": "Standard practice; the muscles are the same as in the one-arm version.",
+      "animation": { "start": "machine-lateral-raise/start", "end": "machine-lateral-raise/end" }
     },
     {
       "id": "one-arm",
@@ -47,7 +48,7 @@
       "explanation": "Working one arm at a time lets you focus on one shoulder and can help if one side is weaker. The muscles do not change.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; one-arm and two-arm machine raises have not been compared in studies.",
-      "pose": "machine-lateral-raise/var-one-arm"
+      "animation": { "start": "machine-lateral-raise/start", "end": "machine-lateral-raise/var-one-arm-end" }
     }
   ],
   "variationNote": "The machine fixes the arm path, so there is little room for variations that shift the work between muscles. Seat height and pad position are settings to fit your body (pivot in line with the shoulder), not ways to change which muscles work.",

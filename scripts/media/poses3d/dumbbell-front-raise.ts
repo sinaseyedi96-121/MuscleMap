@@ -1,5 +1,6 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
 import { figure, type Figure, type V3 } from '../fk3d';
+import { palmOnHandle } from './dumbbell-bench-press';
 
 /*
  * Dumbbell front raise, both arms. Standing tall, feet hip-width, soft knees. Start: dumbbells in front of the thighs,
@@ -26,8 +27,11 @@ const TOP = { elev: 88, plane: 86, elbow: 8, rot: 0 };
 
 const dumbbells = (axis: V3 = [1, 0, 0]): Prop[] =>
   (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis }) as Prop);
-const make = (f: Figure, view: Pose['view'], note: string, x: { axis?: V3; extra?: Prop[] } = {}): Pose =>
-  f.pose(view, { note, props: [...(x.extra ?? []), ...dumbbells(x.axis)] });
+const make = (f: Figure, view: Pose['view'], note: string, x: { axis?: V3; extra?: Prop[] } = {}): Pose => {
+  // Palms across the handles: toward the thighs at the start and down at the top, or toward each other (thumbs up).
+  for (const s of ['R', 'L'] as const) palmOnHandle(f, s, x.axis ?? [1, 0, 0], [1, -1, -1]);
+  return f.pose(view, { note, props: [...(x.extra ?? []), ...dumbbells(x.axis)] });
+};
 
 const startF = stander().arm('both', DOWN);
 const endF = stander().arm('both', TOP);
@@ -47,6 +51,9 @@ const shrugWrong = make(stander({ elevate: 26 }).arm('both', TOP), 'front', 'Top
 const shrugRight = make(stander({ elevate: -4 }).arm('both', TOP), 'front', 'Top: shoulders down, arms at shoulder height.');
 
 // Variations (top).
+const varThumbsStart = make(stander().arm('both', { ...DOWN, plane: 70, rot: 0 }), 'three-quarter', 'Thumbs up, start: dumbbells beside the front of the thighs, palms facing each other, handles pointing forward.', {
+  axis: [0, 0, 1],
+});
 const varThumbs = make(stander().arm('both', { ...TOP, rot: -10 }), 'three-quarter', 'Thumbs up, top: palms facing each other, handles upright, arms at shoulder height.', { axis: [0, 1, 0] });
 
 const BENCH: Prop[] = [
@@ -54,12 +61,15 @@ const BENCH: Prop[] = [
   { type: 'frame', from: [0, 36, -30], to: [0, 0, -30], width: 3 },
   { type: 'frame', from: [0, 36, 4], to: [0, 0, 4], width: 3 },
 ];
-const seatedF = figure({ pelvis: [0, 53, -6], pitch: 2 })
-  .spine({ flex: 1 })
-  .head({ flex: -3 })
-  .arm('both', TOP)
-  .legTo('R', [-15, 7, 38], { foot: 'flat', toeOut: 12 })
-  .legTo('L', [15, 7, 38], { foot: 'flat', toeOut: 12 });
+const seated = (arms: typeof TOP) =>
+  figure({ pelvis: [0, 53, -6], pitch: 2 })
+    .spine({ flex: 1 })
+    .head({ flex: -3 })
+    .arm('both', arms)
+    .legTo('R', [-15, 7, 38], { foot: 'flat', toeOut: 12 })
+    .legTo('L', [15, 7, 38], { foot: 'flat', toeOut: 12 });
+const seatedF = seated(TOP);
+const varSeatedStart = make(seated({ elev: 12, plane: 10, elbow: 10, rot: 0 }), 'side', 'Seated on the end of a flat bench, start: sitting upright, dumbbells hanging beside the hips.', { extra: BENCH });
 const varSeated = make(seatedF, 'side', 'Seated on the end of a flat bench, top: sitting upright, feet flat, arms at shoulder height.', { extra: BENCH });
 
 export default (): Record<string, Pose> => ({
@@ -69,6 +79,8 @@ export default (): Record<string, Pose> => ({
   'swinging-right': swingRight,
   'shrugging-wrong': shrugWrong,
   'shrugging-right': shrugRight,
-  'var-thumbs-up': varThumbs,
-  'var-seated': varSeated,
+  'var-thumbs-up-start': varThumbsStart,
+  'var-thumbs-up-end': varThumbs,
+  'var-seated-start': varSeatedStart,
+  'var-seated-end': varSeated,
 });

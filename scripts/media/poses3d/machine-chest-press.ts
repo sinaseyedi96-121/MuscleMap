@@ -87,8 +87,11 @@ function machine(f: Figure, o: { drop?: number; vertical?: boolean } = {}): Prop
   return out;
 }
 
-const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; vertical?: boolean } = {}): Pose =>
-  f.pose(view, { note, props: machine(f, o) });
+const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; vertical?: boolean } = {}): Pose => {
+  // Horizontal handles: palms down, knuckles forward. Vertical handles: palms facing each other.
+  f.palm('both', o.vertical ? 'in' : 'down');
+  return f.pose(view, { note, props: machine(f, o) });
+};
 
 const START_POLE: V3 = [-1, -0.6, -0.7];
 const END_POLE: V3 = [-1, -0.8, 0];
@@ -116,8 +119,13 @@ const archRight = make(grip(body(), H_MID, END_POLE), 'side', 'Mid-press: hips b
 // Variations (start keyframe).
 const seatLowF = grip(body({ drop: 8 }), H_START, [-1, -0.3, -0.7]);
 const varSeatLow = make(seatLowF, 'side', 'Seat lower: hands start at upper-chest height and press forward and slightly up.', { drop: 8 });
+const varSeatLowEnd = make(grip(body({ drop: 8 }), H_END, END_POLE), 'side', 'Seat lower, end: arms pressed forward and slightly up, back on the pad.', { drop: 8 });
 const vertF = grip(body(), H_START_VERT, [-0.45, -1, -0.5], [0, 0.3, 1]);
 const varVertical = make(vertF, 'three-quarter', 'Vertical handles, start: palms facing each other, elbows closer to the sides (about 30°).', { vertical: true });
+const H_END_VERT: V3 = [-21, shR[1] - 13, shR[2] + 56];
+const varVerticalEnd = make(grip(body(), H_END_VERT, [-0.45, -1, -0.1], [0, 0.1, 1]), 'three-quarter', 'Vertical handles, end: arms pressed straight forward, palms still facing each other.', {
+  vertical: true,
+});
 
 export default (): Record<string, Pose> => ({
   start,
@@ -128,6 +136,8 @@ export default (): Record<string, Pose> => ({
   'shoulders-rolling-forward-right': rollRight,
   'back-off-pad-wrong': archWrong,
   'back-off-pad-right': archRight,
-  'var-seat-low': varSeatLow,
-  'var-vertical-handles': varVertical,
+  'var-seat-low-start': varSeatLow,
+  'var-seat-low-end': varSeatLowEnd,
+  'var-vertical-handles-start': varVertical,
+  'var-vertical-handles-end': varVerticalEnd,
 });

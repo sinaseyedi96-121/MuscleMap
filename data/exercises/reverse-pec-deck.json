@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["infraspinatus", "teres-minor", "deltoid-lateral"] },
       "explanation": "Keeping the shoulder blades still and moving only the arms keeps the focus on the rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what the muscles do (the rear delt moves the arm, the mid back moves the shoulder blades); EMG comparisons of the two styles are few."
+      "evidenceNote": "Follows from what the muscles do (the rear delt moves the arm, the mid back moves the shoulder blades); EMG comparisons of the two styles are few.",
+      "animation": { "start": "reverse-pec-deck/start", "end": "reverse-pec-deck/end" }
     },
     {
       "id": "blades-squeezed",
@@ -46,7 +47,7 @@
       "explanation": "Letting the shoulder blades spread apart at the start and squeezing them together at the end adds work for the mid traps and rhomboids.",
       "evidence": "limited",
       "evidenceNote": "Follows from what the muscles do; EMG comparisons of the two styles are few.",
-      "pose": "reverse-pec-deck/var-blades-squeezed"
+      "animation": { "start": "reverse-pec-deck/var-blades-squeezed-start", "end": "reverse-pec-deck/var-blades-squeezed-end" }
     }
   ],
   "mistakes": [

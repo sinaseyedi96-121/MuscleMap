@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["trapezius-middle", "rhomboids", "erector-spinae"] },
       "explanation": "The standard version: your lower back, glutes and hamstrings also work to hold the hinge.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: holding the torso bent forward needs the hip and back extensors to work the whole set. The rear delt does the same job in every posture."
+      "evidenceNote": "Basic mechanics: holding the torso bent forward needs the hip and back extensors to work the whole set. The rear delt does the same job in every posture.",
+      "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/end" }
     },
     {
       "id": "seated-bent-over",
@@ -47,7 +48,7 @@
       "explanation": "Sitting on the end of a bench and leaning your chest toward your thighs takes most of the load off the lower back and legs.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the postures have not been compared in studies.",
-      "pose": "dumbbell-rear-delt-fly/var-seated-bent-over"
+      "animation": { "start": "dumbbell-rear-delt-fly/var-seated-bent-over-start", "end": "dumbbell-rear-delt-fly/var-seated-bent-over-end" }
     },
     {
       "id": "chest-supported",
@@ -57,7 +58,7 @@
       "explanation": "Lying face down on a low incline bench supports your chest, so your lower back is free and it is hard to swing the weights.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the postures have not been compared in studies.",
-      "pose": "dumbbell-rear-delt-fly/var-chest-supported"
+      "animation": { "start": "dumbbell-rear-delt-fly/var-chest-supported-start", "end": "dumbbell-rear-delt-fly/var-chest-supported-end" }
     },
     {
       "id": "arms-wide",
@@ -66,7 +67,8 @@
       "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["infraspinatus", "teres-minor", "trapezius-middle"] },
       "explanation": "Raising the arms straight out to the sides, in line with the shoulders, lines up with the fibers of the rear delt.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction of the rear delt fibers and on coaching experience; arm angles in the rear-delt fly have been compared only in small EMG studies, if at all."
+      "evidenceNote": "Based on the direction of the rear delt fibers and on coaching experience; arm angles in the rear-delt fly have been compared only in small EMG studies, if at all.",
+      "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/end" }
     },
     {
       "id": "arms-angled-back",
@@ -76,7 +78,7 @@
       "explanation": "Sweeping the arms back toward the hips moves the arm partly in the direction of a row, so the lats and teres major help more.",
       "evidence": "limited",
       "evidenceNote": "Follows from the line of pull of the lats and rear delts; not compared directly in studies.",
-      "pose": "dumbbell-rear-delt-fly/var-arms-angled-back"
+      "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/var-arms-angled-back-end" }
     }
   ],
   "mistakes": [

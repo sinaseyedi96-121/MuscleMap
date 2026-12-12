@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, madd3, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Standing barbell overhead press. Feet hip-width (ankles x ±12), glutes and abs tight, torso upright.
@@ -38,8 +38,13 @@ export function bothTo(f: Figure, w: V3, pole: V3, hand: V3 = [0, 1, 0]): Figure
 }
 
 const BAR = (plates: 'medium' | 'small' = 'medium'): Prop => ({ type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates });
+/** Overhand grip on a bar along x: palm = bar axis × hand (forward, turning up as the wrist bends back). */
+function palms(f: Figure): Figure {
+  for (const s of ['R', 'L'] as const) f.palm(s, norm3(cross3([1, 0, 0], norm3(sub3(f.j(`hand${s}`), f.j(`wrist${s}`))))));
+  return f;
+}
 const make = (f: Figure, view: Pose['view'], note: string, extra: Prop[] = [], camera?: { yaw: number; pitch: number }): Pose =>
-  f.pose(view, { note, props: [BAR(), ...extra], camera });
+  palms(f).pose(view, { note, props: [BAR(), ...extra], camera });
 
 // Rack position: wrists under the bar in front of the throat; elbows a little in front of the bar.
 const RACK = (f: Figure, x = GRIP, hand: V3 = [0, 1, -0.12]) => {
@@ -85,7 +90,7 @@ const frontRight = make(topF, 'side', 'Top: bar over the middle of the foot, hea
 // continues the forearm past the wrist.
 const WRIST_CAM = { yaw: -60, pitch: 5 };
 const FOREARM_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.55 }, to: { along: ['elbowR', 'wristR'], t: 1.75 }, dashed: true }];
-const wristPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [BAR()], marks: FOREARM_LINE, camera: WRIST_CAM });
+const wristPose = (f: Figure, note: string): Pose => palms(f).pose('side', { note, props: [BAR()], marks: FOREARM_LINE, camera: WRIST_CAM });
 // The bent hand would tip back into the chest from the normal rack spot, so the wrists sit a few cm further forward.
 const bentF = (() => {
   const f = stander({ head: -4 });
@@ -96,7 +101,26 @@ const bentWrong = wristPose(bentF, 'Start: wrists bent far back, bar sitting in 
 const bentRight = wristPose(startF, 'Start: bar low in the palms, wrists stacked over the forearms.');
 
 // ---- variations
-const varWide = make(RACK(stander({ head: -4 }), 38, [0, 1, -0.12]), 'front', 'Wide grip, start: hands about 1.5 times shoulder width, forearms angled outward.');
+const WIDE = 38;
+const varWide = make(RACK(stander({ head: -4 }), WIDE, [0, 1, -0.12]), 'front', 'Wide grip, start: hands about 1.5 times shoulder width, forearms angled outward.');
+const varWideMid = make(
+  (() => {
+    const f = stander({ head: -16, flex: [0, -2, -2] });
+    return bothTo(f, [WIDE, f.j('head')[1] + 2, MIDFOOT + 10], [0.6, -1, 0.2]);
+  })(),
+  'front',
+  'Wide grip, passing the face: head back a little, elbows pointing more to the sides.',
+);
+const varWideEnd = make(
+  (() => {
+    const f = stander({ head: 8, elevate: 8, flex: [0, 1, 2] });
+    const sh = f.j('shoulderL');
+    const dx = WIDE - sh[0];
+    return bothTo(f, [WIDE, sh[1] + Math.sqrt(58.4 ** 2 - dx * dx - 9), MIDFOOT - 2], [1, -0.2, 0]);
+  })(),
+  'front',
+  'Wide grip, top: arms straight and angled out, bar over the shoulders, a shorter press.',
+);
 
 /** Bench with an upright back pad: seat top 46 cm, back pad tilted ~6° back. */
 export const SEAT_TOP = 46;
@@ -129,6 +153,18 @@ const seatedF = (() => {
   return bothTo(f, [GRIP, sh[1] + 55, sh[2] + 2], [1, -0.2, 0]);
 })();
 const varSeated = make(seatedF, 'side', 'Seated against an upright back pad, top: feet flat, bar pressed overhead over the shoulders.', uprightBench());
+// Seated start and mid: the standing rack and face-passing positions, placed relative to the seated neck.
+const standNeckZ = stander().j('neck')[2];
+const varSeatedStart = make(RACK(seatedBody({ head: 0 })), 'side', 'Seated, start: back on the pad, bar on the front of the shoulders, forearms vertical.', uprightBench());
+const varSeatedMid = make(
+  (() => {
+    const f = seatedBody({ head: -12 });
+    return bothTo(f, [GRIP, f.j('head')[1] + 2, f.j('neck')[2] + MIDFOOT + 10 - standNeckZ], [0.4, -1, 0.3]);
+  })(),
+  'side',
+  'Seated, passing the face: head back a little, the bar travelling straight up.',
+  uprightBench(),
+);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -140,6 +176,10 @@ export default (): Record<string, Pose> => ({
   'bar-out-front-right': frontRight,
   'wrists-bent-back-wrong': bentWrong,
   'wrists-bent-back-right': bentRight,
-  'var-wide-grip': varWide,
-  'var-seated': varSeated,
+  'var-wide-grip-start': varWide,
+  'var-wide-grip-mid': varWideMid,
+  'var-wide-grip-end': varWideEnd,
+  'var-seated-start': varSeatedStart,
+  'var-seated-mid': varSeatedMid,
+  'var-seated-end': varSeated,
 });

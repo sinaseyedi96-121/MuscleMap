@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "The classic grip, like holding a barbell: the elbows angle out to about 45 to 60 degrees and the chest does most of the work.",
       "evidence": "limited",
-      "evidenceNote": "That the chest leads in a flat press is standard anatomy. How much the grip changes the share of each muscle with dumbbells has hardly been studied."
+      "evidenceNote": "That the chest leads in a flat press is standard anatomy. How much the grip changes the share of each muscle with dumbbells has hardly been studied.",
+      "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end" }
     },
     {
       "id": "neutral-grip",
@@ -48,7 +49,7 @@
       "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders, and the triceps may do a little more of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "The comfort benefit and the shift toward the triceps come from coaching experience and from comparison with close-grip pressing; this grip has not been compared directly with dumbbells.",
-      "pose": "dumbbell-bench-press/var-neutral-grip"
+      "animation": { "start": "dumbbell-bench-press/var-neutral-grip-start", "end": "dumbbell-bench-press/var-neutral-grip-end" }
     },
     {
       "id": "both-arms",
@@ -57,7 +58,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Pressing both dumbbells at once is the standard version: the two sides balance each other, so the trunk has little twisting to resist.",
       "evidence": "strong",
-      "evidenceNote": "Simple mechanics: two equal loads on either side of the body cancel each other's twisting pull. The chest, front delts and triceps do the same job in both versions."
+      "evidenceNote": "Simple mechanics: two equal loads on either side of the body cancel each other's twisting pull. The chest, front delts and triceps do the same job in both versions.",
+      "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end" }
     },
     {
       "id": "one-arm",
@@ -67,7 +69,7 @@
       "explanation": "Pressing one dumbbell while the other hand holds the bench pulls your body toward the working side, so the obliques work to keep you flat. The chest still does the pressing.",
       "evidence": "limited",
       "evidenceNote": "Follows from simple mechanics (the load sits on one side of the body); direct studies of the one-arm dumbbell bench press are few.",
-      "pose": "dumbbell-bench-press/var-one-arm"
+      "animation": { "start": "dumbbell-bench-press/var-one-arm-start", "end": "dumbbell-bench-press/var-one-arm-end" }
     }
   ],
   "mistakes": [

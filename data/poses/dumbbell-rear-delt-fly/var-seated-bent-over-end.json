@@ -1,0 +1,19 @@
+{
+  "view": "three-quarter",
+  "note": "Seated on the end of a bench, top: chest leaning down toward the thighs, arms raised out to the sides.",
+  "joints": {
+    "head": [0, 92.2, 53.2], "neck": [0, 80.4, 39.5], "thorax": [0, 69.4, 19.3], "lumbar": [0, 61.8, 4.1], "pelvis": [0, 53, -8],
+    "shoulderR": [-18.8, 77.1, 35.6], "elbowR": [-51.8, 77.1, 35.6], "wristR": [-76.9, 71.2, 38.8], "handR": [-84.2, 69.5, 39.8],
+    "hipR": [-9, 53, -8], "kneeR": [-19.7, 49.6, 34.6], "ankleR": [-18, 7, 40], "toeR": [-21.3, 3, 58.8],
+    "shoulderL": [18.8, 77.1, 35.6], "elbowL": [51.8, 77.1, 35.6], "wristL": [76.9, 71.2, 38.8], "handL": [84.2, 69.5, 39.8],
+    "hipL": [9, 53, -8], "kneeL": [19.7, 49.6, 34.6], "ankleL": [18, 7, 40], "toeL": [21.3, 3, 58.8]
+  },
+  "palms": { "R": [2.6, -8.5, 4.6], "L": [-2.6, -8.5, 4.6] },
+  "props": [
+    { "type": "pad", "from": [0, 40, -42], "to": [0, 40, 16], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 36, -30], "to": [0, 0, -30], "width": 3 },
+    { "type": "frame", "from": [0, 36, 4], "to": [0, 0, 4], "width": 3 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0.5, 0.9] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0.5, 0.9] }
+  ]
+}

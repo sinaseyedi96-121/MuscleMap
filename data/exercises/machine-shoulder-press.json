@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
       "explanation": "With the palms facing forward, the elbows point out to the sides and the side delts help a bit more.",
       "evidence": "limited",
-      "evidenceNote": "Based on how the elbow position changes the line of pull of the delt parts; grips on shoulder press machines have not been compared directly."
+      "evidenceNote": "Based on how the elbow position changes the line of pull of the delt parts; grips on shoulder press machines have not been compared directly.",
+      "animation": { "start": "machine-shoulder-press/start", "end": "machine-shoulder-press/end" }
     },
     {
       "id": "palms-facing",
@@ -47,7 +48,7 @@
       "explanation": "A neutral grip brings the elbows forward, in front of the body. The front delts lead, and many people find it easier on the shoulders.",
       "evidence": "limited",
       "evidenceNote": "The comfort benefit comes from coaching experience; the shift toward the front delts follows from the arm path. Not tested on machines.",
-      "pose": "machine-shoulder-press/var-palms-facing"
+      "animation": { "start": "machine-shoulder-press/var-palms-facing-start", "end": "machine-shoulder-press/var-palms-facing-end" }
     }
   ],
   "mistakes": [

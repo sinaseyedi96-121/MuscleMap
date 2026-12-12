@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular"] },
       "explanation": "The classic grip. With the palms down the arm is turned slightly inward, and the side delt helps a little more.",
       "evidence": "limited",
-      "evidenceNote": "Based on how arm rotation changes the line of pull of the delt parts; front-raise grips have been compared only in small EMG studies, if at all."
+      "evidenceNote": "Based on how arm rotation changes the line of pull of the delt parts; front-raise grips have been compared only in small EMG studies, if at all.",
+      "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end" }
     },
     {
       "id": "thumbs-up",
@@ -47,7 +48,7 @@
       "explanation": "Palms facing each other turns the arm slightly outward. Many people find it more comfortable for the shoulder; the front delt still does the work.",
       "evidence": "limited",
       "evidenceNote": "The comfort benefit comes from coaching experience and shoulder anatomy (outward rotation keeps more room at the top of the shoulder); no growth study compares the grips.",
-      "pose": "dumbbell-front-raise/var-thumbs-up"
+      "animation": { "start": "dumbbell-front-raise/var-thumbs-up-start", "end": "dumbbell-front-raise/var-thumbs-up-end" }
     },
     {
       "id": "standing",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["pectoralis-major-clavicular", "erector-spinae", "rectus-abdominis"] },
       "explanation": "Standing, your trunk has to hold still against the weight in front of you, and it is easier to cheat by leaning back.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; standing and seated front raises have not been compared in studies."
+      "evidenceNote": "Coaching experience; standing and seated front raises have not been compared in studies.",
+      "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end" }
     },
     {
       "id": "seated",
@@ -66,7 +68,7 @@
       "explanation": "Sitting on a bench removes help from the legs and hips and makes it harder to swing, so the front delts must lift the weight on their own.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; standing and seated front raises have not been compared in studies.",
-      "pose": "dumbbell-front-raise/var-seated"
+      "animation": { "start": "dumbbell-front-raise/var-seated-start", "end": "dumbbell-front-raise/var-seated-end" }
     }
   ],
   "mistakes": [

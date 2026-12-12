@@ -1,0 +1,16 @@
+{
+  "view": "top",
+  "note": "Seen from above, start: dumbbells at the sides, palms in.",
+  "joints": {
+    "head": [0, 165.2, 6.7], "neck": [0, 147.2, 5.4], "thorax": [0, 124.3, 3.6], "lumbar": [0, 107.5, 0.8], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.2, 6], "elbowR": [-23.3, 109.5, 6], "wristR": [-27.2, 84.6, 12.3], "handR": [-28.3, 77.4, 14.1],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-11.9, 49.4, 7.2], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.2, 6], "elbowL": [23.3, 109.5, 6], "wristL": [27.2, 84.6, 12.3], "handL": [28.3, 77.4, 14.1],
+    "hipL": [9, 92.6, -0.5], "kneeL": [11.9, 49.4, 7.2], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [9.9, -1.6, 0], "L": [-9.9, -1.6, 0] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0.2, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0.2, 1] }
+  ]
+}

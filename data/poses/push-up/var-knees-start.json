@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "On the knees, top: arms straight, knees on the floor, body straight from knees to head.",
+  "joints": {
+    "head": [0.3, 76.8, 22.2], "neck": [0.3, 64.7, 8.8], "thorax": [0.3, 50.1, -8.9], "lumbar": [0.3, 40.6, -23], "pelvis": [0.3, 31.5, -35],
+    "shoulderR": [-18.5, 60.8, 5.6], "elbowR": [-27, 28.9, 5.4], "wristR": [-27, 4.5, 14.4], "handR": [-27, 3, 21.8],
+    "hipR": [-8.7, 31.5, -35], "kneeR": [-11, 5, -70], "ankleR": [-9.7, 48, -71.4], "toeR": [-10.7, 34.2, -85.2],
+    "shoulderL": [19.1, 60.8, 5.6], "elbowL": [27.3, 28.8, 5.2], "wristL": [27, 4.5, 14.4], "handL": [27, 3, 21.8],
+    "hipL": [9.3, 31.5, -35], "kneeL": [11.6, 5, -70], "ankleL": [10.3, 48, -71.4], "toeL": [11.3, 34.2, -85.2]
+  },
+  "palms": { "R": [0, -9.8, -2], "L": [0, -9.8, -2] }
+}

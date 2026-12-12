@@ -38,7 +38,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
       "explanation": "On a flat bench the arms move across the body at chest height, which lines up with the large mid and lower part of the chest.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction of the chest fibers and on bench press studies; bench angles in the fly have hardly been compared directly."
+      "evidenceNote": "Based on the direction of the chest fibers and on bench press studies; bench angles in the fly have hardly been compared directly.",
+      "animation": { "start": "dumbbell-fly/start", "end": "dumbbell-fly/end" }
     },
     {
       "id": "incline-bench",
@@ -48,7 +49,7 @@
       "explanation": "On a low incline the arms also move upward relative to the torso, so the upper chest takes a bigger share.",
       "evidence": "limited",
       "evidenceNote": "By analogy with incline press EMG studies, which found more upper-chest activity at about 30 to 45 degrees. Not tested directly for the fly.",
-      "pose": "dumbbell-fly/var-incline-bench"
+      "animation": { "start": "dumbbell-fly/var-incline-bench-start", "end": "dumbbell-fly/var-incline-bench-end" }
     }
   ],
   "mistakes": [

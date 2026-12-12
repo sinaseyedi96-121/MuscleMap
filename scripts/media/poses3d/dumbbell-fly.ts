@@ -1,6 +1,6 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
 import { add3, figure, madd3, mul3, norm3, type Figure, type V3 } from '../fk3d';
-import { FLAT_BENCH, flatLifter, sgnOf } from './dumbbell-bench-press';
+import { FLAT_BENCH, flatLifter, palmOnHandle, sgnOf } from './dumbbell-bench-press';
 
 /*
  * Dumbbell fly on a flat bench (same lifter as the dumbbell bench press). The elbows keep a fixed bend of ~18°,
@@ -84,8 +84,11 @@ const HANDLE_TOP: V3 = [0, 1, 0]; // palms facing each other: handles along the 
 const dumbbellsAlong = (f: Figure, along: V3): Prop[] =>
   (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: chestDir(f, along) }) as Prop);
 
-const make = (f: Figure, view: Pose['view'], note: string, bench: Prop[] = FLAT_BENCH): Pose =>
-  f.pose(view, { note, props: [...bench, ...dumbbellsAlong(f, HANDLE_TOP)] });
+const make = (f: Figure, view: Pose['view'], note: string, bench: Prop[] = FLAT_BENCH): Pose => {
+  // Palms across the handles: facing each other at the top, up and in at the bottom.
+  for (const s of ['R', 'L'] as const) palmOnHandle(f, s, chestDir(f, HANDLE_TOP), chestDir(f, [1, 0, 1]));
+  return f.pose(view, { note, props: [...bench, ...dumbbellsAlong(f, HANDLE_TOP)] });
+};
 
 const startF = flatLifter(flyArms(TOP_DIR, TOP_POLE, BEND, [0, 0, 1]));
 const endF = flatLifter(flyArms(OPEN_DIR, OPEN_POLE, BEND, [-0.25, 0, 1]));
@@ -106,6 +109,12 @@ const lockedWrong = make(
 );
 const lockedRight = make(endF, 'front', 'Bottom: the same slight, fixed elbow bend (about 15-20°).');
 
+const varInclineStart = make(
+  inclineLifter(30, flyArms(TOP_DIR, TOP_POLE, BEND, [0, 0, 1])),
+  'three-quarter',
+  'Incline bench (about 30°), top: arms up over the upper chest, palms facing each other.',
+  inclineBench(30),
+);
 const varIncline = make(
   inclineLifter(30, flyArms(OPEN_DIR, OPEN_POLE, BEND, [-0.25, 0, 1])),
   'three-quarter',
@@ -120,5 +129,6 @@ export default (): Record<string, Pose> => ({
   'too-deep-right': deepRight,
   'elbows-locked-wrong': lockedWrong,
   'elbows-locked-right': lockedRight,
-  'var-incline-bench': varIncline,
+  'var-incline-bench-start': varInclineStart,
+  'var-incline-bench-end': varIncline,
 });

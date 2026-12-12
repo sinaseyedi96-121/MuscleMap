@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Forward lean, top: arms straight, torso already tipped forward, knees bent with the feet behind.",
+  "joints": {
+    "head": [0, 211.6, 14.9], "neck": [0, 194.4, 9.8], "thorax": [0, 173, 1.4], "lumbar": [0, 157.5, -5.7], "pelvis": [0, 143.2, -10.3],
+    "shoulderR": [-18.2, 188, 7], "elbowR": [-23.6, 157.5, -4.4], "wristR": [-26, 132, 0], "handR": [-26, 129.5, 7.1],
+    "hipR": [-9, 143.2, -10.3], "kneeR": [-11.3, 99.4, -13.4], "ankleR": [-11.1, 106.1, -55.8], "toeR": [-14.2, 91.7, -68.6],
+    "shoulderL": [18.2, 188, 7], "elbowL": [23.6, 157.5, -4.4], "wristL": [26, 132, 0], "handL": [26, 129.5, 7.1],
+    "hipL": [9, 143.2, -10.3], "kneeL": [11.3, 99.4, -13.4], "ankleL": [11.1, 106.1, -55.8], "toeL": [14.2, 91.7, -68.6]
+  },
+  "palms": { "R": [8.3, -5.2, -1.8], "L": [-8.3, -5.2, -1.8] },
+  "props": [
+    { "type": "bar", "at": [-26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [-26, 130.5, -40], "to": [-26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [-26, 130.5, 44], "to": [-26, 0, 44], "width": 5 },
+    { "type": "bar", "at": [26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [26, 130.5, -40], "to": [26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [26, 130.5, 44], "to": [26, 0, 44], "width": 5 }
+  ]
+}

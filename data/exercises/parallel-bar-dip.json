@@ -38,7 +38,7 @@
       "explanation": "Leaning your torso forward, with the elbows drifting slightly out, shifts more of the work to the chest.",
       "evidence": "limited",
       "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly.",
-      "pose": "parallel-bar-dip/var-forward-lean"
+      "animation": { "start": "parallel-bar-dip/var-forward-lean-start", "end": "parallel-bar-dip/var-forward-lean-end" }
     },
     {
       "id": "upright",
@@ -48,7 +48,7 @@
       "explanation": "Keeping your torso upright and your elbows close to your sides puts more of the work on the triceps.",
       "evidence": "limited",
       "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly.",
-      "pose": "parallel-bar-dip/var-upright"
+      "animation": { "start": "parallel-bar-dip/var-upright-start", "end": "parallel-bar-dip/var-upright-end" }
     }
   ],
   "mistakes": [

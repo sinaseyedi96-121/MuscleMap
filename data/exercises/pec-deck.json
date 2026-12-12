@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
       "explanation": "The standard setting: the arms sweep together at chest height, in line with the large mid part of the chest.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction of the chest fibers; seat heights on the pec deck have hardly been compared in studies."
+      "evidenceNote": "Based on the direction of the chest fibers; seat heights on the pec deck have hardly been compared in studies.",
+      "animation": { "start": "pec-deck/start", "end": "pec-deck/end" }
     },
     {
       "id": "hands-shoulder-height",
@@ -47,7 +48,7 @@
       "explanation": "With the arms higher, the sweep lines up more with the upper chest fibers and the front delts help more.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from fiber direction and from incline press studies; not tested on the pec deck directly.",
-      "pose": "pec-deck/var-hands-shoulder-height"
+      "animation": { "start": "pec-deck/var-hands-shoulder-height-start", "end": "pec-deck/var-hands-shoulder-height-end" }
     },
     {
       "id": "handles",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head"] },
       "explanation": "Holding handles with slightly bent elbows puts the load at your hands, on a longer lever; the biceps also work to hold the elbow angle.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience and simple lever mechanics; the two machine styles have not been compared for muscle growth."
+      "evidenceNote": "Coaching experience and simple lever mechanics; the two machine styles have not been compared for muscle growth.",
+      "animation": { "start": "pec-deck/start", "end": "pec-deck/end" }
     },
     {
       "id": "elbow-pads",
@@ -66,7 +68,7 @@
       "explanation": "On older machines you push pads with your forearms and elbows bent 90 degrees. The chest still does the work; the biceps and grip are hardly involved.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the two machine styles have not been compared in studies.",
-      "pose": "pec-deck/var-elbow-pads"
+      "animation": { "start": "pec-deck/var-elbow-pads-start", "end": "pec-deck/var-elbow-pads-end" }
     }
   ],
   "mistakes": [

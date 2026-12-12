@@ -1,6 +1,6 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
 import { madd3, type Figure, type V3 } from '../fk3d';
-import { sgnOf } from './dumbbell-bench-press';
+import { palmOnHandle, sgnOf } from './dumbbell-bench-press';
 import { chestDir, chestPt, inclineBench, inclineLifter } from './dumbbell-fly';
 
 /*
@@ -34,6 +34,7 @@ const MIDWAY = arms((f, sgn) => {
 /** Handles across (palms forward) or along the torso (palms facing each other). */
 function dumbbells(f: Figure, neutral = false): Prop[] {
   const axis: V3 = neutral ? chestDir(f, [0, 1, 0]) : [1, 0, 0];
+  for (const s of ['R', 'L'] as const) palmOnHandle(f, s, axis); // palms toward the feet, or toward each other
   return (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis }) as Prop);
 }
 const make = (f: Figure, angle: number, view: Pose['view'], note: string, x: { marks?: Mark[]; camera?: { yaw: number; pitch: number }; neutral?: boolean } = {}): Pose =>
@@ -68,8 +69,11 @@ const flaredRight = make(endF, ANGLE, 'front', 'Facing the lifter, bottom: upper
 const archWrong = make(inclineLifter(ANGLE, MIDWAY, { arch: true }), ANGLE, 'side', 'Pressing up with the hips and lower back lifted off the bench in a bridge.');
 const archRight = make(inclineLifter(ANGLE, MIDWAY), ANGLE, 'side', 'Pressing with the hips on the seat, back against the pad with its natural curve.');
 
+const varLowStart = make(inclineLifter(30, TOP), 30, 'side', 'Low incline (about 30°), top: arms straight over the upper chest.');
 const varLow = make(inclineLifter(30, bottom()), 30, 'side', 'Low incline (about 30°), bottom: dumbbells beside the upper chest.');
+const varSteepStart = make(inclineLifter(52, TOP), 52, 'side', 'Steep incline (about 50-55°), top: arms straight up over the shoulders.');
 const varSteep = make(inclineLifter(52, bottom(40, -11)), 52, 'side', 'Steep incline (about 50-55°), bottom: dumbbells beside the upper chest, torso more upright.');
+const varNeutralStart = make(inclineLifter(ANGLE, TOP), ANGLE, 'three-quarter', 'Palms facing each other, top: arms straight, handles along the torso.', { neutral: true });
 const varNeutral = make(
   inclineLifter(ANGLE, bottom(35, -16, [0.5, -1, 1])),
   ANGLE,
@@ -85,7 +89,10 @@ export default (): Record<string, Pose> => ({
   'elbows-flared-right': flaredRight,
   'arching-off-bench-wrong': archWrong,
   'arching-off-bench-right': archRight,
-  'var-low-incline': varLow,
-  'var-steep-incline': varSteep,
-  'var-neutral-grip': varNeutral,
+  'var-low-incline-start': varLowStart,
+  'var-low-incline-end': varLow,
+  'var-steep-incline-start': varSteepStart,
+  'var-steep-incline-end': varSteep,
+  'var-neutral-grip-start': varNeutralStart,
+  'var-neutral-grip-end': varNeutral,
 });

@@ -74,7 +74,11 @@ function machine(f: Figure, o: { rise?: number; vertical?: boolean } = {}): Prop
   }
   return out;
 }
-const make = (f: Figure, view: Pose['view'], note: string, o: { rise?: number; vertical?: boolean } = {}): Pose => f.pose(view, { note, props: machine(f, o) });
+const make = (f: Figure, view: Pose['view'], note: string, o: { rise?: number; vertical?: boolean } = {}): Pose => {
+  // Horizontal handles: palms forward. Front-to-back (neutral) handles: palms facing each other.
+  f.palm('both', o.vertical ? 'in' : 'forward');
+  return f.pose(view, { note, props: machine(f, o) });
+};
 
 const POLE_START: V3 = [-0.8, -1, 0.35];
 const startF = grip(sitter(), H_START, POLE_START);
@@ -100,6 +104,9 @@ const neutralAt: V3 = [H_START[0] + 8, H_START[1], H_START[2] + 2];
 const varPalms = make(grip(sitter(), neutralAt, [-0.25, -1, 0.8], [0, 1, 0]), 'three-quarter', 'Palms facing each other, start: vertical handles, elbows forward in front of the torso rather than out to the sides.', {
   vertical: true,
 });
+const varPalmsEnd = make(grip(sitter({ head: 3 }), [H_END[0] + 6, H_END[1], H_END[2]], [-0.6, -0.4, 0.5], [0, 1, 0]), 'three-quarter', 'Palms facing each other, top: arms pressed straight overhead on the vertical handles.', {
+  vertical: true,
+});
 
 export default (): Record<string, Pose> => ({
   start,
@@ -108,5 +115,6 @@ export default (): Record<string, Pose> => ({
   'arching-back-right': archRight,
   'start-too-low-wrong': lowWrong,
   'start-too-low-right': lowRight,
-  'var-palms-facing': varPalms,
+  'var-palms-facing-start': varPalms,
+  'var-palms-facing-end': varPalmsEnd,
 });

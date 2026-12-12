@@ -1,0 +1,28 @@
+{
+  "view": "three-quarter",
+  "note": "Palms facing each other, start: vertical handles, elbows forward in front of the torso rather than out to the sides.",
+  "joints": {
+    "head": [0, 131.7, -8.8], "neck": [0, 113.7, -9.8], "thorax": [0, 90.9, -6.8], "lumbar": [0, 73.9, -6.3], "pelvis": [0, 59, -5],
+    "shoulderR": [-18.8, 108.9, -8.1], "elbowR": [-25.2, 84.4, 13], "wristR": [-22, 109.7, 7.7], "handR": [-22, 117.2, 7.7],
+    "hipR": [-9, 59, -5], "kneeR": [-20.4, 49.3, 36.4], "ankleR": [-21, 7, 44], "toeR": [-24.3, 3, 62.8],
+    "shoulderL": [18.8, 108.9, -8.1], "elbowL": [25.2, 84.4, 13], "wristL": [22, 109.7, 7.7], "handL": [22, 117.2, 7.7],
+    "hipL": [9, 59, -5], "kneeL": [20.4, 49.3, 36.4], "ankleL": [21, 7, 44], "toeL": [24.3, 3, 62.8]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "pad", "from": [0, 42, -16], "to": [0, 42, 22], "thickness": 8, "width": 34 },
+    { "type": "frame", "from": [0, 38, 4], "to": [0, 2, 4], "width": 5 },
+    { "type": "pad", "from": [0, 52.8, -20.3], "to": [0, 134, -31.7], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 91.4, -25.7], "to": [0, 91.4, -50], "width": 4 },
+    { "type": "frame", "from": [0, 2, -64], "to": [0, 2, 30], "width": 5 },
+    { "type": "frame", "from": [0, 2, -50], "to": [0, 140.5, -50], "width": 6 },
+    { "type": "frame", "from": [-34, 134.5, -50], "to": [34, 134.5, -50], "width": 5 },
+    { "type": "stack", "at": [0, 2, -66], "h": 70 },
+    { "type": "frame", "from": [-22, 113.4, 0.7], "to": [-22, 113.4, 14.7], "width": 3.5 },
+    { "type": "frame", "from": [-22, 113.4, 14.7], "to": [-29, 113.4, 14.7], "width": 3.5 },
+    { "type": "frame", "from": [-29, 113.4, 14.7], "to": [-36, 134.5, -50], "width": 4 },
+    { "type": "frame", "from": [22, 113.4, 0.7], "to": [22, 113.4, 14.7], "width": 3.5 },
+    { "type": "frame", "from": [22, 113.4, 14.7], "to": [29, 113.4, 14.7], "width": 3.5 },
+    { "type": "frame", "from": [29, 113.4, 14.7], "to": [36, 134.5, -50], "width": 4 }
+  ]
+}

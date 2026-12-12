@@ -1,5 +1,5 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { figure, madd3, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Pec deck (machine fly) with handles. Seated upright, back on the pad, feet flat. Each machine arm turns about a
@@ -65,7 +65,25 @@ function machine(f: Figure, o: { drop?: number; pads?: boolean } = {}): Prop[] {
 }
 
 const ARM = { elev: 78, elbow: 20, rot: -10 };
-const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; pads?: boolean } = {}): Pose => f.pose(view, { note, props: machine(f, o) });
+/**
+ * Palms. Upright handles: the palm faces the way the hand sweeps (horizontal, across the forearm: forward at the start,
+ * toward the other hand at the end). Elbow pads: the palm faces forward, toward the pad in front of the forearm.
+ */
+function palms(f: Figure, pads?: boolean): void {
+  if (pads) {
+    f.palm('both', 'forward');
+    return;
+  }
+  for (const s of ['R', 'L'] as const) {
+    const d = sub3(f.j(`hand${s}`), f.j(`elbow${s}`));
+    const fore = norm3([d[0], 0, d[2]]);
+    f.palm(s, s === 'R' ? cross3([0, 1, 0], fore) : cross3(fore, [0, 1, 0]));
+  }
+}
+const make = (f: Figure, view: Pose['view'], note: string, o: { drop?: number; pads?: boolean } = {}): Pose => {
+  palms(f, o.pads);
+  return f.pose(view, { note, props: machine(f, o) });
+};
 
 const startF = sitter().arm('both', { ...ARM, plane: -5 });
 const endF = sitter().arm('both', { ...ARM, plane: 105 });
@@ -86,6 +104,12 @@ const rollRight = make(endF, 'side', 'End: hands together, shoulder blades back 
 const varHigh = make(sitter({ drop: 8 }).arm('both', { elev: 90, plane: -5, elbow: 20, rot: -10 }), 'three-quarter', 'Seat lower, start: arms at shoulder height, upper arms about 90° from the torso.', {
   drop: 8,
 });
+const varHighEnd = make(sitter({ drop: 8 }).arm('both', { elev: 90, plane: 105, elbow: 20, rot: -10 }), 'three-quarter', 'Seat lower, end: hands meet in front of the shoulders, arms at shoulder height.', {
+  drop: 8,
+});
+const varPadsStart = make(sitter().arm('both', { elev: 86, plane: -5, elbow: 90, rot: -90 }), 'three-quarter', 'Elbow pads, start: elbows bent 90° out to the sides, forearms upright against the pads.', {
+  pads: true,
+});
 const varPads = make(sitter().arm('both', { elev: 86, plane: 96, elbow: 90, rot: 0 }), 'three-quarter', 'Elbow pads, end: elbows bent 90°, forearms upright against the pads, upper arms at shoulder height.', {
   pads: true,
 });
@@ -97,6 +121,8 @@ export default (): Record<string, Pose> => ({
   'start-too-far-back-right': backRight,
   'shoulders-rolling-forward-wrong': rollWrong,
   'shoulders-rolling-forward-right': rollRight,
-  'var-hands-shoulder-height': varHigh,
-  'var-elbow-pads': varPads,
+  'var-hands-shoulder-height-start': varHigh,
+  'var-hands-shoulder-height-end': varHighEnd,
+  'var-elbow-pads-start': varPadsStart,
+  'var-elbow-pads-end': varPads,
 });

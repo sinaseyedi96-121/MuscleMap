@@ -37,7 +37,7 @@
       "explanation": "Pulleys set high, hands sweeping down and together: the pull lines up with the lower, downward-running chest fibers.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce, so treat it as a reasonable idea, not a proven effect.",
-      "pose": "cable-crossover/var-high-to-low"
+      "animation": { "start": "cable-crossover/start", "mid": "cable-crossover/mid", "end": "cable-crossover/end" }
     },
     {
       "id": "low-to-high",
@@ -47,7 +47,7 @@
       "explanation": "Pulleys set low, hands sweeping up and together: the pull follows the upward line of the upper chest fibers, and the front delts help more.",
       "evidence": "limited",
       "evidenceNote": "Based on fiber direction and on the upper chest's role in raising the arm forward. Direct studies comparing cable heights are scarce.",
-      "pose": "cable-crossover/var-low-to-high"
+      "animation": { "start": "cable-crossover/var-low-to-high-start", "mid": "cable-crossover/var-low-to-high-mid", "end": "cable-crossover/var-low-to-high-end" }
     },
     {
       "id": "mid-height",
@@ -57,7 +57,7 @@
       "explanation": "Pulleys set about level with the shoulders, hands sweeping straight across in front of the chest: the pull lines up with the middle of the chest, much like a pec deck.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction of the chest fibers. Direct studies comparing cable heights are scarce.",
-      "pose": "cable-crossover/var-mid-height"
+      "animation": { "start": "cable-crossover/var-mid-height-start", "mid": "cable-crossover/var-mid-height-mid", "end": "cable-crossover/var-mid-height-end" }
     }
   ],
   "mistakes": [

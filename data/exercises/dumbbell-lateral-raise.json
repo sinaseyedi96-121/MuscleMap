@@ -38,7 +38,7 @@
       "explanation": "Raising the arms straight out to the sides works the side delts with a little help from the rear delts; some lifters find the top position less comfortable.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction of the delt fibers and on coaching experience; studies comparing the two arm paths are few and small.",
-      "pose": "dumbbell-lateral-raise/var-side-plane"
+      "animation": { "start": "dumbbell-lateral-raise/var-side-plane-start", "end": "dumbbell-lateral-raise/var-side-plane-end" }
     },
     {
       "id": "scapular-plane",
@@ -48,7 +48,7 @@
       "explanation": "Raising the arms about 30 degrees forward of straight out follows the shoulder's natural line: the side delts still lead, the front delts help a bit more, and most lifters find it more comfortable.",
       "evidence": "limited",
       "evidenceNote": "The scapular plane is well described in shoulder anatomy, but whether it changes muscle growth compared with raising straight out has not been tested.",
-      "pose": "dumbbell-lateral-raise/var-scapular-plane"
+      "animation": { "start": "dumbbell-lateral-raise/var-scapular-plane-start", "end": "dumbbell-lateral-raise/var-scapular-plane-end" }
     },
     {
       "id": "to-shoulder-height",
@@ -57,7 +57,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior"] },
       "explanation": "Stopping when the arms are level with the shoulders keeps the work on the side delts.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from shoulder mechanics: below about shoulder height most of the movement happens at the shoulder joint, where the delts do the lifting. The two heights have not been compared directly."
+      "evidenceNote": "Reasoning from shoulder mechanics: below about shoulder height most of the movement happens at the shoulder joint, where the delts do the lifting. The two heights have not been compared directly.",
+      "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }
     },
     {
       "id": "above-shoulder-height",
@@ -66,7 +67,8 @@
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["serratus-anterior", "supraspinatus"] },
       "explanation": "Above shoulder height the shoulder blades have to rotate further upward, so the upper traps and serratus anterior work harder.",
       "evidence": "strong",
-      "evidenceNote": "Basic shoulder mechanics: as the arm rises overhead, the shoulder blade rotates further upward, driven by the upper traps and serratus anterior. Whether lifting higher builds more trap muscle has not been tested."
+      "evidenceNote": "Basic shoulder mechanics: as the arm rises overhead, the shoulder blade rotates further upward, driven by the upper traps and serratus anterior. Whether lifting higher builds more trap muscle has not been tested.",
+      "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/var-above-shoulder-height-end" }
     },
     {
       "id": "standing",
@@ -75,7 +77,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
       "explanation": "The usual version. Standing lets you use your legs and hips to help, which makes it easier to cheat by swinging.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; standing and seated lateral raises have not been compared for muscle growth. The side delts do the same job in both."
+      "evidenceNote": "Coaching experience; standing and seated lateral raises have not been compared for muscle growth. The side delts do the same job in both.",
+      "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }
     },
     {
       "id": "seated",
@@ -85,7 +88,7 @@
       "explanation": "Sitting upright on the end of a bench takes the legs and hips out of the lift, so it is harder to swing and the side delts do the work on their own. The muscles are the same.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; standing and seated lateral raises have not been compared for muscle growth.",
-      "pose": "dumbbell-lateral-raise/var-seated"
+      "animation": { "start": "dumbbell-lateral-raise/var-seated-start", "end": "dumbbell-lateral-raise/var-seated-end" }
     },
     {
       "id": "leaning-away",
@@ -95,7 +98,7 @@
       "explanation": "Hold a post with your free hand and let your body hang away from it, so your torso tilts toward the working arm. The dumbbell is then hardest to hold a little above shoulder height (measured from your body) and lighter at the bottom, so the side delt works through a higher range. The obliques hold the lean.",
       "evidence": "limited",
       "evidenceNote": "The change in where the dumbbell is hardest to hold follows from simple mechanics. Whether it builds more side delt than the upright version has not been tested.",
-      "pose": "dumbbell-lateral-raise/var-leaning-away"
+      "animation": { "start": "dumbbell-lateral-raise/var-leaning-away-start", "end": "dumbbell-lateral-raise/var-leaning-away-end" }
     }
   ],
   "mistakes": [

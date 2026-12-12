@@ -1,5 +1,6 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
 import { figure, madd3, type Figure, type V3 } from '../fk3d';
+import { palmOnHandle } from './dumbbell-bench-press';
 
 /*
  * Bent-over dumbbell rear-delt fly. Feet hip-width, knees slightly bent, hinged at the hips until the flat torso is
@@ -25,11 +26,12 @@ function hinger(h: Hinge = {}): Figure {
   return f;
 }
 /** Arms hanging straight down (world) under the shoulders, elbows slightly bent. */
-function hang(f: Figure): Figure {
+function hang(f: Figure, out = -3): Figure {
   for (const s of ['R', 'L'] as const) {
     const sgn = s === 'R' ? -1 : 1;
     const sh = f.j(`shoulder${s}`);
-    f.armTo(s, [sh[0] - sgn * 3, sh[1] - 57.5, sh[2] + 2], { pole: [sgn, 0, -0.4], hand: [0, -1, 0] });
+    const dy = Math.sqrt(57.5 ** 2 - out * out - 4);
+    f.armTo(s, [sh[0] + sgn * out, sh[1] - dy, sh[2] + 2], { pole: [sgn, 0, -0.4], hand: [0, -1, 0] });
   }
   return f;
 }
@@ -40,7 +42,11 @@ function dumbbells(f: Figure, axis?: V3): Prop[] {
   const a = axis ?? f.frame('chest').y;
   return (['R', 'L'] as const).map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: a }) as Prop);
 }
-const make = (f: Figure, view: Pose['view'], note: string, extra: Prop[] = [], axis?: V3): Pose => f.pose(view, { note, props: [...extra, ...dumbbells(f, axis)] });
+const make = (f: Figure, view: Pose['view'], note: string, extra: Prop[] = [], axis?: V3): Pose => {
+  // Palms across the handles: facing each other while the arms hang, toward the floor at the top.
+  for (const s of ['R', 'L'] as const) palmOnHandle(f, s, axis ?? f.frame('chest').y, [1, -1, 0]);
+  return f.pose(view, { note, props: [...extra, ...dumbbells(f, axis)] });
+};
 
 const startF = hang(hinger());
 const endF = hinger().arm('both', OUT);
@@ -67,21 +73,25 @@ const FLAT_BENCH: Prop[] = [
   { type: 'frame', from: [0, 36, -30], to: [0, 0, -30], width: 3 },
   { type: 'frame', from: [0, 36, 4], to: [0, 0, 4], width: 3 },
 ];
-const seatedF = figure({ pelvis: [0, 53, -8], pitch: 48 })
-  .spine({ flex: [6, 6, 4] })
-  .head({ flex: -18 })
-  .legTo('R', [-18, 7, 40], { foot: 'flat', toeOut: 10, pole: [-0.2, 1, 0.5] })
-  .legTo('L', [18, 7, 40], { foot: 'flat', toeOut: 10, pole: [0.2, 1, 0.5] })
-  .arm('both', OUT);
+const seatedBody = () =>
+  figure({ pelvis: [0, 53, -8], pitch: 48 })
+    .spine({ flex: [6, 6, 4] })
+    .head({ flex: -18 })
+    .legTo('R', [-18, 7, 40], { foot: 'flat', toeOut: 10, pole: [-0.2, 1, 0.5] })
+    .legTo('L', [18, 7, 40], { foot: 'flat', toeOut: 10, pole: [0.2, 1, 0.5] });
+const seatedF = seatedBody().arm('both', OUT);
+// Start: arms hanging down outside the knees.
+const varSeatedStart = make(hang(seatedBody(), 12), 'three-quarter', 'Seated on the end of a bench, start: chest leaning down toward the thighs, dumbbells hanging outside the lower legs, palms in.', FLAT_BENCH, [0, 0, 1]);
 const varSeated = make(seatedF, 'three-quarter', 'Seated on the end of a bench, top: chest leaning down toward the thighs, arms raised out to the sides.', FLAT_BENCH);
 
 // Chest on a 30° incline bench, feet on the floor.
-const chestF = figure({ pelvis: [0, 82, 0], pitch: 60 })
-  .spine({ flex: [0, 2, 0] })
-  .head({ flex: -12 })
-  .legTo('R', [-14, 7, -34], { foot: 'flat', toeOut: 8 })
-  .legTo('L', [14, 7, -34], { foot: 'flat', toeOut: 8 })
-  .arm('both', OUT);
+const chestBody = () =>
+  figure({ pelvis: [0, 82, 0], pitch: 60 })
+    .spine({ flex: [0, 2, 0] })
+    .head({ flex: -12 })
+    .legTo('R', [-14, 7, -34], { foot: 'flat', toeOut: 8 })
+    .legTo('L', [14, 7, -34], { foot: 'flat', toeOut: 8 });
+const chestF = chestBody().arm('both', OUT);
 const padFrame = chestF.frame('pelvis');
 const pad = (t: number): V3 => madd3(madd3(padFrame.o, padFrame.z, 15), padFrame.y, t);
 const INCLINE: Prop[] = [
@@ -90,6 +100,7 @@ const INCLINE: Prop[] = [
   { type: 'frame', from: pad(50), to: [0, 2, pad(50)[2]], width: 4 },
   { type: 'frame', from: [0, 2, pad(5)[2] - 10], to: [0, 2, pad(50)[2] + 10], width: 4 },
 ];
+const varChestStart = make(hang(chestBody(), 4), 'three-quarter', 'Chest on a 30° incline bench, start: arms hanging straight down beside the bench, palms in.', INCLINE, [0, 0, 1]);
 const varChest = make(chestF, 'three-quarter', 'Chest on a 30° incline bench, top: feet on the floor, arms raised out to the sides.', INCLINE);
 
 // Elbows swept back toward the hips, about 45° from the torso.
@@ -102,7 +113,9 @@ export default (): Record<string, Pose> => ({
   'rounded-back-right': roundRight,
   'torso-swinging-wrong': swingWrong,
   'torso-swinging-right': swingRight,
-  'var-seated-bent-over': varSeated,
-  'var-chest-supported': varChest,
-  'var-arms-angled-back': varBack,
+  'var-seated-bent-over-start': varSeatedStart,
+  'var-seated-bent-over-end': varSeated,
+  'var-chest-supported-start': varChestStart,
+  'var-chest-supported-end': varChest,
+  'var-arms-angled-back-end': varBack,
 });

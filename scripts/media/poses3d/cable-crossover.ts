@@ -1,5 +1,5 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { add3, figure, madd3, mul3, norm3, type Figure, type V3 } from '../fk3d';
+import { add3, figure, len3, madd3, mul3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Cable crossover (standard: high to low). Two towers 210 cm apart, about 40 cm behind the lifter, who stands in a
@@ -63,7 +63,28 @@ function towers(pulleyY: number): Prop[] {
   return out;
 }
 
-const make = (f: Figure, view: Pose['view'], note: string, pulleyY = HIGH): Pose => f.pose(view, { note, props: towers(pulleyY) });
+/**
+ * Palms face the way the hands sweep: forward and in, tipped down with high pulleys and up with low ones (only the
+ * part across the hand counts, so it reads forward at the start and toward the other hand at the end).
+ */
+function palms(f: Figure, pulleyY: number): void {
+  const k = pulleyY > 170 ? -0.5 : pulleyY < 60 ? 0.5 : 0;
+  for (const s of ['R', 'L'] as const) {
+    const sg = s === 'R' ? 1 : -1;
+    const h = norm3(sub3(f.j(`hand${s}`), f.j(`wrist${s}`)));
+    // First candidate whose part across the hand is clear (a hand pointing straight out needs the forward one).
+    const cands: V3[] = [
+      [0.7 * sg, k, 1],
+      [0, k, 1],
+    ];
+    const pick = cands.find((c) => len3(reject3(norm3(c), h)) > 0.5) ?? cands[1];
+    f.palm(s, pick);
+  }
+}
+const make = (f: Figure, view: Pose['view'], note: string, pulleyY = HIGH): Pose => {
+  palms(f, pulleyY);
+  return f.pose(view, { note, props: towers(pulleyY) });
+};
 
 // High to low: open (up and out toward the pulleys) → closed (together in front of the lower chest).
 const OPEN: V3 = [-53, 21, -8];
@@ -92,16 +113,29 @@ const roundWrong = make(
 );
 const roundRight = make(endF, 'side', 'End: slight forward lean from the hips, chest up, shoulders down and back.');
 
-// Variations: pulley height (end keyframes).
-const varHigh = make(endF, 'front', 'High to low, end: pulleys above head height, hands meet in front of the lower chest, arms angled down.');
+// Variations: pulley height. High to low is the main animation; the other two get their own open, mid and closed
+// keyframes (the arms turn a long way, as in the main animation).
+const LOW_OPEN: V3 = [-50, -26, -6];
+const LOW_OPEN_POLE: V3 = [0, -0.4, -1];
+const LOW_CLOSED: V3 = [12, 8, 54];
+const LOW_CLOSED_POLE: V3 = [-0.75, -0.6, 0];
+const MID_OPEN: V3 = [-56, 2, -8];
+const MID_OPEN_POLE: V3 = [0, -1, -0.4];
+const MID_CLOSED: V3 = [13, -4, 55];
+const MID_CLOSED_POLE: V3 = [-0.85, -0.35, 0];
+const between = (a: V3, ap: V3, b: V3, bp: V3) => lifter(slerp(a, b, MID_G), norm3(add3(mul3(norm3(ap), 1 - MID_G), mul3(norm3(bp), MID_G))));
+const varLowStart = make(lifter(LOW_OPEN, LOW_OPEN_POLE), 'front', 'Low to high, start: pulleys near the floor, arms down and out toward them, palms forward and up.', LOW);
+const varLowMid = make(between(LOW_OPEN, LOW_OPEN_POLE, LOW_CLOSED, LOW_CLOSED_POLE), 'front', 'Low to high, most of the way: arms sweeping forward and up in a wide arc.', LOW);
+const varMidStart = make(lifter(MID_OPEN, MID_OPEN_POLE), 'front', 'Pulleys at shoulder height, start: arms out to the sides at shoulder height, elbows softly bent.', SHOULDER_H);
+const varMidMid = make(between(MID_OPEN, MID_OPEN_POLE, MID_CLOSED, MID_CLOSED_POLE), 'front', 'Pulleys at shoulder height, most of the way: arms sweeping straight across.', SHOULDER_H);
 const varLow = make(
-  lifter([12, 8, 54], [-0.75, -0.6, 0]),
+  lifter(LOW_CLOSED, LOW_CLOSED_POLE),
   'front',
   'Low to high, end: pulleys near the floor, hands meet in front of the upper chest, arms angled up.',
   LOW,
 );
 const varMid = make(
-  lifter([13, -4, 55], [-0.85, -0.35, 0]),
+  lifter(MID_CLOSED, MID_CLOSED_POLE),
   'front',
   'Pulleys at shoulder height, end: hands meet straight in front of the chest, arms and cables about level.',
   SHOULDER_H,
@@ -115,7 +149,10 @@ export default (): Record<string, Pose> => ({
   'elbows-locked-right': lockedRight,
   'shoulders-rolling-forward-wrong': roundWrong,
   'shoulders-rolling-forward-right': roundRight,
-  'var-high-to-low': varHigh,
-  'var-low-to-high': varLow,
-  'var-mid-height': varMid,
+  'var-low-to-high-start': varLowStart,
+  'var-low-to-high-mid': varLowMid,
+  'var-low-to-high-end': varLow,
+  'var-mid-height-start': varMidStart,
+  'var-mid-height-mid': varMidMid,
+  'var-mid-height-end': varMid,
 });

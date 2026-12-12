@@ -3,11 +3,12 @@
   "note": "Start: hinged forward with a flat back, torso a little above horizontal, arms hanging under the shoulders, palms facing each other.",
   "joints": {
     "head": [0, 116.2, 47.4], "neck": [0, 106.5, 32.3], "thorax": [0, 98.4, 10.7], "lumbar": [0, 94.1, -5.7], "pelvis": [0, 89.5, -20],
-    "shoulderR": [-18.8, 103.8, 27.9], "elbowR": [-23, 71.1, 26.7], "wristR": [-15.8, 46.3, 29.9], "handR": [-15.8, 38.8, 29.9],
+    "shoulderR": [-18.8, 103.8, 27.9], "elbowR": [-23.2, 71.1, 26.6], "wristR": [-15.8, 46.4, 29.9], "handR": [-15.8, 38.9, 29.9],
     "hipR": [-9, 89.5, -20], "kneeR": [-11.9, 50, -0.8], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
-    "shoulderL": [18.8, 103.8, 27.9], "elbowL": [23, 71.1, 26.7], "wristL": [15.8, 46.3, 29.9], "handL": [15.8, 38.8, 29.9],
+    "shoulderL": [18.8, 103.8, 27.9], "elbowL": [23.2, 71.1, 26.6], "wristL": [15.8, 46.4, 29.9], "handL": [15.8, 38.9, 29.9],
     "hipL": [9, 89.5, -20], "kneeL": [11.9, 50, -0.8], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
   },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
   "props": [
     { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
     { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }

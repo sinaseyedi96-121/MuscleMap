@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-anterior", "supraspinatus"] },
       "explanation": "The usual setup: the cable crosses in front of your hips, and the arm rises slightly in front of the body, where most people find the shoulder comfortable.",
       "evidence": "limited",
-      "evidenceNote": "Based on the line of pull and the scapular plane described in shoulder anatomy; the two cable paths have not been compared in studies."
+      "evidenceNote": "Based on the line of pull and the scapular plane described in shoulder anatomy; the two cable paths have not been compared in studies.",
+      "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" }
     },
     {
       "id": "cable-behind",
@@ -47,7 +48,7 @@
       "explanation": "Running the cable behind your back pulls the arm slightly backward as it rises, so the rear delt helps a little more. Some lifters prefer the feel; the side delt still does most of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "Popular among coaches and lifters; there is no direct study comparing it with the front path.",
-      "pose": "cable-lateral-raise/var-cable-behind"
+      "animation": { "start": "cable-lateral-raise/var-cable-behind-start", "end": "cable-lateral-raise/var-cable-behind-end" }
     },
     {
       "id": "standing-upright",
@@ -56,7 +57,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
       "explanation": "Standing tall, the hand starts just in front of the hip. It is the simplest setup and easy to keep strict.",
       "evidence": "anecdotal",
-      "evidenceNote": "Standard coaching setup; standing upright and leaning away have not been compared in studies."
+      "evidenceNote": "Standard coaching setup; standing upright and leaning away have not been compared in studies.",
+      "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" }
     },
     {
       "id": "leaning-away",
@@ -66,7 +68,7 @@
       "explanation": "Holding the frame and leaning your body away lets the arm start farther across the body, so the side delt begins each rep from a more stretched position. The muscles are the same; the obliques work to hold the lean.",
       "evidence": "limited",
       "evidenceNote": "The larger range follows from the body angle. Whether starting from a more stretched position builds more side delt has not been tested for this exercise.",
-      "pose": "cable-lateral-raise/var-leaning-away"
+      "animation": { "start": "cable-lateral-raise/var-leaning-away-start", "end": "cable-lateral-raise/var-leaning-away-end" }
     },
     {
       "id": "low-pulley",
@@ -75,7 +77,8 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "trapezius-upper"] },
       "explanation": "With the pulley near the floor, the cable pulls down and across the body, so the effort is spread fairly evenly from bottom to top.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the angle between the cable and the arm. Pulley heights have not been compared in studies."
+      "evidenceNote": "Follows from the angle between the cable and the arm. Pulley heights have not been compared in studies.",
+      "animation": { "start": "cable-lateral-raise/start", "end": "cable-lateral-raise/end" }
     },
     {
       "id": "hip-height-pulley",
@@ -85,7 +88,7 @@
       "explanation": "A pulley set level with your hand at the start pulls more sideways, so the side delt is loaded hardest early in the lift and less near shoulder height.",
       "evidence": "limited",
       "evidenceNote": "Follows from the angle between the cable and the arm; no study has compared the effect on muscle growth.",
-      "pose": "cable-lateral-raise/var-hip-height-pulley"
+      "animation": { "start": "cable-lateral-raise/var-hip-height-pulley-start", "end": "cable-lateral-raise/var-hip-height-pulley-end" }
     }
   ],
   "mistakes": [

@@ -36,6 +36,8 @@ function dipper(s: Spec): Figure {
   const pole = s.pole ?? [-0.15, 0, -1];
   f.armTo('R', G, { pole, hand: [0, -0.35, 1] });
   f.armTo('L', [BAR_X, BAR_Y, 0], { pole: [-pole[0], pole[1], pole[2]], hand: [0, -0.35, 1] });
+  // Neutral grip on the bars: palms facing each other and down onto the bars, thumbs forward.
+  f.palm('R', [1, -0.7, 0]).palm('L', [-1, -0.7, 0]);
   return f;
 }
 
@@ -68,7 +70,17 @@ const deepRight = make(endF, 'side', 'Bottom: upper arms about parallel to the f
 const shrugWrong = make(dipper({ ...TOP, elevate: 26 }), 'front', 'Top: shoulders hiked up next to the ears, neck looks short.');
 const shrugRight = make(startF, 'front', 'Top: shoulders pressed down away from the ears, long neck.');
 
-// Variations (bottom).
+// Variations: the same top and bottom with the torso angle of each style.
+const varLeanStart = make(
+  dipper({ sh: [56, 7], pitch: 18, flex: [0, 3, 3], legs: { flex: -4, knee: 95 } }),
+  'side',
+  'Forward lean, top: arms straight, torso already tipped forward, knees bent with the feet behind.',
+);
+const varUprightStart = make(
+  dipper({ sh: [57, 2], pitch: 3, legs: { flex: -4, knee: 8 } }),
+  'side',
+  'Upright, top: arms straight, torso vertical, legs straight down under the body.',
+);
 const varLean = make(
   dipper({ sh: [27, 22], pitch: 32, flex: [0, 3, 3], pole: [-0.45, 0, -1], legs: { flex: -4, knee: 95 } }),
   'side',
@@ -87,6 +99,8 @@ export default (): Record<string, Pose> => ({
   'too-deep-right': deepRight,
   'shoulders-shrugged-wrong': shrugWrong,
   'shoulders-shrugged-right': shrugRight,
-  'var-forward-lean': varLean,
-  'var-upright': varUpright,
+  'var-forward-lean-start': varLeanStart,
+  'var-forward-lean-end': varLean,
+  'var-upright-start': varUprightStart,
+  'var-upright-end': varUpright,
 });

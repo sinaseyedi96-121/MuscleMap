@@ -36,7 +36,8 @@
       "emphasis": { "primary": ["deltoid-lateral", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
       "explanation": "Palms forward with the elbows out to the sides makes the press more of an outward lift of the arms, which brings in more side delt.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction the elbows travel (out to the side rather than forward) and on coaching experience; direct EMG comparisons of dumbbell grips are few."
+      "evidenceNote": "Based on the direction the elbows travel (out to the side rather than forward) and on coaching experience; direct EMG comparisons of dumbbell grips are few.",
+      "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" }
     },
     {
       "id": "palms-facing",
@@ -46,7 +47,7 @@
       "explanation": "Palms facing each other with the elbows in front of your body makes the press more of a forward raise, so the front delts and upper chest do more. Many lifters find it easier on the shoulders.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction the elbows travel and on coaching experience; direct EMG comparisons of dumbbell grips are few. The comfort benefit is reported by lifters.",
-      "pose": "seated-dumbbell-shoulder-press/var-palms-facing"
+      "animation": { "start": "seated-dumbbell-shoulder-press/var-palms-facing-start", "end": "seated-dumbbell-shoulder-press/var-palms-facing-end" }
     },
     {
       "id": "seated",
@@ -61,7 +62,8 @@
           "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
         }
-      ]
+      ],
+      "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" }
     },
     {
       "id": "standing",
@@ -77,7 +79,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
         }
       ],
-      "pose": "seated-dumbbell-shoulder-press/var-standing"
+      "animation": { "start": "seated-dumbbell-shoulder-press/var-standing-start", "end": "seated-dumbbell-shoulder-press/var-standing-end" }
     }
   ],
   "mistakes": [

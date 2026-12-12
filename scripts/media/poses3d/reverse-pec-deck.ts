@@ -1,5 +1,5 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { figure, madd3, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Reverse pec deck (rear-delt fly machine). Seated facing the machine, chest against an upright chest pad, feet on the
@@ -55,7 +55,16 @@ function machine(f: Figure): Prop[] {
 }
 
 const ARM = { elev: 86, elbow: 12, rot: 0 };
-const make = (f: Figure, view: Pose['view'], note: string): Pose => f.pose(view, { note, props: machine(f) });
+/** Upright handles: palm across the forearm (horizontal), facing the other hand in front and forward when out wide. */
+function palms(f: Figure): Figure {
+  for (const s of ['R', 'L'] as const) {
+    const d = sub3(f.j(`hand${s}`), f.j(`elbow${s}`));
+    const fore = norm3([d[0], 0, d[2]]);
+    f.palm(s, s === 'R' ? cross3([0, 1, 0], fore) : cross3(fore, [0, 1, 0]));
+  }
+  return f;
+}
+const make = (f: Figure, view: Pose['view'], note: string): Pose => palms(f).pose(view, { note, props: machine(f) });
 
 const startF = sitter().arm('both', { ...ARM, plane: 92 });
 const endF = sitter().arm('both', { ...ARM, plane: 0 });
@@ -68,6 +77,7 @@ const offRight = make(endF, 'side', 'End: chest against the pad, torso still.');
 const shrugWrong = make(sitter({ elevate: 26 }).arm('both', { ...ARM, plane: 0 }), 'front', 'End: arms out, shoulders raised toward the ears.');
 const shrugRight = make(sitter({ elevate: -4 }).arm('both', { ...ARM, plane: 0 }), 'front', 'End: arms out, shoulders down, long neck.');
 
+const varSqueezeStart = make(sitter({ protract: 14 }).arm('both', { ...ARM, plane: 92 }), 'top', 'Seen from above, start: arms out in front, shoulder blades spread apart around the ribs.');
 const varSqueeze = make(sitter({ protract: -20 }).arm('both', { ...ARM, plane: -4 }), 'top', 'Seen from above, end: arms in line with the shoulders and the shoulder blades pulled together.');
 
 export default (): Record<string, Pose> => ({
@@ -77,5 +87,6 @@ export default (): Record<string, Pose> => ({
   'chest-off-pad-right': offRight,
   'shrugging-wrong': shrugWrong,
   'shrugging-right': shrugRight,
-  'var-blades-squeezed': varSqueeze,
+  'var-blades-squeezed-start': varSqueezeStart,
+  'var-blades-squeezed-end': varSqueeze,
 });

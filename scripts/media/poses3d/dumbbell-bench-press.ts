@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { cross3, dot3, figure, mul3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Dumbbell bench press on a flat bench (pad top at y = 44), lifter face up, head toward −z, feet flat on the floor,
@@ -48,6 +48,20 @@ export function dumbbells(axis: V3 = [1, 0, 0], sides: ('R' | 'L')[] = ['R', 'L'
   return sides.map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: s === 'R' ? axis : [-axis[0], axis[1], axis[2]] }) as Prop);
 }
 
+/**
+ * Palm across the dumbbell handle (handle × hand), on the side of `ref` (given for the right hand, x mirrored for the
+ * left). Default ref: toward the feet and the midline.
+ */
+export function palmOnHandle(f: Figure, s: 'R' | 'L', axisR: V3, ref: V3 = [1, 0, 1]): void {
+  const sg = sgnOf(s);
+  const axis: V3 = s === 'R' ? axisR : [-axisR[0], axisR[1], axisR[2]];
+  const r: V3 = s === 'R' ? ref : [-ref[0], ref[1], ref[2]];
+  void sg;
+  const hand = norm3(sub3(f.j(`hand${s}`), f.j(`wrist${s}`)));
+  const p = norm3(cross3(axis, hand));
+  f.palm(s, dot3(p, r) < 0 ? mul3(p, -1) : p);
+}
+
 // Top: straight arms over the shoulders. Bottom: beside the lower chest, forearms vertical.
 const TOP = wrists((f, s) => {
   const sh = f.j(`shoulder${s}`);
@@ -59,8 +73,10 @@ const MIDWAY = wrists((f, s) => {
   return [sgnOf(s) * 38, sh[1] + 36, sh[2] + 8];
 }, [1, -0.6, 0.4]);
 
-const make = (f: Figure, view: Pose['view'], note: string, x: { axis?: V3; marks?: Mark[]; sides?: ('R' | 'L')[] } = {}): Pose =>
-  f.pose(view, { note, props: [...FLAT_BENCH, ...dumbbells(x.axis, x.sides)], marks: x.marks });
+const make = (f: Figure, view: Pose['view'], note: string, x: { axis?: V3; marks?: Mark[]; sides?: ('R' | 'L')[] } = {}): Pose => {
+  for (const s of x.sides ?? (['R', 'L'] as const)) palmOnHandle(f, s, x.axis ?? [1, 0, 0]);
+  return f.pose(view, { note, props: [...FLAT_BENCH, ...dumbbells(x.axis, x.sides)], marks: x.marks });
+};
 
 const startF = flatLifter(TOP);
 const endF = flatLifter(bottom());
@@ -95,14 +111,27 @@ const hipsWrong = make(flatLifter(MIDWAY, { bridge: true }), 'side', 'Pressing w
 const hipsRight = make(flatLifter(MIDWAY), 'side', 'Pressing with the hips on the bench, a moderate natural arch, feet flat.');
 
 // Variations.
+// Neutral grip: same 3/4 view as the main animation, so the palms (facing each other) and the tucked elbows compare.
+const neutralTopF = flatLifter(TOP);
+const varNeutralStart = make(neutralTopF, 'three-quarter', 'Palms facing each other, top: arms straight over the shoulders, handles front to back.', { axis: [0, 0, 1] });
 const neutralF = flatLifter(bottom(37, 66, -26, [0.55, -1, 0.9]));
-const varNeutral = make(neutralF, 'top', 'Palms facing each other, bottom: handles front to back, upper arms closer to the torso (about 35°).', {
+const varNeutral = make(neutralF, 'three-quarter', 'Palms facing each other, bottom: handles front to back, upper arms closer to the torso (about 35°).', {
   axis: [0, 0, 1],
-  marks: flareMark(neutralF),
+});
+const benchHand = (f: Figure) => {
+  f.armTo('L', [16.5, 42, -14], { pole: [1, 0.4, -0.6], hand: [0, -1, 0.3] });
+  f.palm('L', 'in'); // fingers around the edge of the pad
+};
+const oneArmTopF = flatLifter((f) => {
+  TOP(f);
+  benchHand(f);
+});
+const varOneArmStart = make(oneArmTopF, 'three-quarter', 'One arm, top: right dumbbell pressed straight up over the shoulder, left hand holding the side of the bench.', {
+  sides: ['R'],
 });
 const oneArmF = flatLifter((f) => {
   bottom()(f);
-  f.armTo('L', [16.5, 42, -14], { pole: [1, 0.4, -0.6], hand: [0, -1, 0.3] });
+  benchHand(f);
 });
 const varOneArm = make(oneArmF, 'three-quarter', 'One arm: right dumbbell at the bottom, left hand holding the side of the bench, torso flat and square.', {
   sides: ['R'],
@@ -117,6 +146,8 @@ export default (): Record<string, Pose> => ({
   'too-deep-right': deepRight,
   'hips-off-bench-wrong': hipsWrong,
   'hips-off-bench-right': hipsRight,
-  'var-neutral-grip': varNeutral,
-  'var-one-arm': varOneArm,
+  'var-neutral-grip-start': varNeutralStart,
+  'var-neutral-grip-end': varNeutral,
+  'var-one-arm-start': varOneArmStart,
+  'var-one-arm-end': varOneArm,
 });

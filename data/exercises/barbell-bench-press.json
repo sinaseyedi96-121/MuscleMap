@@ -45,7 +45,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
         }
       ],
-      "pose": "barbell-bench-press/var-wide-grip"
+      "animation": { "start": "barbell-bench-press/var-wide-grip-start", "end": "barbell-bench-press/var-wide-grip-end" }
     },
     {
       "id": "medium-grip",
@@ -60,7 +60,8 @@
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
     },
     {
       "id": "close-grip",
@@ -76,7 +77,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
         }
       ],
-      "pose": "barbell-bench-press/var-close-grip"
+      "animation": { "start": "barbell-bench-press/var-close-grip-start", "end": "barbell-bench-press/var-close-grip-end" }
     }
   ],
   "mistakes": [

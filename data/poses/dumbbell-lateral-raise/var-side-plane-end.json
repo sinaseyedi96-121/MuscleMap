@@ -1,0 +1,16 @@
+{
+  "view": "top",
+  "note": "Top of the lift seen from above: arms straight out to the sides, in line with the shoulders.",
+  "joints": {
+    "head": [0, 165.2, 6.7], "neck": [0, 147.2, 5.4], "thorax": [0, 124.3, 3.6], "lumbar": [0, 107.5, 0.8], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.2, 6], "elbowR": [-51.7, 139.9, 5.8], "wristR": [-76.7, 135.3, 11.3], "handR": [-83.9, 134, 12.9],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-11.9, 49.4, 7.2], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.2, 6], "elbowL": [51.7, 139.9, 5.8], "wristL": [76.7, 135.3, 11.3], "handL": [83.9, 134, 12.9],
+    "hipL": [9, 92.6, -0.5], "kneeL": [11.9, 49.4, 7.2], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [1.8, -9.8, 0], "L": [-1.8, -9.8, 0] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.2, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [-0.2, 0, 1] }
+  ]
+}

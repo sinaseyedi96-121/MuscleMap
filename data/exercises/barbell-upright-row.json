@@ -44,7 +44,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
         }
       ],
-      "pose": "barbell-upright-row/var-narrow-grip"
+      "animation": { "start": "barbell-upright-row/var-narrow-grip-start", "end": "barbell-upright-row/var-narrow-grip-end" }
     },
     {
       "id": "shoulder-width-grip",
@@ -59,7 +59,8 @@
           "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-upright-row/start", "end": "barbell-upright-row/end" }
     },
     {
       "id": "wide-grip",
@@ -75,7 +76,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/22362088/"
         }
       ],
-      "pose": "barbell-upright-row/var-wide-grip"
+      "animation": { "start": "barbell-upright-row/var-wide-grip-start", "end": "barbell-upright-row/var-wide-grip-end" }
     }
   ],
   "mistakes": [

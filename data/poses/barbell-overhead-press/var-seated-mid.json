@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Seated, passing the face: head back a little, the bar travelling straight up.",
+  "joints": {
+    "head": [0, 131.4, -12.8], "neck": [0, 113.8, -8.8], "thorax": [0, 91, -6.2], "lumbar": [0, 74, -6], "pelvis": [0, 59, -5],
+    "shoulderR": [-18.8, 109, -7.3], "elbowR": [-38, 114.8, 18.9], "wristR": [-25, 133.4, 6.2], "handR": [-25, 140.9, 6.2],
+    "hipR": [-9, 59, -5], "kneeR": [-20.8, 49.3, 36.3], "ankleR": [-22, 7, 44], "toeR": [-26, 3, 62.7],
+    "shoulderL": [18.8, 109, -7.3], "elbowL": [38, 114.8, 18.9], "wristL": [25, 133.4, 6.2], "handL": [25, 140.9, 6.2],
+    "hipL": [9, 59, -5], "kneeL": [20.8, 49.3, 36.3], "ankleL": [22, 7, 44], "toeL": [26, 3, 62.7]
+  },
+  "palms": { "R": [0, 0, 10], "L": [0, 0, 10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "plates": "medium" },
+    { "type": "pad", "from": [0, 42, -18], "to": [0, 42, 22], "thickness": 8, "width": 32 },
+    { "type": "pad", "from": [0, 53.3, -20.5], "to": [0, 126.9, -28.2], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 38, 6], "to": [0, 2, 6], "width": 4 },
+    { "type": "frame", "from": [0, 86.6, -29], "to": [0, 2, -29], "width": 4 },
+    { "type": "frame", "from": [0, 2, -37], "to": [0, 2, 28], "width": 4 }
+  ]
+}

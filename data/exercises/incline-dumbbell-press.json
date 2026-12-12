@@ -48,7 +48,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
         }
       ],
-      "pose": "incline-dumbbell-press/var-low-incline"
+      "animation": { "start": "incline-dumbbell-press/var-low-incline-start", "end": "incline-dumbbell-press/var-low-incline-end" }
     },
     {
       "id": "steep-incline",
@@ -68,7 +68,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
         }
       ],
-      "pose": "incline-dumbbell-press/var-steep-incline"
+      "animation": { "start": "incline-dumbbell-press/var-steep-incline-start", "end": "incline-dumbbell-press/var-steep-incline-end" }
     },
     {
       "id": "palms-forward",
@@ -77,7 +77,8 @@
       "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "The classic grip, like holding a barbell: the elbows angle out to about 45 to 60 degrees and the upper chest leads.",
       "evidence": "limited",
-      "evidenceNote": "That the chest leads in an incline press is standard anatomy and fits incline EMG studies; grips with dumbbells have hardly been compared."
+      "evidenceNote": "That the chest leads in an incline press is standard anatomy and fits incline EMG studies; grips with dumbbells have hardly been compared.",
+      "animation": { "start": "incline-dumbbell-press/start", "end": "incline-dumbbell-press/end" }
     },
     {
       "id": "neutral-grip",
@@ -87,7 +88,7 @@
       "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders; the front delts and triceps may do a little more.",
       "evidence": "anecdotal",
       "evidenceNote": "The comfort benefit and the shift toward the front delts and triceps come from coaching experience and comparison with close-grip pressing; not compared directly.",
-      "pose": "incline-dumbbell-press/var-neutral-grip"
+      "animation": { "start": "incline-dumbbell-press/var-neutral-grip-start", "end": "incline-dumbbell-press/var-neutral-grip-end" }
     }
   ],
   "mistakes": [

@@ -8,6 +8,7 @@
     "shoulderL": [18.8, 139.4, -10.3], "elbowL": [20.9, 140.3, 22.7], "wristL": [22.4, 144.5, 48.3], "handL": [22.9, 145.7, 55.7],
     "hipL": [9, 91.8, 5], "kneeL": [12.8, 48.4, 11.4], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
   },
+  "palms": { "R": [0, -9.9, 1.6], "L": [0, -9.9, 1.6] },
   "props": [
     { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
     { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }

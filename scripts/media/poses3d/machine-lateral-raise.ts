@@ -21,6 +21,8 @@ function sitter(o: { drop?: number; elevate?: number; head?: { side?: number } }
     const sgn = s === 'R' ? -1 : 1;
     f.legTo(s, [sgn * 20, 7, 42], { foot: 'flat', toeOut: 10, pole: [sgn * 0.3, 0.4, 1] });
   }
+  // Hands resting on the short upright handles, forearms forward: palms facing in, thumbs up.
+  f.palm('both', 'in');
   return f;
 }
 const REF = sitter();
@@ -119,5 +121,5 @@ export default (): Record<string, Pose> => ({
   'pivot-misaligned-right': pivotRight,
   'shrugging-wrong': shrugWrong,
   'shrugging-right': shrugRight,
-  'var-one-arm': varOne,
+  'var-one-arm-end': varOne,
 });

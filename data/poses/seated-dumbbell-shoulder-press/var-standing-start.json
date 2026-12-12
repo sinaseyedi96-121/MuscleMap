@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Standing, start: feet hip-width, dumbbells beside the shoulders, palms forward.",
+  "joints": {
+    "head": [0, 165.5, 1.9], "neck": [0, 147.7, -1], "thorax": [0, 124.8, 0], "lumbar": [0, 107.8, -1], "pelvis": [0, 92.8, -1],
+    "shoulderR": [-18.8, 142.8, 0.2], "elbowR": [-37.5, 125.3, 21], "wristR": [-30.8, 148.8, 12.2], "handR": [-30.8, 156.3, 12.2],
+    "hipR": [-9, 92.8, -1], "kneeR": [-12.2, 49.5, 6.3], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 142.8, 0.2], "elbowL": [37.5, 125.3, 21], "wristL": [30.8, 148.8, 12.2], "handL": [30.8, 156.3, 12.2],
+    "hipL": [9, 92.8, -1], "kneeL": [12.2, 49.5, 6.3], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "palms": { "R": [0, 0, 10], "L": [0, 0, 10] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

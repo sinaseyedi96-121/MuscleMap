@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { dist3, figure, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Push-up. Body face down (figure pitch ~80-90°), head toward +z, on the toes: the toe tips are pinned to the floor
@@ -47,7 +47,21 @@ function solve(y: number, b: Body = {}): Figure {
 function plant(f: Figure, wrist: V3, pole: V3 = [-0.7, 0.4, -1]): Figure {
   f.armTo('R', wrist, { pole, hand: HAND_DIR });
   f.armTo('L', [-wrist[0], wrist[1], wrist[2]], { pole: [-pole[0], pole[1], pole[2]], hand: HAND_DIR });
+  // Hands flat on the floor (or the bench), fingers forward: palms down, the wrist bent back about 70-80°.
+  f.palm('both', 'down');
   return f;
+}
+
+/** Top of a rep with the hands planted at `wrist`: the body pitch that leaves the arms almost straight. */
+function topFor(wrist: V3, b: Body = {}, reach = 57.6): Figure {
+  let lo = 0;
+  let hi = 120;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (dist3(solve(m, b).j('shoulderR'), wrist) < reach) lo = m;
+    else hi = m;
+  }
+  return solve((lo + hi) / 2, b);
 }
 
 // Hands planted under the shoulders at the top (wrist 3 cm toward the feet from the shoulder).
@@ -89,31 +103,50 @@ const headWrong = make(plant(solve(TOP_Y, { head: 48 }), W, [-0.6, 0.4, -1]), 's
 const headRight = make(startF, 'side', 'Top: head in line with the spine, eyes on the floor just ahead of the hands.');
 
 // ---- variations (bottom)
-const varWide = make(plant(solve(BOTTOM_Y), [-44, WRIST_Y, W[2] + 2], [-0.9, 0.5, -0.6]), 'front', 'Wide hands, bottom: hands about 1.5-2 times shoulder width, elbows bent less.');
+const WIDE: V3 = [-44, WRIST_Y, W[2] + 2];
+const varWideStart = make(plant(topFor(WIDE, {}, 57), WIDE, [-0.9, 0.3, -0.6]), 'front', 'Wide hands, top: hands about 1.5-2 times shoulder width, arms straight and angled out.');
+const varWide = make(plant(solve(BOTTOM_Y), WIDE, [-0.9, 0.5, -0.6]), 'front', 'Wide hands, bottom: hands about 1.5-2 times shoulder width, elbows bent less.');
 // Narrow hands, halfway down: at the bottom the head and chest hide the hands from every camera, so this figure stops
 // halfway, where the front view shows the hands close together under the chest, between the tucked elbows.
 const narrowBody = solve((TOP_Y + BOTTOM_Y) / 2 + 2);
-const varNarrow = make(plant(narrowBody, [-9, WRIST_Y, narrowBody.j('shoulderR')[2] - 12], [-0.25, 0.4, -1]), 'front', 'Narrow hands, halfway down: hands close together under the chest, elbows tucked along the body.');
+const NARROW: V3 = [-9, WRIST_Y, narrowBody.j('shoulderR')[2] - 12];
+const varNarrowStart = make(plant(topFor(NARROW), NARROW, [-0.25, 0.2, -1]), 'front', 'Narrow hands, top: arms straight, hands close together under the chest.');
+const varNarrow = make(plant(narrowBody, NARROW, [-0.25, 0.4, -1]), 'front', 'Narrow hands, halfway down: hands close together under the chest, elbows tucked along the body.');
 
 // On the knees: knees pinned on the floor, shins resting on it, body straight from knees to head.
 const KNEE: V3 = [-11, 5, -70];
 const kneesBody = solve(BOTTOM_Y, { pin: { joint: 'kneeR', at: KNEE }, knee: 95 });
-const varKnees = make(plant(kneesBody, [-27, WRIST_Y, kneesBody.j('shoulderR')[2] - 9]), 'side', 'On the knees, bottom: knees on the floor, body straight from knees to head.');
+const KNEES_B: Body = { pin: { joint: 'kneeR', at: KNEE }, knee: 95 };
+const KNEES_W: V3 = [-27, WRIST_Y, kneesBody.j('shoulderR')[2] - 9];
+// The shins stay where they are on the way up: as the body tips up about the knees, the knee bend changes to match.
+const shinAngle = (f: Figure) => {
+  const d = sub3(f.j('ankleR'), f.j('kneeR'));
+  return (Math.atan2(d[1], -d[2]) * 180) / Math.PI;
+};
+let kneesTopB: Body = KNEES_B;
+for (let i = 0; i < 6; i++) {
+  const err = shinAngle(topFor(KNEES_W, kneesTopB)) - shinAngle(kneesBody);
+  kneesTopB = { ...kneesTopB, knee: (kneesTopB.knee ?? 95) - err };
+}
+const varKneesStart = make(plant(topFor(KNEES_W, kneesTopB), KNEES_W, [-0.6, 0.4, -1]), 'side', 'On the knees, top: arms straight, knees on the floor, body straight from knees to head.');
+const varKnees = make(plant(kneesBody, KNEES_W), 'side', 'On the knees, bottom: knees on the floor, body straight from knees to head.');
 
 // Hands on a bench (incline): wrists on a 45 cm bench, body angled up ~27°.
 const BENCH_H = 45;
 const inclBody = solve(BENCH_H + 17);
 const inclW: V3 = [-27, BENCH_H + WRIST_Y, inclBody.j('shoulderR')[2] - 9];
-const varIncline = make(plant(inclBody, inclW), 'side', 'Hands on a bench (incline), bottom: chest near the bench edge, body straight and angled up.', {
-  props: [{ type: 'box', at: [0, 0, inclW[2] + 12], size: [110, BENCH_H, 40] }],
-});
+const INCL_BENCH: Prop[] = [{ type: 'box', at: [0, 0, inclW[2] + 12], size: [110, BENCH_H, 40] }];
+const varInclineStart = make(plant(topFor(inclW), inclW, [-0.6, 0.4, -1]), 'side', 'Hands on a bench (incline), top: arms straight, body straight and angled up.', { props: INCL_BENCH });
+const varIncline = make(plant(inclBody, inclW), 'side', 'Hands on a bench (incline), bottom: chest near the bench edge, body straight and angled up.', { props: INCL_BENCH });
 
 // Feet on a bench (decline): toes on a 45 cm bench, body angled down.
 // Bottom stopped a little higher than on the floor, so the head (lower than the shoulders here) stays off the floor.
 const declBody = solve(BOTTOM_Y + 8, { pin: { joint: 'toeR', at: [-TOE_X, BENCH_H + 1.2, TOE_Z + 10] } });
-const varDecline = make(plant(declBody, [-27, WRIST_Y, declBody.j('shoulderR')[2] - 9]), 'side', 'Feet on a bench (decline), bottom: body straight and angled down, more weight on the hands.', {
-  props: [{ type: 'box', at: [0, 0, TOE_Z + 2], size: [60, BENCH_H, 40] }],
-});
+const DECL_B: Body = { pin: { joint: 'toeR', at: [-TOE_X, BENCH_H + 1.2, TOE_Z + 10] } };
+const DECL_W: V3 = [-27, WRIST_Y, declBody.j('shoulderR')[2] - 9];
+const DECL_BENCH: Prop[] = [{ type: 'box', at: [0, 0, TOE_Z + 2], size: [60, BENCH_H, 40] }];
+const varDeclineStart = make(plant(topFor(DECL_W, DECL_B), DECL_W, [-0.6, 0.4, -1]), 'side', 'Feet on a bench (decline), top: arms straight, body straight and angled down.', { props: DECL_BENCH });
+const varDecline = make(plant(declBody, DECL_W), 'side', 'Feet on a bench (decline), bottom: body straight and angled down, more weight on the hands.', { props: DECL_BENCH });
 
 export default (): Record<string, Pose> => ({
   start,
@@ -125,9 +158,14 @@ export default (): Record<string, Pose> => ({
   'elbows-flared-right': flaredRight,
   'head-dropping-wrong': headWrong,
   'head-dropping-right': headRight,
-  'var-wide-hands': varWide,
-  'var-narrow-hands': varNarrow,
-  'var-knees': varKnees,
-  'var-hands-elevated': varIncline,
-  'var-feet-elevated': varDecline,
+  'var-wide-hands-start': varWideStart,
+  'var-wide-hands-end': varWide,
+  'var-narrow-hands-start': varNarrowStart,
+  'var-narrow-hands-end': varNarrow,
+  'var-knees-start': varKneesStart,
+  'var-knees-end': varKnees,
+  'var-hands-elevated-start': varInclineStart,
+  'var-hands-elevated-end': varIncline,
+  'var-feet-elevated-start': varDeclineStart,
+  'var-feet-elevated-end': varDecline,
 });

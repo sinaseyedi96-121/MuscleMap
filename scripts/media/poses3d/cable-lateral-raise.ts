@@ -1,5 +1,5 @@
 import type { Pose, Prop } from '../../../src/schema/pose';
-import { figure, norm3, type Figure, type V3 } from '../fk3d';
+import { figure, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * One-arm cable lateral raise, right arm working. The cable tower stands on the figure's LEFT (x = 47) with the pulley
@@ -32,6 +32,7 @@ function stander(s: Stand = {}): Figure {
 /** Left hand on the tower upright, at about chest height. */
 function holdTower(f: Figure, y = 118): Figure {
   f.armTo('L', [TOWER_X - 5, y, 2], { pole: [0, -1, -1], hand: [1, 0, 0.3] });
+  f.palm('L', 'back'); // wrapped around the front of the upright
   return f;
 }
 const ARM_TOP = { elev: 86, plane: 28, elbow: 14, rot: 22 };
@@ -45,8 +46,13 @@ function tower(pulley: V3): Prop[] {
     { type: 'cable', from: { mid: ['wristR', 'handR'] }, to: pulley, handle: 'single' },
   ];
 }
+/** Working hand: palm toward the body while the hand hangs, palms down (thumb a little forward) once the arm is up. */
+function workingPalm(f: Figure): Figure {
+  const h = norm3(sub3(f.j('handR'), f.j('wristR')));
+  return f.palm('R', h[1] < -0.6 ? [0, -0.3, -1] : [0, -1, -0.25]);
+}
 const make = (f: Figure, view: Pose['view'], note: string, pulley: V3 = [TOWER_X - 5, LOW, 6]): Pose =>
-  f.pose(view, { note, props: tower(pulley) });
+  workingPalm(f).pose(view, { note, props: tower(pulley) });
 
 const startF = holdTower(stander()).armTo('R', [3, 92, 18], { pole: [-0.5, 0, -1], hand: norm3([0.3, -1, 0.2]) });
 const endF = holdTower(stander()).arm('R', ARM_TOP);
@@ -64,21 +70,26 @@ const shrugRight = make(holdTower(stander({ elevateR: -4 })).arm('R', ARM_TOP), 
 
 // ---- variations (start)
 const behindF = holdTower(stander()).armTo('R', [-12, 90, -17], { pole: [-1, 0, 0.3], hand: norm3([0, -1, -0.2]) });
+const varBehindEnd = make(holdTower(stander()).arm('R', { ...ARM_TOP, plane: 12 }), 'top', 'Cable behind the body, top: arm out to the side at shoulder height, a little further back than with the cable in front.', [TOWER_X - 5, LOW, -12]);
 const varBehind = make(behindF, 'top', 'Cable behind the body, start: right hand beside and behind the right hip, cable running behind the back.', [TOWER_X - 5, LOW, -12]);
 
 // Leaning away: left hand on the tower with a straight arm, body tilted ~15-17° away from it.
-const leanF = (() => {
+const leaner = (right: { elev: number; plane: number; elbow: number; rot: number }) => {
   const dx = 16;
   const f = stander({ pelvis: [-22.2 + dx, 88.8, 0], roll: 15, ankles: [[1 + dx, 7, 0], [8 + dx, 7, 0]] });
   const sh = f.j('shoulderL');
   const d = norm3([TOWER_X - 5 - sh[0], -44, 1]);
   f.armTo('L', [sh[0] + d[0] * 58.8, sh[1] + d[1] * 58.8, sh[2] + d[2] * 58.8], { pole: [0, -1, -1], hand: [0.3, -0.2, 1] });
-  f.arm('R', { elev: 24, plane: 118, elbow: 12, rot: 0 });
+  f.palm('L', 'out'); // around the upright
+  f.arm('R', right);
   return f;
-})();
+};
+const leanF = leaner({ elev: 24, plane: 118, elbow: 12, rot: 0 });
+const varLeanEnd = make(leaner({ elev: 100, plane: 25, elbow: 14, rot: 22 }), 'front', 'Leaning away, top: body still tilted away from the tower, right arm raised about level with the floor.');
 const varLean = make(leanF, 'front', 'Leaning away, start: left hand holding the tower with a straight arm, body tilted about 15° away from it, right hand across the body.');
 
 const varHip = make(startF, 'front', 'Pulley at hip height, start: the cable runs almost level from the pulley to the hand.', [TOWER_X - 5, HIP, 8]);
+const varHipEnd = make(endF, 'front', 'Pulley at hip height, top: arm at shoulder height, the cable running up from the pulley at the hip.', [TOWER_X - 5, HIP, 8]);
 
 export default (): Record<string, Pose> => ({
   start,
@@ -87,7 +98,10 @@ export default (): Record<string, Pose> => ({
   'torso-swinging-right': swingRight,
   'shrugging-wrong': shrugWrong,
   'shrugging-right': shrugRight,
-  'var-cable-behind': varBehind,
-  'var-leaning-away': varLean,
-  'var-hip-height-pulley': varHip,
+  'var-cable-behind-start': varBehind,
+  'var-cable-behind-end': varBehindEnd,
+  'var-leaning-away-start': varLean,
+  'var-leaning-away-end': varLeanEnd,
+  'var-hip-height-pulley-start': varHip,
+  'var-hip-height-pulley-end': varHipEnd,
 });

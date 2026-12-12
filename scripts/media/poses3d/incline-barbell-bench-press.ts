@@ -1,5 +1,5 @@
 import type { Mark, Pose, Prop } from '../../../src/schema/pose';
-import { madd3, type Figure, type V3 } from '../fk3d';
+import { cross3, madd3, norm3, sub3, type Figure, type V3 } from '../fk3d';
 import { sgnOf } from './dumbbell-bench-press';
 import { chestDir, chestPt, inclineBench, inclineLifter } from './dumbbell-fly';
 
@@ -22,10 +22,13 @@ function arms(at: (f: Figure, sgn: number) => V3, pole: V3, hand: V3 = [0, 1, 0]
     }
   };
 }
-const TOP = arms((f, sgn) => {
-  const sh = f.j(sgn < 0 ? 'shoulderR' : 'shoulderL');
-  return [sgn * GRIP, sh[1] + 53.4, sh[2] + 2];
-}, [1, 0, 0.3]);
+const topAt = (grip = GRIP) =>
+  arms((f, sgn) => {
+    const sh = f.j(sgn < 0 ? 'shoulderR' : 'shoulderL');
+    const dx = Math.abs(sgn * grip - sh[0]);
+    return [sgn * grip, sh[1] + Math.sqrt(58.4 ** 2 - dx * dx), sh[2] + 2];
+  }, [1, 0, 0.3]);
+const TOP = topAt();
 const bottom = (x = GRIP, y = -13, pole: V3 = [1, -1, 0.6], hand: V3 = [0, 1, 0]) => arms((f, sgn) => chestPt(f, [sgn * x, y, 12]), pole, hand);
 const MIDWAY = arms((f, sgn) => {
   const sh = f.j(sgn < 0 ? 'shoulderR' : 'shoulderL');
@@ -33,8 +36,11 @@ const MIDWAY = arms((f, sgn) => {
 }, [1, -0.6, 0.4]);
 
 const BAR: Prop = { type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'medium' };
-const make = (f: Figure, angle: number, view: Pose['view'], note: string, x: { marks?: Mark[]; camera?: { yaw: number; pitch: number } } = {}): Pose =>
-  f.pose(view, { note, props: [...inclineBench(angle), BAR], marks: x.marks, camera: x.camera });
+const make = (f: Figure, angle: number, view: Pose['view'], note: string, x: { marks?: Mark[]; camera?: { yaw: number; pitch: number } } = {}): Pose => {
+  // Overhand grip on a bar along x: palm = bar axis × hand (away from the face, turning up as the wrist bends back).
+  for (const s of ['R', 'L'] as const) f.palm(s, norm3(cross3([1, 0, 0], norm3(sub3(f.j(`hand${s}`), f.j(`wrist${s}`))))));
+  return f.pose(view, { note, props: [...inclineBench(angle), BAR], marks: x.marks, camera: x.camera });
+};
 
 const startF = inclineLifter(ANGLE, TOP);
 const endF = inclineLifter(ANGLE, bottom());
@@ -83,13 +89,18 @@ const bentWrong = make(
 const bentRight = make(endF, ANGLE, 'side', 'Bar at the chest, wrists nearly straight, bar stacked over the forearms.', { marks: FOREARM_LINE, camera: WRIST_CAM });
 
 // Variations.
+const varLowStart = make(inclineLifter(30, TOP), 30, 'side', 'Low incline (about 30°), top: arms straight, bar over the shoulders.');
 const varLow = make(inclineLifter(30, bottom()), 30, 'side', 'Low incline (about 30°), bottom: bar on the upper chest.');
+const varSteepStart = make(inclineLifter(50, TOP), 50, 'side', 'Steep incline (about 50°), top: arms straight, bar over the shoulders.');
 const varSteep = make(inclineLifter(50, bottom(GRIP, -9)), 50, 'side', 'Steep incline (about 50°), bottom: bar touches higher, near the collarbones.');
+// Grip width: facing the lifter square-on to the torso, so the hand spacing and the palms show.
+const varCloseStart = make(inclineLifter(ANGLE, topAt(25)), ANGLE, 'front', 'Close grip, top: hands about shoulder width, arms straight.', { camera: FACE });
 const varClose = make(
   inclineLifter(ANGLE, bottom(25, -15, [0.35, -1, 0.9])),
   ANGLE,
-  'three-quarter',
+  'front',
   'Close grip, bottom: hands about shoulder width, elbows tucked about 20-30° from the torso, bent more.',
+  { camera: FACE },
 );
 
 export default (): Record<string, Pose> => ({
@@ -101,7 +112,10 @@ export default (): Record<string, Pose> => ({
   'arching-off-bench-right': archRight,
   'wrists-bent-back-wrong': bentWrong,
   'wrists-bent-back-right': bentRight,
-  'var-low-incline': varLow,
-  'var-steep-incline': varSteep,
-  'var-close-grip': varClose,
+  'var-low-incline-start': varLowStart,
+  'var-low-incline-end': varLow,
+  'var-steep-incline-start': varSteepStart,
+  'var-steep-incline-end': varSteep,
+  'var-close-grip-start': varCloseStart,
+  'var-close-grip-end': varClose,
 });

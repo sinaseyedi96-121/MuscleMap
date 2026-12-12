@@ -1,0 +1,18 @@
+{
+  "view": "top",
+  "note": "Cable behind the body, top: arm out to the side at shoulder height, a little further back than with the cable in front.",
+  "joints": {
+    "head": [0, 165.4, 3.5], "neck": [0, 147.5, 2.8], "thorax": [0, 124.5, 2.2], "lumbar": [0, 107.6, 0.2], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.4, 3.7], "elbowR": [-51, 140, 10.4], "wristR": [-74.3, 136.8, 21.6], "handR": [-81, 135.9, 24.9],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-12.4, 49.4, 7.1], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 142.4, 3.7], "elbowL": [24, 117, -16.7], "wristL": [42, 118, 2], "handL": [49.2, 118, 4.2],
+    "hipL": [9, 92.6, -0.5], "kneeL": [12.4, 49.4, 7.1], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "palms": { "R": [0.1, -9.7, -2.5], "L": [2.9, 0, -9.6] },
+  "props": [
+    { "type": "frame", "from": [47, 0, -4], "to": [47, 212, -4], "width": 7 },
+    { "type": "box", "at": [51, 0, -4], "size": [24, 3, 40] },
+    { "type": "frame", "from": [47, 15, -4], "to": [42, 15, -12], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [42, 15, -12], "handle": "single" }
+  ]
+}

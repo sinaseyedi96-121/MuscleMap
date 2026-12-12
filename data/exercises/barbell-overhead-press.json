@@ -37,7 +37,8 @@
       "emphasis": { "primary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular"] },
       "explanation": "Hands just outside the shoulders with vertical forearms: the elbows stay in front of the bar and the triceps contribute a lot.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and coaching experience; studies comparing grip widths in the overhead press are few and small."
+      "evidenceNote": "Based on joint angles and coaching experience; studies comparing grip widths in the overhead press are few and small.",
+      "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end" }
     },
     {
       "id": "wide-grip",
@@ -47,7 +48,7 @@
       "explanation": "Hands well outside the shoulders shorten the press and let the elbows point more to the sides, which may bring in more side delt while the triceps do a little less.",
       "evidence": "limited",
       "evidenceNote": "A plausible idea based on joint angles; studies comparing grip widths in the overhead press are few and small. Very wide grips can be uncomfortable for the shoulders.",
-      "pose": "barbell-overhead-press/var-wide-grip"
+      "animation": { "start": "barbell-overhead-press/var-wide-grip-start", "mid": "barbell-overhead-press/var-wide-grip-mid", "end": "barbell-overhead-press/var-wide-grip-end" }
     },
     {
       "id": "standing",
@@ -62,7 +63,8 @@
           "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
         }
-      ]
+      ],
+      "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end" }
     },
     {
       "id": "seated",
@@ -78,7 +80,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
         }
       ],
-      "pose": "barbell-overhead-press/var-seated"
+      "animation": { "start": "barbell-overhead-press/var-seated-start", "mid": "barbell-overhead-press/var-seated-mid", "end": "barbell-overhead-press/var-seated-end" }
     }
   ],
   "mistakes": [

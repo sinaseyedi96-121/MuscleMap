@@ -1,5 +1,5 @@
 import type { Pose } from '../../../src/schema/pose';
-import { figure, type Figure, type V3 } from '../fk3d';
+import { cross3, figure, norm3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Barbell upright row. Standing tall, feet hip-width (ankles x ±12), overhand grip about shoulder width (wrists x ±24).
@@ -34,8 +34,11 @@ const rel = (f: Figure, x: number, dy: number, dz: number): V3 => {
   return [x, n[1] - dy, n[2] + dz];
 };
 
-const make = (f: Figure, view: Pose['view'], note: string): Pose =>
-  f.pose(view, { note, props: [{ type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'medium' }] });
+const make = (f: Figure, view: Pose['view'], note: string): Pose => {
+  // Overhand grip on a bar along x: palm = bar axis × hand (toward the body while the hands point down).
+  for (const s of ['R', 'L'] as const) f.palm(s, norm3(cross3([1, 0, 0], norm3(sub3(f.j(`hand${s}`), f.j(`wrist${s}`))))));
+  return f.pose(view, { note, props: [{ type: 'barbell', at: { mid: ['wristR', 'handR', 'wristL', 'handL'] }, plates: 'medium' }] });
+};
 
 const GRIP = 24;
 const startF = (() => {
@@ -61,6 +64,12 @@ const leanWrong = make(leanF, 'side', 'Top: torso leaning back about 15°, hips 
 const leanRight = make(endF, 'side', 'Top: torso upright, bar at the lower chest.');
 
 // Grip width (end).
+const hang = (x: number) => {
+  const f = stander();
+  return pull(f, rel(f, x, 59, 12), [0.4, 0, -1], [0, -1, 0.1]);
+};
+const varNarrowStart = make(hang(12), 'front', 'Narrow grip, start: hands about half shoulder width, bar hanging in front of the thighs.');
+const varWideStart = make(hang(40), 'front', 'Wide grip, start: hands about twice shoulder width, bar hanging in front of the thighs.');
 const varNarrow = make(top(12, 22, [1, 0.35, -0.3]), 'front', 'Narrow grip, top: hands about half shoulder width, elbows bent more, bar at the lower chest.');
 const varWide = make(top(40, 30, [1, 0.25, -0.1]), 'front', 'Wide grip, top: hands about twice shoulder width, elbows bent less, bar a little lower, upper arms at shoulder height.');
 
@@ -71,6 +80,8 @@ export default (): Record<string, Pose> => ({
   'pulling-too-high-right': highRight,
   'leaning-back-wrong': leanWrong,
   'leaning-back-right': leanRight,
-  'var-narrow-grip': varNarrow,
-  'var-wide-grip': varWide,
+  'var-narrow-grip-start': varNarrowStart,
+  'var-narrow-grip-end': varNarrow,
+  'var-wide-grip-start': varWideStart,
+  'var-wide-grip-end': varWide,
 });

@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Upright, top: arms straight, torso vertical, legs straight down under the body.",
+  "joints": {
+    "head": [0, 213.7, 5.4], "neck": [0, 195.9, 2.8], "thorax": [0, 173, 1], "lumbar": [0, 156.1, -1.5], "pelvis": [0, 141.2, -2.3],
+    "shoulderR": [-18.2, 189, 2], "elbowR": [-23.5, 157.3, -5.5], "wristR": [-26, 132, 0], "handR": [-26, 129.5, 7.1],
+    "hipR": [-9, 141.2, -2.3], "kneeR": [-11.3, 97.3, -5.3], "ankleR": [-13.5, 55.3, -14.3], "toeR": [-16.5, 42, -0.4],
+    "shoulderL": [18.2, 189, 2], "elbowL": [23.5, 157.3, -5.5], "wristL": [26, 132, 0], "handL": [26, 129.5, 7.1],
+    "hipL": [9, 141.2, -2.3], "kneeL": [11.3, 97.3, -5.3], "ankleL": [13.5, 55.3, -14.3], "toeL": [16.5, 42, -0.4]
+  },
+  "palms": { "R": [8.3, -5.2, -1.8], "L": [-8.3, -5.2, -1.8] },
+  "props": [
+    { "type": "bar", "at": [-26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [-26, 130.5, -40], "to": [-26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [-26, 130.5, 44], "to": [-26, 0, 44], "width": 5 },
+    { "type": "bar", "at": [26, 130.5, 2], "axis": [0, 0, 1], "length": 90 },
+    { "type": "frame", "from": [26, 130.5, -40], "to": [26, 0, -40], "width": 5 },
+    { "type": "frame", "from": [26, 130.5, 44], "to": [26, 0, 44], "width": 5 }
+  ]
+}

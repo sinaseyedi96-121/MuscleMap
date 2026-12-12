@@ -1,0 +1,16 @@
+{
+  "view": "front",
+  "note": "Top: arms raised past shoulder height to about 120°, elbows soft, thumbs level.",
+  "joints": {
+    "head": [0, 165.2, 6.7], "neck": [0, 147.2, 5.4], "thorax": [0, 124.3, 3.6], "lumbar": [0, 107.5, 0.8], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.2, 6], "elbowR": [-44.5, 156.5, 20.8], "wristR": [-61, 171.1, 34.7], "handR": [-65.8, 175.3, 38.7],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-11.9, 49.4, 7.2], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.2, 6], "elbowL": [44.5, 156.5, 20.8], "wristL": [61, 171.1, 34.7], "handL": [65.8, 175.3, 38.7],
+    "hipL": [9, 92.6, -0.5], "kneeL": [11.9, 49.4, 7.2], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [-6.6, -7.5, 0], "L": [6.6, -7.5, 0] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0.4, -0.4, 0.8] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [-0.4, -0.4, 0.8] }
+  ]
+}
