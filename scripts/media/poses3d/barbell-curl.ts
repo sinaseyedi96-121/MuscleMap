@@ -80,9 +80,9 @@ const leanRight = pose(endF, 'side', 'Top: standing tall, hips under the shoulde
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.55 }, dashed: true }];
 // Wrists, halfway up (forearms level), where the bend is easiest to see. The pair uses the normal loaded bar and a
-// camera from the right and behind, which keeps the near plate off the hand (in the exact side view it
-// covers it) while the bend stays nearly in profile.
-const WRIST_CAM = { yaw: 130, pitch: 10 };
+// camera from the side and a little in front: the near plate sits by the hip, off the hands, and the bent-back hand
+// shows its palm to the camera while the straight one is seen edge-on, in line with the forearm.
+const WRIST_CAM = { yaw: 65, pitch: 10 };
 const wristsWrongF = lifter(curl(8, 92, 72));
 const wristsRightF = lifter(curl(8, 92));
 const wristsWrong = wristsWrongF.pose('side', { note: 'Halfway up: wrists bent back so the bar sits behind the line of the forearms.', props: [BAR], marks: FORE_LINE, camera: WRIST_CAM });

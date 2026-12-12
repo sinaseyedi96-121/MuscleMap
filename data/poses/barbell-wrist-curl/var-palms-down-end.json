@@ -1,6 +1,6 @@
 {
   "view": "side",
-  "camera": { "yaw": 70, "pitch": 30 },
+  "camera": { "yaw": 85, "pitch": 20 },
   "note": "Reverse wrist curl, top: palms down, hands lifted up and back, forearms on the thighs.",
   "joints": {
     "head": [0, 112.8, 32.8], "neck": [0, 100.3, 19.8], "thorax": [0, 80.9, 7.5], "lumbar": [0, 66.7, -1.9], "pelvis": [0, 53, -8],

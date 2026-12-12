@@ -63,6 +63,8 @@ function clean(raw: unknown): Exercise | null {
     mistakes: (Array.isArray(raw.mistakes) ? raw.mistakes : []).map(cleanMistake).filter((m): m is Mistake => m !== null),
     cues: { back: strArr(cues.back), shoulders: strArr(cues.shoulders), knees: strArr(cues.knees), other: strArr(cues.other) },
     media: {
+      // Keep the other media fields (cover, handsFirst); only photos and animation need checking.
+      ...(media as unknown as Exercise['media']),
       photos: Array.isArray(media.photos) ? (media.photos as Exercise['media']['photos']).filter((p) => isObj(p) && isStr(p.src)) : [],
       animation: anim as Exercise['media']['animation'],
     },

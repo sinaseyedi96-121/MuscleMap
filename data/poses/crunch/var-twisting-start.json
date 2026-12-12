@@ -1,5 +1,6 @@
 {
-  "view": "three-quarter",
+  "view": "front",
+  "camera": { "yaw": 0, "pitch": 60 },
   "note": "Start: lying on the back, arms crossed on the chest, head on the floor.",
   "joints": {
     "head": [0, 10.9, -73], "neck": [0, 11, -55], "thorax": [0, 11, -32], "lumbar": [0, 11, -15], "pelvis": [0, 11, 0],

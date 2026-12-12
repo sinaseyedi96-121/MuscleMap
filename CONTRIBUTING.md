@@ -162,6 +162,8 @@ Names:
 - `<mistake-id>-wrong.json` and `<mistake-id>-right.json` for every mistake.
 - `var-<variation-id>-start.json` and `var-<variation-id>-end.json`: the looping movement of a variation (`variation.animation`). Every variation has one, shown on its card and played in step with the other cards of its row. A variation that is the exercise exactly as its main animation shows it points at `"<id>/start"` / `"<id>/end"`; one that is another exercise of the app points at that exercise's keyframes. `variation.pose` (an optional still) is only needed for older single-figure variations.
 - The cover image is the `end` keyframe in the 3/4 view unless the exercise sets `media.cover`, e.g. `{ "pose": "plank/start", "view": "side" }`.
+- A variation card opens in its figure's default camera. When it reuses another animation but has to show something else (a grip, a wrist), set the card's own `view` (a preset) and/or `camera` `{ "yaw": 40, "pitch": 15 }` on the variation.
+- `media.handsFirst: true` opens the animation, the variation cards and the mistake pairs zoomed in on the hands (the Hands button on), for exercises whose point is the grip or the wrist, such as the wrist curl.
 
 Coordinates (centimetres, 178 cm mannequin), every point is `[x, y, z]`:
 

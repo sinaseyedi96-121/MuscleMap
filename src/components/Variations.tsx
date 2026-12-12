@@ -177,7 +177,19 @@ function VariationCard({
 }
 
 /** A row of variations. Their pose figures share one camera, so they can be compared from any side. */
-function VariationGroup({ name, items, frames, advanced }: { name: string; items: Variation[]; frames: Frame[] | null; advanced: boolean }) {
+function VariationGroup({
+  name,
+  items,
+  frames,
+  advanced,
+  handsFirst,
+}: {
+  name: string;
+  items: Variation[];
+  frames: Frame[] | null;
+  advanced: boolean;
+  handsFirst?: boolean;
+}) {
   // Per card: still figure (or the end keyframe), then start, end and mid of its animation.
   const refs = items.flatMap((v) => [v.pose ?? v.animation?.end, v.animation?.start, v.animation?.end, v.animation?.mid]);
   const all = poses.use(refs);
@@ -199,7 +211,7 @@ function VariationGroup({ name, items, frames, advanced }: { name: string; items
       }),
     all, // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const cam = useVariationCamera(loaded, all);
+  const cam = useVariationCamera(loaded, all, handsFirst);
   const title = name || en.exercise.variationsTitle;
   return (
     <div className="var-group">
@@ -252,7 +264,7 @@ export function Variations({ exercise }: { exercise: Exercise }) {
         </div>
       )}
       {groups.map((g) => (
-        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} advanced={advanced} />
+        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} advanced={advanced} handsFirst={exercise.media.handsFirst} />
       ))}
     </div>
   );

@@ -36,7 +36,8 @@
       "explanation": "Turning the palms up makes it a regular dumbbell curl: the biceps get their best leverage and do the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
-      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" },
+      "view": "three-quarter"
     },
     {
       "id": "neutral",

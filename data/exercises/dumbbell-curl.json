@@ -38,7 +38,8 @@
       "explanation": "Palms facing up from bottom to top gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare grips for muscle growth.",
-      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" }
+      "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" },
+      "view": "front"
     },
     {
       "id": "supinating",
@@ -48,7 +49,8 @@
       "explanation": "Starting with the palm facing your thigh and turning it up as you curl uses both jobs of the biceps: bending the elbow and turning the palm up. The brachioradialis helps more early in the lift.",
       "evidence": "limited",
       "evidenceNote": "Based on the biceps' known role in turning the palm up; whether the twist adds anything for growth has not been tested.",
-      "animation": { "start": "dumbbell-curl/var-supinating-start", "end": "dumbbell-curl/end" }
+      "animation": { "start": "dumbbell-curl/var-supinating-start", "end": "dumbbell-curl/end" },
+      "view": "front"
     },
     {
       "id": "standing",

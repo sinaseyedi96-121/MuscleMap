@@ -37,7 +37,8 @@
       "explanation": "Palms down on a bar: all three heads work and you can usually lift the most weight.",
       "evidence": "limited",
       "evidenceNote": "Differences between pushdown attachments appear small; claims that one attachment targets a specific head rest mainly on lifters' experience.",
-      "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
+      "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" },
+      "view": "three-quarter"
     },
     {
       "id": "rope",

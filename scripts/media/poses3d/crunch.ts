@@ -19,10 +19,11 @@ interface Opt {
   arms?: Arms;
   pitch?: number;
   twist?: [number, number, number];
+  side?: [number, number, number];
 }
 function lifter(o: Opt): Figure {
   const f = figure({ pelvis: [0, 11, 0], pitch: o.pitch ?? -90 })
-    .spine({ flex: o.spine, twist: o.twist ?? [0, 0, 0] })
+    .spine({ flex: o.spine, twist: o.twist ?? [0, 0, 0], side: o.side ?? [0, 0, 0] })
     .head({ flex: o.head })
     .shoulder('both', { protract: 4 });
   for (const s of sides) f.legTo(s, [sg(s) * 13, 7, 56], { foot: 'flat', toeOut: 6, pole: [sg(s) * 0.2, 1, 0.3] });
@@ -78,8 +79,11 @@ const sitWrong = pose(
 );
 const sitRight = pose(endF, 'side', 'Only the shoulder blades off the floor, lower back down.');
 
-const varTwistStart = pose(startF, 'three-quarter', 'Start: lying on the back, arms crossed on the chest, head on the floor.');
-const varTwistEnd = pose(lifter({ spine: CURL, head: 8, twist: [0, 12, 20] }), 'three-quarter', 'Top, twisting: right shoulder curled up toward the left knee, trunk turned about 25°.');
+// Twisting: the curled thorax turns ~35° to the left and bends a little toward the left, so the right shoulder blade is
+// well off the floor and travels toward the left knee while the left one stays low. Seen from the feet and above.
+const TWIST_CAM = { yaw: 0, pitch: 60 };
+const varTwistStart = pose(startF, 'front', 'Start: lying on the back, arms crossed on the chest, head on the floor.', TWIST_CAM);
+const varTwistEnd = pose(lifter({ spine: seg(2, 14, 20), head: 8, twist: [2, 14, 20], side: [0, 4, 6] }), 'front', 'Top, twisting: right shoulder curled up toward the left knee, trunk turned about 35°, left shoulder lower.', TWIST_CAM);
 const varOverheadStart = pose(lifter({ spine: FLAT, head: -6, arms: 'overhead' }), 'side', 'Start with the arms straight overhead, resting back past the head.');
 const varOverheadEnd = pose(lifter({ spine: CURL, head: 6, arms: 'overhead' }), 'side', 'Top with the arms straight, reaching back past the head in line with the upper trunk.');
 

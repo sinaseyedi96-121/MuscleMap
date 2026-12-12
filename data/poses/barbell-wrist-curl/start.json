@@ -1,6 +1,6 @@
 {
   "view": "side",
-  "camera": { "yaw": 75, "pitch": 22 },
+  "camera": { "yaw": 85, "pitch": 15 },
   "note": "Bottom: seated, forearms on the thighs, palms up, wrists bent back about 45°.",
   "joints": {
     "head": [0, 112.8, 32.8], "neck": [0, 100.3, 19.8], "thorax": [0, 80.9, 7.5], "lumbar": [0, 66.7, -1.9], "pelvis": [0, 53, -8],

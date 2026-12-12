@@ -44,7 +44,8 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
         }
       ],
-      "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" }
+      "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" },
+      "camera": { "yaw": 130, "pitch": 15 }
     },
     {
       "id": "low-bar",
@@ -60,7 +61,8 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28570490/"
         }
       ],
-      "animation": { "start": "barbell-back-squat/var-low-bar-start", "end": "barbell-back-squat/var-low-bar-end" }
+      "animation": { "start": "barbell-back-squat/var-low-bar-start", "end": "barbell-back-squat/var-low-bar-end" },
+      "camera": { "yaw": 130, "pitch": 15 }
     },
     {
       "id": "normal-stance",

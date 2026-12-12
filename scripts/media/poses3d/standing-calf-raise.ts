@@ -28,15 +28,24 @@ interface Setup {
   hipBend?: number;
 }
 
+/**
+ * Ankle and foot direction (ankle → toe: forward and down by the foot angle, turned out about the vertical). The ankle
+ * is always where it is with the feet straight (toes out 8°), so feet that start hip-width stay hip-width through the
+ * raise: turning the toes in or out turns the foot (and leg) about the ankle, and the balls of the feet move a little
+ * along the block edge instead of the heels or toes drawing together.
+ */
 function ankleAt(s: Setup, sgn: number): { ankle: V3; foot: V3 } {
   const flat = Math.atan2(4, 19) / DEG;
   const a = (flat + s.foot) * DEG;
-  const t = (s.toes ?? 8) * DEG;
-  // Foot direction (ankle → toe): forward and down by the foot angle, turned out about the vertical.
-  const fwd: V3 = [sgn * Math.sin(t), 0, Math.cos(t)];
-  const foot: V3 = [fwd[0] * Math.cos(a), -Math.sin(a), fwd[2] * Math.cos(a)];
-  const toe: V3 = [sgn * FOOT_X + foot[0] * 19.5, TOE_Y, TOE_Z];
-  return { ankle: madd3(toe, foot, -19.5), foot };
+  const dir = (deg: number): V3 => {
+    const t = deg * DEG;
+    return [sgn * Math.sin(t) * Math.cos(a), -Math.sin(a), Math.cos(t) * Math.cos(a)];
+  };
+  const straight = dir(8);
+  // Toes in: ankles 2 cm wider (still about hip-width), so the big toes meet instead of overlapping.
+  const x = (s.toes ?? 8) < 0 ? FOOT_X + 2 : FOOT_X;
+  const toe: V3 = [sgn * x + straight[0] * 19.5, TOE_Y, TOE_Z];
+  return { ankle: madd3(toe, straight, -19.5), foot: dir(s.toes ?? 8) };
 }
 
 function build(s: Setup): Figure {

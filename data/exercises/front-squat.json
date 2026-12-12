@@ -71,7 +71,8 @@
       "explanation": "Fingertips under the bar with the elbows high hold the bar most securely. It needs flexible wrists and shoulders; the leg muscles work the same either way.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; rack positions have not been compared in studies.",
-      "animation": { "start": "front-squat/start", "end": "front-squat/end" }
+      "animation": { "start": "front-squat/start", "end": "front-squat/end" },
+      "camera": { "yaw": 35, "pitch": 35 }
     },
     {
       "id": "cross-arm",
@@ -81,7 +82,8 @@
       "explanation": "Crossing the arms and holding the bar with your hands on top of the opposite shoulders needs less wrist mobility. It is less secure with heavy loads; the legs work the same.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; rack positions have not been compared in studies.",
-      "animation": { "start": "front-squat/var-cross-arm-start", "end": "front-squat/var-cross-arm-end" }
+      "animation": { "start": "front-squat/var-cross-arm-start", "end": "front-squat/var-cross-arm-end" },
+      "camera": { "yaw": 35, "pitch": 35 }
     }
   ],
   "mistakes": [

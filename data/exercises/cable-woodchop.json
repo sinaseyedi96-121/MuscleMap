@@ -57,7 +57,8 @@
       "explanation": "Pivoting the back foot lets the hips share the rotation, which gives a larger, more athletic movement.",
       "evidence": "limited",
       "evidenceNote": "Based on how rotation is shared between the hips and the spine; not compared directly in studies.",
-      "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" }
+      "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" },
+      "view": "top"
     },
     {
       "id": "hips-square",

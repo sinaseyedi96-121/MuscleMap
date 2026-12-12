@@ -55,15 +55,18 @@ function build(s: Setup, pitch: number): Figure {
       const w = add3(madd3(madd3(bar, c.y, 5), c.z, 2 + (side === 'R' ? 2.5 : 0)), [-sgn * 12, 0, 0]);
       f.armTo(side, w, { pole: madd3(c.z, c.y, side === 'R' ? 0.25 : 0.05), hand: madd3(c.x, c.y, -sgn * 0.0 - 0.3).map((v, i) => (i === 0 ? -sgn * 1 : v)) as V3 });
     } else {
-      // Clean grip: wrist just in front of and above the bar, fingers back under it. Shoulder, elbow and wrist almost
-      // line up front to back, so the pole aims at an explicit elbow target: upper arm level and pointing forward
-      // (or down about 50° when the elbows drop).
-      const w = add3(madd3(madd3(bar, c.y, 3.5), c.z, 5), [sgn * GRIP, 0, 0]);
+      // Clean grip: wrist a hand's length in front of the bar and level with it, the hand bent back ~65° from
+      // the forearm so it points back and down toward the shoulder, palm up, fingertips under the bar (the bar rests
+      // on them). With the elbows dropped the wrist sits higher in front of the bar (the bar rolls onto the palms).
+      // Shoulder, elbow and wrist almost line up front to back, so the pole aims at an explicit elbow target: upper arm
+      // level and pointing forward (or down about 50° when the elbows drop).
+      const drop = arms === 'dropped';
+      const w = add3(madd3(madd3(bar, c.y, drop ? 3.5 : 0), c.z, drop ? 5 : 7), [sgn * GRIP, 0, 0]);
       const sh = f.j(`shoulder${side}`);
-      const dir = arms === 'dropped' ? [sgn * 0.12, -1.1, 0.75] : [sgn * 0.05, -0.2, 1];
+      const dir = drop ? [sgn * 0.12, -1.1, 0.75] : [sgn * 0.05, -0.2, 1];
       const target = add3(sh, add3(add3(mul3(c.x, dir[0]), mul3(c.y, dir[1])), mul3(c.z, dir[2])).map((v) => v * 30) as V3);
       const pole = add3(target, mul3(add3(sh, w), -0.5));
-      f.armTo(side, w, { pole, hand: madd3(c.z, c.y, 0.15).map((v) => -v) as V3 });
+      f.armTo(side, w, { pole, hand: madd3(c.z, c.y, drop ? 0.15 : 0.3).map((v) => -v) as V3 });
     }
   }
   // Clean grip: wrists bent back, palms up under the bar. Crossed arms: hands on top of the bar, palms down.

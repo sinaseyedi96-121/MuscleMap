@@ -70,14 +70,21 @@ const heaveF = seated({ pitch: 14, flex: [2, 3, 2], twist: -14, armElev: 30, arm
 const heaveWrong = pose(heaveF, 'front', 'Top reached by sitting the torso up and twisting it, right shoulder pulled back, upper arm off the thigh.');
 const heaveRight = pose(endF, 'front', 'Top: torso still leaning forward, upper arm resting on the thigh.');
 
-// Wrist curling in at the top. The bend runs partly sideways, so the pair's camera looks straight at the plane of
-// the elbow, wrist and knuckles (front-right, yaw 37), where the exact side view foreshortened it.
+// Wrist curling in at the top. Seen straight along the bend's axis (front-right, yaw ~37) the dumbbell's handle points
+// at the camera and its near plate covers the hand, so the pair is seen from further right and above (yaw 55, pitch
+// 25): the plates sit beside the hand, the curled hand shows narrow and upright off the dashed forearm line, the
+// straight one broad and in line with it. Short labels name the difference at phone size.
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.6 }, dashed: true }];
-const WRIST_CAM = { yaw: 37, pitch: 5 };
-const wristPose = (f: Figure, note: string): Pose =>
-  f.pose('side', { note, marks: FORE_LINE, camera: WRIST_CAM, props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: handle(f, [0, 0, 1]) }] });
-const wristWrong = wristPose(seated({ elbow: 125, wrist: 70 }), 'Top: wrist bent strongly toward the forearm (curled in).');
-const wristRight = wristPose(seated({ elbow: 125 }), 'Top: wrist straight, knuckles in line with the forearm.');
+const WRIST_CAM = { yaw: 55, pitch: 25 };
+const wristPose = (f: Figure, note: string, label: string): Pose =>
+  f.pose('side', {
+    note,
+    marks: [...FORE_LINE, { type: 'label', at: { joint: 'wristR', dx: -30, dy: -22 }, text: label, anchor: 'middle' }],
+    camera: WRIST_CAM,
+    props: [...BENCH, { type: 'dumbbell', at: { mid: ['wristR', 'handR'] }, axis: handle(f, [0, 0, 1]) }],
+  });
+const wristWrong = wristPose(seated({ elbow: 125, wrist: 70 }), 'Top: wrist bent strongly toward the forearm (curled in).', 'wrist curled in');
+const wristRight = wristPose(seated({ elbow: 125 }), 'Top: wrist straight, knuckles in line with the forearm.', 'wrist straight');
 
 // Thumb up (hammer grip): the palm a quarter turn from palm-up toward palm-down (facing the body), the handle across it.
 function thumbUp(f: Figure, note: string): Pose {

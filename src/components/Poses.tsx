@@ -145,8 +145,8 @@ export interface HandsZoom {
 }
 
 /** Hands close-up state for a set of figures: offered only when some figure says which way its palms face. */
-export function useHandsZoom(list: (NormalizedPose | null | undefined)[]): HandsZoom | undefined {
-  const [on, setOn] = useState(false);
+export function useHandsZoom(list: (NormalizedPose | null | undefined)[], startOn = false): HandsZoom | undefined {
+  const [on, setOn] = useState(startOn);
   const available = list.some((p) => p && hasPalms(p));
   const toggle = useCallback(() => setOn((x) => !x), []);
   return available ? { on, toggle } : undefined;
@@ -274,7 +274,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const defaultCam = keyframes?.start.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
   const aspect = useMemo(() => (frames ? aspectFor(frames, defaultCam) : 1), [frames, defaultCam]);
-  const hands = useHandsZoom(frames ?? []);
+  const hands = useHandsZoom(frames ?? [], exercise.media.handsFirst);
   const zoom = Boolean(hands?.on);
   const bounds = useMemo(() => (frames ? frameFor(frames, camera, aspect, zoom) : null), [frames, camera, aspect, zoom]);
   const title = en.exercise.animationLabel(exercise.name);
@@ -362,7 +362,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
 // ------------------------------------------------------------------------------------ mistakes
 
-function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
+function MistakeItem({ mistake, index, handsFirst }: { mistake: Mistake; index: number; handsFirst?: boolean }) {
   const [wrong, right] = poses.use([mistake.figureWrong, mistake.figureRight]);
   const [cam, glide, setCam] = usePoseCamera();
   const both = useMemo(() => [wrong, right].filter((p): p is NormalizedPose => !!p), [wrong, right]);
@@ -370,7 +370,7 @@ function MistakeItem({ mistake, index }: { mistake: Mistake; index: number }) {
   const defaultCam = both[0]?.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
   const aspect = useMemo(() => (both.length ? aspectFor(both, defaultCam) : 1), [both, defaultCam]);
-  const hands = useHandsZoom(both);
+  const hands = useHandsZoom(both, handsFirst);
   const zoom = Boolean(hands?.on);
   const bounds = useMemo(() => (both.length ? frameFor(both, camera, aspect, zoom) : null), [both, camera, aspect, zoom]);
   const rings = (p: NormalizedPose | null | undefined, kind: Ring['kind']): Ring[] =>
@@ -433,7 +433,7 @@ export function MistakeList({ exercise }: { exercise: Exercise }) {
   return (
     <ol className="mistakes">
       {exercise.mistakes.map((m, i) => (
-        <MistakeItem key={m.id} mistake={m} index={i} />
+        <MistakeItem key={m.id} mistake={m} index={i} handsFirst={exercise.media.handsFirst} />
       ))}
     </ol>
   );
@@ -445,10 +445,14 @@ export function MistakeList({ exercise }: { exercise: Exercise }) {
  * Camera and Hands close-up shared by one group of variations (e.g. "Grip"), so the figures compare from any side.
  * `posesInGroup` are the figures that set the default camera (each card's still pose or end keyframe).
  */
-export function useVariationCamera(posesInGroup: (NormalizedPose | null | undefined)[], allPoses: (NormalizedPose | null | undefined)[] = posesInGroup) {
+export function useVariationCamera(
+  posesInGroup: (NormalizedPose | null | undefined)[],
+  allPoses: (NormalizedPose | null | undefined)[] = posesInGroup,
+  handsFirst = false,
+) {
   const list = posesInGroup.filter((p): p is NormalizedPose => !!p);
   const [cam, glide, setCam] = usePoseCamera();
-  const hands = useHandsZoom(allPoses);
+  const hands = useHandsZoom(allPoses, handsFirst);
   const defaultCam = list[0]?.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
   return { list, cam, glide, setCam, defaultCam, camera, hands };

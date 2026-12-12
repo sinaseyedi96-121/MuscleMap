@@ -67,9 +67,9 @@ const lockWrong = pose(lifter(-10), 'side', 'Bottom: arm dropped into a locked e
 const lockRight = pose(lifter(32), 'side', 'Bottom: arm still clearly bent (about 150° at the elbow), lowered under control.', elbowLabel('soft'));
 
 const FORE_LINE: Mark[] = [{ type: 'line', from: { along: ['elbowR', 'wristR'], t: 0.6 }, to: { along: ['elbowR', 'wristR'], t: 1.55 }, dashed: true }];
-// Wrist pair: a camera from the right and a little behind keeps the near plate off the hand (in the exact side view
-// it covers it) while the bend stays nearly in profile; the dashed line continues the forearm past the wrist.
-const WRIST_CAM = { yaw: 110, pitch: 5 };
+// Wrist pair in the three-quarter camera: the plates sit well clear of the hands, the bent-back hands turn their palms
+// to the camera while the straight ones are seen edge-on along the forearms; the dashed line continues the forearm.
+const WRIST_CAM = { yaw: 45, pitch: 20 };
 const wristPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [...BENCH, BAR], marks: FORE_LINE, camera: WRIST_CAM });
 const wristWrong = wristPose(lifter(55, 72), 'Halfway: wrists bent back so the bar sits behind the line of the forearms.');
 const wristRight = wristPose(lifter(55), 'Halfway: wrists straight, knuckles in line with the forearms.');

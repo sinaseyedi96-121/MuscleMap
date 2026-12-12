@@ -147,10 +147,15 @@ const varSeatedStart = seatedPose(12, 'Seated leg curl, start: sitting upright, 
 const varSeated = seatedPose(100, 'Seated leg curl, end: sitting upright (hips bent about 90°), thigh pad on top of the thighs, knees bent about 100°.');
 
 // ---- foot position (lying)
-const varFlexedStart = lyingPose({ knee: 6, ankle: -15 }, 'Feet flexed, start: toes pulled toward the shins, legs almost straight.');
-const varFlexed = lyingPose({ knee: 118, ankle: -15 }, 'Feet flexed, top: toes kept pulled toward the shins.');
-const varPointedStart = lyingPose({ knee: 6, ankle: 40 }, 'Feet pointed, start: toes pointed away, legs almost straight.');
-const varPointed = lyingPose({ knee: 118, ankle: 40 }, 'Feet pointed, top: toes kept pointed.');
+// The foot is a few pixels long at phone size, so the angles are a little exaggerated and a label names each.
+// Legs straight: the label goes under the foot, running toward the body (the foot is at the edge of the frame).
+const footLabel = (text: string, up = true): Mark[] => [
+  up ? { type: 'label', at: { joint: 'toeR', dy: 14 }, text, anchor: 'middle' } : { type: 'label', at: { joint: 'toeR', dy: -14, dz: 2 }, text, anchor: 'start' },
+];
+const varFlexedStart = lyingPose({ knee: 6, ankle: -20 }, 'Feet flexed, start: toes pulled toward the shins, legs almost straight.', footLabel('toes to shins', false));
+const varFlexed = lyingPose({ knee: 118, ankle: -20 }, 'Feet flexed, top: toes kept pulled toward the shins.', footLabel('toes to shins'));
+const varPointedStart = lyingPose({ knee: 6, ankle: 50 }, 'Feet pointed, start: toes pointed away, legs almost straight.', footLabel('toes pointed', false));
+const varPointed = lyingPose({ knee: 118, ankle: 50 }, 'Feet pointed, top: toes kept pointed.', footLabel('toes pointed'));
 
 export default (): Record<string, Pose> => ({
   start,

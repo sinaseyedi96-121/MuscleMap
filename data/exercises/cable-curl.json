@@ -37,7 +37,8 @@
       "explanation": "Palms up on a bar gives the biceps its best leverage; an EZ bar angles the wrists a little for comfort.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
-      "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
+      "animation": { "start": "cable-curl/start", "end": "cable-curl/end" },
+      "view": "three-quarter"
     },
     {
       "id": "rope",

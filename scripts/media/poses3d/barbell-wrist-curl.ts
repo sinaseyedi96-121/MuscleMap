@@ -1,5 +1,5 @@
 import type { Mark, PointRef, Pose, Prop } from '../../../src/schema/pose';
-import { dist3, figure, madd3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
+import { dist3, figure, madd3, mul3, norm3, reject3, sub3, type Figure, type V3 } from '../fk3d';
 
 /*
  * Seated barbell wrist curl. Sitting on the end of a flat bench (pad top y = 44) facing +z, feet flat about hip-width,
@@ -48,8 +48,11 @@ function lifter(o: Opt): Figure {
 const BAR = (at: PointRef = { mid: ['wristR', 'handR', 'wristL', 'handL'] }): Prop => ({ type: 'barbell', at, plates: 'none', length: 130 });
 const pose = (f: Figure, note: string, x: { marks?: Mark[]; bar?: Prop; camera?: { yaw: number; pitch: number } } = {}): Pose =>
   f.pose('side', { note, props: [...BENCH, x.bar ?? BAR()], marks: x.marks, camera: x.camera });
-/** The animation: nearly in profile (the wrist bend) and a little from above, so the palms show. */
-const MAIN_CAM = { yaw: 75, pitch: 22 };
+/**
+ * The animation: close to profile, so the hand's ~95° sweep at the wrist is seen side-on, and a little from above so
+ * the palms show. The bar has no plates and is seen nearly end-on, so it does not hide the hands.
+ */
+const MAIN_CAM = { yaw: 85, pitch: 15 };
 
 const startF = lifter({ wrist: -45 });
 const endF = lifter({ wrist: 50 });
@@ -67,19 +70,26 @@ const bounceRight = pose(startF, 'Bottom: wrists bent back about 45°, a comfort
 const liftWrong = pose(lifter({ wrist: 35, lift: [0, 16, -6] }), 'Top: forearms and elbows lifted off the thighs, elbows bent more, the arms lifting the bar.');
 const liftRight = pose(endF, 'Top: forearms on the thighs, only the wrists curled.');
 
-// Reverse wrist curl: palms down. Bottom: hands hanging down past the knees; top: hands lifted up and back. Seen from
-// the right and above, so the backs of the hands and the bend at the wrist both show.
-const REV_CAM = { yaw: 70, pitch: 30 };
+// Reverse wrist curl: palms down. Bottom: hands hanging down past the knees; top: hands lifted up and back. Seen close
+// to profile like the main animation (the sweep side-on), a little more from above so the backs of the hands show.
+const REV_CAM = { yaw: 85, pitch: 20 };
 const revPose = (f: Figure, note: string): Pose => f.pose('side', { note, props: [...BENCH, BAR()], camera: REV_CAM });
 const varPalmsDownStart = revPose(lifter({ wrist: 45, palmsDown: true }), 'Reverse wrist curl, bottom: palms down, hands lowered past the knees.');
 const varPalmsDownEnd = revPose(lifter({ wrist: -40, palmsDown: true }), 'Reverse wrist curl, top: palms down, hands lifted up and back, forearms on the thighs.');
-// Bar rolled to the fingertips: fingers opened, the bar about 5 cm past the knuckles along the hand. The bar uses the
-// same reference as the main figures (with an offset), so the loop to the main top figure keeps it in the hands.
-const rollF = lifter({ wrist: -50 });
+// Bar rolled to the fingertips: wrists bent back further than the main bottom (~65°), fingers opened, the bar resting
+// against the palm side of the tip of the hand (the hands are drawn without fingers, so a label names it). The bar uses
+// the same reference as the main figures (with an offset), so the loop to the main top figure keeps it in the hands.
+const ROLL_WRIST = -65;
+const rollF = lifter({ wrist: ROLL_WRIST });
 const handDir = norm3(sub3(rollF.j('handR'), rollF.j('wristR')));
-const off = madd3([0, 0, 0], handDir, 4 + dist3(rollF.j('handR'), rollF.j('wristR')) / 2);
-const varRollStart = pose(rollF, 'Bottom: fingers opened, bar rolled down to the fingertips, wrists bent back.', {
+const rollFore = norm3(sub3(rollF.j('wristR'), rollF.j('elbowR')));
+const rollUp = norm3(reject3([0, 1, 0], rollFore));
+const ra = ROLL_WRIST * DEG;
+const rollPalm = norm3(madd3(mul3(rollUp, Math.cos(ra)), rollFore, -Math.sin(ra)));
+const off = madd3(mul3(handDir, dist3(rollF.j('handR'), rollF.j('wristR')) / 2), rollPalm, 1.5);
+const varRollStart = pose(rollF, 'Bottom: fingers opened, bar rolled down to the fingertips, wrists bent back further.', {
   bar: BAR({ mid: ['wristR', 'handR', 'wristL', 'handL'], dx: off[0], dy: off[1], dz: off[2] }),
+  marks: [{ type: 'label', at: { joint: 'handR', dy: -20, dz: -16 }, text: 'bar on the fingertips', anchor: 'middle' }],
   camera: MAIN_CAM,
 });
 

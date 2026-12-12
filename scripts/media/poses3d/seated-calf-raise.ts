@@ -23,13 +23,22 @@ interface Setup {
   pad?: [number, number];
 }
 
+/**
+ * Ankle and foot direction. The ankle (and so the hips, knees and shins) is always where it is with the feet straight
+ * (toes out 8°): turning the toes in or out turns only the foot about the shin (the knee pad holds the knees), so the
+ * balls of the feet move a little along the plate instead of the knees swinging in or out.
+ */
 function footAt(s: Setup, sgn: number): { ankle: V3; foot: V3 } {
   const flat = Math.atan2(4, 19) / DEG;
   const a = (flat + s.foot) * DEG;
-  const t = (s.toes ?? 8) * DEG;
-  const fwd: V3 = [sgn * Math.sin(t), 0, Math.cos(t)];
-  const foot: V3 = [fwd[0] * Math.cos(a), -Math.sin(a), fwd[2] * Math.cos(a)];
-  return { ankle: madd3([sgn * FOOT_X + foot[0] * 19.5, TOE_Y, TOE_Z], foot, -19.5), foot };
+  const dir = (deg: number): V3 => {
+    const t = deg * DEG;
+    return [sgn * Math.sin(t) * Math.cos(a), -Math.sin(a), Math.cos(t) * Math.cos(a)];
+  };
+  const straight = dir(8);
+  // Toes in: ankles 2 cm wider (still about under the knees), so the big toes meet instead of overlapping.
+  const x = (s.toes ?? 8) < 0 ? FOOT_X + 2 : FOOT_X;
+  return { ankle: madd3([sgn * x + straight[0] * 19.5, TOE_Y, TOE_Z], straight, -19.5), foot: dir(s.toes ?? 8) };
 }
 
 function build(s: Setup): Figure {
@@ -39,8 +48,7 @@ function build(s: Setup): Figure {
   for (const side of ['R', 'L'] as const) {
     const sgn = side === 'R' ? -1 : 1;
     const { ankle, foot } = footAt(s, sgn);
-    const t = (s.toes ?? 8) * DEG;
-    f.legTo(side, ankle, { foot, pole: [sgn * Math.sin(t) * 0.5, 0.4, 1] });
+    f.legTo(side, ankle, { foot, pole: [sgn * Math.sin(8 * DEG) * 0.5, 0.4, 1] });
   }
   const pad = padLine(f, s);
   const j0 = f.joints();

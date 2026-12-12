@@ -145,6 +145,8 @@ export const ExerciseSchema = z
        * in the three-quarter view. Override either part, e.g. { "pose": "plank/start", "view": "side" }.
        */
       cover: z.strictObject({ pose: PoseRef.optional(), view: z.enum(POSE_VIEWS).optional() }).optional(),
+      /** Open the animation, variation and mistake figures zoomed in on the hands (the Hands button on): for exercises whose point is the grip or the wrist, such as wrist curls. */
+      handsFirst: z.boolean().optional(),
     }),
     /** Which detailed illustration opens as Image 2. */
     detailRegion: z.enum(DETAIL_REGIONS),

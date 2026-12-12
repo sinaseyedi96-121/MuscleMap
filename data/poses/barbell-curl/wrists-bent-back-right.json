@@ -1,6 +1,6 @@
 {
   "view": "side",
-  "camera": { "yaw": 130, "pitch": 10 },
+  "camera": { "yaw": 65, "pitch": 10 },
   "note": "Halfway up: wrists straight, knuckles in line with the forearms.",
   "joints": {
     "head": [0, 165.7, 2.8], "neck": [0, 147.7, 2.1], "thorax": [0, 124.7, 1.9], "lumbar": [0, 107.8, 0.3], "pelvis": [0, 92.8, 0],

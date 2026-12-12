@@ -1,6 +1,6 @@
 {
   "view": "side",
-  "camera": { "yaw": 37, "pitch": 5 },
+  "camera": { "yaw": 55, "pitch": 25 },
   "note": "Top: wrist bent strongly toward the forearm (curled in).",
   "joints": {
     "head": [0, 97.7, 49.3], "neck": [0, 88, 34.2], "thorax": [0, 74.3, 15.7], "lumbar": [0, 64.1, 2], "pelvis": [0, 53, -8],
@@ -17,6 +17,7 @@
     { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [-0.2, -0.3, 0.9] }
   ],
   "marks": [
-    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.6 }, "dashed": true }
+    { "type": "line", "from": { "along": ["elbowR", "wristR"], "t": 0.6 }, "to": { "along": ["elbowR", "wristR"], "t": 1.6 }, "dashed": true },
+    { "type": "label", "at": { "joint": "wristR", "dx": -30, "dy": -22 }, "text": "wrist curled in", "anchor": "middle" }
   ]
 }
