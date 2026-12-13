@@ -112,7 +112,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end" }
+    "animation": { "start": "dumbbell-front-raise/start", "end": "dumbbell-front-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

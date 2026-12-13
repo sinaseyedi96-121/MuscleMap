@@ -90,7 +90,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "preacher-curl/start", "end": "preacher-curl/end" }
+    "animation": { "start": "preacher-curl/start", "end": "preacher-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

@@ -89,7 +89,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "bird-dog/start", "end": "bird-dog/end" }
+    "animation": { "start": "bird-dog/start", "end": "bird-dog/end", "phases": "trunk-hold" }
   },
   "detailRegion": "lower-back"
 }

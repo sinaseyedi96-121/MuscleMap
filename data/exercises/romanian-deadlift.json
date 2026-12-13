@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end" }
+    "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-back"
 }

@@ -120,7 +120,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "barbell-upright-row/start", "end": "barbell-upright-row/end" }
+    "animation": { "start": "barbell-upright-row/start", "end": "barbell-upright-row/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

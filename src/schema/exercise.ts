@@ -5,6 +5,7 @@ import {
   EVIDENCE_LEVELS,
   EXERCISE_REGIONS,
   JOINTS_AT_RISK,
+  MOVEMENT_PHASES,
   PHOTO_LICENSES,
   PHOTO_SRC_PATTERN,
   POSE_JOINTS,
@@ -138,8 +139,9 @@ export const ExerciseSchema = z
       /**
        * Looping animation between pose files. Convention: "<exercise-id>/start" and "<exercise-id>/end".
        * Add a `mid` keyframe when a bone turns more than ~150° (interpolation takes the shortest turn).
+       * `phases` says whether start → end lifts (concentric), lowers (eccentric) or gets into a hold (isometric).
        */
-      animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional() }).optional(),
+      animation: z.strictObject({ start: PoseRef, end: PoseRef, mid: PoseRef.optional(), phases: z.enum(MOVEMENT_PHASES) }).optional(),
       /**
        * Cover image on the exercise card and page header, rendered from a pose. Default: the animation's end keyframe
        * in the three-quarter view. Override either part, e.g. { "pose": "plank/start", "view": "side" }.

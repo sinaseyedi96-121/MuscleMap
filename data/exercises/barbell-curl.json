@@ -134,7 +134,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end" }
+    "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

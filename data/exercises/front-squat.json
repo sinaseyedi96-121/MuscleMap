@@ -129,7 +129,7 @@
         "changes": "Downloaded the original from Pexels, cropped (trainer removed), resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "front-squat/start", "end": "front-squat/end" }
+    "animation": { "start": "front-squat/start", "end": "front-squat/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

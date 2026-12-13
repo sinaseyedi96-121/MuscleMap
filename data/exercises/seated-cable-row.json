@@ -111,7 +111,7 @@
         "changes": "Downloaded the original from Unsplash, blurred a small clothing logo, cropped off a chalkboard with writing, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "seated-cable-row/start", "end": "seated-cable-row/end" }
+    "animation": { "start": "seated-cable-row/start", "end": "seated-cable-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

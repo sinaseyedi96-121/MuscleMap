@@ -10,11 +10,17 @@ import {
   fitAspect,
   handBounds,
   hasPalms,
+  loopPlan,
+  planAt,
   poseAtPhase,
+  poseAtProgress,
   poseBounds,
   renderPoseSvg,
   sameCamera,
   sampleFrames,
+  segmentStarts,
+  TEMPO_IDS,
+  TEMPOS,
   unionBounds,
   VIEW_CAMERAS,
   viewOf,
@@ -24,7 +30,9 @@ import {
   type Keyframes,
   type NormalizedPose,
   type Ring,
+  type TempoId,
 } from '../lib/pose';
+import { More } from './ui';
 import '../styles/pose.css';
 
 const PAD = 6; // renderPoseSvg's default padding
@@ -252,9 +260,15 @@ export function PoseFigure({
 const LOOP_MS = 4800;
 const FRAME_MS = 1000 / 30;
 
+/** Playback speeds offered for the exercise animation. */
+const SPEEDS = [1, 0.5, 0.25] as const;
+/** One frame step, in seconds of the repetition. */
+const STEP_S = 0.1;
+
 /**
- * The looping start ↔ end animation, viewable from any side. Pauses when off screen or when the tab is hidden.
- * With prefers-reduced-motion it shows the start and end side by side, plus a play button.
+ * The exercise animation, viewable from any side, with playback controls: play/pause, speed, tempo, frame stepping
+ * and a repetition timeline that names the concentric, eccentric and isometric parts. Pauses when off screen or when
+ * the tab is hidden. With prefers-reduced-motion it shows the start and end side by side, plus a play button.
  */
 export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const anim = exercise.media.animation;
@@ -262,12 +276,19 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<'play' | 'pause' | null>(null);
   const playing = choice ? choice === 'play' : !reduced;
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
+  const [tempoId, setTempoId] = useState<TempoId>('steady');
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<HTMLDivElement>(null);
+  const sliderRef = useRef<HTMLInputElement>(null);
   const phase = useRef(0);
   const inView = useInView(boxRef, '80px');
   const visible = usePageVisible();
   const [cam, glide, setCam] = usePoseCamera();
+
+  const plan = useMemo(() => loopPlan(anim?.phases ?? 'lift-first', TEMPOS[tempoId]), [anim?.phases, tempoId]);
+  const [segIndex, setSegIndex] = useState(0);
+  const segment = plan.segments[segIndex] ?? plan.segments[0];
 
   const keyframes = useMemo(() => (start && end ? { start, end, mid: mid ?? undefined } : null), [start, end, mid]);
   const frames = useMemo(() => (keyframes ? sampleFrames(keyframes) : null), [keyframes]);
@@ -280,24 +301,30 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const title = en.exercise.animationLabel(exercise.name);
   const showStatic = reduced && !playing;
 
-  // The loop reads the latest camera and bounds from refs, so turning the figure never restarts it.
-  const live = useRef({ camera, bounds });
-  live.current = { camera, bounds };
+  // The loop reads the latest camera, bounds and plan from refs, so turning the figure never restarts it.
+  const live = useRef({ camera, bounds, plan });
+  live.current = { camera, bounds, plan };
+
+  /** Draw the figure at the current phase, move the timeline and name the part of the repetition. */
+  const draw = useCallback(() => {
+    const host = svgRef.current;
+    const { camera: c, bounds: b, plan: pl } = live.current;
+    if (!host || !keyframes || !b) return;
+    const at = planAt(pl, phase.current);
+    host.innerHTML = renderPoseSvg(poseAtProgress(keyframes, at.progress), { bounds: b, title, camera: c });
+    if (sliderRef.current) sliderRef.current.value = String(Math.round(phase.current * 1000));
+    setSegIndex((i) => (i === at.index ? i : at.index));
+  }, [keyframes, title]);
 
   useEffect(() => {
-    const host = svgRef.current;
-    if (!host || !keyframes || showStatic) return;
-    const draw = () => {
-      const { camera: c, bounds: b } = live.current;
-      if (b) host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, phase.current), { bounds: b, title, camera: c });
-    };
+    if (!keyframes || showStatic) return;
     draw();
     if (!playing || !inView || !visible) return;
     let raf = 0;
     let last = performance.now();
     let lastDraw = 0;
     const tick = (now: number) => {
-      phase.current = (phase.current + (now - last) / LOOP_MS) % 1;
+      phase.current = (phase.current + ((now - last) / 1000) * (speed / live.current.plan.total)) % 1;
       last = now;
       if (now - lastDraw >= FRAME_MS) {
         lastDraw = now;
@@ -307,18 +334,34 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [keyframes, playing, inView, visible, showStatic, title]);
+  }, [keyframes, playing, inView, visible, showStatic, speed, draw]);
 
-  // While paused, turning the figure redraws the still frame.
+  // While paused, turning the figure or changing the tempo redraws the still frame.
   useEffect(() => {
-    const host = svgRef.current;
-    if (!host || !keyframes || !bounds || showStatic || (playing && inView && visible)) return;
-    host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, phase.current), { bounds, title, camera });
-  }, [camera, bounds]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!keyframes || !bounds || showStatic || (playing && inView && visible)) return;
+    draw();
+  }, [camera, bounds, plan]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pauseAt = (p: number) => {
+    phase.current = ((p % 1) + 1) % 1;
+    setChoice('pause');
+    draw();
+  };
+  const step = (dir: 1 | -1) => pauseAt(phase.current + (dir * STEP_S) / plan.total);
+  const starts = useMemo(() => segmentStarts(plan), [plan]);
+  const timeline = useMemo(
+    () =>
+      `linear-gradient(to right, ${plan.segments
+        .map((sg, i) => `var(--phase-${sg.kind}) ${(starts[i] * 100).toFixed(2)}% ${((starts[i + 1] ?? 1) * 100).toFixed(2)}%`)
+        .join(', ')})`,
+    [plan, starts],
+  );
 
   if (!anim) return null;
   if (start === undefined || end === undefined) return <div className="pose-anim pose-loading" aria-busy="true" />;
   if (!keyframes || !bounds) return <p className="hint">{en.exercise.noMedia}</p>;
+
+  const kinds = [...new Set(plan.segments.map((sg) => sg.kind))];
 
   return (
     <div className="pose-anim" ref={boxRef}>
@@ -338,6 +381,36 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           <div className="pose pose-live" ref={svgRef} style={{ aspectRatio: cssAspect(bounds) }} />
         )}
       </Turntable>
+      {!showStatic && (
+        <div className="playback">
+          <p className={`phase-now phase-${segment.kind}`} aria-live="polite">
+            <strong>
+              <span className="phase-dot" aria-hidden="true" /> {en.playback.kind[segment.kind]}
+            </strong>
+            <span className="phase-breath">{en.playback.breath[segment.kind]}</span>
+          </p>
+          <input
+            ref={sliderRef}
+            type="range"
+            className="phase-slider"
+            min={0}
+            max={999}
+            defaultValue={0}
+            style={{ background: timeline }}
+            aria-label={en.playback.timeline}
+            aria-valuetext={en.playback.kind[segment.kind]}
+            onInput={(e) => pauseAt(Number(e.currentTarget.value) / 1000)}
+          />
+          <ul className="phase-legend" aria-label={en.playback.legend}>
+            {kinds.map((k) => (
+              <li key={k}>
+                <span className={`phase-dot phase-${k}`} aria-hidden="true" />
+                {en.playback.short[k]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="pose-controls">
         <button
           type="button"
@@ -350,12 +423,57 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           </span>
           {playing ? en.common.pause : en.common.play}
         </button>
+        {!showStatic && (
+          <>
+            <span className="step-btns">
+              <button type="button" className="btn btn-small btn-ghost" onClick={() => step(-1)} aria-label={en.playback.stepBack}>
+                <span aria-hidden="true">◂</span>
+              </button>
+              <button type="button" className="btn btn-small btn-ghost" onClick={() => step(1)} aria-label={en.playback.stepForward}>
+                <span aria-hidden="true">▸</span>
+              </button>
+            </span>
+            <label className="pb-select">
+              <span>{en.playback.speed}</span>
+              <select value={speed} onChange={(e) => setSpeed(Number(e.currentTarget.value) as (typeof SPEEDS)[number])}>
+                {SPEEDS.map((v) => (
+                  <option key={v} value={v}>
+                    {en.playback.speedLabel(v)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {plan.tempoApplies && (
+              <label className="pb-select">
+                <span>{en.playback.tempo}</span>
+                <select value={tempoId} onChange={(e) => setTempoId(e.currentTarget.value as TempoId)}>
+                  {TEMPO_IDS.map((id) => (
+                    <option key={id} value={id}>
+                      {en.playback.tempos[id](TEMPOS[id])}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </>
+        )}
         <span className="hint">
           {en.pose.rotateHint}
           {hands && ` ${en.pose.palmHint}`}
         </span>
         {reduced && !playing && <span className="hint">{en.exercise.reducedMotionNote}</span>}
       </div>
+      <More summary={en.playback.explainTitle} className="phase-explain">
+        <dl>
+          {(['concentric', 'eccentric', 'hold'] as const).map((k) => (
+            <div key={k}>
+              <dt>{en.playback.short[k]}</dt>
+              <dd>{en.playback.explain[k]}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="hint">{en.playback.disclaimer}</p>
+      </More>
     </div>
   );
 }

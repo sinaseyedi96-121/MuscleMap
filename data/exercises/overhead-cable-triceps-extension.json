@@ -103,7 +103,7 @@
         "changes": "Cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "overhead-cable-triceps-extension/start", "end": "overhead-cable-triceps-extension/end" }
+    "animation": { "start": "overhead-cable-triceps-extension/start", "end": "overhead-cable-triceps-extension/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

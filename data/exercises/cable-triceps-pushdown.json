@@ -102,7 +102,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
+    "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

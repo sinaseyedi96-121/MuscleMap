@@ -154,7 +154,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "incline-barbell-bench-press/start", "end": "incline-barbell-bench-press/end" }
+    "animation": { "start": "incline-barbell-bench-press/start", "end": "incline-barbell-bench-press/end", "phases": "lower-first" }
   },
   "detailRegion": "chest"
 }

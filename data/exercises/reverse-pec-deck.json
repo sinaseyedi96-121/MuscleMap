@@ -90,7 +90,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "reverse-pec-deck/start", "end": "reverse-pec-deck/end" }
+    "animation": { "start": "reverse-pec-deck/start", "end": "reverse-pec-deck/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

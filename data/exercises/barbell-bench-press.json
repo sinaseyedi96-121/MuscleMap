@@ -129,7 +129,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
+    "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end", "phases": "lower-first" }
   },
   "detailRegion": "chest"
 }

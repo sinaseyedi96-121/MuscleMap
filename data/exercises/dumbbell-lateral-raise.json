@@ -142,7 +142,7 @@
         "changes": "Cropped (including the black band at the bottom) and converted to WebP"
       }
     ],
-    "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end" }
+    "animation": { "start": "dumbbell-lateral-raise/start", "end": "dumbbell-lateral-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

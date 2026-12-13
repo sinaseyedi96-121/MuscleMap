@@ -110,7 +110,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "leg-curl/start", "end": "leg-curl/end" }
+    "animation": { "start": "leg-curl/start", "end": "leg-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "thigh-back"
 }

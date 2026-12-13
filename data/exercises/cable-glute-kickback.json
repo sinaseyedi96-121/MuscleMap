@@ -113,7 +113,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "cable-glute-kickback/start", "end": "cable-glute-kickback/end" }
+    "animation": { "start": "cable-glute-kickback/start", "end": "cable-glute-kickback/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }

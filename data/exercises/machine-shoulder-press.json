@@ -79,7 +79,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "machine-shoulder-press/start", "end": "machine-shoulder-press/end" }
+    "animation": { "start": "machine-shoulder-press/start", "end": "machine-shoulder-press/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

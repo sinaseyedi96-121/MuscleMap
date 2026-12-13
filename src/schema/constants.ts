@@ -112,3 +112,11 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const POSE_REF_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Photo path relative to data/photos: "<exercise-id>/<file>.webp" */
 export const PHOTO_SRC_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:[-_.][a-z0-9]+)*\.webp$/;
+
+/**
+ * Which half of an exercise's start → end loop does what. lift-first: start → end is the concentric (lifting) phase;
+ * lower-first: start → end is the eccentric (lowering) phase; hold: getting into an isometric hold (plank);
+ * trunk-hold: the limbs move while the trunk holds still (bird dog, Pallof press).
+ */
+export const MOVEMENT_PHASES = ['lift-first', 'lower-first', 'hold', 'trunk-hold'] as const;
+export type MovementPhases = (typeof MOVEMENT_PHASES)[number];

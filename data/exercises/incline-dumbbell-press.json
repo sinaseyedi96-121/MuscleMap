@@ -131,7 +131,7 @@
         "changes": "Cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "incline-dumbbell-press/start", "end": "incline-dumbbell-press/end" }
+    "animation": { "start": "incline-dumbbell-press/start", "end": "incline-dumbbell-press/end", "phases": "lower-first" }
   },
   "detailRegion": "chest"
 }

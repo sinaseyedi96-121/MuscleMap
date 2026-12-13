@@ -112,7 +112,7 @@
         "changes": "Downloaded the original from Unsplash, blurred the machine maker logo and a small shirt logo, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "leg-extension/start", "end": "leg-extension/end" }
+    "animation": { "start": "leg-extension/start", "end": "leg-extension/end", "phases": "lift-first" }
   },
   "detailRegion": "thigh-front"
 }

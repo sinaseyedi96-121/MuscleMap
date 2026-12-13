@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "hip-abduction-machine/start", "end": "hip-abduction-machine/end" }
+    "animation": { "start": "hip-abduction-machine/start", "end": "hip-abduction-machine/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }

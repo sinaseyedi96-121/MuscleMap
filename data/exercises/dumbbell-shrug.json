@@ -105,7 +105,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "dumbbell-shrug/start", "end": "dumbbell-shrug/end" }
+    "animation": { "start": "dumbbell-shrug/start", "end": "dumbbell-shrug/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

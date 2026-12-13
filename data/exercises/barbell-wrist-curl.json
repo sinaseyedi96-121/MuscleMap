@@ -98,7 +98,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end" },
+    "animation": { "start": "barbell-wrist-curl/start", "end": "barbell-wrist-curl/end", "phases": "lift-first" },
     "cover": { "pose": "barbell-wrist-curl/end", "view": "three-quarter" },
     "handsFirst": true
   },

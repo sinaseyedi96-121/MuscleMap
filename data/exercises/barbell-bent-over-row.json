@@ -100,7 +100,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-bent-over-row/start", "end": "barbell-bent-over-row/end" }
+    "animation": { "start": "barbell-bent-over-row/start", "end": "barbell-bent-over-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

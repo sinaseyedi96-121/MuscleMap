@@ -90,7 +90,7 @@
         "changes": "Downloaded the original from Pexels, cropped (removing a branded water bottle), resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "plank/start", "end": "plank/end" }
+    "animation": { "start": "plank/start", "end": "plank/end", "phases": "hold" }
   },
   "detailRegion": "core"
 }

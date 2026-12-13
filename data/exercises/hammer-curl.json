@@ -121,7 +121,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end" }
+    "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

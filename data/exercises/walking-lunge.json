@@ -93,7 +93,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "walking-lunge/start", "end": "walking-lunge/end" }
+    "animation": { "start": "walking-lunge/start", "end": "walking-lunge/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

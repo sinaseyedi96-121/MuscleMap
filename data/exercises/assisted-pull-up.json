@@ -102,7 +102,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "assisted-pull-up/start", "end": "assisted-pull-up/end" }
+    "animation": { "start": "assisted-pull-up/start", "end": "assisted-pull-up/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

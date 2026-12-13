@@ -123,7 +123,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" }
+    "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

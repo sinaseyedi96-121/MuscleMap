@@ -93,7 +93,7 @@
         "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end" },
+    "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end", "phases": "lower-first" },
     "cover": { "pose": "ab-wheel-rollout/end", "view": "side" }
   },
   "detailRegion": "core"

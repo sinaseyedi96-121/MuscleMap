@@ -105,7 +105,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
+    "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

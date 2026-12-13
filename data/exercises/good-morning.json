@@ -99,7 +99,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "good-morning/start", "end": "good-morning/end" }
+    "animation": { "start": "good-morning/start", "end": "good-morning/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-back"
 }

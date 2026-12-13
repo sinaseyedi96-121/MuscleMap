@@ -81,7 +81,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "nordic-hamstring-curl/start", "end": "nordic-hamstring-curl/end" }
+    "animation": { "start": "nordic-hamstring-curl/start", "end": "nordic-hamstring-curl/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-back"
 }

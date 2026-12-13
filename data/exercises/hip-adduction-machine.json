@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "hip-adduction-machine/start", "end": "hip-adduction-machine/end" }
+    "animation": { "start": "hip-adduction-machine/start", "end": "hip-adduction-machine/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }

@@ -99,7 +99,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "machine-row/start", "end": "machine-row/end" }
+    "animation": { "start": "machine-row/start", "end": "machine-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

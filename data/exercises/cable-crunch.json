@@ -80,7 +80,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "cable-crunch/start", "end": "cable-crunch/end" }
+    "animation": { "start": "cable-crunch/start", "end": "cable-crunch/end", "phases": "lift-first" }
   },
   "detailRegion": "core"
 }

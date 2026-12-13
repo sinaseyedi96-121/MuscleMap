@@ -111,7 +111,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end" }
+    "animation": { "start": "dumbbell-triceps-kickback/start", "end": "dumbbell-triceps-kickback/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

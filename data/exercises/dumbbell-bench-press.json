@@ -134,7 +134,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end" }
+    "animation": { "start": "dumbbell-bench-press/start", "end": "dumbbell-bench-press/end", "phases": "lower-first" }
   },
   "detailRegion": "chest"
 }

@@ -132,7 +132,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end" }
+    "animation": { "start": "barbell-overhead-press/start", "mid": "barbell-overhead-press/mid", "end": "barbell-overhead-press/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

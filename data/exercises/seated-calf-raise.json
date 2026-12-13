@@ -110,7 +110,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "seated-calf-raise/start", "end": "seated-calf-raise/end" }
+    "animation": { "start": "seated-calf-raise/start", "end": "seated-calf-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "lower-leg"
 }

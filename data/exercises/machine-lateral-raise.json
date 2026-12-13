@@ -80,7 +80,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "machine-lateral-raise/start", "end": "machine-lateral-raise/end" }
+    "animation": { "start": "machine-lateral-raise/start", "end": "machine-lateral-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

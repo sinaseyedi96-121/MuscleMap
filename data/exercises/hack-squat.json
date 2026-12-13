@@ -115,7 +115,7 @@
         "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "hack-squat/start", "end": "hack-squat/end" }
+    "animation": { "start": "hack-squat/start", "end": "hack-squat/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

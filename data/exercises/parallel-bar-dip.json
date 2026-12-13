@@ -79,7 +79,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "parallel-bar-dip/start", "end": "parallel-bar-dip/end" }
+    "animation": { "start": "parallel-bar-dip/start", "end": "parallel-bar-dip/end", "phases": "lower-first" }
   },
   "detailRegion": "chest"
 }

@@ -103,7 +103,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end" }
+    "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

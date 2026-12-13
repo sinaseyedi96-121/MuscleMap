@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "back-extension-45/start", "mid": "back-extension-45/mid", "end": "back-extension-45/end" }
+    "animation": { "start": "back-extension-45/start", "mid": "back-extension-45/mid", "end": "back-extension-45/end", "phases": "lift-first" }
   },
   "detailRegion": "lower-back"
 }

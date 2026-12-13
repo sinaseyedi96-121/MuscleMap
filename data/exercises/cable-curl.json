@@ -112,7 +112,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "cable-curl/start", "end": "cable-curl/end" }
+    "animation": { "start": "cable-curl/start", "end": "cable-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

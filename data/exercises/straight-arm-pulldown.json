@@ -98,7 +98,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "straight-arm-pulldown/start", "end": "straight-arm-pulldown/end" }
+    "animation": { "start": "straight-arm-pulldown/start", "end": "straight-arm-pulldown/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

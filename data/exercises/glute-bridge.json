@@ -113,7 +113,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "glute-bridge/start", "end": "glute-bridge/end" }
+    "animation": { "start": "glute-bridge/start", "end": "glute-bridge/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }

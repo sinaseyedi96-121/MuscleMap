@@ -113,6 +113,33 @@ test('biomechanics and evidence details open for everyone, with no mode switch',
   expect(await page.evaluate(() => localStorage.getItem('musclemap.mode'))).toBeNull();
 });
 
+test('playback: the timeline scrubs and pauses, steps move frames, tempo and speed change', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-back-squat');
+  const anim = page.locator('.pose-anim');
+  const slider = anim.locator('.phase-slider');
+  await expect(slider).toBeVisible();
+  // The squat lowers first: early in the repetition is eccentric.
+  await slider.fill('100');
+  await expect(anim.getByRole('button', { name: 'Play the animation' })).toBeVisible();
+  await expect(anim.locator('.phase-now')).toContainText('eccentric');
+  await slider.fill('700');
+  await expect(anim.locator('.phase-now')).toContainText('concentric');
+  const before = await anim.locator('.pose-live').innerHTML();
+  await anim.getByRole('button', { name: 'Step forward one frame' }).click();
+  expect(await anim.locator('.pose-live').innerHTML()).not.toBe(before);
+  await anim.getByLabel('Tempo').selectOption('slow-lower');
+  await anim.getByLabel('Speed').selectOption('0.25');
+  await expect(anim.getByLabel('Tempo')).toHaveValue('slow-lower');
+});
+
+test('a plank has no tempo choice and names the isometric hold', async ({ page }) => {
+  await page.goto('./#/exercise/plank');
+  const anim = page.locator('.pose-anim');
+  await anim.locator('.phase-slider').fill('500');
+  await expect(anim.locator('.phase-now')).toContainText('isometric');
+  await expect(anim.getByLabel('Tempo')).toHaveCount(0);
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('the animation shows start and end side by side, with a play button', async ({ page }) => {

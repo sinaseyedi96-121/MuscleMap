@@ -104,3 +104,125 @@
     width: 150px;
   }
 }
+
+/* ------------------------------------------------------------------ playback (timeline, phase, tempo) */
+:root {
+  --phase-concentric: #72f5e6;
+  --phase-eccentric: #b28cff;
+  --phase-pause: #5b6472;
+  --phase-setup: #3a414d;
+  --phase-hold: #ffa94d;
+  --phase-trunk: #ffa94d;
+}
+.playback {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+.phase-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  min-height: 4.2em;
+  font-size: 0.9375rem;
+}
+@media (min-width: 720px) {
+  .phase-now {
+    min-height: 2.8em;
+  }
+}
+.phase-breath {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.phase-dot {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: var(--phase-dot, var(--phase-pause));
+  flex: none;
+}
+.phase-concentric { --phase-dot: var(--phase-concentric); }
+.phase-eccentric { --phase-dot: var(--phase-eccentric); }
+.phase-pause { --phase-dot: var(--phase-pause); }
+.phase-setup { --phase-dot: var(--phase-setup); }
+.phase-hold { --phase-dot: var(--phase-hold); }
+.phase-trunk { --phase-dot: var(--phase-trunk); }
+.phase-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.phase-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text-strong);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.phase-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-strong);
+  border: 3px solid var(--bg);
+}
+.phase-slider:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.phase-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.phase-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-btns {
+  display: inline-flex;
+  gap: 4px;
+}
+.pb-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.pb-select select {
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 0 8px;
+  font: inherit;
+  max-width: 15em;
+}
+.phase-explain dl {
+  margin: 0;
+}
+.phase-explain dt {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.phase-explain dd {
+  margin: 0 0 8px;
+}

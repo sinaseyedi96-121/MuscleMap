@@ -130,7 +130,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end" }
+    "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "lower-leg"
 }

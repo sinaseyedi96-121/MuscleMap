@@ -99,7 +99,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "pec-deck/start", "end": "pec-deck/end" }
+    "animation": { "start": "pec-deck/start", "end": "pec-deck/end", "phases": "lift-first" }
   },
   "detailRegion": "chest"
 }

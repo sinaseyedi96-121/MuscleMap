@@ -79,7 +79,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "bulgarian-split-squat/start", "end": "bulgarian-split-squat/end" }
+    "animation": { "start": "bulgarian-split-squat/start", "end": "bulgarian-split-squat/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

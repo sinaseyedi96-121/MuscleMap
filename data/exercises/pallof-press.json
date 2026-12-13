@@ -60,7 +60,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "pallof-press/start", "end": "pallof-press/end" }
+    "animation": { "start": "pallof-press/start", "end": "pallof-press/end", "phases": "trunk-hold" }
   },
   "detailRegion": "core"
 }

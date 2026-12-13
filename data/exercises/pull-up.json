@@ -124,7 +124,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "pull-up/start", "mid": "pull-up/mid", "end": "pull-up/end" }
+    "animation": { "start": "pull-up/start", "mid": "pull-up/mid", "end": "pull-up/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

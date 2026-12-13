@@ -99,7 +99,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end" }
+    "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

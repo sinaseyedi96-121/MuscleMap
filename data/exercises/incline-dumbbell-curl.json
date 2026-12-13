@@ -77,7 +77,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "incline-dumbbell-curl/start", "end": "incline-dumbbell-curl/end" }
+    "animation": { "start": "incline-dumbbell-curl/start", "end": "incline-dumbbell-curl/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-arm"
 }

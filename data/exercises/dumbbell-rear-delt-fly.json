@@ -109,7 +109,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/end" }
+    "animation": { "start": "dumbbell-rear-delt-fly/start", "end": "dumbbell-rear-delt-fly/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

@@ -112,7 +112,7 @@
         "changes": "Downloaded the original from Unsplash, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "crunch/start", "end": "crunch/end" }
+    "animation": { "start": "crunch/start", "end": "crunch/end", "phases": "lift-first" }
   },
   "detailRegion": "core"
 }

@@ -128,7 +128,7 @@
         "changes": "Cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "lat-pulldown/start", "end": "lat-pulldown/end" }
+    "animation": { "start": "lat-pulldown/start", "end": "lat-pulldown/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

@@ -101,7 +101,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "dumbbell-step-up/start", "end": "dumbbell-step-up/end" }
+    "animation": { "start": "dumbbell-step-up/start", "end": "dumbbell-step-up/end", "phases": "lift-first" }
   },
   "detailRegion": "thigh-front"
 }

@@ -98,7 +98,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "cable-pull-through/start", "end": "cable-pull-through/end" }
+    "animation": { "start": "cable-pull-through/start", "end": "cable-pull-through/end", "phases": "lower-first" }
   },
   "detailRegion": "hip"
 }

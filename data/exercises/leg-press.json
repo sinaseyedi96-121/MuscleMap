@@ -121,7 +121,7 @@
         "changes": "Downloaded the original from Unsplash, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "leg-press/start", "end": "leg-press/end" },
+    "animation": { "start": "leg-press/start", "end": "leg-press/end", "phases": "lower-first" },
     "cover": { "pose": "leg-press/end", "view": "side" }
   },
   "detailRegion": "thigh-front"

@@ -134,7 +134,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "dumbbell-overhead-triceps-extension/start", "end": "dumbbell-overhead-triceps-extension/end" },
+    "animation": { "start": "dumbbell-overhead-triceps-extension/start", "end": "dumbbell-overhead-triceps-extension/end", "phases": "lower-first" },
     "cover": { "pose": "dumbbell-overhead-triceps-extension/end", "view": "side" }
   },
   "detailRegion": "upper-arm"

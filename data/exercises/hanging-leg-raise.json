@@ -115,7 +115,7 @@
         "changes": "Downloaded the original from Pexels, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/end" }
+    "animation": { "start": "hanging-leg-raise/start", "end": "hanging-leg-raise/end", "phases": "lift-first" }
   },
   "detailRegion": "core"
 }

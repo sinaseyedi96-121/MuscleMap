@@ -119,7 +119,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "side-plank/start", "end": "side-plank/end" },
+    "animation": { "start": "side-plank/start", "end": "side-plank/end", "phases": "hold" },
     "cover": { "pose": "side-plank/end", "view": "front" }
   },
   "detailRegion": "core"

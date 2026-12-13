@@ -111,7 +111,7 @@
         "changes": "Converted to WebP"
       }
     ],
-    "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end" }
+    "animation": { "start": "one-arm-dumbbell-row/start", "end": "one-arm-dumbbell-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

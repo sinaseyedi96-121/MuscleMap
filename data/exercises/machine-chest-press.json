@@ -121,7 +121,7 @@
         "changes": "Downloaded the original from Pexels, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end" }
+    "animation": { "start": "machine-chest-press/start", "end": "machine-chest-press/end", "phases": "lift-first" }
   },
   "detailRegion": "chest"
 }

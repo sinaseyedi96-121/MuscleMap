@@ -98,7 +98,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "barbell-hip-thrust/start", "end": "barbell-hip-thrust/end" }
+    "animation": { "start": "barbell-hip-thrust/start", "end": "barbell-hip-thrust/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }

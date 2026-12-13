@@ -98,7 +98,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "goblet-squat/start", "end": "goblet-squat/end" }
+    "animation": { "start": "goblet-squat/start", "end": "goblet-squat/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

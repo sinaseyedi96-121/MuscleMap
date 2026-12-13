@@ -186,7 +186,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end" }
+    "animation": { "start": "barbell-back-squat/start", "end": "barbell-back-squat/end", "phases": "lower-first" }
   },
   "detailRegion": "thigh-front"
 }

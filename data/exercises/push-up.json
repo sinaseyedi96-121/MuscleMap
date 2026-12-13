@@ -171,7 +171,7 @@
         "changes": "Downloaded the original from Unsplash, cropped, resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" },
+    "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end", "phases": "lower-first" },
     "cover": { "pose": "push-up/start", "view": "three-quarter" }
   },
   "detailRegion": "chest"

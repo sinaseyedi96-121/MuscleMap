@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "lying-triceps-extension/start", "end": "lying-triceps-extension/end" }
+    "animation": { "start": "lying-triceps-extension/start", "end": "lying-triceps-extension/end", "phases": "lower-first" }
   },
   "detailRegion": "upper-arm"
 }

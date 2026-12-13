@@ -99,7 +99,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end" }
+    "animation": { "start": "cable-woodchop/start", "end": "cable-woodchop/end", "phases": "lift-first" }
   },
   "detailRegion": "core"
 }

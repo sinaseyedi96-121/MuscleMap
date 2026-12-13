@@ -105,7 +105,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end" }
+    "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end", "phases": "lower-first" }
   },
   "detailRegion": "upper-back"
 }

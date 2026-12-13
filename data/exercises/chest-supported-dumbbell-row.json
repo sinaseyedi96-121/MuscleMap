@@ -92,7 +92,7 @@
         "changes": "Resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "chest-supported-dumbbell-row/start", "end": "chest-supported-dumbbell-row/end" }
+    "animation": { "start": "chest-supported-dumbbell-row/start", "end": "chest-supported-dumbbell-row/end", "phases": "lift-first" }
   },
   "detailRegion": "upper-back"
 }

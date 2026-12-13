@@ -78,7 +78,7 @@
   },
   "media": {
     "photos": [],
-    "animation": { "start": "face-pull/start", "mid": "face-pull/mid", "end": "face-pull/end" }
+    "animation": { "start": "face-pull/start", "mid": "face-pull/mid", "end": "face-pull/end", "phases": "lift-first" }
   },
   "detailRegion": "shoulder"
 }

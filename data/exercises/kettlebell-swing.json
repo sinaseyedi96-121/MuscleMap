@@ -134,7 +134,7 @@
         "changes": "Downloaded the original from Pexels, cropped (removing a pillar with gym lettering), resized to 1200 px wide and converted to WebP"
       }
     ],
-    "animation": { "start": "kettlebell-swing/start", "end": "kettlebell-swing/end" }
+    "animation": { "start": "kettlebell-swing/start", "end": "kettlebell-swing/end", "phases": "lift-first" }
   },
   "detailRegion": "hip"
 }
