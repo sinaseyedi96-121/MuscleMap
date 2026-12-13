@@ -124,9 +124,9 @@ function VariationCard({
           ))
         )}
         {keyframes ? (
-          <VariationAnimation keyframes={keyframes} camera={camera} hands={hands} title={en.variations.animationLabel(v.label)} />
+          <VariationAnimation keyframes={keyframes} camera={camera} hands={hands} muscles={roles} title={en.variations.animationLabel(v.label)} />
         ) : (
-          pose && <VariationPose pose={pose} camera={camera} hands={hands} title={en.variations.poseLabel(v.label)} />
+          pose && <VariationPose pose={pose} camera={camera} hands={hands} muscles={roles} title={en.variations.poseLabel(v.label)} />
         )}
       </div>
       <h4 className="var-label">{v.label}</h4>

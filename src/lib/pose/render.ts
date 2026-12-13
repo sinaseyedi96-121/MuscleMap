@@ -1,9 +1,10 @@
-import type { PoseJoint } from '../../schema/constants';
+import type { PoseJoint, Role } from '../../schema/constants';
 import type { Mark, PointRef, Pose, Prop } from '../../schema/pose';
 import { basisOf, project, sameCamera, type Basis, type Camera } from './camera';
 import { add, angleDelta, fmt, hullIndices, norm, perp, scale, sub, type Vec } from './geometry';
 import { normalizePose, plateRadius, resolvePoint, type NormalizedPose } from './normalize';
 import { DEPTH_SHADE_SPAN, LIMB_WIDTH as W, mixColor, POSE_COLORS as C } from './style';
+import { DEEP_MUSCLES, limbFrames, limbPatches, MUSCLE_BASE, MUSCLE_FILL, muscleDefs, torsoPatches, torsoSections, type LimbSeg, type PaintedPatch } from './muscles';
 import { anyPerp3, cross3, dist3, dot3, len3, lerp3, madd3, mid3, mul3, norm3, reject3, sub3, type V3 } from './vec3';
 
 export interface Ring {
@@ -32,6 +33,11 @@ export interface RenderOptions {
   className?: string;
   /** Draw the marks (arrows, lines, angles, labels). Default: only when the camera is the pose's default camera. */
   marks?: boolean;
+  /**
+   * Paint the muscles on the figure, colored by role like the body maps (primary red, secondary hatching,
+   * stabilizer dots, others gray). Deep muscles are shown only when they have a role. Omit for the plain figure.
+   */
+  muscles?: Readonly<Record<string, Role>>;
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -423,6 +429,32 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
   };
   const meanDepth = (ps: V3[]) => ps.reduce((s, p) => s + depth(p), 0) / ps.length;
 
+  // ---- muscle painting ---------------------------------------------------------------------
+  const roles = opts.muscles;
+  const showMuscle = (id: string) => !DEEP_MUSCLES.has(id) || Boolean(roles?.[id]);
+  const patchSvg = (list: PaintedPatch[]) =>
+    list
+      .map(
+        (pp) =>
+          `<polygon points="${pp.pts.map(S).map(pt).join(' ')}" fill="${MUSCLE_FILL[roles?.[pp.muscle] ?? 'off']}" stroke="${MUSCLE_BASE.line}" stroke-width="0.35" stroke-linejoin="round"${pp.deep ? ' fill-opacity="0.8" stroke-dasharray="1 0.8"' : ''}/>`,
+      )
+      .join('');
+  const darken = (ps: V3[]) => Math.min(0.45, (Math.max(0, shadeCentre - ps.reduce((s2, p) => s2 + dot3(p, shadeDir), 0) / ps.length) / DEPTH_SHADE_SPAN) * 0.45);
+  /** A limb with its muscles: outline, then each segment far to near with its patches, then depth shading. */
+  const muscleLimb = (segs: { a: V3; b: V3; w: number; seg?: LimbSeg }[], frames: Record<LimbSeg, ReturnType<typeof limbFrames>[LimbSeg]>, all: V3[]) => {
+    const o = W.outline;
+    let g = '';
+    for (const x of segs) g += line(S(x.a), S(x.b), x.w + 2 * o, C.outline);
+    const order = [...segs].sort((p, q) => depth(mid3(p.a, p.b)) - depth(mid3(q.a, q.b)));
+    for (const x of order) {
+      g += line(S(x.a), S(x.b), x.w, MUSCLE_BASE.near);
+      if (x.seg) g += patchSvg(limbPatches(x.seg, frames[x.seg], toCam, showMuscle));
+    }
+    const k = darken(all);
+    if (k > 0.01) for (const x of segs) g += line(S(x.a), S(x.b), x.w, '#000', ` stroke-opacity="${fmt(k)}"`);
+    return `<g>${g}</g>`;
+  };
+
   // ---- limbs -------------------------------------------------------------------------
   for (const side of ['R', 'L'] as const) {
     const sh = J[`shoulder${side}`];
@@ -436,7 +468,15 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
       [S(el), S(wr), W.forearm],
     ];
     if (!hand) segs.push([S(wr), S(hd), W.hand]);
-    push(d + LIMB_BIAS, capsules(segs, [], shadeOf([sh, el, wr, hd])));
+    if (roles) {
+      const fr = limbFrames(J, pose.palms[side], side);
+      const ms = [
+        { a: sh, b: el, w: W.upperArm, seg: 'upperArm' as const },
+        { a: el, b: wr, w: W.forearm, seg: 'forearm' as const },
+        ...(hand ? [] : [{ a: wr, b: hd, w: W.hand }]),
+      ];
+      push(d + LIMB_BIAS, muscleLimb(ms, fr, [sh, el, wr, hd]));
+    } else push(d + LIMB_BIAS, capsules(segs, [], shadeOf([sh, el, wr, hd])));
     if (hand) {
       // The hand is its own part, so it can sit in front of or behind a bar or handle as it should.
       const fill = shadeOf([wr, hd]);
@@ -469,6 +509,23 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     const sole = norm3(reject3(sub3(an, kn), f));
     const heel = madd3(madd3(an, f, -3.5), sole, 4.5);
     const d = meanDepth([hp, kn, an, to]);
+    if (roles) {
+      const fr = limbFrames(J, undefined, side);
+      push(
+        d + LIMB_BIAS,
+        muscleLimb(
+          [
+            { a: hp, b: kn, w: W.thigh, seg: 'thigh' },
+            { a: kn, b: an, w: W.shank, seg: 'shank' },
+            { a: heel, b: an, w: W.foot + 1 },
+            { a: heel, b: to, w: W.foot },
+          ],
+          fr,
+          [hp, kn, an, to],
+        ),
+      );
+      continue;
+    }
     push(
       d + LIMB_BIAS,
       capsules(
@@ -486,22 +543,7 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
 
   // ---- torso: elliptical cross-sections along the spine, hull of each neighbouring pair ----
   {
-    const lt = norm3(sub3(J.shoulderL, J.shoulderR));
-    const lb = norm3(sub3(J.hipL, J.hipR));
-    const shHalf = dist3(J.shoulderL, J.shoulderR) / 2;
-    const hipHalf = dist3(J.hipL, J.hipR) / 2;
-    const tN = norm3(sub3(J.neck, J.thorax));
-    const tT = norm3(sub3(J.neck, J.lumbar));
-    const tL = norm3(sub3(J.thorax, J.pelvis));
-    const tP = norm3(sub3(J.lumbar, J.pelvis));
-    const sections: [V3, V3, V3, number, number][] = [
-      [madd3(J.neck, tN, 1), tN, lt, 6.5, 8],
-      [madd3(mid3(J.shoulderR, J.shoulderL), tN, -2.5), tN, lt, shHalf + 4, 10.5],
-      [J.thorax, tT, lt, 14.5, 14],
-      [J.lumbar, tL, norm3(lerp3(lt, lb, 0.5)), 12.5, 12],
-      [J.pelvis, tP, lb, hipHalf + 7.5, 13],
-      [madd3(J.pelvis, tP, -8), tP, lb, hipHalf + 3, 10],
-    ];
+    const sections = torsoSections(J);
     const rings = sections.map(([c, u, leftRef, a, b]) => {
       const l = norm3(reject3(leftRef, u));
       const fwd = cross3(l, u);
@@ -515,7 +557,8 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     const o = W.outline;
     let s = '';
     for (const p of polys) s += polygon(p, C.outline, C.outline, 2 * o);
-    for (const p of polys) s += `<polygon points="${p.map(pt).join(' ')}" fill="${C.torso}"/>`;
+    for (const p of polys) s += `<polygon points="${p.map(pt).join(' ')}" fill="${roles ? MUSCLE_BASE.near : C.torso}"/>`;
+    if (roles) for (const side of ['R', 'L'] as const) s += patchSvg(torsoPatches(sections, toCam, side, showMuscle));
     push(meanDepth(sections.map((x) => x[0])), `<g>${s}</g>`);
   }
 
@@ -524,7 +567,7 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     const a = norm3(sub3(J.head, J.neck));
     const l = norm3(reject3(sub3(J.shoulderL, J.shoulderR), a));
     const fwd = cross3(l, a);
-    let s = capsules([[S(J.neck), S(J.head), W.neck]], [[S(J.head), W.headRadius]], C.near);
+    let s = capsules([[S(J.neck), S(J.head), W.neck]], [[S(J.head), W.headRadius]], roles ? MUSCLE_BASE.near : C.near);
     for (const sgn of [-1, 1]) {
       const off = madd3(madd3(mul3(fwd, 6.3), a, 2), l, sgn * 3.2);
       if (dot3(off, toCam) > 0.5) s += circle(S(madd3(J.head, off, 1)), 1.7, C.outline);
@@ -866,6 +909,6 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
   const title = opts.title ? `<title>${esc(opts.title)}</title>` : '';
   const aria = opts.title ? ` role="img" aria-label="${esc(opts.title)}"` : ' aria-hidden="true"';
   const cls = opts.className ? ` class="${esc(opts.className)}"` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(fmt).join(' ')}"${aria}${cls}>${title}${out.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(fmt).join(' ')}"${aria}${cls}>${title}${roles ? muscleDefs() : ''}${out.join('')}</svg>`;
 }
 

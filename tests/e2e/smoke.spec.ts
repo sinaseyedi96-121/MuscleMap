@@ -166,6 +166,16 @@ test('my week: add from an exercise page and the planner, see coverage, keep it 
   await expect(page.locator('.plan-entry')).toHaveCount(0);
 });
 
+test('the animation shows the muscles in role colors, and the switch hides them', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-curl');
+  const anim = page.locator('.pose-anim');
+  await expect(anim.locator('.pose-live polygon[fill="#E8442E"]').first()).toBeAttached();
+  const sw = anim.getByRole('switch', { name: 'Show muscles' });
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
+  await sw.click();
+  await expect(anim.locator('.pose-live polygon[fill="#E8442E"]')).toHaveCount(0);
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('the animation shows start and end side by side, with a play button', async ({ page }) => {

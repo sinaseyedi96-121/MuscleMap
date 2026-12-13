@@ -251,3 +251,7 @@ All user-facing strings live in `src/i18n/en.ts`. Do not hard-code text in compo
 - Code: MIT (`LICENSE`).
 - Original illustrations, pose figures, text and data: CC BY 4.0 (`LICENSE-CONTENT`).
 - Third-party photos keep their own licenses, listed in `CREDITS.md`.
+
+### Muscles on the 3D figure
+
+The animation and variation figures paint every muscle on the mannequin in its role color. Each muscle's shape is a patch in `src/lib/pose/muscles.ts` (`MUSCLE_PATCHES`): the segment it sits on (upper arm, forearm, thigh, shank or torso), a range along it and an angle range around it (0° front, 90° the side's own lateral, 180° back, −90° medial). A new muscle in `data/muscles.json` needs a patch there, and a deep one also goes in `DEEP_MUSCLES`; `npm test` checks both. The shapes are deliberately simple: they show where a muscle is, not its anatomy.

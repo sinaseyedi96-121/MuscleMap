@@ -278,6 +278,8 @@ export const en = {
     changes: 'Changes',
   },
   pose: {
+    musclesSwitch: 'Show muscles',
+    otherMuscles: 'Not a main worker',
     views: 'View',
     view: { front: 'Front', side: 'Side', back: 'Back', top: 'Top', 'three-quarter': '3/4' } as Record<'front' | 'side' | 'back' | 'top' | 'three-quarter', string>,
     viewLabel: { front: 'Show from the front', side: 'Show from the side', back: 'Show from behind', top: 'Show from above', 'three-quarter': 'Show at an angle, a little from above' } as Record<

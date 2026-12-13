@@ -3,7 +3,7 @@ import { en } from '../i18n/en';
 import type { Exercise, Mistake } from '../schema/exercise';
 import type { PoseView } from '../schema/pose';
 import { hasPose, poses } from '../data/poses';
-import { useInView, usePageVisible, useReducedMotion } from '../lib/hooks';
+import { useInView, usePageVisible, useReducedMotion, useSessionState } from '../lib/hooks';
 import {
   clampPitch,
   defaultFocus,
@@ -32,7 +32,23 @@ import {
   type Ring,
   type TempoId,
 } from '../lib/pose';
-import { More } from './ui';
+import { More, RoleSwatch, Switch } from './ui';
+import { roleMap } from '../data/exercises';
+import type { Role } from '../schema/constants';
+
+/** Key to the muscle colors on the 3D figure (the same code as the body maps). */
+function FigureLegend() {
+  return (
+    <ul className="legend legend-inline fig-legend" aria-label={en.legend.title}>
+      {(['primary', 'secondary', 'stabilizer', 'off'] as const).map((k) => (
+        <li key={k} className="legend-key">
+          <RoleSwatch kind={k} />
+          {k === 'off' ? en.pose.otherMuscles : en.roles[k]}
+        </li>
+      ))}
+    </ul>
+  );
+}
 import '../styles/pose.css';
 
 const PAD = 6; // renderPoseSvg's default padding
@@ -242,6 +258,7 @@ export function PoseFigure({
   title,
   className,
   camera,
+  muscles,
 }: {
   pose: NormalizedPose;
   bounds: Bounds;
@@ -249,8 +266,9 @@ export function PoseFigure({
   title: string;
   className?: string;
   camera?: Camera;
+  muscles?: Readonly<Record<string, Role>>;
 }) {
-  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title, camera }), [pose, bounds, rings, title, camera]);
+  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title, camera, muscles }), [pose, bounds, rings, title, camera, muscles]);
   return <div className={['pose', className].filter(Boolean).join(' ')} style={{ aspectRatio: cssAspect(bounds) }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
@@ -278,6 +296,9 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const playing = choice ? choice === 'play' : !reduced;
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [tempoId, setTempoId] = useState<TempoId>('steady');
+  const [showMuscles, setShowMuscles] = useSessionState('figure.muscles', true);
+  const roles = useMemo(() => roleMap(exercise), [exercise]);
+  const muscles = showMuscles ? roles : undefined;
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLInputElement>(null);
@@ -302,16 +323,16 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const showStatic = reduced && !playing;
 
   // The loop reads the latest camera, bounds and plan from refs, so turning the figure never restarts it.
-  const live = useRef({ camera, bounds, plan });
-  live.current = { camera, bounds, plan };
+  const live = useRef({ camera, bounds, plan, muscles });
+  live.current = { camera, bounds, plan, muscles };
 
   /** Draw the figure at the current phase, move the timeline and name the part of the repetition. */
   const draw = useCallback(() => {
     const host = svgRef.current;
-    const { camera: c, bounds: b, plan: pl } = live.current;
+    const { camera: c, bounds: b, plan: pl, muscles: m } = live.current;
     if (!host || !keyframes || !b) return;
     const at = planAt(pl, phase.current);
-    host.innerHTML = renderPoseSvg(poseAtProgress(keyframes, at.progress), { bounds: b, title, camera: c });
+    host.innerHTML = renderPoseSvg(poseAtProgress(keyframes, at.progress), { bounds: b, title, camera: c, muscles: m });
     if (sliderRef.current) sliderRef.current.value = String(Math.round(phase.current * 1000));
     setSegIndex((i) => (i === at.index ? i : at.index));
   }, [keyframes, title]);
@@ -340,7 +361,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   useEffect(() => {
     if (!keyframes || !bounds || showStatic || (playing && inView && visible)) return;
     draw();
-  }, [camera, bounds, plan]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [camera, bounds, plan, muscles]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pauseAt = (p: number) => {
     phase.current = ((p % 1) + 1) % 1;
@@ -369,11 +390,11 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
         {showStatic ? (
           <div className="pose-static">
             <figure>
-              <PoseFigure pose={keyframes.start} bounds={bounds} camera={camera} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
+              <PoseFigure pose={keyframes.start} bounds={bounds} camera={camera} muscles={muscles} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
               <figcaption>{en.exercise.startPosition}</figcaption>
             </figure>
             <figure>
-              <PoseFigure pose={keyframes.end} bounds={bounds} camera={camera} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
+              <PoseFigure pose={keyframes.end} bounds={bounds} camera={camera} muscles={muscles} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
               <figcaption>{en.exercise.endPosition}</figcaption>
             </figure>
           </div>
@@ -381,6 +402,10 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           <div className="pose pose-live" ref={svgRef} style={{ aspectRatio: cssAspect(bounds) }} />
         )}
       </Turntable>
+      <div className="fig-muscles">
+        <Switch checked={showMuscles} onChange={setShowMuscles} label={en.pose.musclesSwitch} />
+        {showMuscles && <FigureLegend />}
+      </div>
       {!showStatic && (
         <div className="playback">
           <p className={`phase-now phase-${segment.kind}`} aria-live="polite">
@@ -577,10 +602,10 @@ export function useVariationCamera(
 }
 
 /** One variation's still pose figure, framed on its own in the shared camera. */
-export function VariationPose({ pose, camera, title, hands = false }: { pose: NormalizedPose; camera: Camera; title: string; hands?: boolean }) {
+export function VariationPose({ pose, camera, title, hands = false, muscles }: { pose: NormalizedPose; camera: Camera; title: string; hands?: boolean; muscles?: Readonly<Record<string, Role>> }) {
   const aspect = useMemo(() => aspectFor([pose], pose.camera), [pose]);
   const bounds = useMemo(() => frameFor([pose], camera, aspect, hands), [pose, camera, aspect, hands]);
-  return <PoseFigure className="var-pose" pose={pose} bounds={bounds} camera={camera} title={title} />;
+  return <PoseFigure className="var-pose" pose={pose} bounds={bounds} camera={camera} title={title} muscles={muscles} />;
 }
 
 /**
@@ -588,7 +613,19 @@ export function VariationPose({ pose, camera, title, hands = false }: { pose: No
  * clock, so the cards of a row move in step and compare frame by frame. Pauses off screen and in a hidden tab;
  * with reduced motion it shows the still figure instead.
  */
-export function VariationAnimation({ keyframes, camera, title, hands = false }: { keyframes: Keyframes; camera: Camera; title: string; hands?: boolean }) {
+export function VariationAnimation({
+  keyframes,
+  camera,
+  title,
+  hands = false,
+  muscles,
+}: {
+  keyframes: Keyframes;
+  camera: Camera;
+  title: string;
+  hands?: boolean;
+  muscles?: Readonly<Record<string, Role>>;
+}) {
   const reduced = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const inView = useInView(boxRef, '40px');
@@ -604,7 +641,7 @@ export function VariationAnimation({ keyframes, camera, title, hands = false }: 
     if (!host || reduced) return;
     const draw = (now: number) => {
       const { camera: c, bounds: b } = live.current;
-      host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, (now % LOOP_MS) / LOOP_MS), { bounds: b, title, camera: c });
+      host.innerHTML = renderPoseSvg(poseAtPhase(keyframes, (now % LOOP_MS) / LOOP_MS), { bounds: b, title, camera: c, muscles });
     };
     draw(performance.now());
     if (!inView || !visible) return;
@@ -619,9 +656,9 @@ export function VariationAnimation({ keyframes, camera, title, hands = false }: 
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [keyframes, reduced, inView, visible, title, camera, bounds]);
+  }, [keyframes, reduced, inView, visible, title, camera, bounds, muscles]);
 
-  if (reduced) return <PoseFigure className="var-pose" pose={keyframes.end} bounds={bounds} camera={camera} title={title} />;
+  if (reduced) return <PoseFigure className="var-pose" pose={keyframes.end} bounds={bounds} camera={camera} title={title} muscles={muscles} />;
   return <div className="pose var-pose pose-live" ref={boxRef} style={{ aspectRatio: cssAspect(bounds) }} />;
 }
 
