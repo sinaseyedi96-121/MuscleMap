@@ -51,6 +51,54 @@ You don't need to change any code: the app picks up new files by itself.
 
 `.github/workflows/deploy.yml` tests, builds and deploys the app on every push to `main`. You only need to set it up once: in the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**. The app is served under `/MuscleMap/`. If you rename the repository, change `base` in `vite.config.ts` to match.
 
+## Tasks and ideas
+
+**Status: planning only. Every item below is pending explicit approval from the project owner.**
+
+### Mandatory approval protocol for AI coding assistants
+
+Before implementing any task or idea in this section, an AI assistant (including ChatGPT, Codex, Claude Code, or any other coding agent) must ask the project owner for explicit approval of that specific task and its scope. Explain the proposed approach, affected files, dependencies/assets and licensing, expected effort, and relevant trade-offs. Wait for approval before editing code or data, downloading or importing assets, installing dependencies, or committing/pushing changes for the task. Approval of one task does not authorize another task or a broader scope. The checklist is a backlog, not an instruction to execute it. Keep current behavior intact until the corresponding change is approved. After approved implementation, report tests, limitations and changes; mark the task complete only after verification.
+
+### Product direction and interface
+
+- [ ] **Remove Beginner/Advanced modes.** Replace the global experience-level switch with one interface; make deep muscle views, biomechanics and evidence explanations available to everyone through optional panels or layer controls. Preserve existing educational content and review saved preferences and tests. Do not remove exercise-level difficulty metadata unless separately approved.
+- [ ] **Detailed, muscle-first anatomical 3D model.** Prototype a reusable articulated model with individual muscle heads, realistic shapes and visible fiber detail; prioritize superficial and exercise-relevant deep muscles. Facial realism, veins, arteries, nerves, internal organs and decorative anatomical detail are out of scope. Use a simple neutral head and only the skeletal structure required for movement and attachments. Evaluate Three.js/glTF and Blender, with correctly licensed assets such as Z-Anatomy or BodyParts3D; verify attribution and derivative-asset requirements before import.
+- [ ] **Separate tendon category and layer.** Add exercise-relevant tendons as distinct selectable structures with their own visibility toggle, neutral contrasting material, muscle/bone attachment information and, where feasible, synchronized motion. Do not classify tendons as primary, secondary or stabilizing muscles. Avoid unsupported tendon-force or injury-risk estimates.
+- [ ] **Animated muscle-role coloring.** Connect the existing exercise muscle IDs and motion data to the 3D model: primary red, secondary yellow, stabilizers blue, other muscles gray. Keep colors consistent with the existing body map. Retain rotation, zoom, camera presets, grip detail, equipment, variation comparisons and wrong-versus-right demonstrations. Distinguish muscle roles from measured activation.
+- [ ] **Muscle deformation.** Investigate visually plausible shortening, lengthening and bulging, including eccentric and isometric phases; separate illustrative geometry from physiological measurements. Do not invent activation percentages or muscle forces.
+- [ ] **Anatomical layer controls.** Provide superficial/deep muscle layers, isolation, transparency and optional tendon and skeletal views; keep the default focused on muscles, not a medical atlas.
+
+### Exercise learning and biomechanics
+
+- [ ] **Interactive exercise setup.** Add adjustable grip width/type, stance, elbow angle, bench inclination and cable height where appropriate. Update poses and qualitative muscle emphasis only when supported by evidence; define valid ranges and prevent implausible poses.
+- [ ] **Exercise phase and playback analysis.** Add pause, slow motion, frame stepping, a repetition timeline, concentric/eccentric/isometric explanations, breathing cues and configurable tempo where relevant.
+- [ ] **Biomechanics view.** Explore joint angles, external resistance directions, moment arms and leverage. Clearly distinguish calculated, estimated and illustrative quantities; validate assumptions and preserve evidence labels. Treat scientific muscle-force/activation simulation as a separate optional research task requiring explicit approval and validation.
+- [ ] **Personal workout muscle map.** Let users plan/log exercises, sets and repetitions (optionally load), and visualize weekly muscle coverage and possible gaps. Label any training-volume weighting as a heuristic, not a physiological measurement. Prefer local storage and preserve the no-account/no-tracking approach unless separately approved.
+- [ ] **Camera-based form analysis (later-stage idea).** Evaluate on-device pose estimation and comparison with reference movements; make feedback opt-in and limited to observable technique, with privacy and accuracy checks. Do not claim diagnosis or guaranteed injury prevention.
+
+### Suggested implementation and validation sequence (not authorized)
+
+- [ ] Audit existing animation/data interfaces and asset licenses; choose a prototype asset and renderer after approval.
+- [ ] Prototype the reusable rig and muscle-color mapping on barbell curl, squat, bench press and lat pulldown before expanding scope. Verify joint motion, equipment contacts, muscle mapping, camera views and visual quality.
+- [ ] Evaluate tendon and muscle deformation on the prototype; expand only after the owner reviews the results.
+- [ ] Extend validated animation support across all exercises, variations and mistake demonstrations. Preserve current renderer as a fallback until the replacement is proven.
+- [ ] Benchmark model size, loading time and mobile rendering performance; optimize meshes and textures, lazy-load assets, and run data validation, unit tests, build and desktop/mobile Playwright tests.
+
+### Competitor references for future review
+
+These are research references, not permission to copy proprietary models, code, animations or content. Review their actual capabilities and licenses before using any external asset.
+
+- [Muscle & Motion](https://www.muscleandmotion.com/strength-training-app/) — anatomical exercise animation, technique and biomechanics.
+- [ManyHand](https://manyhand.com/muscle-workout/) — interactive 3D exercises and muscle maps.
+- [MoveAnatomy](https://moveanatomy.com/) — adjustable exercise setups and interactive musculoskeletal motion.
+- [AnatomyScope](https://anatomyscope.com/) — rotatable muscle models and exercise highlighting.
+- [Musclip](https://musclip.com/en/) — 3D exercise animation assets.
+- [Muscle Lab](https://arhaan05.github.io/muscle-lab/) — exercise demos and routine analysis.
+- [Kinoku](https://kinoku.app/tools/exercise-galaxy) — exercise similarity and muscle coverage.
+- [MuscleWiki](https://musclewiki.com/) — exercise discovery and video library.
+- [StrengthLog](https://www.strengthlog.com/) — workout logging and muscle coverage.
+- [Complete Anatomy](https://3d4medical.com/) and [Visible Body](https://www.visiblebody.com/) — anatomical detail, attachments and muscle motion references.
+
 ## Licenses
 
 - Code: [MIT](LICENSE).
