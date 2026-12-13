@@ -13,8 +13,9 @@ MuscleMap shows which muscles a gym exercise works, how grip and stance change t
 - **Variations.** What changes with standing or seated, the arm angle, the cable height, a wide or close grip, the stance and so on, each with its own looping 3D figure, played in step so you can compare them from any side. Each variation has an evidence label: strong, moderate, limited or anecdotal.
 - **Avoid injury.** Common mistakes, each with a wrong-versus-right figure, why it strains a joint, and how to fix it.
 - **Go deeper when you want.** Collapsible panels hold the biomechanics, extra muscle detail and the reason for each evidence label. In the zoomed muscle view you can show the deep layer or label the individual muscle heads.
+- **My week.** Plan or log exercises with sets, reps and load for each day. A body map and a table show how many weekly sets each muscle gets and which muscles nothing covers. The counts are a rough guide (primary muscles count 1 set, secondary muscles half a set), not a measurement. The plan is saved only in your browser.
 - **Back works as expected.** Back returns to where you were: the same list with your filters, the same muscle, the same scroll position.
-- **Private.** No accounts, cookies, analytics or tracking. There is no backend; everything runs in your browser.
+- **Private.** No accounts, cookies, analytics or tracking; your plan stays in localStorage. There is no backend; everything runs in your browser.
 
 MuscleMap is for education only, not medical advice.
 
@@ -73,7 +74,7 @@ Before implementing any task or idea in this section, an AI assistant (including
 - [ ] **Interactive exercise setup.** Add adjustable grip width/type, stance, elbow angle, bench inclination and cable height where appropriate. Update poses and qualitative muscle emphasis only when supported by evidence; define valid ranges and prevent implausible poses.
 - [x] **Exercise phase and playback analysis.** Add pause, slow motion, frame stepping, a repetition timeline, concentric/eccentric/isometric explanations, breathing cues and configurable tempo where relevant.
 - [ ] **Biomechanics view.** Explore joint angles, external resistance directions, moment arms and leverage. Clearly distinguish calculated, estimated and illustrative quantities; validate assumptions and preserve evidence labels. Treat scientific muscle-force/activation simulation as a separate optional research task requiring explicit approval and validation.
-- [ ] **Personal workout muscle map.** Let users plan/log exercises, sets and repetitions (optionally load), and visualize weekly muscle coverage and possible gaps. Label any training-volume weighting as a heuristic, not a physiological measurement. Prefer local storage and preserve the no-account/no-tracking approach unless separately approved.
+- [x] **Personal workout muscle map.** Let users plan/log exercises, sets and repetitions (optionally load), and visualize weekly muscle coverage and possible gaps. Label any training-volume weighting as a heuristic, not a physiological measurement. Prefer local storage and preserve the no-account/no-tracking approach unless separately approved.
 - [ ] **Camera-based form analysis (later-stage idea).** Evaluate on-device pose estimation and comparison with reference movements; make feedback opt-in and limited to observable technique, with privacy and accuracy checks. Do not claim diagnosis or guaranteed injury prevention.
 
 ### Suggested implementation and validation sequence (not authorized)

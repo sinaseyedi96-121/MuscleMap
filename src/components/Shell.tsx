@@ -30,6 +30,9 @@ export function Header({ route }: { route: Route }) {
           <a href="#/exercises" aria-current={top === 'exercises' || top === 'exercise' ? 'page' : undefined}>
             {en.nav.exercises}
           </a>
+          <a href="#/plan" aria-current={current('plan')}>
+            {en.nav.plan}
+          </a>
           <a href="#/about" aria-current={current('about')}>
             {en.nav.about}
           </a>

@@ -210,9 +210,10 @@
   min-height: 36px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: var(--surface-2);
+  background-color: var(--surface-2);
   color: var(--text);
-  padding: 0 8px;
+  padding: 0 32px 0 10px;
+  width: auto;
   font: inherit;
   max-width: 15em;
 }

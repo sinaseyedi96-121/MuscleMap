@@ -192,6 +192,7 @@ function pageName(path: string): string {
     return m ? muscleName(m).common : en.nav.home;
   }
   if (section === 'about') return en.nav.about;
+  if (section === 'plan') return en.nav.plan;
   return en.nav.home;
 }
 

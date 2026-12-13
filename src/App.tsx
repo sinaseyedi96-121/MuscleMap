@@ -1,3 +1,4 @@
+import { PlanPage } from './pages/PlanPage';
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { en } from './i18n/en';
 import { preloadBodyMaps } from './data/anatomy';
@@ -17,6 +18,7 @@ function renderRoute(route: Route) {
   if (section === 'exercise' && id && !extra) return <ExercisePage id={id} query={route.query} />;
   if (section === 'muscle' && id && !extra) return <MusclePage id={id} />;
   if (section === 'about' && !id) return <AboutPage />;
+  if (section === 'plan' && !id) return <PlanPage />;
   return <NotFoundPage />;
 }
 

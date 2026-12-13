@@ -31,6 +31,8 @@ export interface PrepareOptions {
   roles?: Readonly<Record<string, Role>>;
   /** Muscles drawn in the UI accent color (muscle page). */
   highlight?: readonly string[];
+  /** Coverage band per muscle (1–3), drawn as a sequential fill (weekly plan). */
+  levels?: Readonly<Record<string, number>>;
   /** Which muscle groups become buttons. */
   interactive?: (m: MuscleInfo) => boolean;
   /** aria-label of an interactive muscle. */
@@ -186,7 +188,8 @@ export function prepareSvg(raw: string, o: PrepareOptions = {}): string {
     const deep = layerOf(g) === 'deep';
     const role = o.roles?.[id];
     const hl = highlight.has(id);
-    if (deep && o.deep === 'used' && !role && !hl) {
+    const level = o.levels?.[id] ?? 0;
+    if (deep && o.deep === 'used' && !role && !hl && !level) {
       g.remove();
       continue;
     }
@@ -194,6 +197,7 @@ export function prepareSvg(raw: string, o: PrepareOptions = {}): string {
     const cls = ['m', role ? `m-${role}` : 'm-off'];
     if (deep) cls.push('m-deep');
     if (hl) cls.push('m-hl');
+    if (level) cls.push(`m-lv${level}`);
     g.setAttribute('class', cls.join(' '));
     if (getMuscle(id) && o.interactive?.(info)) {
       g.setAttribute('tabindex', '0');

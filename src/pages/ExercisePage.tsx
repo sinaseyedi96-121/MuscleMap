@@ -1,3 +1,4 @@
+import { AddToPlan } from '../components/AddToPlan';
 import { useCallback } from 'react';
 import { en } from '../i18n/en';
 import type { Exercise } from '../schema/exercise';
@@ -132,6 +133,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
           </div>
         </dl>
         <p className="lead summary">{exercise.summary}</p>
+        <AddToPlan exerciseId={exercise.id} />
         <FamilyLinks exercise={exercise} />
       </header>
 

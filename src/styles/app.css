@@ -2067,3 +2067,192 @@ dialog.detail::backdrop {
   color: var(--text-muted);
   font-size: 0.85em;
 }
+
+/* ------------------------------------------------------------------ my week (plan) */
+:root {
+  --cov-0: var(--muscle-neutral);
+  --cov-1: #2f6f69;
+  --cov-2: #4fb3a8;
+  --cov-3: #8ff7ea;
+}
+.anat .m.m-lv1 :is(path, polygon, polyline, ellipse, circle, rect) {
+  fill: var(--cov-1);
+}
+.anat .m.m-lv2 :is(path, polygon, polyline, ellipse, circle, rect) {
+  fill: var(--cov-2);
+}
+.anat .m.m-lv3 :is(path, polygon, polyline, ellipse, circle, rect) {
+  fill: var(--cov-3);
+}
+.fig-plan .m.m-off:not(.m-lv1, .m-lv2, .m-lv3) :is(path, polygon, polyline, ellipse, circle, rect) {
+  fill: var(--cov-0);
+}
+.fig-plan .m[role='button'] {
+  cursor: pointer;
+}
+.cov-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  vertical-align: -2px;
+}
+.cov-0 { background: var(--cov-0); }
+.cov-1 { background: var(--cov-1); }
+.cov-2 { background: var(--cov-2); }
+.cov-3 { background: var(--cov-3); }
+.plan-legend {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+.add-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 4px 0 12px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+.add-plan select {
+  width: auto;
+}
+.add-plan input[type='number'],
+.num-field input {
+  width: 5.5em;
+  min-height: var(--tap);
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+}
+.add-plan input:focus,
+.num-field input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.add-plan-status {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--text);
+}
+.add-plan-status:empty {
+  min-height: 0;
+}
+.plan-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+}
+.plan-add label,
+.num-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.plan-add-ex {
+  flex: 1 1 100%;
+}
+.plan-add .num-field select {
+  width: auto;
+}
+.plan-unit {
+  margin-top: 12px;
+}
+.plan-days {
+  display: grid;
+  gap: 14px;
+}
+.plan-day h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+.plan-day ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.plan-entry {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.plan-entry-name {
+  display: inline-block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.plan-entry-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+}
+.plan-remove {
+  margin-left: auto;
+}
+.plan-clear {
+  margin-top: 14px;
+}
+.plan-maps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 520px;
+}
+.plan-map {
+  margin: 0;
+  text-align: center;
+}
+.plan-map figcaption {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.plan-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.plan-table caption {
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  padding-bottom: 6px;
+}
+.plan-table :is(th, td) {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.plan-table thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+.plan-gaps {
+  margin-top: 18px;
+}
+.plan-gap-list {
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 720px) {
+  .plan-add-ex {
+    flex: 1 1 260px;
+  }
+  .plan-days {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
