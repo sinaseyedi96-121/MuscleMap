@@ -100,17 +100,17 @@ test('detail view opens, the deep switch works and Escape closes it', async ({ p
   await expect(zoom).toBeFocused();
 });
 
-test('the Beginner / Advanced choice persists after reload', async ({ page }) => {
+test('biomechanics and evidence details open for everyone, with no mode switch', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('musclemap.mode', 'advanced'));
   await page.goto('./#/exercise/barbell-curl');
-  const advanced = page.getByRole('button', { name: 'Advanced', exact: true });
-  await expect(advanced).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByRole('heading', { name: 'Biomechanics' })).toHaveCount(0);
-  await advanced.click();
-  await expect(page.getByRole('heading', { name: 'Biomechanics' })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Advanced', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('heading', { name: 'Biomechanics' })).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('musclemap.mode'))).toBe('advanced');
+  await expect(page.getByRole('button', { name: 'Advanced', exact: true })).toHaveCount(0);
+  const bio = page.locator('details.biomech');
+  await expect(bio).not.toHaveAttribute('open', '');
+  await bio.locator('summary').click();
+  await expect(bio.locator('.adv-steps li').first()).toBeVisible();
+  await expect(page.locator('details.var-adv').first()).toBeAttached();
+  // The old saved mode is cleaned up.
+  expect(await page.evaluate(() => localStorage.getItem('musclemap.mode'))).toBeNull();
 });
 
 test.describe('with reduced motion', () => {

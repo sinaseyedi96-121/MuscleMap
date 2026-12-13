@@ -1,8 +1,8 @@
 /**
  * Layout screenshots for visual checks (not part of the smoke run).
  *   MM_SCREENSHOTS=1 npx playwright test tests/e2e/screenshots.spec.ts
- *   MM_SCREENSHOTS=1 MM_EX=barbell-back-squat MM_MODE=advanced npx playwright test tests/e2e/screenshots.spec.ts
- * Output: .preview/ui/<project>-<name>.png (names get "-adv" in Advanced mode)
+ *   MM_SCREENSHOTS=1 MM_EX=barbell-back-squat npx playwright test tests/e2e/screenshots.spec.ts
+ * Output: .preview/ui/<project>-<name>.png
  */
 import { test, type Page } from '@playwright/test';
 
@@ -10,13 +10,8 @@ test.skip(!process.env.MM_SCREENSHOTS, 'set MM_SCREENSHOTS=1 to write screenshot
 test.setTimeout(90_000);
 
 const EX = process.env.MM_EX ?? 'barbell-curl';
-const ADV = process.env.MM_MODE === 'advanced';
-const shot = (project: string, name: string) => `.preview/ui/${project}-${name}${ADV ? '-adv' : ''}.png`;
+const shot = (project: string, name: string) => `.preview/ui/${project}-${name}.png`;
 const settle = (page: Page) => page.waitForTimeout(400);
-
-test.beforeEach(async ({ page }) => {
-  if (ADV) await page.addInitScript(() => localStorage.setItem('musclemap.mode', 'advanced'));
-});
 
 /** Element screenshots of tall sections: a sticky header would be painted over them. */
 const unstickHeader = (page: Page) => page.addStyleTag({ content: '.site-header { position: static !important; }' });

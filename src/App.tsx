@@ -1,7 +1,6 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { en } from './i18n/en';
 import { preloadBodyMaps } from './data/anatomy';
-import { ModeProvider } from './lib/mode';
 import { takeRestoreScroll, useRoute, type Route } from './lib/router';
 import { ErrorBoundary, Footer, Header, NotFoundPage } from './components/Shell';
 import { SvgPatterns } from './components/SvgPatterns';
@@ -62,7 +61,7 @@ export function App() {
   };
 
   return (
-    <ModeProvider>
+    <>
       <SvgPatterns />
       <a className="skip-link" href="#main" onClick={skip}>
         {en.a11y.skipToContent}
@@ -72,6 +71,6 @@ export function App() {
         <ErrorBoundary key={route.path}>{renderRoute(route)}</ErrorBoundary>
       </main>
       <Footer />
-    </ModeProvider>
+    </>
   );
 }

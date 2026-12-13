@@ -3,15 +3,13 @@ import { ROLES } from '../schema/constants';
 import { usageOf } from '../data/indexes';
 import { getMuscle } from '../data/muscles';
 import { useDocumentTitle } from '../lib/hooks';
-import { useMode } from '../lib/mode';
 import { fullName, muscleName } from '../lib/names';
 import { MuscleLocator } from '../components/BodyMaps';
 import { NotFoundPage } from '../components/Shell';
-import { BackLink, ExerciseCard, RoleSwatch } from '../components/ui';
+import { BackLink, ExerciseCard, More, RoleSwatch } from '../components/ui';
 
 export function MusclePage({ id }: { id: string }) {
   const muscle = getMuscle(id);
-  const { advanced } = useMode();
   useDocumentTitle(muscle ? fullName(muscle) : en.muscle.notFoundTitle);
   if (!muscle) return <NotFoundPage title={en.muscle.notFoundTitle} text={en.muscle.notFoundText} />;
 
@@ -41,11 +39,10 @@ export function MusclePage({ id }: { id: string }) {
             {en.muscle.whatItDoes}
           </h2>
           <p className="lead">{muscle.function}</p>
-          {advanced && muscle.advancedNote && (
-            <div className="adv-block">
-              <h3>{en.muscle.moreDetail}</h3>
+          {muscle.advancedNote && (
+            <More summary={en.muscle.moreDetail}>
               <p>{muscle.advancedNote}</p>
-            </div>
+            </More>
           )}
         </section>
       </div>

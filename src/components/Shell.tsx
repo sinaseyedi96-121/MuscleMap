@@ -1,8 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { en } from '../i18n/en';
-import { useMode } from '../lib/mode';
 import type { Route } from '../lib/router';
-import { Segmented } from './ui';
 
 function Logo() {
   return (
@@ -10,22 +8,6 @@ function Logo() {
       <rect width="64" height="64" rx="14" className="logo-bg" />
       <path d="M14 46V18l18 16 18-16v28" className="logo-m" />
     </svg>
-  );
-}
-
-export function ModeToggle() {
-  const { mode, setMode } = useMode();
-  return (
-    <Segmented
-      className="mode-toggle"
-      label={en.mode.label}
-      value={mode}
-      onChange={setMode}
-      options={[
-        { value: 'beginner', label: en.mode.beginner },
-        { value: 'advanced', label: en.mode.advanced },
-      ]}
-    />
   );
 }
 
@@ -52,7 +34,6 @@ export function Header({ route }: { route: Route }) {
             {en.nav.about}
           </a>
         </nav>
-        <ModeToggle />
       </div>
     </header>
   );

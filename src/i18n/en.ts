@@ -24,11 +24,6 @@ export const en = {
     disclaimer: 'For education only, not medical advice.',
     about: 'About, licenses and credits',
   },
-  mode: {
-    label: 'Detail level',
-    beginner: 'Beginner',
-    advanced: 'Advanced',
-  },
   roles: {
     primary: 'Primary',
     secondary: 'Secondary',
@@ -309,6 +304,7 @@ export const en = {
     title: (region: string) => `${region}, up close`,
     dialogLabel: (region: string, exercise: string) => `${region}: detail view for the ${exercise}`,
     deepSwitch: 'Show deep layer',
+    headsSwitch: 'Label muscle heads',
     listTitle: 'Muscles in this view',
     listHint: 'Tap a name to see what the muscle does.',
     roleInExercise: 'In this exercise',
@@ -326,6 +322,7 @@ export const en = {
     groupDefault: 'Variations',
     evidenceLabel: 'Evidence',
     whyThisLevel: 'Why this level',
+    evidenceDetails: 'Why this evidence level, and sources',
     sources: 'Sources',
     swipeHint: 'Swipe sideways to compare.',
     figureLabel: (label: string) => `Muscles emphasized with ${label}`,
@@ -350,7 +347,7 @@ export const en = {
       'Tap a muscle on the body map to see what it does and which exercises train it.',
       'Search for an exercise by name, by another name people use, or by muscle, and filter by equipment, body region and difficulty.',
       'On an exercise page, tap the muscle figure to zoom in on the individual muscle heads. Switch on the deep layer to see the muscles underneath.',
-      'Switch to Advanced in the header for deep muscles, biomechanics, and why each variation gets its evidence level.',
+      'Open the "Biomechanics", "More detail" and "Why this evidence level" panels for the deeper explanations. In the zoomed muscle view, switch on "Label muscle heads" to see the individual heads.',
     ],
     rolesTitle: 'Primary, secondary and stabilizer',
     roles:
@@ -359,7 +356,7 @@ export const en = {
     evidenceIntro: 'Every grip or stance variation gets an honest evidence label:',
     privacyTitle: 'Privacy',
     privacy:
-      'No accounts, no cookies, no analytics, no tracking. Your Beginner or Advanced choice is stored only in your own browser.',
+      'No accounts, no cookies, no analytics, no tracking. Everything runs in your own browser.',
     sourceTitle: 'Source code',
     source: 'The code, the exercise data and the figures are open. Corrections and new exercises are welcome.',
     repoLabel: 'MuscleMap on GitHub',

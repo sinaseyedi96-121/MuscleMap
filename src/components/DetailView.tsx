@@ -15,12 +15,11 @@ import { roleMap } from '../data/exercises';
 import { usageOf } from '../data/indexes';
 import { getMuscle } from '../data/muscles';
 import { LABEL_GAP, layoutLabels, leaderEnd, type LabelPlacement, type Side } from '../lib/labelLayout';
-import { useMode } from '../lib/mode';
 import { fullName, muscleName } from '../lib/names';
 import { exerciseHref, muscleHref, navigate } from '../lib/router';
 import { measureSvg, prepareSvg, svgAnchors, svgPanels, svgViewBox, type Box, type MuscleInfo } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
-import { MuscleNameView, RoleSwatch, Switch } from './ui';
+import { More, MuscleNameView, RoleSwatch, Switch } from './ui';
 
 interface Props {
   exercise: Exercise;
@@ -114,11 +113,11 @@ function padBox(b: Box, f: number): Box {
 }
 
 function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; initialMuscle: string | null; onClose: () => void }) {
-  const { advanced } = useMode();
   const region = exercise.detailRegion;
   const [raw] = anatomy.use([detailFile(region)]);
   const roles = useMemo(() => roleMap(exercise), [exercise]);
-  const [deep, setDeep] = useState(() => advanced || getMuscle(initialMuscle ?? '')?.layer === 'deep');
+  const [deep, setDeep] = useState(() => getMuscle(initialMuscle ?? '')?.layer === 'deep');
+  const [heads, setHeads] = useState(false);
   const [selected, setSelected] = useState<string | null>(initialMuscle && getMuscle(initialMuscle) ? initialMuscle : null);
   // Keep the selected muscle in the address, so Back from a muscle page reopens it.
   useEffect(() => {
@@ -172,7 +171,7 @@ function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; 
                   const n = muscleName(getMuscle(a.id)!);
                   return { key: `m:${a.id}:${a.x},${a.y}`, muscleId: a.id, x: a.x, y: a.y, kind: 'muscle', common: n.common, anatomical: n.anatomical, role: roles[a.id], deep: a.deep };
                 }),
-              ...(advanced && !deep
+              ...(heads && !deep
                 ? anchors.parts
                     .filter((p) => (g.name ? p.panel === g.name : true))
                     .map((p): PanelLabel => ({ key: `p:${p.muscleId}:${p.part}`, muscleId: p.muscleId, x: p.x, y: p.y, kind: 'part', common: en.muscleParts[p.part] ?? p.part, deep: false }))
@@ -180,7 +179,7 @@ function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; 
             ],
           }))
         : [],
-    [raw, geo, roles, label, deep, anchors, advanced, region, exercise.name],
+    [raw, geo, roles, label, deep, heads, anchors, region, exercise.name],
   );
 
   /** Muscles drawn in this file, deduplicated; role muscles first. */
@@ -222,6 +221,7 @@ function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; 
       </header>
       <div className="detail-tools">
         <Switch checked={deep} onChange={setDeep} label={en.detail.deepSwitch} />
+        {anchors.parts.length > 0 && !deep && <Switch checked={heads} onChange={setHeads} label={en.detail.headsSwitch} />}
       </div>
       <div className="detail-main">
         <div className="detail-figs" data-count={panels.length}>
@@ -241,7 +241,7 @@ function DetailBody({ exercise, initialMuscle, onClose }: { exercise: Exercise; 
         </div>
         <aside className="detail-side">
           {selectedMuscle && (
-            <MuscleCard muscle={selectedMuscle} exercise={exercise} role={roles[selectedMuscle.id]} advanced={advanced} onClose={() => setSelected(null)} />
+            <MuscleCard muscle={selectedMuscle} exercise={exercise} role={roles[selectedMuscle.id]} onClose={() => setSelected(null)} />
           )}
           <div className="legend legend-compact" role="group" aria-label={en.legend.title}>
             {ROLES.map((r) => (
@@ -470,7 +470,7 @@ function DetailPanel({
 
 // ------------------------------------------------------------------------------------ card
 
-function MuscleCard({ muscle, exercise, role, advanced, onClose }: { muscle: Muscle; exercise: Exercise; role?: Role; advanced: boolean; onClose: () => void }) {
+function MuscleCard({ muscle, exercise, role, onClose }: { muscle: Muscle; exercise: Exercise; role?: Role; onClose: () => void }) {
   const usage = usageOf(muscle.id);
   const others = ROLES.map((r) => ({ role: r, list: usage[r].filter((e) => e.id !== exercise.id) })).filter((g) => g.list.length > 0);
   return (
@@ -488,7 +488,11 @@ function MuscleCard({ muscle, exercise, role, advanced, onClose }: { muscle: Mus
         <span className="tag">{muscle.parentGroup}</span>
       </p>
       <p className="mcard-fn">{muscle.function}</p>
-      {advanced && muscle.advancedNote && <p className="mcard-adv">{muscle.advancedNote}</p>}
+      {muscle.advancedNote && (
+        <More summary={en.muscle.moreDetail} className="mcard-adv">
+          <p>{muscle.advancedNote}</p>
+        </More>
+      )}
       <p className="mcard-role">
         <strong>{en.detail.roleInExercise}:</strong>{' '}
         {role ? (

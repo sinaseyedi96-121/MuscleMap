@@ -73,6 +73,16 @@ export function Switch({ checked, onChange, label, className }: { checked: boole
   );
 }
 
+/** A collapsible extra-detail panel, closed by default. */
+export function More({ summary, children, className }: { summary: string; children: ReactNode; className?: string }) {
+  return (
+    <details className={['more', className].filter(Boolean).join(' ')}>
+      <summary>{summary}</summary>
+      <div className="more-body">{children}</div>
+    </details>
+  );
+}
+
 export function Segmented<T extends string>({
   value,
   options,

@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Locally we drive the Microsoft Edge that ships with Windows (no browser download).
-// In CI (Linux) we use Playwright's bundled Chromium: `npx playwright install --with-deps chromium`.
-const channel = process.env.CI ? undefined : 'msedge';
+// On Windows we drive the Microsoft Edge that ships with it (no browser download).
+// Elsewhere (macOS, Linux, CI) we use Playwright's bundled Chromium: `npx playwright install chromium`.
+const channel = !process.env.CI && process.platform === 'win32' ? 'msedge' : undefined;
 
 export default defineConfig({
   testDir: 'tests/e2e',

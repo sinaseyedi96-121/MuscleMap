@@ -359,7 +359,7 @@ select {
   padding: 6px 12px 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  grid-template-areas: 'brand mode' 'nav nav';
+  grid-template-areas: 'brand .' 'nav nav';
   align-items: center;
   column-gap: 12px;
 }
@@ -391,14 +391,6 @@ select {
   stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.mode-toggle {
-  grid-area: mode;
-  justify-self: end;
-}
-.mode-toggle button {
-  padding: 0 12px;
-  font-size: 0.875rem;
 }
 .main-nav {
   grid-area: nav;
@@ -512,18 +504,38 @@ select {
   padding: 10px 14px;
   border-radius: 0 10px 10px 0;
 }
-.adv-block {
-  margin-top: 14px;
-  padding: 12px 14px;
+.more {
+  margin-top: 12px;
   border-radius: 12px;
   background: var(--surface);
   border: 1px dashed var(--accent-line);
 }
-.adv-block h3 {
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.more > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 14px;
+  font-weight: 700;
   color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+.more > summary::before {
+  content: '+';
+  width: 1.2em;
+  font-size: 1.2rem;
+}
+.more[open] > summary::before {
+  content: '−';
+}
+.more-body {
+  padding: 0 14px 12px;
+}
+.more-body > :first-child {
+  margin-top: 0;
 }
 .notice-page {
   text-align: center;
@@ -1367,8 +1379,6 @@ svg.anat {
 .var-adv {
   font-size: 0.875rem;
   color: var(--text-muted);
-  border-top: 1px dashed var(--accent-line);
-  padding-top: 8px;
 }
 .var-adv strong {
   color: var(--text-strong);
@@ -1794,8 +1804,6 @@ dialog.detail::backdrop {
 .mcard-adv {
   color: var(--text-muted);
   font-size: 0.9375rem;
-  border-left: 3px solid var(--accent-line);
-  padding-left: 10px;
 }
 .mcard-role {
   display: flex;
@@ -1903,8 +1911,8 @@ dialog.detail::backdrop {
 /* ------------------------------------------------------------------ wider screens */
 @media (min-width: 720px) {
   .header-bar {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: 'brand nav mode';
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'brand nav';
     padding: 6px 20px;
   }
   .main-nav {

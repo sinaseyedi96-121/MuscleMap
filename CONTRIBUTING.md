@@ -54,7 +54,7 @@ Node 22 or newer.
 - `commonName` is the gym name ("Front delt"). `anatomicalName` is the **English** anatomical name ("Deltoid, anterior part"). No Latin forms such as "pars clavicularis".
 - The app shows "Common name (Anatomical name)". When both are the same (e.g. "Brachialis") it shows the name once with the `parentGroup` as a tag.
 - `layer`: `superficial` or `deep`. `view`: which body map(s) it appears on: `front`, `back` or `both`.
-- `function`: 1 to 2 plain sentences. `advancedNote` (optional): origin, insertion and other detail for Advanced mode.
+- `function`: 1 to 2 plain sentences. `advancedNote` (optional): origin, insertion and other detail, shown in a collapsed "More detail" panel.
 
 ## Exercises
 
@@ -70,7 +70,7 @@ The schema is `src/schema/exercise.ts`. Field by field:
 | `difficulty` | 1 = beginner-friendly, 2 = intermediate, 3 = technical or strength-demanding. |
 | `summary` | 1 to 2 sentences, at most 320 characters. |
 | `steps.beginner` | 3 to 10 short imperative steps in plain words ("Stand with your feet hip-width apart."). Always shown. |
-| `steps.advanced` | 2 to 8 extra biomechanics points shown in Advanced mode. Not a rewrite of the steps. |
+| `steps.advanced` | 2 to 8 extra biomechanics points, shown in a collapsed "Biomechanics" panel under the steps. Not a rewrite of the steps. |
 | `muscles` | `primary` = prime movers; `secondary` = clearly assist; `stabilizers` = hold a joint or the trunk still. Each muscle in one role only. No percentages. |
 | `variations` | At least 2 that really change which muscles do the work, otherwise fewer plus a `variationNote` that says so honestly. Each has `label`, optional `group` (row heading such as "Stance width"), `emphasis` (muscles this variation emphasizes: recolored in its figure), a one-line `explanation`, `evidence`, `evidenceNote` (why that level), `sources` only if actually verified, and `animation` (its looping movement, see [Pose figures](#pose-figures)). |
 | `mistakes` | 2 to 4. Each has `title`, `joint` (back, shoulder, knee, elbow, wrist or neck), `whyRisky`, `fix`, `figureWrong`, `figureRight` and optional `focus` (skeleton points to circle). |
@@ -93,7 +93,7 @@ The schema is `src/schema/exercise.ts`. Field by field:
 
 ### Writing style
 
-American English. Plain words, short sentences, second person. Sentence case for titles ("Letting the hips sag"). Explain a technical term the first time it appears in Advanced text. No exclamation marks, no hype.
+American English. Plain words, short sentences, second person. Sentence case for titles ("Letting the hips sag"). Explain a technical term the first time it appears in biomechanics or detail text. No exclamation marks, no hype.
 
 ## Anatomy SVGs
 

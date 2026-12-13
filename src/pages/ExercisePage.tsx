@@ -5,14 +5,13 @@ import { familyOf, getExercise } from '../data/exercises';
 import { getMuscle } from '../data/muscles';
 import { photosFor, type ShownPhoto } from '../data/photos';
 import { useDocumentTitle, useReducedMotion } from '../lib/hooks';
-import { useMode } from '../lib/mode';
 import { exerciseHref, navigate } from '../lib/router';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
 import { coverOf, MistakeList, PoseAnimation, PoseCover } from '../components/Poses';
 import { NotFoundPage } from '../components/Shell';
 import { Variations } from '../components/Variations';
-import { BackLink, DifficultyMeter, PhotoCredit, Section } from '../components/ui';
+import { BackLink, DifficultyMeter, More, PhotoCredit, Section } from '../components/ui';
 
 const CUE_KEYS = ['back', 'shoulders', 'knees', 'other'] as const;
 
@@ -90,7 +89,6 @@ function FamilyLinks({ exercise }: { exercise: Exercise }) {
 }
 
 function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string | null }) {
-  const { advanced } = useMode();
   const photos = photosFor(exercise);
   const path = `/exercise/${exercise.id}`;
 
@@ -158,15 +156,14 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
                 <li key={i}>{s}</li>
               ))}
             </ol>
-            {advanced && exercise.steps.advanced.length > 0 && (
-              <div className="adv-block">
-                <h3 className="sub-title">{en.exercise.advancedSteps}</h3>
+            {exercise.steps.advanced.length > 0 && (
+              <More summary={en.exercise.advancedSteps} className="biomech">
                 <ul className="adv-steps">
                   {exercise.steps.advanced.map((s, i) => (
                     <li key={i}>{s}</li>
                   ))}
                 </ul>
-              </div>
+              </More>
             )}
           </div>
         </Section>

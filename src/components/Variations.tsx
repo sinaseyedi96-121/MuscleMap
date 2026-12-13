@@ -5,12 +5,11 @@ import type { Exercise, Variation } from '../schema/exercise';
 import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { getMuscle } from '../data/muscles';
 import { poses } from '../data/poses';
-import { useMode } from '../lib/mode';
 import { VIEW_CAMERAS, type Camera, type Keyframes, type NormalizedPose } from '../lib/pose';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
 import { useVariationCamera, VariationAnimation, VariationPose, VariationTurntable } from './Poses';
-import { EvidenceBadge, joinNames, RoleSwatch } from './ui';
+import { EvidenceBadge, joinNames, More, RoleSwatch } from './ui';
 
 interface Frame {
   view: BodyView;
@@ -77,7 +76,6 @@ function useFrames(exercise: Exercise): Frame[] | null {
 function VariationCard({
   v,
   frames,
-  advanced,
   pose,
   keyframes,
   camera,
@@ -85,7 +83,6 @@ function VariationCard({
 }: {
   v: Variation;
   frames: Frame[] | null;
-  advanced: boolean;
   pose?: NormalizedPose | null;
   keyframes?: Keyframes | null;
   camera: Camera;
@@ -141,8 +138,8 @@ function VariationCard({
       )}
       <p className="var-expl">{v.explanation}</p>
       <EvidenceBadge level={v.evidence} />
-      {advanced && (
-        <div className="var-adv">
+      {(v.evidenceNote || (v.sources && v.sources.length > 0)) && (
+        <More summary={en.variations.evidenceDetails} className="var-adv">
           {v.evidenceNote && (
             <p>
               <strong>{en.variations.whyThisLevel}:</strong> {v.evidenceNote}
@@ -170,7 +167,7 @@ function VariationCard({
               </ul>
             </>
           )}
-        </div>
+        </More>
       )}
     </li>
   );
@@ -181,13 +178,11 @@ function VariationGroup({
   name,
   items,
   frames,
-  advanced,
   handsFirst,
 }: {
   name: string;
   items: Variation[];
   frames: Frame[] | null;
-  advanced: boolean;
   handsFirst?: boolean;
 }) {
   // Per card: still figure (or the end keyframe), then start, end and mid of its animation.
@@ -223,7 +218,6 @@ function VariationGroup({
               key={v.id}
               v={v}
               frames={frames}
-              advanced={advanced}
               pose={loaded[i]}
               keyframes={keyframes[i]}
               camera={cam.cam ?? loaded[i]?.camera ?? cam.camera}
@@ -238,7 +232,6 @@ function VariationGroup({
 }
 
 export function Variations({ exercise }: { exercise: Exercise }) {
-  const { advanced } = useMode();
   const frames = useFrames(exercise);
   const groups = groupVariations(exercise.variations);
   const anyDeep = exercise.variations.some((v) => [...v.emphasis.primary, ...v.emphasis.secondary].some((id) => getMuscle(id)?.layer === 'deep'));
@@ -264,7 +257,7 @@ export function Variations({ exercise }: { exercise: Exercise }) {
         </div>
       )}
       {groups.map((g) => (
-        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} advanced={advanced} handsFirst={exercise.media.handsFirst} />
+        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} handsFirst={exercise.media.handsFirst} />
       ))}
     </div>
   );
