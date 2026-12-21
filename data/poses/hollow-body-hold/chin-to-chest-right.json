@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "camera": { "yaw": 55, "pitch": 24 },
+  "note": "Small gap between chin and chest; the upper back does the lifting.",
+  "joints": {
+    "head": [0, 39.6, -64.4], "neck": [0, 27.1, -51.4], "thorax": [0, 15.6, -31.5], "lumbar": [0, 11.5, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.6, 26.9, -45.8], "elbowR": [-18.8, 46.3, -72.5], "wristR": [-18.8, 60.9, -94], "handR": [-18.8, 65, -100.2],
+    "hipR": [-9, 11, 0], "kneeR": [-9, 24.6, 41.8], "ankleR": [-9, 37.9, 82.7], "toeR": [-9, 54.4, 93.1],
+    "shoulderL": [18.6, 26.9, -45.8], "elbowL": [18.8, 46.3, -72.5], "wristL": [18.8, 60.9, -94], "handL": [18.8, 65, -100.2],
+    "hipL": [9, 11, 0], "kneeL": [9, 24.6, 41.8], "ankleL": [9, 37.9, 82.7], "toeL": [9, 54.4, 93.1]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] }
+}

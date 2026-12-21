@@ -1,0 +1,18 @@
+{
+  "view": "three-quarter",
+  "note": "Two hands, start: both hands around the end of the bar at the upper chest.",
+  "joints": {
+    "head": [0, 163.2, 8.6], "neck": [0, 145.3, 6.1], "thorax": [0, 122.5, 3.5], "lumbar": [0, 105.9, -0.2], "pelvis": [0, 91, -2],
+    "shoulderR": [-18.8, 140.3, 6.5], "elbowR": [-24.9, 111.1, 20.6], "wristR": [-4, 123.6, 29.6], "handR": [-4, 129.5, 34.2],
+    "hipR": [-9, 91, -2], "kneeR": [-14.1, 48.9, 9.7], "ankleR": [-14, 7, 0], "toeR": [-16.7, 3, 18.9],
+    "shoulderL": [18.8, 140.3, 6.5], "elbowL": [24.9, 111.1, 20.6], "wristL": [4, 123.6, 29.6], "handL": [4, 129.5, 34.2],
+    "hipL": [9, 91, -2], "kneeL": [14.1, 48.9, 9.7], "ankleL": [14, 7, 0], "toeL": [16.7, 3, 18.9]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "frame", "from": [0, 0, 181], "to": [0, 0, 199], "width": 6 },
+    { "type": "frame", "from": [0, 1, 190], "to": [0, 4, 190], "width": 5 },
+    { "type": "frame", "from": [0, 4, 190], "to": [0, 130.2, 28.5], "width": 3.4 },
+    { "type": "plates", "at": [0, 116.7, 45.8], "axis": [0, 0.6, -0.8], "plates": "small" }
+  ]
+}

@@ -1,15 +1,22 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { en } from '../i18n/en';
-import type { Role } from '../schema/constants';
 import type { Exercise, Variation } from '../schema/exercise';
 import { anatomy, bodyFile, type BodyView } from '../data/anatomy';
 import { getMuscle } from '../data/muscles';
 import { poses } from '../data/poses';
 import { VIEW_CAMERAS, type Camera, type Keyframes, type NormalizedPose } from '../lib/pose';
+import { idsWithRole, rolesOf } from '../lib/roles';
 import { frameBox, measureSvg, prepareSvg, svgViewBox, unionBoxes, type Box } from '../lib/svg';
 import { AnatomyFigure } from './AnatomyFigure';
 import { useVariationCamera, VariationAnimation, VariationPose, VariationTurntable } from './Poses';
-import { EvidenceBadge, joinNames, More, RoleSwatch } from './ui';
+import { namesOf } from './Compare';
+import { EvidenceBadge, isBasic, More, RoleSwatch } from './ui';
+
+/** Primary and secondary muscles of a variation. */
+const workersOf = (exercise: Exercise, v: Variation): string[] => {
+  const roles = rolesOf(exercise, v);
+  return [...idsWithRole(roles, 'primary'), ...idsWithRole(roles, 'secondary')];
+};
 
 interface Frame {
   view: BodyView;
@@ -37,7 +44,7 @@ function groupVariations(list: Variation[]): { name: string; items: Variation[] 
 function useFrames(exercise: Exercise): Frame[] | null {
   const raws = anatomy.use([bodyFile('front'), bodyFile('back')]);
   const ids = useMemo(
-    () => [...new Set(exercise.variations.flatMap((v) => [...v.emphasis.primary, ...v.emphasis.secondary]))],
+    () => [...new Set(exercise.variations.flatMap((v) => workersOf(exercise, v)))],
     [exercise],
   );
   const [frames, setFrames] = useState<Frame[] | null>(null);
@@ -74,6 +81,7 @@ function useFrames(exercise: Exercise): Frame[] | null {
 }
 
 function VariationCard({
+  exercise,
   v,
   frames,
   pose,
@@ -81,6 +89,7 @@ function VariationCard({
   camera,
   hands,
 }: {
+  exercise: Exercise;
   v: Variation;
   frames: Frame[] | null;
   pose?: NormalizedPose | null;
@@ -89,11 +98,9 @@ function VariationCard({
   hands: boolean;
 }) {
   const roles = useMemo(() => {
-    const r: Record<string, Role> = {};
-    for (const id of v.emphasis.secondary) r[id] = 'secondary';
-    for (const id of v.emphasis.primary) r[id] = 'primary';
-    return r;
-  }, [v]);
+    const all = rolesOf(exercise, v);
+    return Object.fromEntries(Object.entries(all).filter(([, role]) => role !== 'stabilizer'));
+  }, [exercise, v]);
   const figs = useMemo(
     () =>
       (frames ?? []).map((f) => ({
@@ -109,10 +116,28 @@ function VariationCard({
       })),
     [frames, roles, v.label],
   );
-  const emphasized = v.emphasis.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n));
 
   return (
     <li className="var-card">
+      <h4 className="var-label">{v.label}</h4>
+      <p className="var-emph">
+        <RoleSwatch kind="primary" />
+        <span>{namesOf(idsWithRole(roles, 'primary'))}</span>
+      </p>
+      {v.shift && (
+        <p className="var-shift">
+          {v.shift.more.length > 0 && (
+            <span>
+              <strong>{en.compare.more}</strong> {namesOf(v.shift.more)}
+            </span>
+          )}
+          {v.shift.less.length > 0 && (
+            <span>
+              <strong>{en.compare.less}</strong> {namesOf(v.shift.less)}
+            </span>
+          )}
+        </p>
+      )}
       <div className={`var-figs n${figs.length || 1}`}>
         {frames === null ? (
           <div className="var-fig var-fig-loading" />
@@ -129,15 +154,8 @@ function VariationCard({
           pose && <VariationPose pose={pose} camera={camera} hands={hands} muscles={roles} title={en.variations.poseLabel(v.label)} />
         )}
       </div>
-      <h4 className="var-label">{v.label}</h4>
-      {emphasized.length > 0 && (
-        <p className="var-emph">
-          <RoleSwatch kind="primary" />
-          <span>{joinNames(emphasized)}</span>
-        </p>
-      )}
       <p className="var-expl">{v.explanation}</p>
-      <EvidenceBadge level={v.evidence} />
+      <EvidenceBadge level={v.evidence} basic={isBasic(v)} />
       {(v.evidenceNote || (v.sources && v.sources.length > 0)) && (
         <More summary={en.variations.evidenceDetails} className="var-adv">
           {v.evidenceNote && (
@@ -175,11 +193,13 @@ function VariationCard({
 
 /** A row of variations. Their pose figures share one camera, so they can be compared from any side. */
 function VariationGroup({
+  exercise,
   name,
   items,
   frames,
   handsFirst,
 }: {
+  exercise: Exercise;
   name: string;
   items: Variation[];
   frames: Frame[] | null;
@@ -216,6 +236,7 @@ function VariationGroup({
           {items.map((v, i) => (
             <VariationCard
               key={v.id}
+              exercise={exercise}
               v={v}
               frames={frames}
               pose={loaded[i]}
@@ -234,7 +255,7 @@ function VariationGroup({
 export function Variations({ exercise }: { exercise: Exercise }) {
   const frames = useFrames(exercise);
   const groups = groupVariations(exercise.variations);
-  const anyDeep = exercise.variations.some((v) => [...v.emphasis.primary, ...v.emphasis.secondary].some((id) => getMuscle(id)?.layer === 'deep'));
+  const anyDeep = exercise.variations.some((v) => workersOf(exercise, v).some((id) => getMuscle(id)?.layer === 'deep'));
   return (
     <div className="variations">
       {exercise.variationNote && <p className="note">{exercise.variationNote}</p>}
@@ -242,11 +263,11 @@ export function Variations({ exercise }: { exercise: Exercise }) {
         <div className="legend legend-inline" role="group" aria-label={en.legend.title}>
           <span className="legend-key">
             <RoleSwatch kind="primary" />
-            {en.legend.emphasized}
+            {en.roles.primary}
           </span>
           <span className="legend-key">
             <RoleSwatch kind="secondary" />
-            {en.legend.alsoWorking}
+            {en.roles.secondary}
           </span>
           {anyDeep && (
             <span className="legend-key">
@@ -257,7 +278,7 @@ export function Variations({ exercise }: { exercise: Exercise }) {
         </div>
       )}
       {groups.map((g) => (
-        <VariationGroup key={g.name || 'all'} name={g.name} items={g.items} frames={frames} handsFirst={exercise.media.handsFirst} />
+        <VariationGroup key={g.name || 'all'} exercise={exercise} name={g.name} items={g.items} frames={frames} handsFirst={exercise.media.handsFirst} />
       ))}
     </div>
   );

@@ -6,7 +6,7 @@
   "equipment": ["cable"],
   "region": "back",
   "difficulty": 1,
-  "summary": "Stand facing a high pulley and sweep a bar or rope down to your thighs with your arms almost straight. With no elbow bend to help, the lats do the pulling on their own.",
+  "summary": "Stand facing a high pulley and sweep a bar or rope down to your thighs with your arms almost straight. With no elbow bend, the biceps cannot help, so the lats lead the movement.",
   "steps": {
     "beginner": [
       "Set a pulley at its highest position with a straight bar or a rope.",
@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The movement is shoulder extension: pulling the upper arm down and back from in front of the body. The lats and teres major do most of it, with help from the long head of the triceps, which crosses the shoulder, and the lower chest fibers early in the arc.",
-      "Because the elbows do not bend, the biceps cannot help. That makes the exercise a common way to train the lats when the arms tire first in pulldowns and rows.",
+      "Because the elbows do not bend, the biceps cannot help. That makes the exercise a common way to train the lats when the arms tire first in pulldowns and rows. In one EMG study of 20 adults, the lats were more active here than in a barbell pullover, and the chest less.",
       "The abs work hard to stop the cable pulling your ribs up and arching your back as your arms rise at the start of each rep.",
       "The resistance is highest where the cable is at right angles to your arms. Leaning forward a little keeps tension on the lats near the top of the arc."
     ]
@@ -63,7 +63,8 @@
       "id": "hinged",
       "label": "Hinged forward (torso about 45°)",
       "group": "Torso",
-      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head", "erector-spinae"] },
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
+      "shift": { "more": ["erector-spinae"], "less": [] },
       "explanation": "Hinging further forward lets the arms start more overhead relative to your torso, so the lats begin from a longer, more stretched position. Your back muscles also hold the hinge.",
       "evidence": "limited",
       "evidenceNote": "The longer range follows from the torso angle. Whether starting from a more stretched position builds more lat muscle has not been tested for this exercise.",
@@ -84,7 +85,7 @@
       "id": "shoulders-shrugging",
       "title": "Letting the shoulders ride up",
       "joint": "shoulder",
-      "whyRisky": "Letting the stack pull your shoulders up toward your ears at the top leaves the shoulder at the end of its range under load, and each rep starts with a shrug instead of a pull from the lats.",
+      "whyRisky": "If the stack yanks your shoulders up toward your ears at the top, each rep starts with a shrug instead of a pull from the lats.",
       "fix": "At the top, keep your shoulders down and away from your ears; start each pull by drawing your shoulder blades down.",
       "figureWrong": "straight-arm-pulldown/shoulders-shrugging-wrong",
       "figureRight": "straight-arm-pulldown/shoulders-shrugging-right"

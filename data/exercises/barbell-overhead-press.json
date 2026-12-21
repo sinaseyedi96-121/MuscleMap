@@ -17,7 +17,7 @@
       "Lower the bar under control to your upper chest, moving your head back again to make room."
     ],
     "advanced": [
-      "The press raises the arms overhead (shoulder flexion and abduction) with the front and side delts while the triceps straighten the elbows. The upper traps, lower traps and serratus anterior rotate the shoulder blades upward so the arms can get fully overhead.",
+      "The press raises the arms overhead (shoulder flexion and abduction) with the front and side delts while the triceps straighten the elbows. The upper traps, lower traps and serratus anterior rotate the shoulder blades upward so the arms can get fully overhead. In one small EMG study (Campos 2020), the side delts were far more active in a shoulder press than in the bench press.",
       "A vertical bar path over mid-foot keeps the load over your balance point. Moving the head back and then forward lets the bar travel in a near-straight line instead of curving around your face.",
       "Standing makes it a whole-body lift: the abs, glutes and spinal erectors keep the torso upright, which is why leaning back is the most common fault as the weight gets heavy.",
       "At the top, the shoulder blades should rotate upward and rise slightly with the arms; forcing them down overhead works against this natural movement.",
@@ -34,7 +34,7 @@
       "id": "shoulder-width",
       "label": "Shoulder-width grip",
       "group": "Grip width",
-      "emphasis": { "primary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "trapezius-upper"] },
       "explanation": "Hands just outside the shoulders with vertical forearms: the elbows stay in front of the bar and the triceps contribute a lot.",
       "evidence": "limited",
       "evidenceNote": "Based on joint angles and coaching experience; studies comparing grip widths in the overhead press are few and small.",
@@ -44,7 +44,8 @@
       "id": "wide-grip",
       "label": "Wider grip",
       "group": "Grip width",
-      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "shift": { "more": ["deltoid-lateral"], "less": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Hands well outside the shoulders shorten the press and let the elbows point more to the sides, which may bring in more side delt while the triceps do a little less.",
       "evidence": "limited",
       "evidenceNote": "A plausible idea based on joint angles; studies comparing grip widths in the overhead press are few and small. Very wide grips can be uncomfortable for the shoulders.",
@@ -56,7 +57,7 @@
       "group": "Posture",
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "rectus-abdominis", "external-oblique", "erector-spinae"] },
       "explanation": "Standing, your legs and trunk hold you steady under the bar. In one study the rear delts in particular worked harder standing than seated.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study of 15 men pressing at 80% of their maximum found rear-delt activity about a quarter lower when seated with a barbell; differences in the side delt and triceps were smaller and uncertain. Short-term measures.",
       "sources": [
         {
@@ -72,7 +73,7 @@
       "group": "Posture",
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
       "explanation": "Sitting against an upright back pad takes the legs out and gives the trunk support, so the press is more stable. The front delts and triceps still do the main work.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "Same EMG study: with a barbell, rear-delt activity was about a quarter lower seated, with smaller, uncertain differences elsewhere. Short-term measures, no growth data.",
       "sources": [
         {

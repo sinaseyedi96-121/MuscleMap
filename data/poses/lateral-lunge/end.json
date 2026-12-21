@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Bottom: hips back over the right foot, right knee over the toes, left leg straight, both feet flat.",
+  "joints": {
+    "head": [-61, 116.8, 15.9], "neck": [-61, 100.3, 8.8], "thorax": [-61, 81.6, -4.5], "lumbar": [-61, 68.8, -15.8], "pelvis": [-61, 57, -25],
+    "shoulderR": [-79.8, 95.6, 6.7], "elbowR": [-88, 64, 10.9], "wristR": [-67.5, 79.4, 14.9], "handR": [-64.1, 85.8, 16.8],
+    "hipR": [-70, 57, -25], "kneeR": [-78.6, 46.5, 16.9], "ankleR": [-80, 7, 0], "toeR": [-83.3, 3, 18.8],
+    "shoulderL": [-42.2, 95.6, 6.7], "elbowL": [-34, 64, 10.9], "wristL": [-54.5, 79.4, 14.9], "handL": [-57.9, 85.8, 16.8],
+    "hipL": [-52, 57, -25], "kneeL": [-21.6, 34.9, -2.1], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [8.9, -4.3, -1.3], "L": [-8.9, -4.3, -1.3] },
+  "props": [
+    { "type": "dumbbell", "at": [-61, 77.9, 14.4], "axis": [0, 0.8, 0.6] }
+  ]
+}

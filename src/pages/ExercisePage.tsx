@@ -1,16 +1,19 @@
 import { AddToPlan } from '../components/AddToPlan';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { en } from '../i18n/en';
 import type { Exercise } from '../schema/exercise';
-import { familyOf, getExercise } from '../data/exercises';
+import { getExercise } from '../data/exercises';
 import { getMuscle } from '../data/muscles';
 import { photosFor, type ShownPhoto } from '../data/photos';
 import { useDocumentTitle, useReducedMotion } from '../lib/hooks';
-import { exerciseHref, navigate } from '../lib/router';
+import { navigate } from '../lib/router';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
 import { coverOf, MistakeList, PoseAnimation, PoseCover } from '../components/Poses';
 import { NotFoundPage } from '../components/Shell';
+import { CompareSetups } from '../components/Compare';
+import { otherSetups } from '../lib/roles';
+import { QuickAnswer, Substitutes } from '../components/QuickAnswer';
 import { Variations } from '../components/Variations';
 import { BackLink, DifficultyMeter, More, PhotoCredit, Section } from '../components/ui';
 
@@ -42,19 +45,23 @@ function PhotoFigure({ photo }: { photo: ShownPhoto }) {
   );
 }
 
-function SectionNav() {
+function useJump() {
   const reduced = useReducedMotion();
-  const go = (id: string) => {
+  return (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   };
+}
+
+function SectionNav({ hasVariations }: { hasVariations: boolean }) {
+  const go = useJump();
   const items: [string, string][] = [
-    ['howto', en.exercise.howTo],
-    ['muscles', en.exercise.musclesTitle],
-    ['variations', en.exercise.variationsTitle],
-    ['injury', en.exercise.injuryTitle],
+    ['howto', en.exercise.howToNav],
+    ['muscles', en.exercise.musclesNav],
+    ...(hasVariations ? ([['variations', en.exercise.variationsNav]] as [string, string][]) : []),
+    ['injury', en.exercise.injuryNav],
   ];
   return (
     <nav className="section-nav" aria-label={en.exercise.sectionsNav}>
@@ -67,29 +74,7 @@ function SectionNav() {
   );
 }
 
-function FamilyLinks({ exercise }: { exercise: Exercise }) {
-  const siblings = familyOf(exercise);
-  if (!siblings.length) return null;
-  return (
-    <nav className="family" aria-labelledby="family-title">
-      <h2 id="family-title" className="family-title">
-        {en.exercise.familyTitle}
-      </h2>
-      <ul className="chip-row">
-        {siblings.map((s) => (
-          <li key={s.id}>
-            <a className="chip chip-link" href={exerciseHref(s.id)}>
-              {s.name}
-              <span className="family-equip">{s.equipment.map((e) => en.equipment[e]).join(', ')}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string | null }) {
+function ExerciseContent({ exercise, zoom, compare }: { exercise: Exercise; zoom: string | null; compare: string | null }) {
   const photos = photosFor(exercise);
   const path = `/exercise/${exercise.id}`;
 
@@ -103,6 +88,14 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
     else navigate(path, { replace: true });
   }, [path]);
 
+  const jump = useJump();
+  // Opened from "this variation trains it": go straight to the comparison.
+  useEffect(() => {
+    if (!compare) return;
+    const t = window.setTimeout(() => document.getElementById('variations')?.scrollIntoView({ block: 'start' }), 350);
+    return () => window.clearTimeout(t);
+  }, [compare]);
+
   const cues = CUE_KEYS.filter((k) => exercise.cues[k].length > 0);
 
   return (
@@ -111,6 +104,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
       <header className="page-head ex-head">
         {coverOf(exercise) && <PoseCover exercise={exercise} className="ex-head-cover" />}
         <h1 tabIndex={-1}>{exercise.name}</h1>
+        <QuickAnswer exercise={exercise} />
         {exercise.aliases.length > 0 && (
           <p className="aliases">
             {en.exercise.alsoCalled}: {exercise.aliases.join(', ')}
@@ -132,12 +126,19 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
             <dd>{en.exerciseRegions[exercise.region]}</dd>
           </div>
         </dl>
-        <p className="lead summary">{exercise.summary}</p>
-        <AddToPlan exerciseId={exercise.id} />
-        <FamilyLinks exercise={exercise} />
+        <p className="summary">{exercise.summary}</p>
+        {otherSetups(exercise).length > 0 && (
+          <p className="ex-actions">
+            <button type="button" className="btn" onClick={() => jump('variations')}>
+              {en.compare.button}
+            </button>
+          </p>
+        )}
+        <Substitutes exercise={exercise} />
+        <AddToPlan exercise={exercise} />
       </header>
 
-      <SectionNav />
+      <SectionNav hasVariations={exercise.variations.length > 0} />
 
       <div className="ex-top">
         <Section id="howto" title={en.exercise.howTo} className="howto">
@@ -183,6 +184,7 @@ function ExerciseContent({ exercise, zoom }: { exercise: Exercise; zoom: string 
       </div>
 
       <Section id="variations" title={en.exercise.variationsTitle} intro={exercise.variations.length ? en.exercise.variationsIntro : undefined}>
+        <CompareSetups exercise={exercise} initial={compare} />
         <Variations exercise={exercise} />
       </Section>
 
@@ -216,5 +218,5 @@ export function ExercisePage({ id, query }: { id: string; query: URLSearchParams
   const exercise = getExercise(id);
   useDocumentTitle(exercise ? exercise.name : en.exercise.notFoundTitle);
   if (!exercise) return <NotFoundPage title={en.exercise.notFoundTitle} text={en.exercise.notFoundText} />;
-  return <ExerciseContent exercise={exercise} zoom={query.get('zoom')} />;
+  return <ExerciseContent key={`${exercise.id}/${query.get('compare') ?? ''}`} exercise={exercise} zoom={query.get('zoom')} compare={query.get('compare')} />;
 }

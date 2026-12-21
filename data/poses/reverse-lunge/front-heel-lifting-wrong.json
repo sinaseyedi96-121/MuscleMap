@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Bottom after a short step: front heel off the floor, weight on the toes.",
+  "joints": {
+    "head": [0, 130.7, -45.5], "neck": [0, 112.8, -46.8], "thorax": [0, 89.8, -46.2], "lumbar": [0, 72.8, -47.5], "pelvis": [0, 57.8, -47.7],
+    "shoulderR": [-18.8, 107.8, -45.7], "elbowR": [-22.2, 75, -44.2], "wristR": [-24.9, 49.4, -40.3], "handR": [-25.6, 42.1, -39.2],
+    "hipR": [-9, 57.8, -47.7], "kneeR": [-12.5, 57.8, -3.9], "ankleR": [-10, 15, 0], "toeR": [-9.9, 2.5, 15],
+    "shoulderL": [18.8, 107.8, -45.7], "elbowL": [22.2, 75, -44.2], "wristL": [24.9, 49.4, -40.3], "handL": [25.6, 42.1, -39.2],
+    "hipL": [9, 57.8, -47.7], "kneeL": [11.1, 17.9, -29.4], "ankleL": [10, 19, -72.3], "toeL": [10, 2.5, -62]
+  },
+  "palms": { "R": [9.9, -1, 0.2], "L": [-9.9, -1, 0.2] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

@@ -24,8 +24,8 @@
     ]
   },
   "muscles": {
-    "primary": ["rectus-abdominis", "external-oblique"],
-    "secondary": ["internal-oblique", "transversus-abdominis", "latissimus-dorsi", "teres-major"],
+    "primary": ["rectus-abdominis", "external-oblique", "internal-oblique"],
+    "secondary": ["transversus-abdominis", "latissimus-dorsi", "teres-major"],
     "stabilizers": ["serratus-anterior", "triceps-long-head", "deltoid-anterior", "gluteus-maximus", "iliopsoas", "rectus-femoris"]
   },
   "variations": [
@@ -33,17 +33,23 @@
       "id": "kneeling",
       "label": "From the knees",
       "group": "Start position",
-      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "latissimus-dorsi"] },
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "internal-oblique"], "secondary": ["latissimus-dorsi"] },
       "explanation": "The standard version: the body pivots at the knees, so the lever is shorter and the load manageable.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: a shorter body lever means less load. The same muscles work in both versions.",
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load. The same muscles work in both versions. An EMG study of 21 people found high activity in the abs, both obliques and the lats during rollouts.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Babb E, DeWitt R, Jew P, Kelleher P, Burnham T, Busch J, D'Anna K, Mowbray R, Imamura RT (2006). Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. Phys Ther 86(5):656-671.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/"
+        }
+      ],
       "animation": { "start": "ab-wheel-rollout/start", "end": "ab-wheel-rollout/end" }
     },
     {
       "id": "standing",
       "label": "From the feet",
       "group": "Start position",
-      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "latissimus-dorsi", "transversus-abdominis"] },
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "internal-oblique"], "secondary": ["latissimus-dorsi", "transversus-abdominis"] },
       "explanation": "Starting from the feet makes the body lever much longer, so the abs and lats work far harder. An advanced version.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a longer body lever means more load. The same muscles work in both versions.",

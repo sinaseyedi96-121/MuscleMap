@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "camera": { "yaw": 15, "pitch": 34 },
+  "note": "Start: elbow bent 90° at the side, forearm across the stomach, cable running across the front.",
+  "joints": {
+    "head": [0, 165.4, 4.4], "neck": [0, 147.5, 2.8], "thorax": [0, 124.5, 2.2], "lumbar": [0, 107.6, 0.2], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.4, 3.7], "elbowR": [-23.9, 110, 6.6], "wristR": [-4, 110, 23.3], "handR": [1.8, 110, 28.1],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-12.4, 49.4, 7.1], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 142.4, 3.7], "elbowL": [23.9, 109.9, 1.9], "wristL": [27.9, 84.3, 4.2], "handL": [29, 76.9, 4.8],
+    "hipL": [9, 92.6, -0.5], "kneeL": [12.4, 49.4, 7.1], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "palms": { "R": [6.4, 0, -7.7], "L": [-9.9, -1.5, 0.1] },
+  "props": [
+    { "type": "frame", "from": [78, 0, 12], "to": [78, 212, 12], "width": 7 },
+    { "type": "box", "at": [78, 0, 12], "size": [30, 3, 30] },
+    { "type": "frame", "from": [78, 109, 12], "to": [72, 109, 12], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [72, 109, 12], "handle": "single" }
+  ]
+}

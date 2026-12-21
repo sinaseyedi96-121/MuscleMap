@@ -19,7 +19,7 @@
     "advanced": [
       "The rear delt sweeps the upper arm backward at shoulder height (horizontal abduction). The infraspinatus and teres minor assist, and the middle traps and rhomboids hold or move the shoulder blades.",
       "Stopping when the arms are in line with the body is enough: going further back mostly squeezes the shoulder blades together and moves the work to the mid back.",
-      "A palms-down grip tends to keep the elbows high, which many lifters feel more in the rear delts; a palms-facing grip is often more comfortable. Both work.",
+      "Grip: in one EMG study of 19 trained men (Schoenfeld 2013), palms facing each other worked the rear delts and infraspinatus slightly more than palms down. The difference was small, so use the grip that feels better.",
       "Light weights and slow reps suit this small muscle; heavy loads usually make lifters shrug or lean back."
     ]
   },
@@ -44,6 +44,7 @@
       "label": "Shoulder blades squeezed",
       "group": "Shoulder blades",
       "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["trapezius-lower", "infraspinatus", "teres-minor"] },
+      "shift": { "more": ["trapezius-middle", "rhomboids"], "less": [] },
       "explanation": "Letting the shoulder blades spread apart at the start and squeezing them together at the end adds work for the mid traps and rhomboids.",
       "evidence": "limited",
       "evidenceNote": "Follows from what the muscles do; EMG comparisons of the two styles are few.",

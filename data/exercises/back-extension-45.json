@@ -33,10 +33,16 @@
       "id": "flat-back-hinge",
       "label": "Flat-back hip hinge",
       "group": "Technique",
-      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["erector-spinae", "adductor-magnus", "multifidus"] },
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus", "multifidus"] },
       "explanation": "Keeping the spine straight and bending only at the hips makes the glutes and hamstrings do the moving while the back muscles hold the spine still.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small.",
+      "evidenceNote": "One study of 16 people found higher loads at both the hips and the lower back in the hip-hinge version than in the spine-curl version. No growth comparison.",
+      "sources": [
+        {
+          "citation": "Schellenberg F, Schmid N, Häberle R, Hörterer N, Taylor WR, Lorenzetti S (2017). Loading conditions in the spine, hip and knee during different executions of back extension exercises. BMC Sports Sci Med Rehabil 9:10.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28451436/"
+        }
+      ],
       "animation": { "start": "back-extension-45/start", "mid": "back-extension-45/mid", "end": "back-extension-45/end" }
     },
     {
@@ -46,7 +52,13 @@
       "emphasis": { "primary": ["erector-spinae", "multifidus"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Rounding the spine slowly at the bottom and uncurling it on the way up makes the spinal erectors move the spine through its range.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what each muscle does; EMG studies comparing back-extension techniques are few and small. Use a light load and a slow, controlled curl.",
+      "evidenceNote": "One study of 16 people found higher loads at both the hips and the lower back in the hip-hinge version than in the spine-curl version. No growth comparison. Use a light load and a slow, controlled curl.",
+      "sources": [
+        {
+          "citation": "Schellenberg F, Schmid N, Häberle R, Hörterer N, Taylor WR, Lorenzetti S (2017). Loading conditions in the spine, hip and knee during different executions of back extension exercises. BMC Sports Sci Med Rehabil 9:10.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28451436/"
+        }
+      ],
       "animation": { "start": "back-extension-45/var-spine-curl-start", "mid": "back-extension-45/var-spine-curl-mid", "end": "back-extension-45/var-spine-curl-end" }
     }
   ],
@@ -55,7 +67,7 @@
       "id": "overextending",
       "title": "Swinging up past a straight line",
       "joint": "back",
-      "whyRisky": "Swinging up past a straight line arches the lower back at the top of every rep, which compresses the joints of the lower spine without adding useful work for the glutes or hamstrings.",
+      "whyRisky": "Swinging up past a straight line arches the lower back at the top of every rep, which puts more load on the joints of the lower back and adds little work for the glutes or hamstrings.",
       "fix": "Rise until your body forms one straight line from head to heels, then stop. Squeeze your glutes at the top instead of arching.",
       "figureWrong": "back-extension-45/overextending-wrong",
       "figureRight": "back-extension-45/overextending-right"

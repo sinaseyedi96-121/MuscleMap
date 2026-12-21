@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The knees straighten (knee extension) through the vasti and the hips straighten (hip extension) through the glutes, hamstrings and adductor magnus. The spinal erectors hold the back flat throughout.",
-      "With the handles at your sides instead of in front of your shins, the load stays closer to your hips. In one biomechanics study this lowered the peak load on the lower back and hips and raised it at the knees compared with a straight-bar deadlift, and lifters lifted more.",
+      "With the handles at your sides instead of in front of your shins, the load stays closer to your hips. In one biomechanics study this lowered the peak load on the lower back and hips and raised it at the knees compared with a straight-bar deadlift. An EMG study agreed: more quad activity with the trap bar, more hamstring activity with the straight bar. Whether you can lift more is mixed: one study found so, the other found equal maxes.",
       "Because the torso can stay more upright and the bar never has to travel around the knees, the trap-bar deadlift is often easier to learn than the conventional deadlift.",
       "Most trap bars have high and low handles. The high handles shorten the distance you pull, which helps people who cannot reach the low handles with a flat back.",
       "You can lift it more like a squat (hips lower, more knee bend) or more like a hinge (hips higher, less knee bend). The more the knees bend, the more the quads work."
@@ -37,11 +37,15 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
       "explanation": "Standing inside the hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
       "evidence": "moderate",
-      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar, and a heavier one-rep max. One study; no long-term comparison.",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar. An EMG study of 20 men found more quad and less hamstring activity. The two disagree on whether you can lift more. No long-term comparison.",
       "sources": [
         {
           "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        },
+        {
+          "citation": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB (2016). An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res 30(5):1183-1188.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
         }
       ],
       "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }
@@ -51,13 +55,18 @@
       "label": "Straight bar (conventional deadlift)",
       "group": "Bar (compared with the straight-bar deadlift)",
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "adductor-magnus"] },
+      "shift": { "more": ["gluteus-maximus", "erector-spinae", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "less": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "With the bar in front of the shins, the hips and lower back carry a larger share of the load and the knees less.",
       "evidence": "moderate",
-      "evidenceNote": "Same study: higher peak loads at the lower back and hips and a lower load at the knees with the straight bar. One study; no long-term comparison.",
+      "evidenceNote": "Same two studies: higher peak loads at the lower back and hips, a lower load at the knees, and more hamstring and less quad activity with the straight bar. No long-term comparison.",
       "sources": [
         {
           "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        },
+        {
+          "citation": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB (2016). An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res 30(5):1183-1188.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
         }
       ],
       "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
@@ -66,7 +75,7 @@
       "id": "low-handles",
       "label": "Low handles",
       "group": "Handle height",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "erector-spinae", "adductor-magnus"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus", "rectus-femoris"] },
       "explanation": "The low handles give the full range, starting as deep as a straight-bar deadlift.",
       "evidence": "strong",
       "evidenceNote": "Simple geometry: lower handles mean a longer pull. The working muscles are the same.",
@@ -76,7 +85,7 @@
       "id": "high-handles",
       "label": "High handles",
       "group": "Handle height",
-      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "erector-spinae"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus", "rectus-femoris"] },
       "explanation": "The high handles start you a few centimeters higher, so the hips and knees bend less at the bottom. Useful if you cannot reach the low handles with a flat back; you will usually lift more.",
       "evidence": "strong",
       "evidenceNote": "Simple geometry: higher handles mean a shorter pull. Whether the shorter range changes muscle growth has not been tested.",
@@ -107,7 +116,7 @@
       "id": "knees-caving",
       "title": "Letting the knees cave in",
       "joint": "knee",
-      "whyRisky": "When the knees collapse inward past the feet, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "whyRisky": "When the knees collapse inward past the feet, the knee bends at an angle instead of in a straight line over the foot, which adds sideways and twisting load to the knee.",
       "fix": "Push your knees out so they stay in line with your toes as you stand up.",
       "figureWrong": "trap-bar-deadlift/knees-caving-wrong",
       "figureRight": "trap-bar-deadlift/knees-caving-right",

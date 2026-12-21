@@ -43,7 +43,7 @@
       "id": "lean-forward",
       "label": "Leaning forward",
       "group": "Torso position",
-      "emphasis": { "primary": ["adductor-magnus", "adductor-longus"], "secondary": ["adductor-brevis", "gracilis"] },
+      "emphasis": { "primary": ["adductor-magnus", "adductor-longus", "adductor-brevis"], "secondary": ["gracilis", "pectineus"] },
       "explanation": "Leaning the torso forward bends the hips more, which some lifters feel more in the inner thighs. It is a popular idea rather than a shown effect.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only; not compared in studies.",

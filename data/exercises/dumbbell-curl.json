@@ -25,8 +25,8 @@
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
     "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae"]
   },
   "variations": [
@@ -34,7 +34,7 @@
       "id": "palms-up",
       "label": "Palms up the whole time",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Palms facing up from bottom to top gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare grips for muscle growth.",
@@ -45,8 +45,8 @@
       "id": "supinating",
       "label": "Turning the palm up as you lift",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
-      "explanation": "Starting with the palm facing your thigh and turning it up as you curl uses both jobs of the biceps: bending the elbow and turning the palm up. The brachioradialis helps more early in the lift.",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
+      "explanation": "Starting with the palm facing your thigh and turning it up as you curl uses both jobs of the biceps: bending the elbow and turning the palm up.",
       "evidence": "limited",
       "evidenceNote": "Based on the biceps' known role in turning the palm up; whether the twist adds anything for growth has not been tested.",
       "animation": { "start": "dumbbell-curl/var-supinating-start", "end": "dumbbell-curl/end" },
@@ -56,7 +56,7 @@
       "id": "standing",
       "label": "Standing",
       "group": "Posture",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "erector-spinae"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Standing is the usual version. The trunk holds you steady, and it is easier to cheat by swinging.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; standing and seated curls have not been compared for muscle growth.",
@@ -66,7 +66,7 @@
       "id": "seated",
       "label": "Seated on a bench",
       "group": "Posture",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Sitting upright makes it harder to swing the weights with your hips, so the arm muscles do the lifting. The muscles are the same.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; standing and seated curls have not been compared for muscle growth.",

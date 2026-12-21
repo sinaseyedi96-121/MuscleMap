@@ -16,23 +16,24 @@
       "Lower slowly until your arms are straight, breathing in."
     ],
     "advanced": [
-      "With the thumbs up (a neutral forearm), the brachioradialis has its best leverage for bending the elbow, and the brachialis, which works the same in any grip, does a large share. The biceps still help, but less than with the palms up.",
+      "With the thumbs up (a neutral forearm), the brachioradialis has its best leverage for bending the elbow, and the brachialis, which works the same in any grip, does a large share. The biceps still works hard, a little less than with the palms up.",
       "Many lifters can use a little more weight than in palms-up curls, because the brachialis and brachioradialis are strong in this position.",
       "Curling across the body toward the opposite shoulder (cross-body hammer curl) is a common version; the muscles used are the same.",
       "Holding the dumbbell firmly with a straight wrist also trains the grip and forearm muscles."
     ]
   },
   "muscles": {
-    "primary": ["brachialis", "brachioradialis"],
-    "secondary": ["biceps-long-head", "biceps-short-head"],
-    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae"]
+    "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"],
+    "secondary": [],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae", "wrist-extensors"]
   },
   "variations": [
     {
       "id": "palms-up",
       "label": "Palms up",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
+      "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": [] },
       "explanation": "Turning the palms up makes it a regular dumbbell curl: the biceps get their best leverage and do the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
@@ -43,27 +44,56 @@
       "id": "neutral",
       "label": "Thumbs up (hammer)",
       "group": "Grip",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
-      "explanation": "With the thumbs up, the brachioradialis has its best leverage and the brachialis works hard; the biceps still help.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
+      "explanation": "With the thumbs up, the biceps loses a little leverage, so the brachialis and brachioradialis take a somewhat larger share. All of them work hard.",
+      "evidence": "limited",
+      "evidenceNote": "The shift is reasoned from leverage; one curl study found a little less biceps activity than with the palms up. EMG studies do not agree that the brachioradialis works harder this way: it was about as active, or slightly more active, with the palms up. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Caufriez B, Dugailly PM, Brassinne E, Schuind F (2018). The role of the muscle brachioradialis in elbow flexion: an electromyographic study. J Hand Surg Asian Pac Vol 23(1):102-110.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29409427/"
+        }
+      ],
       "animation": { "start": "hammer-curl/start", "end": "hammer-curl/end" }
     },
     {
       "id": "palms-down",
       "label": "Palms down (reverse curl)",
       "group": "Grip",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head", "wrist-extensors"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "shift": { "more": ["wrist-extensors"], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "With the palms down the biceps lose leverage, so the brachialis and brachioradialis take over and the wrist extensors work to hold the wrist; you will lift less.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "evidenceNote": "EMG studies agree that the biceps is less active with the palms down. They do not agree that the brachioradialis becomes more active; its larger share comes mainly from the biceps doing less. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Chen Y, Shen P, Dong G, Zou M, Huang S, Zhang Z, Liu C, Shi Z (2026). Effects of elbow angle and forearm rotation on elbow flexion torque and elbow-flexor surface electromyographic amplitudes. Front Physiol 17:1741384.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43053970/"
+        }
+      ],
       "animation": { "start": "hammer-curl/var-palms-down-start", "end": "hammer-curl/var-palms-down-end" }
     },
     {
       "id": "beside-body",
       "label": "Straight up beside the body",
       "group": "Arm path",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
       "explanation": "The standard path: the dumbbell rises in front of the shoulder with the thumb up.",
       "evidence": "anecdotal",
       "evidenceNote": "Standard practice; the two arm paths have not been compared in studies.",
@@ -73,7 +103,7 @@
       "id": "cross-body",
       "label": "Across the body",
       "group": "Arm path",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
       "explanation": "Curling the dumbbell up toward the opposite shoulder is a popular change that many lifters find comfortable. The same elbow flexors do the work.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only; any difference in muscle emphasis has not been shown.",

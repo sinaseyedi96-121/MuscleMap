@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Tucked hold: shoulder blades lifted, knees over the hips, arms reaching toward the feet.",
+  "joints": {
+    "head": [0, 39.6, -64.4], "neck": [0, 27.1, -51.4], "thorax": [0, 15.6, -31.5], "lumbar": [0, 11.5, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.6, 26.9, -45.8], "elbowR": [-25.9, 28.8, -13.6], "wristR": [-23.3, 28.7, 12.2], "handR": [-23.3, 28.7, 19.7],
+    "hipR": [-9, 11, 0], "kneeR": [-9, 55, 0], "ankleR": [-9, 55, 43], "toeR": [-9, 67.5, 57.9],
+    "shoulderL": [18.6, 26.9, -45.8], "elbowL": [25.9, 28.8, -13.6], "wristL": [23.3, 28.7, 12.2], "handL": [23.3, 28.7, 19.7],
+    "hipL": [9, 11, 0], "kneeL": [9, 55, 0], "ankleL": [9, 55, 43], "toeL": [9, 67.5, 57.9]
+  },
+  "palms": { "R": [0, -10, 0], "L": [0, -10, 0] }
+}

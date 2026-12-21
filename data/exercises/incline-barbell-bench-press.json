@@ -38,7 +38,7 @@
       "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Around 30 degrees works the upper chest hard while the mid chest still helps a good deal.",
       "evidence": "moderate",
-      "evidenceNote": "Two EMG studies with a barbell: one found upper-chest activity highest at 30 degrees, the other highest near 44 degrees. Both found the mid chest working less as the bench gets steeper. Short-term measures; growth studies comparing angles are few.",
+      "evidenceNote": "Two EMG studies with a barbell: one found upper-chest activity highest at 30 degrees, the other near 44 degrees. In an 8-week trial in 47 untrained men, incline pressing grew the chest more than flat pressing at one of three measured sites, near the second rib space. A short study with one session a week.",
       "sources": [
         {
           "citation": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM (2020). Effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid, and triceps brachii during the bench press exercise. Int J Environ Res Public Health 17(19):7339.",
@@ -47,6 +47,10 @@
         {
           "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
+        },
+        {
+          "citation": "Chaves SFN, Rocha-Júnior VA, Encarnação IGA, et al. (2020). Effects of horizontal and incline bench press on neuromuscular adaptations in untrained young men. Int J Exerc Sci 13(6):859-872.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32922646/"
         }
       ],
       "animation": { "start": "incline-barbell-bench-press/var-low-incline-start", "end": "incline-barbell-bench-press/var-low-incline-end" }
@@ -55,7 +59,8 @@
       "id": "steep-incline",
       "label": "Steep incline (45° or more)",
       "group": "Bench angle",
-      "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["deltoid-anterior"], "less": ["pectoralis-major-sternocostal"] },
       "explanation": "A steeper bench makes the front delts take over more of the work while the mid chest does less.",
       "evidence": "moderate",
       "evidenceNote": "Two EMG studies agree that front-delt activity rises and mid-chest activity falls as the bench gets steeper; one found front-delt activity highest at 60 degrees. Short-term measures, not long-term growth data.",
@@ -85,10 +90,17 @@
       "id": "close-grip",
       "label": "Close grip (about shoulder-width)",
       "group": "Grip width",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
       "explanation": "A narrower grip bends the elbows more and keeps them closer to your sides, so the triceps do more of the work.",
       "evidence": "limited",
       "evidenceNote": "Flat bench studies find more triceps activity with a closer grip; the same mechanics apply on an incline, but it has not been tested there directly.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V (2021). The effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men. Int J Environ Res Public Health 18(12):6444.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34198674/"
+        }
+      ],
       "animation": { "start": "incline-barbell-bench-press/var-close-grip-start", "end": "incline-barbell-bench-press/var-close-grip-end" }
     }
   ],
@@ -97,7 +109,7 @@
       "id": "elbows-flared",
       "title": "Flaring the elbows out to 90°",
       "joint": "shoulder",
-      "whyRisky": "With the upper arms straight out to the sides, the bar comes down toward the neck and the front of the shoulder is pushed into a strained position at the bottom of each rep.",
+      "whyRisky": "With the upper arms straight out to the sides, the shoulders work in a wide position that many lifters find less comfortable at the bottom, and the bar comes down toward the neck.",
       "fix": "Angle your elbows about 45 to 60 degrees from your torso and lower the bar to your upper chest, just below the collarbones.",
       "figureWrong": "incline-barbell-bench-press/elbows-flared-wrong",
       "figureRight": "incline-barbell-bench-press/elbows-flared-right"

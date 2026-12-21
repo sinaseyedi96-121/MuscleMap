@@ -1,0 +1,98 @@
+{
+  "id": "mountain-climber",
+  "name": "Mountain climber",
+  "aliases": ["mountain climbers", "running plank", "plank knee drive", "plank knee tuck", "cross-body mountain climber"],
+  "family": "plank",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 2,
+  "summary": "Hold a straight-arm plank and drive one knee at a time toward your chest. The abs keep the trunk still, the hip flexors pull the knees in, and a fast pace also raises your heart rate.",
+  "steps": {
+    "beginner": [
+      "Start in the top of a push-up: hands under your shoulders, body straight from head to heels.",
+      "Brace your abs and push the floor away so your upper back does not sag.",
+      "Bring one knee toward your chest without lifting your hips.",
+      "Switch legs: send that foot back as the other knee comes in.",
+      "Keep your shoulders over your hands and your hips level.",
+      "Start slowly. Speed up only while your hips stay still, and keep breathing."
+    ],
+    "advanced": [
+      "It is a plank with moving legs. The abs stop the lower back from arching while the iliopsoas and rectus femoris pull the thigh in.",
+      "With one foot off the floor, the trunk also has to resist turning, so the obliques work on alternating sides.",
+      "Slow reps make it more of a trunk exercise. Fast reps make it more of a conditioning exercise, and the hips are harder to keep still.",
+      "The shoulders and serratus anterior hold you up the whole time. If they tire first, put your hands on a bench."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis", "external-oblique", "iliopsoas"],
+    "secondary": ["internal-oblique", "transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"],
+    "stabilizers": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"]
+  },
+  "variations": [
+    {
+      "id": "straight",
+      "label": "Knee straight ahead",
+      "group": "Knee path",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "iliopsoas"], "secondary": ["internal-oblique", "transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"] },
+      "explanation": "The standard version: each knee travels toward the chest on its own side while the trunk stays still.",
+      "evidence": "limited",
+      "evidenceNote": "The roles follow from anatomy and from research on planks. We found no study that measured this exact exercise.",
+      "animation": { "start": "mountain-climber/start", "end": "mountain-climber/end", "mid": "mountain-climber/mid" }
+    },
+    {
+      "id": "cross-body",
+      "label": "Knee toward the opposite elbow",
+      "group": "Knee path",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "iliopsoas", "internal-oblique"], "secondary": ["transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"] },
+      "shift": { "more": ["external-oblique", "internal-oblique"], "less": [] },
+      "explanation": "Driving the knee across turns the pelvis a little, so the obliques, which turn the trunk and stop it from turning, are likely to do more.",
+      "evidence": "limited",
+      "evidenceNote": "Fits the obliques' known role in turning the trunk; not compared directly with the straight version in a study we could find.",
+      "animation": { "start": "mountain-climber/var-cross-body-start", "end": "mountain-climber/var-cross-body-end", "mid": "mountain-climber/var-cross-body-mid" }
+    },
+    {
+      "id": "hands-raised",
+      "label": "Hands on a bench",
+      "group": "Hand height",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "iliopsoas"], "secondary": ["internal-oblique", "transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"] },
+      "shift": { "more": [], "less": ["rectus-abdominis", "external-oblique", "deltoid-anterior", "serratus-anterior"] },
+      "explanation": "Raising your hands puts more of your weight on your feet, so the arms, shoulders and abs hold less. It also gives the knees more room.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the steeper the body, the less weight the hands carry. The muscles are the same.",
+      "animation": { "start": "mountain-climber/var-hands-raised-start", "end": "mountain-climber/var-hands-raised-end", "mid": "mountain-climber/var-hands-raised-mid" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-too-high",
+      "title": "Pushing the hips up",
+      "joint": "back",
+      "whyRisky": "With the hips high, your weight shifts back toward your feet and the abs have much less to hold, so the exercise loses its plank.",
+      "fix": "Lower your hips until your shoulders, hips and back heel form a line. Slow down if they keep rising.",
+      "figureWrong": "mountain-climber/hips-too-high-wrong",
+      "figureRight": "mountain-climber/hips-too-high-right",
+      "focus": ["pelvis"]
+    },
+    {
+      "id": "hips-sagging",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips drop, the lower back arches and carries load that the abs should be holding.",
+      "fix": "Squeeze the glute of the back leg, brace your abs and push the floor away. Rest when you cannot hold the line.",
+      "figureWrong": "mountain-climber/hips-sagging-wrong",
+      "figureRight": "mountain-climber/hips-sagging-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips level; no bouncing up and down."],
+    "shoulders": ["Shoulders over your hands; push the floor away."],
+    "knees": ["Drive the knee in, then send the foot long behind you."],
+    "other": ["Slow first, fast later.", "Keep breathing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "mountain-climber/start", "end": "mountain-climber/end", "mid": "mountain-climber/mid", "phases": "trunk-hold" },
+    "cover": { "pose": "mountain-climber/start", "view": "side" }
+  },
+  "detailRegion": "core"
+}

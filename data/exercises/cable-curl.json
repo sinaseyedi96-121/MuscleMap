@@ -24,8 +24,8 @@
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
     "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae", "rectus-abdominis"]
   },
   "variations": [
@@ -33,7 +33,7 @@
       "id": "bar",
       "label": "Straight or EZ bar",
       "group": "Attachment",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Palms up on a bar gives the biceps its best leverage; an EZ bar angles the wrists a little for comfort.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
@@ -44,17 +44,32 @@
       "id": "rope",
       "label": "Rope (thumbs up)",
       "group": "Attachment",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
+      "shift": { "more": [], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "Holding a rope with the thumbs up turns it into a cable hammer curl: the brachioradialis and brachialis take a bigger share.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
+      "evidence": "limited",
+      "evidenceNote": "The shift is reasoned from leverage; one curl study found a little less biceps activity than with the palms up. EMG studies do not agree that the brachioradialis works harder this way: it was about as active, or slightly more active, with the palms up. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Caufriez B, Dugailly PM, Brassinne E, Schuind F (2018). The role of the muscle brachioradialis in elbow flexion: an electromyographic study. J Hand Surg Asian Pac Vol 23(1):102-110.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29409427/"
+        }
+      ],
       "animation": { "start": "cable-curl/var-rope-start", "end": "cable-curl/var-rope-end" }
     },
     {
       "id": "facing-pulley",
       "label": "Facing the pulley, arms at your sides",
       "group": "Arm position",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "The standard setup: the upper arms hang by your sides and the biceps works through its normal range.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from biceps anatomy; cable setups have been compared only in small studies.",
@@ -64,10 +79,20 @@
       "id": "facing-away",
       "label": "Facing away, arm behind the body",
       "group": "Arm position",
-      "emphasis": { "primary": ["biceps-long-head"], "secondary": ["biceps-short-head", "brachialis"] },
-      "explanation": "With your back to a low pulley and one arm drawn slightly behind you, the long head of the biceps, which starts above the shoulder joint, is stretched more at the bottom.",
-      "evidence": "limited",
-      "evidenceNote": "The extra stretch follows from anatomy, as in the incline dumbbell curl. Whether it builds more biceps than the standard setup has not been settled.",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
+      "explanation": "With your back to a low pulley and one arm drawn slightly behind you, the biceps is stretched more at the bottom. Studies so far have not found more growth than with other arm positions.",
+      "evidence": "moderate",
+      "evidenceNote": "Two 10-week studies in young men compared arm-behind-the-body cable curls with a neutral or a preacher position and found similar growth. The larger one tested untrained men.",
+      "sources": [
+        {
+          "citation": "Attarieh P, Nunes JP, Khani S, Negahdar S, Goli A, Nazarirad H, Nazarirad S, Mojtahedi S, Nosaka K, Soori R (2025). Comparison between shoulder flexed and extended positions in elbow flexion resistance training on regional hypertrophy and maximum strength: preacher versus Bayesian cable curls. Eur J Sport Sci 25(4):e12279.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40082069/"
+        },
+        {
+          "citation": "Larsen S, Sandvik Kristiansen B, Østerås Sandberg N, Bao Fredriksen A, van den Tillaar R, Wolf M, Swinton PA, Nygaard Falch H (2026). The effects of shoulder extension angle on elbow flexor hypertrophy in the cable curl exercise. Front Physiol 17:1750722.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41988507/"
+        }
+      ],
       "animation": { "start": "cable-curl/var-facing-away-start", "end": "cable-curl/var-facing-away-end" }
     }
   ],

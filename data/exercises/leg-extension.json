@@ -34,10 +34,17 @@
       "id": "seat-upright",
       "label": "Seat upright",
       "group": "Seat back angle",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["rectus-femoris"] },
-      "explanation": "With the seat upright the hip is bent, so the rectus femoris works at a shorter length and the vasti take a larger share.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research.",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "rectus-femoris"], "secondary": [] },
+      "shift": { "more": [], "less": ["rectus-femoris"] },
+      "explanation": "With the seat upright the hip is bent, so the rectus femoris works at a shorter length. In a 10-week study it grew less than with a reclined position, while the outer quad grew the same.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week ultrasound study of 22 untrained men trained one leg at 40 degrees of hip bend and the other at 90 degrees. A single study, but it fits other findings on training at longer muscle lengths.",
+      "sources": [
+        {
+          "citation": "Larsen S, Sandvik Kristiansen B, Swinton PA, Wolf M, Bao Fredriksen A, Nygaard Falch H, van den Tillaar R, Østerås Sandberg N (2025). The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise. J Sports Sci 43(2):210-221.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699974/"
+        }
+      ],
       "animation": { "start": "leg-extension/start", "end": "leg-extension/end" }
     },
     {
@@ -45,29 +52,58 @@
       "label": "Seat reclined",
       "group": "Seat back angle",
       "emphasis": { "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": [] },
-      "explanation": "Reclining the seat straightens the hip, which lengthens the rectus femoris so it works at a longer length.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the rectus femoris crossing both the hip and the knee; whether seat angle changes muscle growth has little direct research.",
+      "shift": { "more": ["rectus-femoris"], "less": [] },
+      "explanation": "Reclining the seat straightens the hip and lengthens the rectus femoris. In a 10-week study it grew more this way, while the outer quad grew the same.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week ultrasound study of 22 untrained men trained one leg at 40 degrees of hip bend and the other at 90 degrees. A single study, but it fits other findings on training at longer muscle lengths.",
+      "sources": [
+        {
+          "citation": "Larsen S, Sandvik Kristiansen B, Swinton PA, Wolf M, Bao Fredriksen A, Nygaard Falch H, van den Tillaar R, Østerås Sandberg N (2025). The effects of hip flexion angle on quadriceps femoris muscle hypertrophy in the leg extension exercise. J Sports Sci 43(2):210-221.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699974/"
+        }
+      ],
       "animation": { "start": "leg-extension/var-seat-reclined-start", "end": "leg-extension/var-seat-reclined-end" }
     },
     {
       "id": "toes-in",
       "label": "Toes turned in",
       "group": "Toe direction",
-      "emphasis": { "primary": ["vastus-lateralis"], "secondary": ["vastus-medialis", "vastus-intermedius", "rectus-femoris"] },
-      "explanation": "Turning the toes in is often said to shift work to the outer quad. Any effect is small.",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "rectus-femoris"], "secondary": [] },
+      "shift": { "more": ["vastus-lateralis"], "less": [] },
+      "explanation": "Turning the toes in raised outer-quad activity somewhat in EMG studies, and in one of them the inner quad too. The shift is small, and all four quads still do the work.",
       "evidence": "limited",
-      "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown.",
+      "evidenceNote": "Two small EMG studies from one research group; they do not agree on the inner quad. We found no study of whether foot direction changes growth.",
+      "sources": [
+        {
+          "citation": "Stoutenberg M, Pluchino AP, Ma F, Hoctor JE, Signorile JF (2005). The impact of foot position on electromyographical activity of the superficial quadriceps muscles during leg extension. J Strength Cond Res 19(4):931-938.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16437818/"
+        },
+        {
+          "citation": "Signorile JF, Lew KM, Stoutenberg M, Pluchino A, Lewis JE, Gao J (2014). Range of motion and leg rotation affect electromyography activation levels of the superficial quadriceps muscles during leg extension. J Strength Cond Res 28(9):2536-2545.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25148303/"
+        }
+      ],
       "animation": { "start": "leg-extension/var-toes-in-start", "end": "leg-extension/var-toes-in-end" }
     },
     {
       "id": "toes-out",
       "label": "Toes turned out",
       "group": "Toe direction",
-      "emphasis": { "primary": ["vastus-medialis"], "secondary": ["vastus-lateralis", "vastus-intermedius", "rectus-femoris"] },
-      "explanation": "Turning the toes out is often said to shift work to the inner \"teardrop\" quad. Any effect is small.",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "rectus-femoris"], "secondary": [] },
+      "shift": { "more": ["rectus-femoris"], "less": [] },
+      "explanation": "Turning the toes out is often said to target the inner \"teardrop\" quad, but EMG studies do not show that; they found a little more rectus femoris activity instead. All four quads still do the work.",
       "evidence": "limited",
-      "evidenceNote": "A popular idea with weak support: the vasti work together and cannot really be isolated, and any shift from foot position is small. No growth benefit has been shown.",
+      "evidenceNote": "Two small EMG studies from one research group; they do not agree on the inner quad. We found no study of whether foot direction changes growth.",
+      "sources": [
+        {
+          "citation": "Stoutenberg M, Pluchino AP, Ma F, Hoctor JE, Signorile JF (2005). The impact of foot position on electromyographical activity of the superficial quadriceps muscles during leg extension. J Strength Cond Res 19(4):931-938.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16437818/"
+        },
+        {
+          "citation": "Signorile JF, Lew KM, Stoutenberg M, Pluchino A, Lewis JE, Gao J (2014). Range of motion and leg rotation affect electromyography activation levels of the superficial quadriceps muscles during leg extension. J Strength Cond Res 28(9):2536-2545.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25148303/"
+        }
+      ],
       "animation": { "start": "leg-extension/var-toes-out-start", "end": "leg-extension/var-toes-out-end" }
     }
   ],

@@ -17,7 +17,7 @@
       "Choose a weight you can lift without swinging; lateral raises need much less weight than presses."
     ],
     "advanced": [
-      "The side delt lifts the arm out to the side (abduction). The supraspinatus helps, especially early in the lift, and keeps the ball of the shoulder centered in its socket.",
+      "The side delt lifts the arm out to the side (abduction). The supraspinatus works with it from the start and keeps the ball of the shoulder centered in its socket.",
       "Raising the arms about 30 degrees in front of straight out (the scapular plane) follows the shoulder's natural line of movement and is comfortable for most people.",
       "The dumbbell is hardest to hold when the arm is level with the floor, where it is farthest from the shoulder. Near the bottom the load is small, so slow, controlled reps matter.",
       "Above shoulder height the shoulder blade has to rotate further upward, so the upper traps and serratus anterior work harder. Going higher is fine if it feels comfortable, but it shifts work away from the side delts.",
@@ -65,6 +65,7 @@
       "label": "Above shoulder height",
       "group": "Height",
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["serratus-anterior", "supraspinatus"] },
+      "shift": { "more": ["trapezius-upper", "serratus-anterior"], "less": [] },
       "explanation": "Above shoulder height the shoulder blades have to rotate further upward, so the upper traps and serratus anterior work harder.",
       "evidence": "strong",
       "evidenceNote": "Basic shoulder mechanics: as the arm rises overhead, the shoulder blade rotates further upward, driven by the upper traps and serratus anterior. Whether lifting higher builds more trap muscle has not been tested.",
@@ -115,7 +116,7 @@
       "id": "thumbs-down",
       "title": "Turning the thumbs down",
       "joint": "shoulder",
-      "whyRisky": "Turning the thumbs down turns the upper arm inward while it is raised, which narrows the space under the bony tip of the shoulder where the rotator cuff tendons run.",
+      "whyRisky": "Turning the thumbs down rotates the upper arm inward. In one small EMG study (Coratella 2020) this raised rear-delt and upper-trap activity, and some lifters find the position uncomfortable at the top.",
       "fix": "Keep your thumbs level or slightly up and your arms a little in front of your body. Lead with your elbows and stop at about shoulder height.",
       "figureWrong": "dumbbell-lateral-raise/thumbs-down-wrong",
       "figureRight": "dumbbell-lateral-raise/thumbs-down-right"

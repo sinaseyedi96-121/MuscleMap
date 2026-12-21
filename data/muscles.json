@@ -150,7 +150,7 @@
     "region": "upper-arm",
     "layer": "superficial",
     "view": "front",
-    "function": "The inner head of the biceps. It bends the elbow and turns the palm up.",
+    "function": "The inner head of the biceps. It bends the elbow, turns the palm up and helps bring the arm forward.",
     "advancedNote": "Arises from the coracoid process of the shoulder blade; both heads join one tendon that inserts on the radius just below the elbow."
   },
   {
@@ -161,7 +161,7 @@
     "region": "upper-arm",
     "layer": "deep",
     "view": "front",
-    "function": "Lies under the biceps and bends the elbow whichever way the palm faces. It does much of the work in hammer and reverse curls.",
+    "function": "Lies under the biceps and bends the elbow whichever way the palm faces. It does much of the work in every kind of curl.",
     "advancedNote": "Runs from the lower front of the humerus to the ulna, so turning the forearm does not change its leverage. Part of it shows on the outer arm between the biceps and triceps."
   },
   {
@@ -205,8 +205,8 @@
     "region": "forearm",
     "layer": "superficial",
     "view": "both",
-    "function": "The forearm muscle on the thumb side. It bends the elbow, most strongly with the thumb pointing up as in hammer curls.",
-    "advancedNote": "Runs from the lower outer humerus to the radius near the wrist; its leverage for elbow flexion is best with the forearm in a neutral (thumb-up) position."
+    "function": "The forearm muscle on the thumb side. It bends the elbow in every grip and is best known from hammer curls.",
+    "advancedNote": "Runs from the lower outer humerus to the radius near the wrist; it is usually described as having its best leverage with the thumb up, but studies find it active in every forearm position."
   },
   {
     "id": "wrist-flexors",
@@ -419,7 +419,7 @@
   },
   {
     "id": "adductor-magnus",
-    "commonName": "Adductors",
+    "commonName": "Adductors, large",
     "anatomicalName": "Adductor magnus",
     "parentGroup": "Adductors",
     "region": "hip",
@@ -430,7 +430,7 @@
   },
   {
     "id": "adductor-longus",
-    "commonName": "Adductors",
+    "commonName": "Adductors, long",
     "anatomicalName": "Adductor longus",
     "parentGroup": "Adductors",
     "region": "hip",
@@ -441,7 +441,7 @@
   },
   {
     "id": "adductor-brevis",
-    "commonName": "Adductors",
+    "commonName": "Adductors, short",
     "anatomicalName": "Adductor brevis",
     "parentGroup": "Adductors",
     "region": "hip",
@@ -540,7 +540,7 @@
   },
   {
     "id": "semitendinosus",
-    "commonName": "Inner hamstring",
+    "commonName": "Inner hamstring, surface",
     "anatomicalName": "Semitendinosus",
     "parentGroup": "Hamstrings",
     "region": "thigh",
@@ -551,7 +551,7 @@
   },
   {
     "id": "semimembranosus",
-    "commonName": "Inner hamstring",
+    "commonName": "Inner hamstring, deep",
     "anatomicalName": "Semimembranosus",
     "parentGroup": "Hamstrings",
     "region": "thigh",
@@ -568,7 +568,7 @@
     "region": "thigh",
     "layer": "superficial",
     "view": "front",
-    "function": "The longest muscle in the body, running diagonally across the front of the thigh. It helps bend the hip, lift the leg out and turn it outward, as when you sit cross-legged.",
+    "function": "The longest muscle in the body, running diagonally across the front of the thigh. It helps bend the hip and the knee, lift the leg out and turn it outward, as when you sit cross-legged.",
     "advancedNote": "Runs from the front point of the pelvis (anterior superior iliac spine) to the inner tibia (pes anserinus)."
   },
   {

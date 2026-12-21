@@ -19,7 +19,7 @@
     ],
     "advanced": [
       "Both heads of the pectoralis major bring the upper arms toward each other across the body (horizontal adduction). The front delts help raise the arms forward and the triceps straighten the elbows.",
-      "Because each hand moves freely, the rotator cuff and the muscles around the shoulder blade work harder to keep the dumbbells steady than with a barbell. Most people lift a little less in total than on the barbell bench press.",
+      "Because each hand moves freely, you have to steady the dumbbells yourself. In one study of 12 trained men (Saeterbakken 2011), the chest and front delts worked about as hard as with a barbell and the triceps a little less, and the one-rep max was about 17% lower.",
       "Dumbbells can go a little deeper than a barbell, which stops at the chest. A deeper bottom position stretches the chest more; go only as deep as your shoulders stay comfortable.",
       "Pressing the dumbbells slightly together at the top keeps the forearms close to vertical. Clanking them together adds nothing for the chest.",
       "Your wrists should stay stacked over your elbows. If the dumbbells drift outside your elbows, the load pulls the arms out and down at the bottom."
@@ -45,7 +45,7 @@
       "id": "neutral-grip",
       "label": "Palms facing each other",
       "group": "Grip",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders, and the triceps may do a little more of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "The comfort benefit and the shift toward the triceps come from coaching experience and from comparison with close-grip pressing; this grip has not been compared directly with dumbbells.",
@@ -65,7 +65,8 @@
       "id": "one-arm",
       "label": "One arm at a time",
       "group": "Arms",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "external-oblique", "internal-oblique"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "external-oblique", "internal-oblique"] },
+      "shift": { "more": ["external-oblique", "internal-oblique"], "less": [] },
       "explanation": "Pressing one dumbbell while the other hand holds the bench pulls your body toward the working side, so the obliques work to keep you flat. The chest still does the pressing.",
       "evidence": "limited",
       "evidenceNote": "Follows from simple mechanics (the load sits on one side of the body); direct studies of the one-arm dumbbell bench press are few.",
@@ -77,7 +78,7 @@
       "id": "elbows-flared",
       "title": "Flaring the elbows out to 90°",
       "joint": "shoulder",
-      "whyRisky": "With the upper arms straight out to the sides, the dumbbells come down level with the neck and the front of the shoulder is pushed into a strained position at the bottom of each rep.",
+      "whyRisky": "With the upper arms straight out to the sides, the shoulders work in a wide position that many lifters find less comfortable at the bottom, and the dumbbells come down level with the neck.",
       "fix": "Angle your elbows about 45 to 60 degrees from your torso and lower the dumbbells to the sides of your mid to lower chest.",
       "figureWrong": "dumbbell-bench-press/elbows-flared-wrong",
       "figureRight": "dumbbell-bench-press/elbows-flared-right"

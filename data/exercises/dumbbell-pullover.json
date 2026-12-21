@@ -6,7 +6,7 @@
   "equipment": ["dumbbell"],
   "region": "back",
   "difficulty": 2,
-  "summary": "Lie on a bench holding one dumbbell over your chest, lower it in an arc behind your head and pull it back. Both the chest and the lats work to bring the arms forward from overhead.",
+  "summary": "Lie on a bench holding one dumbbell over your chest, lower it in an arc behind your head and pull it back. The chest and the lats both help bring the arms forward from overhead; in muscle-activity studies the chest worked harder.",
   "steps": {
     "beginner": [
       "Lie on a flat bench with your feet flat on the floor and your head supported.",
@@ -27,7 +27,7 @@
   "muscles": {
     "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"],
     "secondary": ["teres-major", "triceps-long-head", "pectoralis-major-clavicular"],
-    "stabilizers": ["rectus-abdominis", "triceps-lateral-head", "triceps-medial-head", "wrist-flexors"]
+    "stabilizers": ["rectus-abdominis", "triceps-lateral-head", "triceps-medial-head", "wrist-flexors", "gluteus-maximus"]
   },
   "variations": [
     {
@@ -37,11 +37,15 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
       "explanation": "The usual position: the elbows stay about shoulder-width apart and point toward your feet, and the chest and lats share the work.",
       "evidence": "limited",
-      "evidenceNote": "One small EMG study of the barbell pullover (8 men) found the chest more active than the lats overall. Elbow position was not tested.",
+      "evidenceNote": "Two EMG studies of the barbell pullover (8 and 20 people) point to the chest: it was more active than the lats in one, and more active than in a straight-arm pulldown in the other. Elbow position was not tested.",
       "sources": [
         {
           "citation": "Marchetti PH, Uchida MC (2011). Effects of the pullover exercise on the pectoralis major and latissimus dorsi muscles as evaluated by EMG. J Appl Biomech 27(4):380-384.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21975179/"
+        },
+        {
+          "citation": "Muyor JM, López-Miñarro PA, Alacid F (2022). Comparison of electromyographic activity during barbell pullover and straight arm pulldown exercises. Appl Sci 12(21):11138.",
+          "url": "https://doi.org/10.3390/app122111138"
         }
       ],
       "animation": { "start": "dumbbell-pullover/start", "end": "dumbbell-pullover/end" }
@@ -50,7 +54,7 @@
       "id": "elbows-out",
       "label": "Elbows flared out",
       "group": "Elbow position",
-      "emphasis": { "primary": ["latissimus-dorsi", "pectoralis-major-sternocostal"], "secondary": ["teres-major", "deltoid-posterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "triceps-long-head"] },
       "explanation": "Coaches often say that flaring the elbows out turns the pullover into more of a lat exercise. It is a plausible idea from the lats' line of pull, but it has not been shown.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience only. The EMG study cited with the narrow version measured a standard barbell pullover and found the chest more active than the lats.",
@@ -70,7 +74,8 @@
       "id": "across-bench",
       "label": "Lying across the bench",
       "group": "Body position",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major", "gluteus-maximus", "rectus-abdominis"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "latissimus-dorsi"], "secondary": ["teres-major"] },
+      "shift": { "more": ["gluteus-maximus", "rectus-abdominis"], "less": [] },
       "explanation": "Only your upper back rests on the bench and your hips hang lower. The glutes and abs work to hold the bridge; the same chest and lat muscles move the arms.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; the two body positions have not been compared in studies.",

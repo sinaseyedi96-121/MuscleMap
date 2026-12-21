@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Pressing with the ribs down and the body in one line, leaning slightly forward.",
+  "joints": {
+    "head": [0, 160, 16.4], "neck": [0, 142.1, 13.9], "thorax": [0, 119.5, 9.7], "lumbar": [0, 103.2, 4.9], "pelvis": [0, 88.5, 2],
+    "shoulderR": [-18.6, 136.7, 15.9], "elbowR": [-31.7, 120.2, 41.2], "wristR": [-18.1, 142.2, 38.5], "handR": [-17.9, 147.5, 43.8],
+    "hipR": [-9, 88.5, 2], "kneeR": [-12.5, 45, -4], "ankleR": [-12, 7, -24], "toeR": [-16.6, 3, -5.5],
+    "shoulderL": [18.8, 137, 13.9], "elbowL": [26.5, 105.2, 10.1], "wristL": [32.4, 80, 12.6], "handL": [34.1, 72.7, 13.3],
+    "hipL": [9, 88.5, 2], "kneeL": [12.9, 49.9, 22.8], "ankleL": [11, 7, 22], "toeL": [13, 3, 41]
+  },
+  "palms": { "R": [10, -0.2, -0.2], "L": [-9.7, -2.3, 0.2] },
+  "props": [
+    { "type": "frame", "from": [-12, 0, 174], "to": [-12, 0, 192], "width": 6 },
+    { "type": "frame", "from": [-12, 1, 183], "to": [-12, 4, 183], "width": 5 },
+    { "type": "frame", "from": [-12, 4, 183], "to": [-18.1, 148.9, 38.1], "width": 3.4 },
+    { "type": "plates", "at": [-17.5, 133.3, 53.7], "axis": [0, 0.7, -0.7], "plates": "small" }
+  ]
+}

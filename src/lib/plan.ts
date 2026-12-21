@@ -6,6 +6,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import type { Exercise } from '../schema/exercise';
+import { findVariation, rolesOf } from './roles';
 
 export const PLAN_KEY = 'musclemap.plan.v1';
 export const DAYS = [0, 1, 2, 3, 4, 5, 6] as const; // Monday … Sunday
@@ -18,7 +19,12 @@ export interface PlanEntry {
   day: Day;
   sets: number;
   reps?: number;
+  /** The weight as it was typed, in `loadUnit`. It is converted only for display, so switching units loses nothing. */
   load?: number;
+  /** Missing in plans saved before units were stored: those loads are read in the plan's own unit. */
+  loadUnit?: LoadUnit;
+  /** The chosen variation (its muscle roles are counted); missing = the exercise as shown. */
+  variationId?: string;
 }
 
 export interface Plan {
@@ -28,7 +34,16 @@ export interface Plan {
 
 export const SET_LIMITS = { min: 1, max: 20 };
 export const REP_LIMITS = { min: 1, max: 100 };
-export const LOAD_LIMITS = { min: 0, max: 1000 };
+/** 1000 kg is about 2205 lb. */
+export const LOAD_LIMITS = { kg: { min: 0, max: 1000 }, lb: { min: 0, max: 2205 } } as const;
+
+const LB_PER_KG = 2.2046226218;
+export function convertLoad(load: number, from: LoadUnit, to: LoadUnit): number {
+  if (from === to) return load;
+  return Math.round((from === 'kg' ? load * LB_PER_KG : load / LB_PER_KG) * 10) / 10;
+}
+/** The entry's load in the unit the plan is shown in. */
+export const shownLoad = (e: PlanEntry, unit: LoadUnit): number | undefined => (e.load === undefined ? undefined : convertLoad(e.load, e.loadUnit ?? unit, unit));
 
 const EMPTY: Plan = { entries: [], unit: 'kg' };
 
@@ -37,12 +52,18 @@ const clampInt = (v: unknown, lo: number, hi: number): number | undefined =>
 const clampNum = (v: unknown, lo: number, hi: number): number | undefined =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v * 10) / 10)) : undefined;
 
+function parseLoad(v: unknown, loadUnit: LoadUnit): Pick<PlanEntry, 'load' | 'loadUnit'> {
+  const load = clampNum(v, LOAD_LIMITS[loadUnit].min, LOAD_LIMITS[loadUnit].max);
+  return load === undefined ? {} : { load, loadUnit };
+}
+
 /** Parse stored JSON defensively: drop anything malformed instead of failing. */
 export function parsePlan(raw: string | null, known: (id: string) => boolean = () => true): Plan {
   if (!raw) return EMPTY;
   try {
     const v = JSON.parse(raw) as { entries?: unknown; unit?: unknown };
     const entries: PlanEntry[] = [];
+    const unit: LoadUnit = v.unit === 'lb' ? 'lb' : 'kg';
     for (const e of Array.isArray(v.entries) ? v.entries : []) {
       if (!e || typeof e !== 'object') continue;
       const o = e as Record<string, unknown>;
@@ -55,10 +76,11 @@ export function parsePlan(raw: string | null, known: (id: string) => boolean = (
         day: day as Day,
         sets,
         reps: clampInt(o.reps, REP_LIMITS.min, REP_LIMITS.max),
-        load: clampNum(o.load, LOAD_LIMITS.min, LOAD_LIMITS.max),
+        ...parseLoad(o.load, o.loadUnit === 'kg' || o.loadUnit === 'lb' ? o.loadUnit : unit),
+        ...(typeof o.variationId === 'string' && o.variationId ? { variationId: o.variationId } : {}),
       });
     }
-    return { entries, unit: v.unit === 'lb' ? 'lb' : 'kg' };
+    return { entries, unit };
   } catch {
     return EMPTY;
   }
@@ -68,6 +90,8 @@ export function parsePlan(raw: string | null, known: (id: string) => boolean = (
 
 let cachedRaw: string | null | undefined;
 let cached: Plan = EMPTY;
+/** True after a failed save: the plan then lives in memory, for this visit only. */
+let memoryOnly = false;
 let knownIds: (id: string) => boolean = () => true;
 const listeners = new Set<() => void>();
 
@@ -78,6 +102,7 @@ export function setKnownExercises(fn: (id: string) => boolean): void {
 }
 
 function read(): Plan {
+  if (memoryOnly) return cached;
   let raw: string | null = null;
   try {
     raw = window.localStorage.getItem(PLAN_KEY);
@@ -95,8 +120,9 @@ function write(plan: Plan): void {
   const raw = JSON.stringify(plan);
   try {
     window.localStorage.setItem(PLAN_KEY, raw);
+    memoryOnly = false;
   } catch {
-    /* storage blocked: the plan lasts for this visit only */
+    memoryOnly = true; // storage blocked or full: the plan lasts for this visit only, and the page says so
   }
   cachedRaw = raw;
   cached = plan;
@@ -106,7 +132,7 @@ function write(plan: Plan): void {
 function subscribe(cb: () => void): () => void {
   listeners.add(cb);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === PLAN_KEY) cb();
+    if (e.key === PLAN_KEY || e.key === null) cb();
   };
   window.addEventListener('storage', onStorage);
   return () => {
@@ -116,6 +142,12 @@ function subscribe(cb: () => void): () => void {
 }
 
 export const usePlan = (): Plan => useSyncExternalStore(subscribe, read, () => EMPTY);
+
+/** True when the last change could not be saved in this browser. */
+export const usePlanUnsaved = (): boolean => useSyncExternalStore(subscribe, () => memoryOnly, () => false);
+
+/** The current plan outside React. */
+export const currentPlan = (): Plan => read();
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
@@ -128,6 +160,27 @@ export const planActions = {
     const p = read();
     write({ ...p, entries: p.entries.map((e) => (e.id === id ? { ...e, ...patch } : e)) });
   },
+  /** Put a removed entry back where it was. */
+  restore(entry: PlanEntry, index: number): void {
+    const p = read();
+    if (p.entries.some((e) => e.id === entry.id)) return;
+    write({ ...p, entries: [...p.entries.slice(0, index), entry, ...p.entries.slice(index)] });
+  },
+  /** Add the entries of a backup that are not in the plan yet. Nothing is replaced. Returns how many were added, or null when the text is not a backup. */
+  importText(text: string): number | null {
+    let looksRight = false;
+    try {
+      looksRight = Array.isArray((JSON.parse(text) as { entries?: unknown } | null)?.entries);
+    } catch {
+      /* not JSON */
+    }
+    if (!looksRight) return null;
+    const p = read();
+    const have = new Set(p.entries.map((e) => e.id));
+    const fresh = parsePlan(text, knownIds).entries.filter((e) => !have.has(e.id) && Boolean(have.add(e.id)));
+    if (fresh.length) write({ ...p, entries: [...p.entries, ...fresh] });
+    return fresh.length;
+  },
   remove(id: string): void {
     const p = read();
     write({ ...p, entries: p.entries.filter((e) => e.id !== id) });
@@ -135,8 +188,10 @@ export const planActions = {
   clear(): void {
     write({ ...read(), entries: [] });
   },
+  /** Changes how loads are shown. Loads saved without a unit are first fixed to the unit they were shown in. */
   setUnit(unit: LoadUnit): void {
-    write({ ...read(), unit });
+    const p = read();
+    write({ unit, entries: p.entries.map((e) => (e.load === undefined || e.loadUnit ? e : { ...e, loadUnit: p.unit })) });
   },
 };
 
@@ -170,8 +225,7 @@ export function weeklyCoverage(entries: readonly PlanEntry[], getExercise: (id: 
   for (const e of entries) {
     const ex = getExercise(e.exerciseId);
     if (!ex) continue;
-    for (const m of ex.muscles.primary) add(m, e.sets, 'primary', ex.id);
-    for (const m of ex.muscles.secondary) if (!ex.muscles.primary.includes(m)) add(m, e.sets, 'secondary', ex.id);
+    for (const [m, role] of Object.entries(rolesOf(ex, findVariation(ex, e.variationId)))) if (role !== 'stabilizer') add(m, e.sets, role, ex.id);
   }
   return out;
 }

@@ -34,20 +34,41 @@
       "id": "elbows-in",
       "label": "Elbows close, toward the hips",
       "group": "Elbow path",
-      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "biceps-long-head", "biceps-short-head", "brachialis"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "biceps-long-head", "biceps-short-head", "brachialis"] },
       "explanation": "Palms facing each other and elbows tucked, rowing toward the hips: the pull lines up with the lats.",
       "evidence": "limited",
-      "evidenceNote": "Based on the lats' anatomy (they draw the upper arm down and back toward the hip). Direct comparisons of elbow paths in rows are few and show modest differences.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "chest-supported-dumbbell-row/start", "end": "chest-supported-dumbbell-row/end" }
     },
     {
       "id": "elbows-out",
       "label": "Elbows out at about 60–90°",
       "group": "Elbow path",
-      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "latissimus-dorsi"], "secondary": ["deltoid-posterior", "trapezius-lower", "teres-major"] },
+      "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "Palms facing your feet and elbows flared out, rowing toward the chest: the work shifts to the mid traps, rhomboids and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm (horizontal abduction), the rear delt's main job. Direct studies are few.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "chest-supported-dumbbell-row/var-elbows-out-start", "end": "chest-supported-dumbbell-row/var-elbows-out-end" }
     }
   ],

@@ -35,6 +35,11 @@ export const VariationSchema = z.strictObject({
     primary: MuscleIdList.min(1),
     secondary: MuscleIdList,
   }),
+  /**
+   * Muscles this setup asks a bit more (or less) of than the exercise's standard setup. This is a shift in emphasis,
+   * not a role: a prime mover stays in `emphasis.primary` even when it works a little less. How sure we are is `evidence`.
+   */
+  shift: z.strictObject({ more: MuscleIdList, less: MuscleIdList }).optional(),
   /** One line, plain language: what changes and why. */
   explanation: z.string().min(10),
   evidence: z.enum(EVIDENCE_LEVELS),
@@ -170,6 +175,15 @@ export const ExerciseSchema = z
       const both = v.emphasis.primary.filter((id) => v.emphasis.secondary.includes(id));
       if (both.length) {
         ctx.addIssue({ code: 'custom', path: ['variations', i, 'emphasis'], message: `in both primary and secondary: ${both.join(', ')}` });
+      }
+      if (v.shift) {
+        const { more, less } = v.shift;
+        const clash = more.filter((id) => less.includes(id));
+        if (clash.length) ctx.addIssue({ code: 'custom', path: ['variations', i, 'shift'], message: `in both more and less: ${clash.join(', ')}` });
+        if (!more.length && !less.length) ctx.addIssue({ code: 'custom', path: ['variations', i, 'shift'], message: 'empty shift: leave the field out' });
+        const known = new Set([...roles, ...v.emphasis.primary, ...v.emphasis.secondary]);
+        const stray = [...more, ...less].filter((id) => !known.has(id));
+        if (stray.length) ctx.addIssue({ code: 'custom', path: ['variations', i, 'shift'], message: `no role in this exercise or variation: ${stray.join(', ')}` });
       }
     });
     const uniq = (ids: string[], path: string) => {

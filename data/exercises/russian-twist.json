@@ -1,0 +1,85 @@
+{
+  "id": "russian-twist",
+  "name": "Russian twist",
+  "aliases": ["Russian twists", "seated twist", "seated Russian twist", "weighted Russian twist", "seated trunk rotation", "oblique twist"],
+  "family": "rotation",
+  "equipment": ["bodyweight", "dumbbell"],
+  "region": "core",
+  "difficulty": 2,
+  "summary": "Sit on the floor, lean back and turn your chest from side to side. The obliques turn the trunk, while the abs and hip flexors hold you in the leaned-back position.",
+  "steps": {
+    "beginner": [
+      "Sit on the floor with your knees bent and your feet flat, about hip-width apart.",
+      "Hold a light dumbbell by its ends in front of your chest, or clasp your hands together with no weight.",
+      "Lean back until you feel your abs working, about 30 to 45 degrees, with your back long and your chest lifted.",
+      "Breathe out and turn your ribs and shoulders to one side. Keep the weight in front of your chest and your knees still.",
+      "Come back to the middle with control, then turn to the other side.",
+      "Start without a weight. Add one only when you can turn slowly on both sides."
+    ],
+    "advanced": [
+      "To turn right, the right internal oblique and the left external oblique work together. The pair swaps when you turn left.",
+      "Leaning back is what makes the abs and hip flexors work: gravity pulls the trunk down and they hold it up. Leaning farther back makes the hold harder.",
+      "When you sit upright, gravity gives almost no resistance to turning. The resistance comes from leaning back and from slowing and restarting the weight.",
+      "Most of the turn happens in the upper and middle back. The lower back turns only a few degrees at each level, so the turn does not need to be large."
+    ]
+  },
+  "muscles": {
+    "primary": ["external-oblique", "internal-oblique"],
+    "secondary": ["rectus-abdominis", "iliopsoas"],
+    "stabilizers": ["transversus-abdominis", "rectus-femoris", "multifidus", "erector-spinae", "deltoid-anterior"]
+  },
+  "variations": [
+    {
+      "id": "feet-down",
+      "label": "Feet on the floor",
+      "group": "Feet",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["rectus-abdominis", "iliopsoas"] },
+      "explanation": "With your feet down you have a wider base, so it is easier to stay balanced and to turn your ribs.",
+      "evidence": "limited",
+      "evidenceNote": "The obliques' role in turning the trunk is basic anatomy, but we found no study that measured muscle activity in this exercise.",
+      "animation": { "start": "russian-twist/start", "end": "russian-twist/end" }
+    },
+    {
+      "id": "feet-up",
+      "label": "Feet off the floor",
+      "group": "Feet",
+      "emphasis": { "primary": ["external-oblique", "internal-oblique"], "secondary": ["rectus-abdominis", "iliopsoas", "rectus-femoris"] },
+      "shift": { "more": ["iliopsoas", "rectus-femoris"], "less": [] },
+      "explanation": "With your feet up, the hip flexors also hold the weight of your legs and you have to balance on your seat. The obliques do the same job, so harder does not mean more oblique work.",
+      "evidence": "limited",
+      "evidenceNote": "The extra hip flexor work follows from mechanics: the legs are no longer supported by the floor. The two versions have not been compared directly in a study we could find.",
+      "animation": { "start": "russian-twist/var-feet-up-start", "end": "russian-twist/var-feet-up-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rounding-the-back",
+      "title": "Rounding the back",
+      "joint": "back",
+      "whyRisky": "Slumping into a C shape lets the trunk hang on a bent lower back while it turns, and it leaves the ribs less room to rotate.",
+      "fix": "Lift your chest and make your back long before you lean. Lean back less if you cannot keep that shape.",
+      "figureWrong": "russian-twist/rounding-the-back-wrong",
+      "figureRight": "russian-twist/rounding-the-back-right"
+    },
+    {
+      "id": "swinging-the-arms",
+      "title": "Swinging only the arms",
+      "joint": "shoulder",
+      "whyRisky": "If the weight crosses your body but your chest stays facing forward, the shoulders move the weight and the obliques do little of the turning.",
+      "fix": "Keep the weight in front of your chest and turn your ribs. Your shoulders should turn as far as your hands do.",
+      "figureWrong": "russian-twist/swinging-the-arms-wrong",
+      "figureRight": "russian-twist/swinging-the-arms-right"
+    }
+  ],
+  "cues": {
+    "back": ["Long back, chest lifted."],
+    "shoulders": ["Weight stays in front of your chest."],
+    "knees": ["Knees and hips stay still."],
+    "other": ["Turn your ribs, not just your arms.", "Slow and even on both sides."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "russian-twist/start", "end": "russian-twist/end", "phases": "lift-first" }
+  },
+  "detailRegion": "core"
+}

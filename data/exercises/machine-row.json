@@ -27,27 +27,48 @@
   "muscles": {
     "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"],
     "secondary": ["teres-major", "deltoid-posterior", "trapezius-lower", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"],
-    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors"]
+    "stabilizers": ["infraspinatus", "teres-minor", "wrist-flexors", "external-oblique"]
   },
   "variations": [
     {
       "id": "neutral-handles",
       "label": "Vertical handles, elbows in",
       "group": "Handle",
-      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "brachialis", "brachioradialis"] },
       "explanation": "Palms facing each other keep the elbows close to the body as they travel back toward the hips, in line with the lats.",
       "evidence": "limited",
-      "evidenceNote": "Based on the lats' anatomy. Direct comparisons of row grips are few and show modest differences.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "machine-row/start", "end": "machine-row/end" }
     },
     {
       "id": "wide-handles",
       "label": "Horizontal handles, elbows out",
       "group": "Handle",
-      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "trapezius-lower", "teres-major"] },
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "latissimus-dorsi"], "secondary": ["deltoid-posterior", "trapezius-lower", "teres-major"] },
+      "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "Palms down on the wide handles lets the elbows travel out to the sides, which shifts work to the mid traps, rhomboids and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm, the rear delt's main job. Direct studies are few.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "machine-row/var-wide-handles-start", "end": "machine-row/var-wide-handles-end" }
     },
     {
@@ -64,7 +85,8 @@
       "id": "one-arm",
       "label": "One arm at a time",
       "group": "Arms",
-      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior", "external-oblique"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior"] },
+      "shift": { "more": ["external-oblique"], "less": [] },
       "explanation": "Rowing one side at a time lets you reach a little further and focus on each side; the trunk works slightly to keep you from twisting.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; one-arm and two-arm machine rows have not been compared in studies.",

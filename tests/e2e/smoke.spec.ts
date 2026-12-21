@@ -127,6 +127,7 @@ test('playback: the timeline scrubs and pauses, steps move frames, tempo and spe
   const before = await anim.locator('.pose-live').innerHTML();
   await anim.getByRole('button', { name: 'Step forward one frame' }).click();
   expect(await anim.locator('.pose-live').innerHTML()).not.toBe(before);
+  await anim.getByText('Speed and tempo').click();
   await anim.getByLabel('Tempo').selectOption('slow-lower');
   await anim.getByLabel('Speed').selectOption('0.25');
   await expect(anim.getByLabel('Tempo')).toHaveValue('slow-lower');
@@ -142,18 +143,20 @@ test('a plank has no tempo choice and names the isometric hold', async ({ page }
 
 test('my week: add from an exercise page and the planner, see coverage, keep it after reload', async ({ page }) => {
   await page.goto('./#/exercise/barbell-curl');
+  await page.locator('.add-plan-box summary').click();
   const form = page.getByRole('form', { name: 'Add an exercise to my week' });
   await form.getByLabel('Day').selectOption('0');
-  await form.getByLabel('Sets').fill('4');
-  await form.getByRole('button', { name: 'Add to my week' }).click();
+  await form.getByRole('textbox', { name: 'Sets' }).fill('12');
+  await form.getByRole('button', { name: 'Add', exact: true }).click();
   await form.getByRole('link', { name: 'See my week' }).click();
   await expect(page).toHaveURL(/#\/plan$/);
   await expect(page.getByRole('heading', { name: 'Monday' })).toBeVisible();
   await expect(page.locator('.plan-entry')).toHaveCount(1);
+  await expect(page.locator('.plan-entry').getByRole('textbox', { name: 'Sets' })).toHaveValue('12');
   const planner = page.getByRole('form', { name: 'Add an exercise to my week' });
-  await planner.getByLabel('Exercise').selectOption('pull-up');
+  await planner.getByLabel('Exercise', { exact: true }).selectOption('pull-up');
   await planner.getByLabel('Day').selectOption('2');
-  await planner.getByRole('button', { name: 'Add to my week' }).click();
+  await planner.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page.locator('.plan-entry')).toHaveCount(2);
   await expect(page.locator('.fig-plan .m-lv2').first()).toBeAttached();
   await expect(page.locator('.plan-table')).toContainText('Lats');
@@ -161,6 +164,8 @@ test('my week: add from an exercise page and the planner, see coverage, keep it 
   await expect(page.locator('.plan-entry')).toHaveCount(2);
   await page.getByRole('button', { name: /Remove Pull-up/ }).click();
   await expect(page.locator('.plan-entry')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('.plan-entry')).toHaveCount(2);
   await page.getByRole('button', { name: 'Clear the week' }).click();
   await page.getByRole('button', { name: 'Tap again to clear everything' }).click();
   await expect(page.locator('.plan-entry')).toHaveCount(0);

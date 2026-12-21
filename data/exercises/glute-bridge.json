@@ -35,19 +35,33 @@
       "label": "Feet closer to the glutes",
       "group": "Foot position",
       "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer bend the knees more, so the quads help a little and the hamstrings less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do. One EMG study of 16 men found the glutes worked about the same at every knee angle.",
+      "sources": [
+        {
+          "citation": "Hirose N, Tsuruike M (2018). Differences in the electromyographic activity of the hamstring, gluteus maximus, and erector spinae muscles in a variety of kinetic changes. J Strength Cond Res 32(12):3357-3363.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30102684/"
+        }
+      ],
       "animation": { "start": "glute-bridge/var-feet-closer-start", "end": "glute-bridge/var-feet-closer-end" }
     },
     {
       "id": "feet-farther",
       "label": "Feet farther away",
       "group": "Foot position",
-      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["adductor-magnus"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "shift": { "more": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "less": [] },
       "explanation": "Feet farther from the glutes straighten the knees more, so the hamstrings help more.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do. One EMG study of 16 men found the glutes worked about the same at every knee angle.",
+      "sources": [
+        {
+          "citation": "Hirose N, Tsuruike M (2018). Differences in the electromyographic activity of the hamstring, gluteus maximus, and erector spinae muscles in a variety of kinetic changes. J Strength Cond Res 32(12):3357-3363.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30102684/"
+        }
+      ],
       "animation": { "start": "glute-bridge/var-feet-farther-start", "end": "glute-bridge/var-feet-farther-end" }
     },
     {
@@ -64,7 +78,8 @@
       "id": "single-leg",
       "label": "Single leg",
       "group": "Stance",
-      "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "shift": { "more": ["gluteus-medius"], "less": [] },
       "explanation": "Lifting one leg puts the whole load on the other side, and the gluteus medius works to stop the pelvis tipping toward the lifted leg.",
       "evidence": "limited",
       "evidenceNote": "The higher load on one side is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level, supported by small EMG studies of single-leg exercises.",
@@ -85,7 +100,7 @@
       "id": "knees-caving",
       "title": "Letting the knees fall in",
       "joint": "knee",
-      "whyRisky": "When the knees drift toward each other as the hips rise, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee, and the glutes do less of the work.",
+      "whyRisky": "When the knees drift toward each other as the hips rise, the knee bends at an angle instead of in a straight line over the foot, which adds sideways and twisting load to the knee, and the glutes do less of the work.",
       "fix": "Keep your knees in line with your feet, about hip-width apart. A light band just above the knees is a good reminder.",
       "figureWrong": "glute-bridge/knees-caving-wrong",
       "figureRight": "glute-bridge/knees-caving-right",

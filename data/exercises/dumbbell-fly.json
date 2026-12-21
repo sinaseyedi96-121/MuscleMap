@@ -38,14 +38,21 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
       "explanation": "On a flat bench the arms move across the body at chest height, which lines up with the large mid and lower part of the chest.",
       "evidence": "limited",
-      "evidenceNote": "Based on the direction of the chest fibers and on bench press studies; bench angles in the fly have hardly been compared directly.",
+      "evidenceNote": "Based on the direction of the chest fibers and on bench press studies; bench angles in the fly have hardly been compared directly. In a 10-week trial of 26 trained men, dumbbell flies and dumbbell bench presses built the chest to a similar degree.",
+      "sources": [
+        {
+          "citation": "Dell'Avanzi FG, Enes A, Alves-Marques F, et al. (2026). Dumbbell bench press and dumbbell fly elicit similar pectoralis major muscle hypertrophy in recreationally trained men. J Strength Cond Res, online ahead of print.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43044059/"
+        }
+      ],
       "animation": { "start": "dumbbell-fly/start", "end": "dumbbell-fly/end" }
     },
     {
       "id": "incline-bench",
       "label": "Incline bench (about 30°)",
       "group": "Bench angle",
-      "emphasis": { "primary": ["pectoralis-major-clavicular"], "secondary": ["pectoralis-major-sternocostal", "deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior"] },
+      "shift": { "more": ["pectoralis-major-clavicular"], "less": ["pectoralis-major-sternocostal"] },
       "explanation": "On a low incline the arms also move upward relative to the torso, so the upper chest takes a bigger share.",
       "evidence": "limited",
       "evidenceNote": "By analogy with incline press EMG studies, which found more upper-chest activity at about 30 to 45 degrees. Not tested directly for the fly.",
@@ -57,7 +64,7 @@
       "id": "too-deep",
       "title": "Lowering the arms too far",
       "joint": "shoulder",
-      "whyRisky": "Letting the arms drop far below the bench puts a large stretch on the front of the shoulder with the dumbbells on a long lever, which raises the load on the shoulder joint more than on the chest.",
+      "whyRisky": "Letting the arms drop far below the bench takes the shoulder to the end of its range with the dumbbells on a long lever, where the weight is hardest to control.",
       "fix": "Stop when your upper arms are about level with the bench or you feel a comfortable stretch, then bring the dumbbells back up.",
       "figureWrong": "dumbbell-fly/too-deep-wrong",
       "figureRight": "dumbbell-fly/too-deep-right"

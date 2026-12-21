@@ -6,7 +6,7 @@
   "equipment": ["cable"],
   "region": "arms",
   "difficulty": 1,
-  "summary": "Push a cable handle down from chest height until your arms are straight, with your elbows pinned to your sides. A simple, joint-friendly way to train all three heads of the triceps.",
+  "summary": "Push a cable handle down from chest height until your arms are straight, with your elbows pinned to your sides. A simple way to train all three heads of the triceps.",
   "steps": {
     "beginner": [
       "Attach a straight bar, angled bar or rope to a high pulley.",
@@ -26,7 +26,7 @@
   "muscles": {
     "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
     "secondary": [],
-    "stabilizers": ["latissimus-dorsi", "deltoid-posterior", "rectus-abdominis", "wrist-flexors"]
+    "stabilizers": ["latissimus-dorsi", "deltoid-posterior", "rectus-abdominis", "wrist-flexors", "wrist-extensors"]
   },
   "variations": [
     {
@@ -54,7 +54,8 @@
       "id": "reverse-grip",
       "label": "Reverse grip (palms up)",
       "group": "Attachment",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["wrist-flexors"] },
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "shift": { "more": ["wrist-flexors", "wrist-extensors"], "less": [] },
       "explanation": "Palms up on a bar: the forearm muscles must work harder to hold on, so you will use less weight. Claims that it targets the medial head are not established.",
       "evidence": "limited",
       "evidenceNote": "The extra grip demand follows from the hand position; head-specific claims rest mainly on lifters' experience.",

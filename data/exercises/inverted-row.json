@@ -38,24 +38,36 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "brachialis", "brachioradialis", "teres-major"] },
       "explanation": "Palms facing your feet, hands a little wider than the shoulders: the elbows tend to travel out a bit, bringing in more upper-back and rear-delt work.",
       "evidence": "limited",
-      "evidenceNote": "Based on anatomy and on rowing studies with small differences between grips; not tested in the inverted row directly.",
+      "evidenceNote": "One EMG study of 26 people compared overhand and underhand inverted rows. Biceps and mid-trap activity did not differ between the grips; lat activity did. Short-term measure, no growth data.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Keith JM, Nonn DE, Squires AC, Hollman JH (2016). Activation of spinal stabilizers and shoulder complex muscles during an inverted row using a portable pull-up device and body weight resistance. J Strength Cond Res 30(7):1933-1941.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26422610/"
+        }
+      ],
       "animation": { "start": "inverted-row/start", "end": "inverted-row/end" }
     },
     {
       "id": "underhand",
       "label": "Underhand grip",
       "group": "Grip",
-      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["trapezius-middle", "rhomboids", "brachialis", "teres-major"] },
-      "explanation": "Palms facing your head, hands about shoulder-width: the elbows stay closer to the body and the biceps get better leverage.",
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis", "teres-major", "deltoid-posterior"] },
+      "explanation": "Palms facing your head, hands about shoulder-width: the elbows stay closer to the body. The biceps has better leverage in theory, but the same muscles do the work.",
       "evidence": "limited",
-      "evidenceNote": "Follows from forearm anatomy (the biceps pulls best with the palm up); not compared directly in the inverted row.",
+      "evidenceNote": "One EMG study of 26 people compared overhand and underhand inverted rows. Biceps and mid-trap activity did not differ between the grips; lat activity did. Short-term measure, no growth data.",
+      "sources": [
+        {
+          "citation": "Youdas JW, Keith JM, Nonn DE, Squires AC, Hollman JH (2016). Activation of spinal stabilizers and shoulder complex muscles during an inverted row using a portable pull-up device and body weight resistance. J Strength Cond Res 30(7):1933-1941.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26422610/"
+        }
+      ],
       "animation": { "start": "inverted-row/var-underhand-start", "end": "inverted-row/var-underhand-end" }
     },
     {
       "id": "knees-bent",
       "label": "Knees bent, feet flat",
       "group": "Body position",
-      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["biceps-long-head", "biceps-short-head", "gluteus-maximus"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "Bending the knees and putting the feet flat takes some of your weight on the legs, so the row is easier. The same back muscles work; the glutes help hold the hips up.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: with the feet closer and the knees bent, the legs carry more of the body's weight, so the arms pull less of it.",
@@ -65,7 +77,7 @@
       "id": "feet-elevated",
       "label": "Feet raised on a bench",
       "group": "Body position",
-      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major", "rectus-abdominis"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major"] },
       "explanation": "Raising the feet level with the bar puts the body horizontal or lower, so you lift more of your weight. The muscles are the same; the row gets harder.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the more horizontal the body, the larger the share of bodyweight the arms have to pull.",

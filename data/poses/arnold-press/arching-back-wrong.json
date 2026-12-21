@@ -1,0 +1,21 @@
+{
+  "view": "side",
+  "note": "Pressing with the hips slid forward and the lower back arched off the backrest.",
+  "joints": {
+    "head": [0, 130.1, -7.8], "neck": [0, 112.1, -8.1], "thorax": [0, 89.8, -2.2], "lumbar": [0, 74, 3.9], "pelvis": [0, 59, 3],
+    "shoulderR": [-18.8, 107.5, -5.8], "elbowR": [-46.7, 121.3, 5.2], "wristR": [-30.8, 141.5, 1.2], "handR": [-30.8, 149, 1.2],
+    "hipR": [-9, 59, 3], "kneeR": [-21.6, 50, 44.2], "ankleR": [-22, 7, 44], "toeR": [-26, 3, 62.7],
+    "shoulderL": [18.8, 107.5, -5.8], "elbowL": [46.7, 121.3, 5.2], "wristL": [30.8, 141.5, 1.2], "handL": [30.8, 149, 1.2],
+    "hipL": [9, 59, 3], "kneeL": [21.6, 50, 44.2], "ankleL": [22, 7, 44], "toeL": [26, 3, 62.7]
+  },
+  "palms": { "R": [0, 0, 10], "L": [0, 0, 10] },
+  "props": [
+    { "type": "pad", "from": [0, 42, -18], "to": [0, 42, 22], "thickness": 8, "width": 32 },
+    { "type": "pad", "from": [0, 53.3, -20.5], "to": [0, 126.9, -28.2], "thickness": 8, "width": 30 },
+    { "type": "frame", "from": [0, 38, 6], "to": [0, 2, 6], "width": 4 },
+    { "type": "frame", "from": [0, 86.6, -29], "to": [0, 2, -29], "width": 4 },
+    { "type": "frame", "from": [0, 2, -37], "to": [0, 2, 28], "width": 4 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

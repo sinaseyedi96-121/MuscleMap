@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Suitcase carry, left leg passing, trunk still vertical.",
+  "joints": {
+    "head": [0, 165.4, 3.6], "neck": [0, 147.5, 1.9], "thorax": [0, 124.5, 2.1], "lumbar": [0, 107.6, 0.5], "pelvis": [0, 92.6, 0],
+    "shoulderR": [-18.6, 141.9, 2], "elbowR": [-24.5, 109.6, -1.3], "wristR": [-28, 84, 2], "handR": [-28, 76.5, 2],
+    "hipR": [-9, 92.6, 0], "kneeR": [-10.9, 49.3, 7.5], "ankleR": [-9, 7, 0], "toeR": [-10.7, 3, 19],
+    "shoulderL": [18.6, 141.9, 2], "elbowL": [27.8, 110.3, -1.2], "wristL": [31.6, 85.4, 5], "handL": [32.7, 78.2, 6.8],
+    "hipL": [9, 92.6, 0], "kneeL": [10.1, 52, 16.9], "ankleL": [9, 17, -8], "toeL": [10, 11.1, 10.6]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-9.9, -1.4, 0.4] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] }
+  ]
+}

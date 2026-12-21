@@ -458,6 +458,13 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
                 <span aria-hidden="true">▸</span>
               </button>
             </span>
+          </>
+        )}
+        {reduced && !playing && <span className="hint">{en.exercise.reducedMotionNote}</span>}
+      </div>
+      {!showStatic && (
+        <More summary={en.playback.options} className="pb-options">
+          <div className="pose-controls">
             <label className="pb-select">
               <span>{en.playback.speed}</span>
               <select value={speed} onChange={(e) => setSpeed(Number(e.currentTarget.value) as (typeof SPEEDS)[number])}>
@@ -480,14 +487,13 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
                 </select>
               </label>
             )}
-          </>
-        )}
-        <span className="hint">
-          {en.pose.rotateHint}
-          {hands && ` ${en.pose.palmHint}`}
-        </span>
-        {reduced && !playing && <span className="hint">{en.exercise.reducedMotionNote}</span>}
-      </div>
+            <span className="hint">
+              {en.pose.rotateHint}
+              {hands && ` ${en.pose.palmHint}`}
+            </span>
+          </div>
+        </More>
+      )}
       <More summary={en.playback.explainTitle} className="phase-explain">
         <dl>
           {(['concentric', 'eccentric', 'hold'] as const).map((k) => (
@@ -703,7 +709,7 @@ export function coverOf(exercise: Exercise): { ref: string; camera: Camera } | n
 
 /**
  * Static cover figure for cards and the page header. Loads its pose only when it scrolls near the viewport, so a
- * list of 84 exercises does not fetch 84 pose files up front.
+ * long list does not fetch every pose file up front.
  */
 export function PoseCover({ exercise, className }: { exercise: Exercise; className?: string }) {
   const boxRef = useRef<HTMLSpanElement>(null);

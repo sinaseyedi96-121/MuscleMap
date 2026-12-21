@@ -1,0 +1,114 @@
+{
+  "id": "lateral-lunge",
+  "name": "Lateral lunge",
+  "aliases": ["side lunge", "dumbbell lateral lunge", "goblet lateral lunge", "side-to-side lunge", "lateral squat", "cossack squat"],
+  "family": "single-leg",
+  "equipment": ["dumbbell", "bodyweight"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Step out to the side and sit back over that leg while the other leg stays straight. It trains the quads and glutes of the bent leg and works the inner thighs, in a sideways direction that most leg exercises skip.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet under your hips. Hold one dumbbell upright against your chest, or use no weight.",
+      "Take a wide step out to the right and land on your whole foot, toes forward or turned out slightly.",
+      "Push your hips back and bend your right knee, keeping it in line with your toes. Your left leg stays straight with the foot flat.",
+      "Go down until your right thigh is about level with the floor, or as far as you can with a flat back.",
+      "Breathe out and push through your whole right foot to return to the start.",
+      "Do all reps on one side or alternate sides."
+    ],
+    "advanced": [
+      "The bent leg does most of the work: the quads straighten its knee and the glute straightens its hip, much like a one-sided squat.",
+      "The adductors (inner-thigh muscles) work on both sides. The adductor magnus helps straighten the bent hip, while the inner thigh of the straight leg is stretched and helps pull you back to the middle.",
+      "Sitting the hips back keeps your weight over the whole foot and shares the load between the hip and the knee. The torso leans forward to balance that, which is normal.",
+      "Holding the weight in front of your chest works as a counterbalance, so many people can sit back further with a light dumbbell than with none.",
+      "Depth is limited by how far the straight leg's inner thigh stretches. Build it up over several weeks instead of forcing it."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "adductor-longus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "adductor-brevis", "gracilis", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "step-out",
+      "label": "Stepping out and back",
+      "group": "Version",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "adductor-longus", "rectus-femoris"] },
+      "explanation": "The standard version: you step out, brake, and push yourself all the way back to standing.",
+      "evidence": "limited",
+      "evidenceNote": "Roles follow from anatomy and mechanics; few studies measure muscles in the side lunge. One modeling study of 16 people found more load behind the kneecap than in a forward lunge once the knee bent past about 40 degrees, so build up gradually.",
+      "sources": [
+        {
+          "citation": "Escamilla R, Zheng N, MacLeod TD, Imamura R, Wilk KE, Wang S, Rubenstein I, Yamashiro K, Fleisig GS (2022). Patellofemoral joint loading during the performance of the forward and side lunge with step height variations. Int J Sports Phys Ther 17(2):174-184.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35136686/"
+        }
+      ],
+      "animation": { "start": "lateral-lunge/start", "mid": "lateral-lunge/mid", "end": "lateral-lunge/end" }
+    },
+    {
+      "id": "feet-planted",
+      "label": "Feet planted wide (lateral squat)",
+      "group": "Version",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "adductor-longus", "rectus-femoris"] },
+      "explanation": "Your feet stay wide and only your hips move from side to side. There is no step to brake, so it is easier to control and a good way to learn the movement.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience: the bottom position is the same, without the step. Not compared in studies that we found.",
+      "animation": { "start": "lateral-lunge/var-feet-planted-start", "end": "lateral-lunge/var-feet-planted-end" }
+    },
+    {
+      "id": "cossack",
+      "label": "Cossack squat (deep)",
+      "group": "Version",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "adductor-magnus"], "secondary": ["adductor-longus", "rectus-femoris"] },
+      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
+      "explanation": "A wider stance and a much deeper squat over one leg, with the straight leg's toes turned up. The glute and inner thighs work through a longer range, and you need more mobility and less weight.",
+      "evidence": "limited",
+      "evidenceNote": "Plausible from deep-squat research, in which more depth trained the glutes and adductors more; the Cossack squat itself has hardly been studied.",
+      "animation": { "start": "lateral-lunge/var-cossack-start", "end": "lateral-lunge/var-cossack-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-caving",
+      "title": "Letting the bent knee fall inward",
+      "joint": "knee",
+      "whyRisky": "When the knee drops inside the foot, it bends at an angle instead of in line with the toes, which raises the load on the inside of the knee.",
+      "fix": "Point your knee the same way as your toes and push it out gently as you go down. Take a slightly shorter step if it still falls in.",
+      "figureWrong": "lateral-lunge/knee-caving-wrong",
+      "figureRight": "lateral-lunge/knee-caving-right",
+      "focus": ["kneeR"]
+    },
+    {
+      "id": "heel-lifting",
+      "title": "Not sitting the hips back",
+      "joint": "knee",
+      "whyRisky": "If you drop straight down instead of sitting back, the heel lifts and your weight rolls onto the toes, so the knee takes more of the load and the hip less.",
+      "fix": "Start by pushing your hips back, as if reaching for a chair behind you. Keep the whole foot flat and stop where the heel wants to lift.",
+      "figureWrong": "lateral-lunge/heel-lifting-wrong",
+      "figureRight": "lateral-lunge/heel-lifting-right",
+      "focus": ["kneeR", "ankleR"]
+    },
+    {
+      "id": "rounded-back",
+      "title": "Rounding the back to get lower",
+      "joint": "back",
+      "whyRisky": "Curling the back to reach more depth makes the spine hold the weight in a rounded position, while the hips and legs do no extra work.",
+      "fix": "Lean forward from your hips with a flat back and your chest up. Stop at the depth where you can still keep that shape.",
+      "figureWrong": "lateral-lunge/rounded-back-wrong",
+      "figureRight": "lateral-lunge/rounded-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Flat back; the lean comes from the hips."],
+    "shoulders": ["Hold the weight close to your chest."],
+    "knees": ["Bent knee in line with your toes.", "Keep the other leg straight."],
+    "other": ["Sit back, not just down.", "Both feet flat on the floor."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "lateral-lunge/start", "mid": "lateral-lunge/mid", "end": "lateral-lunge/end", "phases": "lower-first" },
+    "cover": { "pose": "lateral-lunge/end", "view": "front" }
+  },
+  "detailRegion": "hip"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "arnold-press",
+  "name": "Arnold press",
+  "aliases": ["Arnold dumbbell press", "Arnie press", "rotating shoulder press", "rotational dumbbell press", "seated Arnold press", "Arnold shoulder press"],
+  "family": "shoulder-press",
+  "equipment": ["dumbbell"],
+  "region": "shoulders",
+  "difficulty": 2,
+  "summary": "A dumbbell shoulder press with a turn: start with the dumbbells in front of your shoulders and your palms facing you, then rotate them forward as you press overhead. It trains the front delts, with the side delts and triceps helping.",
+  "steps": {
+    "beginner": [
+      "Sit against an upright backrest with your feet flat, holding a dumbbell in each hand.",
+      "Start with the dumbbells in front of your shoulders, palms facing you and elbows in front of your body.",
+      "Breathe out, open your elbows out to the sides and begin to press, turning your palms as you go.",
+      "Finish with straight arms over your shoulders and your palms facing forward.",
+      "Breathe in and reverse the same path: lower and turn your palms back toward you.",
+      "Turn smoothly through the whole press, not all at once at the bottom."
+    ],
+    "advanced": [
+      "The front delts lift the upper arms from in front of the body to overhead. As the elbows open out, the side delts join in more, and the triceps straighten the elbows.",
+      "Starting with the elbows in front adds range at the bottom compared with a regular dumbbell press, where the elbows start under the hands and closer to the sides.",
+      "At the very bottom the forearms are upright and the dumbbells sit close to the shoulders, so that part is fairly easy. The hardest part comes as the upper arms pass shoulder height.",
+      "Most people use a little less weight than in a regular dumbbell press, because the turn has to be controlled."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior"],
+    "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "trapezius-upper", "serratus-anterior"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-lower", "rectus-abdominis", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "arnold",
+      "label": "Arnold press (palms turn)",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "explanation": "The elbows start in front and open out as you press, so the front delts work through a longer path.",
+      "evidence": "limited",
+      "evidenceNote": "One small EMG study of 10 men found more front- and side-delt activity in the Arnold press than in a regular dumbbell press. It has not been confirmed by growth studies.",
+      "sources": [
+        {
+          "citation": "Raizada S, Bagchi A (2017). Comparison among the EMG activity of the anterior deltoid and medial deltoid during two variations of dumbbell shoulder press exercise. Indian J Public Health Res Dev 8(4):653-656.",
+          "url": "https://indianjournals.com/article/ijphrd-8-4-111"
+        }
+      ],
+      "animation": { "start": "arnold-press/start", "mid": "arnold-press/mid", "end": "arnold-press/end" }
+    },
+    {
+      "id": "regular-press",
+      "label": "Regular dumbbell press (compared)",
+      "group": "Arm path",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "shift": { "more": [], "less": ["deltoid-anterior", "deltoid-lateral"] },
+      "explanation": "With the palms forward all the way, the path is shorter and simpler, which makes it easier to use more weight.",
+      "evidence": "limited",
+      "evidenceNote": "The same small EMG study found less front- and side-delt activity here than in the Arnold press. Whether that changes muscle growth is unknown.",
+      "sources": [
+        {
+          "citation": "Raizada S, Bagchi A (2017). Comparison among the EMG activity of the anterior deltoid and medial deltoid during two variations of dumbbell shoulder press exercise. Indian J Public Health Res Dev 8(4):653-656.",
+          "url": "https://indianjournals.com/article/ijphrd-8-4-111"
+        }
+      ],
+      "animation": { "start": "seated-dumbbell-shoulder-press/start", "end": "seated-dumbbell-shoulder-press/end" },
+      "view": "three-quarter"
+    },
+    {
+      "id": "seated",
+      "label": "Seated with back support",
+      "group": "Posture",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "explanation": "The backrest steadies your trunk, so you can put your attention on the turn and the press.",
+      "evidence": "limited",
+      "evidenceNote": "Based on a study of regular dumbbell presses, where people lifted about 10% more seated than standing. The Arnold press itself was not tested.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ],
+      "animation": { "start": "arnold-press/start", "mid": "arnold-press/mid", "end": "arnold-press/end" }
+    },
+    {
+      "id": "standing",
+      "label": "Standing",
+      "group": "Posture",
+      "emphasis": {
+        "primary": ["deltoid-anterior"],
+        "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular", "rectus-abdominis"]
+      },
+      "explanation": "Without a backrest, your abs and glutes have to keep you upright, so expect to use less weight.",
+      "evidence": "limited",
+      "evidenceNote": "In a study of regular dumbbell presses, standing gave more side- and rear-delt activity but a lower one-rep max. It is reasonable to expect something similar here, but it was not tested.",
+      "sources": [
+        {
+          "citation": "Saeterbakken AH, Fimland MS (2013). Effects of body position and loading modality on muscle activity and strength in shoulder presses. J Strength Cond Res 27(7):1824-1831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+        }
+      ],
+      "animation": { "start": "arnold-press/var-standing-start", "mid": "arnold-press/var-standing-mid", "end": "arnold-press/var-standing-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arching-back",
+      "title": "Arching the back off the backrest",
+      "joint": "back",
+      "whyRisky": "Sliding the hips forward and arching turns the press into an incline press and puts the lower back into a deep arch under the load.",
+      "fix": "Keep your hips back, ribs down and back against the pad. If you have to arch to finish, use lighter dumbbells.",
+      "figureWrong": "arnold-press/arching-back-wrong",
+      "figureRight": "arnold-press/arching-back-right"
+    },
+    {
+      "id": "dumbbells-forward",
+      "title": "Finishing with the dumbbells out in front",
+      "joint": "shoulder",
+      "whyRisky": "When the dumbbells stay in front of the head, they sit far from the shoulder joint, so the front delts have to hold a longer lever and the press never reaches the top.",
+      "fix": "Finish with the dumbbells over your shoulders, arms close to vertical beside your head.",
+      "figureWrong": "arnold-press/dumbbells-forward-wrong",
+      "figureRight": "arnold-press/dumbbells-forward-right",
+      "focus": ["shoulderR", "wristR"]
+    }
+  ],
+  "cues": {
+    "back": ["Back against the pad, ribs down."],
+    "shoulders": ["Open the elbows and turn the palms at the same time.", "Finish over your shoulders, not in front of them."],
+    "knees": [],
+    "other": ["One smooth turn through the whole rep.", "Keep your wrists straight."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "arnold-press/start", "mid": "arnold-press/mid", "end": "arnold-press/end", "phases": "lift-first" }
+  },
+  "detailRegion": "shoulder"
+}

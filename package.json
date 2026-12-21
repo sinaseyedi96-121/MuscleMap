@@ -2,7 +2,7 @@
   "name": "musclemap",
   "private": true,
   "version": "0.1.0",
-  "description": "MuscleMap: which muscles each gym exercise works, how grip and stance shift the work, and how to train without hurting your back, shoulders or knees.",
+  "description": "MuscleMap: which muscles each gym exercise works, what changes when you switch the setup, and what to use instead.",
   "license": "MIT",
   "type": "module",
   "scripts": {

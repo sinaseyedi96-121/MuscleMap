@@ -47,6 +47,10 @@ export function AboutPage() {
               <span>{en.evidenceHelp[l]}</span>
             </li>
           ))}
+          <li>
+            <EvidenceBadge level="strong" basic />
+            <span>{en.evidenceBasicHelp}</span>
+          </li>
         </ul>
       </section>
 

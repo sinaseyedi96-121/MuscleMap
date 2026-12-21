@@ -1,0 +1,91 @@
+{
+  "id": "tibialis-raise",
+  "name": "Tibialis raise",
+  "aliases": ["tib raise", "tibialis anterior raise", "wall tibialis raise", "toe raise", "standing toe raise", "shin raise", "shin exercise", "dorsiflexion exercise"],
+  "family": "dorsiflexion",
+  "equipment": ["bodyweight"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Lean your back against a wall with straight legs and pull your toes up toward your shins. It trains the tibialis anterior, the muscle along the front of the shin that calf raises leave out.",
+  "steps": {
+    "beginner": [
+      "Stand with your hips and upper back against a wall and your feet about hip-width apart, one to two foot lengths in front of it.",
+      "Straighten your knees and put your weight on your heels.",
+      "Breathe out and pull your toes and the front of your feet up toward your shins as high as you can.",
+      "Pause for a moment at the top.",
+      "Lower the front of your feet slowly until your soles touch the floor, breathing in.",
+      "Repeat without letting your hips leave the wall. To make it harder, walk your feet further from the wall."
+    ],
+    "advanced": [
+      "Pulling the foot up toward the shin is called dorsiflexion. The tibialis anterior is the main muscle that does it, helped by the long toe extensors, which this app does not map separately.",
+      "The heels are the pivot. Your body weight tends to press the front of the feet down, and the shin muscles work against that.",
+      "With your feet further from the wall you lean on it more, and your heels also push forward against the floor. Both ask more of the shin muscles, so foot distance works as your load setting.",
+      "The calves pull the other way. Tight or tired calves can limit how high the toes come up.",
+      "The lowering half counts too: let the feet down under control instead of slapping them onto the floor."
+    ]
+  },
+  "muscles": { "primary": ["tibialis-anterior"], "secondary": [], "stabilizers": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "rectus-abdominis"] },
+  "variations": [
+    {
+      "id": "feet-close",
+      "label": "Feet close to the wall",
+      "group": "Distance from the wall",
+      "emphasis": { "primary": ["tibialis-anterior"], "secondary": [] },
+      "shift": { "more": [], "less": ["tibialis-anterior"] },
+      "explanation": "Feet about one foot length from the wall: the same muscle works, but the raise is easier. A good place to start.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of leaning on a wall; foot distance has not been compared in studies that we found.",
+      "animation": { "start": "tibialis-raise/var-feet-close-start", "end": "tibialis-raise/var-feet-close-end" }
+    },
+    {
+      "id": "feet-far",
+      "label": "Feet further from the wall",
+      "group": "Distance from the wall",
+      "emphasis": { "primary": ["tibialis-anterior"], "secondary": [] },
+      "shift": { "more": ["tibialis-anterior"], "less": [] },
+      "explanation": "Walking your feet out makes you lean back more, so the shin muscle has to work harder for each rep.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics; not compared directly. That the muscle itself responds to training is better supported: six weeks of ankle training on a strength-testing machine thickened the tibialis anterior by about 8% in 12 young men. That was a different exercise.",
+      "sources": [
+        {
+          "citation": "Nunes JP, Nosaka K, Blazevich AJ (2025). The training specificity versus structural adaptation paradox: differential effects of isokinetic concentric and eccentric resistance training on muscle architecture and function in young men. Scand J Med Sci Sports 35(12):e70166.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41427667/"
+        }
+      ],
+      "animation": { "start": "tibialis-raise/var-feet-far-start", "end": "tibialis-raise/var-feet-far-end" }
+    }
+  ],
+  "variationNote": "Both setups train the same muscle. Moving your feet changes how hard the exercise is, not which muscle does the work.",
+  "mistakes": [
+    {
+      "id": "bending-knees",
+      "title": "Bending the knees to get the toes up",
+      "joint": "knee",
+      "whyRisky": "Bending the knees lets your body slide down the wall and tilts the shins forward, so the toes come up with less work from the shin muscle. It is not dangerous, but the set does less for you.",
+      "fix": "Keep your knees straight and still; only your ankles move. If you cannot, step a little closer to the wall.",
+      "figureWrong": "tibialis-raise/bending-knees-wrong",
+      "figureRight": "tibialis-raise/bending-knees-right"
+    },
+    {
+      "id": "folding-forward",
+      "title": "Folding forward off the wall",
+      "joint": "back",
+      "whyRisky": "When the hips and back leave the wall, you rock your weight back and forth to lift the toes, and the lower back holds up the leaning torso instead of the wall.",
+      "fix": "Keep your hips and upper back on the wall for the whole set and stand tall. Bring your feet closer if you need to rock.",
+      "figureWrong": "tibialis-raise/folding-forward-wrong",
+      "figureRight": "tibialis-raise/folding-forward-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips and upper back stay on the wall."],
+    "shoulders": [],
+    "knees": ["Knees straight and still."],
+    "other": ["Toes to shins, as high as they go.", "Lower slowly; do not let your feet slap down."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "tibialis-raise/start", "end": "tibialis-raise/end", "phases": "lift-first" },
+    "cover": { "pose": "tibialis-raise/end", "view": "side" }
+  },
+  "detailRegion": "lower-leg"
+}

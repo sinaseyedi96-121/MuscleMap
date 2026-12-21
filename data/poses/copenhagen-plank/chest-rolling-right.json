@@ -1,0 +1,20 @@
+{
+  "view": "three-quarter",
+  "camera": { "yaw": 58, "pitch": 14 },
+  "note": "Hold: chest and hips facing straight ahead, top shoulder over the bottom one.",
+  "joints": {
+    "head": [-22.5, 59.1, -0.3], "neck": [-4.8, 55.8, -1.3], "thorax": [18, 53.3, -0.3], "lumbar": [34.9, 51.4, -1.3], "pelvis": [49.8, 49.7, -1.3],
+    "shoulderR": [0, 37, 0], "elbowR": [0, 4, -1], "wristR": [0, 4, 25], "handR": [1.1, 3.3, 32.4],
+    "hipR": [48.8, 40.8, -1.3], "kneeR": [91.8, 31.4, -1.3], "ankleR": [133.8, 22.1, -1.3], "toeR": [140.3, 20.7, 17],
+    "shoulderL": [3.4, 73.4, 0], "elbowL": [32.8, 85.6, -9], "wristL": [44.8, 65.7, 2.7], "handL": [49.6, 62.5, 7.5],
+    "hipL": [50.8, 58.7, -1.3], "kneeL": [94.1, 50.7, -1.3], "ankleL": [136.4, 43, -1.3], "toeL": [142.9, 41.8, 17]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [-3, -9, -3] },
+  "props": [
+    { "type": "pad", "from": [136.4, 34, -42], "to": [136.4, 34, 42], "thickness": 8, "width": 28, "widthAxis": [1, 0, 0] },
+    { "type": "frame", "from": [125.4, 0, -36], "to": [125.4, 30, -36], "width": 3 },
+    { "type": "frame", "from": [147.4, 0, -36], "to": [147.4, 30, -36], "width": 3 },
+    { "type": "frame", "from": [125.4, 0, 36], "to": [125.4, 30, 36], "width": 3 },
+    { "type": "frame", "from": [147.4, 0, 36], "to": [147.4, 30, 36], "width": 3 }
+  ]
+}

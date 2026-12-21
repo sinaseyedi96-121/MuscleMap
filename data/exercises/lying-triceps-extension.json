@@ -43,10 +43,17 @@
       "id": "behind-head",
       "label": "Bar behind the head",
       "group": "Bar path",
-      "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": [] },
+      "shift": { "more": ["triceps-long-head"], "less": [] },
       "explanation": "Letting the upper arms tilt back so the bar lowers behind your head moves the arm toward overhead, which stretches the long head more.",
       "evidence": "limited",
       "evidenceNote": "Follows from the long head crossing the shoulder and fits a cable study that found more triceps growth with the arms overhead, but no study has compared these two bar paths directly.",
+      "sources": [
+        {
+          "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35819335/"
+        }
+      ],
       "animation": { "start": "lying-triceps-extension/var-behind-head-start", "end": "lying-triceps-extension/var-behind-head-end" }
     }
   ],

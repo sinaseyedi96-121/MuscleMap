@@ -20,7 +20,7 @@
       "The front and side delts raise the arms overhead while the triceps straighten the elbows. Because each dumbbell moves on its own, the rotator cuff works to keep each shoulder centered.",
       "Elbows slightly in front of the body (the scapular plane, about 30 degrees forward of straight out to the side) follow the shoulder's natural line of movement and suit most people.",
       "The backrest removes most of the balance demand of the standing press, so the shoulders and triceps can be worked hard with less effort from the trunk.",
-      "Lower to about shoulder height or a little below. Going much deeper adds little for the delts and takes the shoulder into a deeper stretch under load."
+      "Lower to about shoulder height or a little below. Going deeper is optional; stop where your shoulders stay comfortable."
     ]
   },
   "muscles": {
@@ -33,7 +33,8 @@
       "id": "palms-forward",
       "label": "Palms forward",
       "group": "Grip",
-      "emphasis": { "primary": ["deltoid-lateral", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "shift": { "more": ["deltoid-lateral"], "less": [] },
       "explanation": "Palms forward with the elbows out to the sides makes the press more of an outward lift of the arms, which brings in more side delt.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction the elbows travel (out to the side rather than forward) and on coaching experience; direct EMG comparisons of dumbbell grips are few.",
@@ -43,8 +44,9 @@
       "id": "palms-facing",
       "label": "Palms facing each other",
       "group": "Grip",
-      "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-lateral"] },
-      "explanation": "Palms facing each other with the elbows in front of your body makes the press more of a forward raise, so the front delts and upper chest do more. Many lifters find it easier on the shoulders.",
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "pectoralis-major-clavicular", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["deltoid-anterior"], "less": ["deltoid-lateral"] },
+      "explanation": "Palms facing each other with the elbows in front of your body makes the press more of a forward raise, so the front delts may do a little more. Many lifters find it easier on the shoulders.",
       "evidence": "limited",
       "evidenceNote": "Based on the direction the elbows travel and on coaching experience; direct EMG comparisons of dumbbell grips are few. The comfort benefit is reported by lifters.",
       "animation": { "start": "seated-dumbbell-shoulder-press/var-palms-facing-start", "end": "seated-dumbbell-shoulder-press/var-palms-facing-end" }
@@ -55,7 +57,7 @@
       "group": "Posture",
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "The back pad makes the press more stable, so most people lift more weight seated. In one study the side and rear delts were less active seated than standing.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study of 15 men found a seated dumbbell press one-rep max about 10% higher than standing, with side-delt activity about 15% and rear-delt activity about 24% lower seated. Short-term measures, no growth data.",
       "sources": [
         {
@@ -69,9 +71,10 @@
       "id": "standing",
       "label": "Standing",
       "group": "Posture",
-      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "rectus-abdominis"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "rectus-abdominis"] },
+      "shift": { "more": ["deltoid-lateral"], "less": [] },
       "explanation": "Standing, your body has to balance the dumbbells: the delts were more active in one study, although lifters handled about 10% less weight.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "Same EMG study: standing with dumbbells gave the highest delt activity of the four presses tested but the lowest one-rep max. Short-term measures, no growth data.",
       "sources": [
         {

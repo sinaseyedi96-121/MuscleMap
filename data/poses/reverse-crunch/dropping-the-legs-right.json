@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Legs stop with the knees over the hips, lower back on the floor.",
+  "joints": {
+    "head": [0, 10.9, -71], "neck": [0, 11, -53], "thorax": [0, 11, -30], "lumbar": [0, 11, -13], "pelvis": [0, 11, 2],
+    "shoulderR": [-18.8, 12.7, -48], "elbowR": [-32.7, 9.5, -18.2], "wristR": [-31, 3.5, 7], "handR": [-31, 2.9, 14.5],
+    "hipR": [-9, 11, 2], "kneeR": [-11.3, 54.9, 2], "ankleR": [-11.3, 54.9, 45], "toeR": [-12.2, 72.7, 52.9],
+    "shoulderL": [18.8, 12.7, -48], "elbowL": [32.7, 9.5, -18.2], "wristL": [31, 3.5, 7], "handL": [31, 2.9, 14.5],
+    "hipL": [9, 11, 2], "kneeL": [11.3, 54.9, 2], "ankleL": [11.3, 54.9, 45], "toeL": [12.2, 72.7, 52.9]
+  },
+  "palms": { "R": [0, -10, -0.8], "L": [0, -10, -0.8] }
+}

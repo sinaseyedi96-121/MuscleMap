@@ -115,6 +115,9 @@ export function ExercisesPage({ query }: { query: URLSearchParams }) {
             value={filters.level}
             onChange={(level) => update({ level })}
           />
+          <button type="button" className="btn btn-small filters-done" onClick={() => setPanelOpen(false)}>
+            {en.exercises.showResults(results.length)}
+          </button>
           {active > 0 && (
             <button type="button" className="btn btn-small btn-ghost" onClick={() => update({ muscle: '', equipment: [], region: [], level: [] })}>
               {en.exercises.clear}
@@ -146,7 +149,7 @@ export function ExercisesPage({ query }: { query: URLSearchParams }) {
             <ul className="ex-list">
               {results.map((r) => (
                 <li key={r.exercise.id}>
-                  <ExerciseCard exercise={r.exercise} role={r.role} roleMuscle={filters.muscle || undefined} />
+                  <ExerciseCard exercise={r.exercise} role={r.role} roleMuscle={filters.muscle || undefined} via={r.via} />
                 </li>
               ))}
             </ul>

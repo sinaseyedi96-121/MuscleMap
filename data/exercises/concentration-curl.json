@@ -17,15 +17,15 @@
       "Lower slowly until your arm is straight, breathing in. Finish the set, then switch arms."
     ],
     "advanced": [
-      "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palm up and the upper arm braced, the biceps has its best leverage and nothing else can help.",
+      "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palm up and the upper arm braced, the biceps has its best leverage and you cannot swing the weight.",
       "Because the upper arm hangs slightly in front of the body, the long head of the biceps is a little shorter than in a standing curl. This takes nothing away from the exercise; it just trains the biceps at a slightly shorter length.",
       "The load is heaviest when the forearm is level with the floor and drops near the top, where the dumbbell sits almost over the elbow.",
       "Working one arm at a time lets you watch the muscle and keep strict form, which is why the exercise is popular for finishing a workout."
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
     "stabilizers": ["wrist-flexors", "erector-spinae"]
   },
   "variations": [
@@ -33,7 +33,7 @@
       "id": "palms-up",
       "label": "Palm up",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "The standard grip: palm facing up gives the biceps its best leverage.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
@@ -43,10 +43,25 @@
       "id": "thumb-up",
       "label": "Thumb up (hammer grip)",
       "group": "Grip",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
+      "shift": { "more": [], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "Turning the thumb up shifts work to the brachialis and brachioradialis, as in a hammer curl.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy (the brachioradialis has its best leverage with the thumb up) and is consistent with EMG studies of forearm position.",
+      "evidence": "limited",
+      "evidenceNote": "The shift is reasoned from leverage; one curl study found a little less biceps activity than with the palms up. EMG studies do not agree that the brachioradialis works harder this way: it was about as active, or slightly more active, with the palms up. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Caufriez B, Dugailly PM, Brassinne E, Schuind F (2018). The role of the muscle brachioradialis in elbow flexion: an electromyographic study. J Hand Surg Asian Pac Vol 23(1):102-110.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29409427/"
+        }
+      ],
       "animation": { "start": "concentration-curl/var-thumb-up-start", "end": "concentration-curl/var-thumb-up-end" }
     }
   ],

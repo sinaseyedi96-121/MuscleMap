@@ -33,7 +33,7 @@
       "id": "knees-bent",
       "label": "Knees bent, feet close",
       "group": "Leg position",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior"] },
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["deltoid-anterior", "pectoralis-major-sternocostal"] },
       "explanation": "The easiest version: your legs take a good part of your weight.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the closer and more bent the legs, the more of your weight they support. The muscles are the same in every version.",

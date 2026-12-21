@@ -27,7 +27,7 @@
   "muscles": {
     "primary": ["trapezius-upper"],
     "secondary": ["rhomboids", "trapezius-middle"],
-    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus"]
+    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus", "trapezius-lower", "serratus-anterior"]
   },
   "variations": [
     {
@@ -37,16 +37,17 @@
       "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The standard shrug: the upper traps lift the shoulder blades straight up.",
       "evidence": "strong",
-      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy.",
+      "evidenceNote": "Raising the shoulder blades is a well-established job of the upper traps, shared with the levator scapulae.",
       "animation": { "start": "dumbbell-shrug/start", "end": "dumbbell-shrug/end" }
     },
     {
       "id": "arms-out",
       "label": "Arms angled about 30° out to the sides",
       "group": "Arm position",
-      "emphasis": { "primary": ["trapezius-upper", "trapezius-lower"], "secondary": ["trapezius-middle", "serratus-anterior"] },
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["trapezius-middle", "trapezius-lower", "serratus-anterior", "rhomboids"] },
+      "shift": { "more": ["trapezius-upper", "trapezius-lower"], "less": [] },
       "explanation": "Holding the dumbbells a little away from your body turns the shoulder blades slightly upward (upward rotation), which brings in more of the lower traps along with the upper traps.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study (23 healthy adults and 14 people with unstable shoulders) found more upper- and lower-trap activity with the arms about 30 degrees out to the sides than in a standard shrug. One short-term study; no growth data.",
       "sources": [
         {
@@ -60,7 +61,7 @@
       "id": "standing",
       "label": "Standing",
       "group": "Posture",
-      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "erector-spinae"] },
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The usual version; the legs and trunk hold you upright and let you use heavy dumbbells.",
       "evidence": "anecdotal",
       "evidenceNote": "Standard practice; standing and seated shrugs have not been compared in studies.",
@@ -70,7 +71,7 @@
       "id": "seated",
       "label": "Seated on a bench",
       "group": "Posture",
-      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids"] },
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "Sitting removes any help from the legs and makes it harder to bounce the weight, so the traps lift on their own. You will usually use a little less weight.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; not compared in studies.",

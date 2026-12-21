@@ -34,14 +34,18 @@
       "id": "arms-overhead",
       "label": "Arms overhead (this exercise)",
       "group": "Arm position (compared with pushdowns)",
-      "emphasis": { "primary": ["triceps-long-head"], "secondary": ["triceps-lateral-head", "triceps-medial-head"] },
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": [] },
       "explanation": "Overhead, the long head, which crosses the shoulder, is stretched and works at a longer length. In a 12-week study the triceps grew more this way, the long head most of all.",
       "evidence": "moderate",
-      "evidenceNote": "One well-controlled 12-week MRI study of 21 adults (each arm trained one way, on a cable machine) found about 1.5 times more long-head growth overhead, and more growth in the other heads too. A single study, so not yet a settled finding.",
+      "evidenceNote": "One well-controlled 12-week MRI study of 21 adults (each arm trained one way, on a cable machine) found about 1.5 times more long-head growth overhead, and more growth in the other heads too. A smaller 6-week study of 9 women found similar gains with both, so this is not yet settled.",
       "sources": [
         {
           "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
           "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        },
+        {
+          "citation": "Stasinaki AN, Zaras N, Methenitis S, Tsitkanou S, Krase A, Kavvoura A, Terzis G (2018). Triceps brachii muscle strength and architectural adaptations with resistance training exercises at short or long fascicle length. J Funct Morphol Kinesiol 3(2):28.",
+          "url": "https://doi.org/10.3390/jfmk3020028"
         }
       ],
       "animation": { "start": "dumbbell-overhead-triceps-extension/start", "end": "dumbbell-overhead-triceps-extension/end" }
@@ -50,14 +54,23 @@
       "id": "arms-at-sides",
       "label": "Arms at your sides (pushdown)",
       "group": "Arm position (compared with pushdowns)",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head"], "secondary": ["triceps-long-head"] },
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "shift": { "more": [], "less": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"] },
       "explanation": "With the arms at your sides the long head is much less stretched. All three heads still work, but the same study found less growth than overhead.",
       "evidence": "moderate",
-      "evidenceNote": "Same 12-week MRI study: the arm trained at the side grew less, both in the long head and in the other two heads (measured together). A single study, so not yet a settled finding.",
+      "evidenceNote": "Same 12-week MRI study: the arm trained at the side grew less, both in the long head and in the other two heads (measured together). A smaller 6-week study of 9 women found similar gains with both, so this is not yet settled.",
       "sources": [
         {
           "citation": "Maeo S, Wu Y, Huang M, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position. Eur J Sport Sci 23(7):1240-1250.",
           "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        },
+        {
+          "citation": "Kholinne E, Zulkarnain RF, Sun YC, Lim S, Chun JM, Jeon IH (2018). The different role of each head of the triceps brachii muscle in elbow extension. Acta Orthop Traumatol Turc 52(3):201-205.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29503079/"
+        },
+        {
+          "citation": "Stasinaki AN, Zaras N, Methenitis S, Tsitkanou S, Krase A, Kavvoura A, Terzis G (2018). Triceps brachii muscle strength and architectural adaptations with resistance training exercises at short or long fascicle length. J Funct Morphol Kinesiol 3(2):28.",
+          "url": "https://doi.org/10.3390/jfmk3020028"
         }
       ],
       "animation": { "start": "cable-triceps-pushdown/start", "end": "cable-triceps-pushdown/end" }
@@ -76,7 +89,8 @@
       "id": "standing",
       "label": "Standing",
       "group": "Posture",
-      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": ["rectus-abdominis"] },
+      "emphasis": { "primary": ["triceps-long-head", "triceps-lateral-head", "triceps-medial-head"], "secondary": [] },
+      "shift": { "more": ["rectus-abdominis"], "less": [] },
       "explanation": "Standing, your abs have to hold your ribs down against the weight overhead. The triceps work the same; the trunk works more.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching experience; seated and standing versions have not been compared for the triceps.",

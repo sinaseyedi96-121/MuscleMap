@@ -1,6 +1,6 @@
 # MuscleMap
 
-MuscleMap shows which muscles a gym exercise works, how grip and stance change that, and how to train without hurting your back, shoulders or knees. It covers 84 exercises and 56 muscles on an interactive body map.
+MuscleMap shows which muscles a gym exercise works, what changes when you switch the grip, stance or setup, and what to use instead. It covers 102 exercises and 56 muscles on an interactive body map.
 
 **Live app:** https://sinaseyedi96-121.github.io/MuscleMap/ (works after the first deploy)
 
@@ -9,12 +9,14 @@ MuscleMap shows which muscles a gym exercise works, how grip and stance change t
 ## What it does
 
 - **Body map.** Tap a muscle on the front or back of the body to see what it does and which exercises train it. Turn on the deep layer to see the muscles underneath.
-- **84 exercises.** Dumbbell, cable and machine versions of a movement are separate exercises, linked to each other. Each one has a cover image and a looping 3D figure that shows how to do it: switch between front, side, top and an angled view, or drag to turn it. The figure shows the muscles in the same colors as the body map, and they stay in place as it moves and turns: red for the main workers, yellow hatching for the helpers, blue dots for the stabilizers and gray for the rest. A switch hides them. Playback controls let you pause, slow it down, step frame by frame, pick a tempo and scrub a repetition timeline that marks the concentric (lifting), eccentric (lowering) and isometric (holding) parts, with a breathing cue for each. The hands show which way the palms face, and a Hands button zooms in on the grip and the wrists. It lists the muscles that do the main work, the ones that help, and the ones that hold you steady. You can zoom in on the individual heads of each muscle.
-- **Variations.** What changes with standing or seated, the arm angle, the cable height, a wide or close grip, the stance and so on, each with its own looping 3D figure, played in step so you can compare them from any side. Each variation has an evidence label: strong, moderate, limited or anecdotal.
-- **Avoid injury.** Common mistakes, each with a wrong-versus-right figure, why it strains a joint, and how to fix it.
+- **The answer first.** Every exercise page opens with the main muscles, the helpers and up to three substitutes for the equipment you have, each with its trade-off.
+- **102 exercises.** Dumbbell, cable and machine versions of a movement are separate exercises, linked to each other. Each one has a cover image and a looping 3D figure that shows how to do it: switch between front, side, top and an angled view, or drag to turn it. The figure shows the muscles in the same colors as the body map, and they stay in place as it moves and turns: red for the main workers, yellow hatching for the helpers, blue dots for the stabilizers and gray for the rest. A switch hides them. Playback controls let you pause, slow it down, step frame by frame, pick a tempo and scrub a repetition timeline that marks the concentric (lifting), eccentric (lowering) and isometric (holding) parts, with a breathing cue for each. The hands show which way the palms face, and a Hands button zooms in on the grip and the wrists. It lists the muscles that do the main work, the ones that help, and the ones that hold you steady. You can zoom in on the individual heads of each muscle.
+- **Variations.** What changes with standing or seated, the arm angle, the cable height, a wide or close grip, the stance and so on, each with its own looping 3D figure. Pick any two setups to see them side by side and read what changes, what stays, why, and how sure that is. Colors show a muscle's *role*; “a bit more” and “a bit less” show where a setup *shifts* the work. Each variation has an evidence label: strong, moderate, limited or anecdotal.
+- **Common mistakes.** Each has a wrong-versus-right figure, why it matters, and how to fix it.
 - **Go deeper when you want.** Collapsible panels hold the biomechanics, extra muscle detail and the reason for each evidence label. In the zoomed muscle view you can show the deep layer or label the individual muscle heads.
-- **My week.** Plan or log exercises with sets, reps and load for each day. A body map and a table show how many weekly sets each muscle gets and which muscles nothing covers. The counts are a rough guide (primary muscles count 1 set, secondary muscles half a set), not a measurement. The plan is saved only in your browser.
+- **My week.** Plan exercises (and the setup you use) with sets, reps and load for each day, in kg or lb. A body map and a table show how many weekly sets each muscle gets and which muscles nothing covers. The counts are a rough guide (primary muscles count 1 set, secondary muscles half a set), not a measurement. The plan is saved only in your browser; you can copy it out as a backup or paste it into another one.
 - **Back works as expected.** Back returns to where you were: the same list with your filters, the same muscle, the same scroll position.
+- **Works offline.** Add it to your Home Screen; pages and figures you have opened work without a connection.
 - **Private.** No accounts, cookies, analytics or tracking; your plan stays in localStorage. There is no backend; everything runs in your browser.
 
 MuscleMap is for education only, not medical advice.

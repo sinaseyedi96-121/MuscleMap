@@ -26,15 +26,16 @@
   },
   "muscles": {
     "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
-    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
-    "stabilizers": ["serratus-anterior", "supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "rectus-abdominis", "external-oblique", "transversus-abdominis", "gluteus-maximus"]
+    "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "rectus-abdominis", "external-oblique", "transversus-abdominis", "gluteus-maximus"]
   },
   "variations": [
     {
       "id": "wide-hands",
       "label": "Hands wide",
       "group": "Hand width",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": [], "less": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Hands well outside the shoulders bend the elbows less, so the triceps do less. It is often said to target the chest, but a study found the chest no more active than with hands close.",
       "evidence": "limited",
       "evidenceNote": "In one EMG study of 40 people, both the chest and the triceps were less active with a wide hand position than with a narrow one. The popular claim that wide push-ups build more chest is not supported.",
@@ -66,9 +67,10 @@
       "id": "narrow-hands",
       "label": "Hands narrow",
       "group": "Hand width",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
       "explanation": "Hands close together under the chest bend the elbows more, so the triceps work harder. In one study the chest also worked harder than with hands wide.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study of 40 people found more triceps and more chest activity with a narrow hand position than a wide one, which fits the greater elbow bend. Short-term measures, not long-term growth data.",
       "sources": [
         {
@@ -85,7 +87,13 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Resting on your knees shortens the lever, so you push less of your weight. A good way to build up to full push-ups.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: a shorter body lever means less load on the arms. The same muscles work.",
+      "evidenceNote": "Basic mechanics: a shorter body lever means less load on the arms, and the same muscles work. In a small 8-week trial, push-ups adjusted to a light bench press load built the chest and triceps about as well as the bench press.",
+      "sources": [
+        {
+          "citation": "Kikuchi N, Nakazato K (2017). Low-load bench press and push-up induce similar muscle hypertrophy and strength gain. J Exerc Sci Fit 15(1):37-42.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/"
+        }
+      ],
       "animation": { "start": "push-up/var-knees-start", "end": "push-up/var-knees-end" }
     },
     {
@@ -102,7 +110,8 @@
       "id": "feet-elevated",
       "label": "Feet on a bench (decline)",
       "group": "Body angle",
-      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
+      "shift": { "more": ["pectoralis-major-clavicular", "deltoid-anterior"], "less": [] },
       "explanation": "With your feet raised, more of your weight is on your hands, so the push-up is harder, and the arms push more upward relative to the body, which brings in more upper chest and front delt.",
       "evidence": "limited",
       "evidenceNote": "The heavier load is simple mechanics; the shift toward the upper chest and front delts is reasoning from the arm angle, as in incline presses, and has not been well tested for push-ups.",
@@ -123,7 +132,7 @@
       "id": "elbows-flared",
       "title": "Flaring the elbows out to 90°",
       "joint": "shoulder",
-      "whyRisky": "With the upper arms straight out in a T shape, the front of the shoulder is pushed into a strained position at the bottom of every rep.",
+      "whyRisky": "With the upper arms straight out to the sides, the shoulders work in a wide position that many lifters find less comfortable at the bottom, and it is harder to keep your forearms vertical.",
       "fix": "Keep your elbows about 45 degrees from your body so your arms and torso form an arrow shape, with your hands under or slightly outside your shoulders.",
       "figureWrong": "push-up/elbows-flared-wrong",
       "figureRight": "push-up/elbows-flared-right"

@@ -1,0 +1,15 @@
+{
+  "view": "front",
+  "note": "Semi-sumo, bar passing the knees.",
+  "joints": {
+    "head": [0, 132.2, 18.5], "neck": [0, 116, 10.5], "thorax": [0, 95.8, -0.5], "lumbar": [0, 81.8, -10.1], "pelvis": [0, 68.9, -17.8],
+    "shoulderR": [-18.8, 111.1, 9], "elbowR": [-17.7, 78.5, 4.1], "wristR": [-15, 52.8, 6], "handR": [-14.2, 45.3, 6.6],
+    "hipR": [-9, 68.9, -17.8], "kneeR": [-27.3, 47, 15.7], "ankleR": [-25, 7, 0], "toeR": [-33.1, 3, 17.3],
+    "shoulderL": [18.8, 111.1, 9], "elbowL": [17.7, 78.5, 4.1], "wristL": [15, 52.8, 6], "handL": [14.2, 45.3, 6.6],
+    "hipL": [9, 68.9, -17.8], "kneeL": [27.3, 47, 15.7], "ankleL": [25, 7, 0], "toeL": [33.1, 3, 17.3]
+  },
+  "palms": { "R": [0.1, -0.7, -10], "L": [-0.1, -0.7, -10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"], "dy": -3 }, "plates": "large" }
+  ]
+}

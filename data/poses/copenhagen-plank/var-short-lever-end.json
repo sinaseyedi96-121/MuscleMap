@@ -1,0 +1,19 @@
+{
+  "view": "front",
+  "note": "Short lever, top: straight line from head to knees, bottom knee raised toward the bench.",
+  "joints": {
+    "head": [-20.6, 60.8, -0.3], "neck": [-3.3, 56.2, -1.3], "thorax": [19.3, 51.7, -0.3], "lumbar": [35.9, 48.5, -1.3], "pelvis": [50.7, 45.6, -1.3],
+    "shoulderR": [0, 37, 0], "elbowR": [0, 4, -1], "wristR": [0, 4, 25], "handR": [1.1, 3.3, 32.4],
+    "hipR": [48.9, 36.8, -1.3], "kneeR": [91, 23.9, -1.3], "ankleR": [91, 23.9, -44.3], "toeR": [105.9, 19.3, -56],
+    "shoulderL": [6.4, 73, 0], "elbowL": [36.6, 82.3, -9.4], "wristL": [46.4, 61.4, 2.7], "handL": [51.2, 58.2, 7.5],
+    "hipL": [52.4, 54.4, -1.3], "kneeL": [95.2, 44.5, -1.3], "ankleL": [95.2, 44.5, -44.3], "toeL": [110.4, 41, -56]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [-3, -9, -3] },
+  "props": [
+    { "type": "pad", "from": [95.2, 34, -62], "to": [95.2, 34, 24], "thickness": 8, "width": 28, "widthAxis": [1, 0, 0] },
+    { "type": "frame", "from": [84.2, 0, -56], "to": [84.2, 30, -56], "width": 3 },
+    { "type": "frame", "from": [106.2, 0, -56], "to": [106.2, 30, -56], "width": 3 },
+    { "type": "frame", "from": [84.2, 0, 18], "to": [84.2, 30, 18], "width": 3 },
+    { "type": "frame", "from": [106.2, 0, 18], "to": [106.2, 30, 18], "width": 3 }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "reverse-lunge",
+  "name": "Reverse lunge",
+  "aliases": ["backward lunge", "step-back lunge", "rear lunge", "dumbbell reverse lunge", "DB reverse lunge", "alternating reverse lunge"],
+  "family": "single-leg",
+  "equipment": ["dumbbell"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Step backward into a lunge, then push through your front foot to stand up again. It trains the quads and glutes of the front leg, and many people find it easier to control than stepping forward.",
+  "steps": {
+    "beginner": [
+      "Stand tall with a dumbbell in each hand at your sides, feet hip-width apart.",
+      "Keep your right foot flat and take a long step straight back with your left foot, landing on the ball of the foot.",
+      "Lower by bending both knees until your back knee is just above the floor. Keep your weight on your whole front foot.",
+      "Keep your front knee in line with your toes and your abs braced.",
+      "Breathe out, push through your front foot and bring your back foot forward to the start.",
+      "Do all reps on one leg or alternate legs. Without dumbbells it works as a bodyweight exercise."
+    ],
+    "advanced": [
+      "The front leg does most of the work: its quads straighten the knee, and its glute and adductor magnus straighten the hip. The back leg helps with balance and a light push.",
+      "The working foot never leaves the floor, so there is no forward landing to brake. In one modeling study, stepping back gave lower quad force and lower pressure behind the kneecap than stepping forward.",
+      "A small forward lean from the hips bends the front hip more, which asks more of the glutes and hamstrings. The back stays straight; only the hips fold.",
+      "The gluteus medius and minimus of the front leg keep the pelvis level. Stepping back on a line as wide as your hips, not behind the front foot, makes that easier."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": ["gluteus-medius", "gluteus-minimus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "soleus", "erector-spinae", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "upright",
+      "label": "Upright torso",
+      "group": "Torso",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
+      "explanation": "The standard version: torso tall, with the front leg's quads and glute sharing the work.",
+      "evidence": "limited",
+      "evidenceNote": "Standard anatomy and mechanics of the lunge; there is little research on which muscles the backward lunge itself works.",
+      "animation": { "start": "reverse-lunge/start", "mid": "reverse-lunge/mid", "end": "reverse-lunge/end" }
+    },
+    {
+      "id": "forward-lean",
+      "label": "Slight forward lean",
+      "group": "Torso",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "biceps-femoris-long-head", "rectus-femoris"] },
+      "shift": { "more": ["gluteus-maximus", "biceps-femoris-long-head"], "less": [] },
+      "explanation": "Folding forward about 30 degrees at the hips with a straight back asks more of the front leg's glute and hamstrings.",
+      "evidence": "moderate",
+      "evidenceNote": "A small study of 10 adults found more glute and hamstring activity with the trunk leaning forward. It tested the forward lunge; the same mechanics should apply when you step back.",
+      "sources": [
+        {
+          "citation": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM (2008). Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. J Orthop Sports Phys Ther 38(7):403-409.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18591759/"
+        }
+      ],
+      "animation": { "start": "reverse-lunge/var-forward-lean-start", "mid": "reverse-lunge/var-forward-lean-mid", "end": "reverse-lunge/var-forward-lean-end" }
+    },
+    {
+      "id": "stepping-forward",
+      "label": "Stepping forward (walking lunge)",
+      "group": "Step direction",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": [] },
+      "explanation": "Stepping forward adds a landing to brake, so the front leg's quads produce more force. Stepping back is the gentler choice if you want less load at the front of the knee.",
+      "evidence": "limited",
+      "evidenceNote": "One modeling study of 20 women found higher quad force and higher load behind the kneecap in the forward lunge than in the backward lunge. It did not test walking lunges or measure muscle growth.",
+      "sources": [
+        {
+          "citation": "Goulette D, Griffith P, Schiller M, Rutherford D, Kernozek TW (2021). Patellofemoral joint loading during the forward and backward lunge. Phys Ther Sport 47:178-184.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33310585/"
+        }
+      ],
+      "animation": { "start": "walking-lunge/start", "end": "walking-lunge/end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "front-heel-lifting",
+      "title": "Stepping back too short",
+      "joint": "knee",
+      "whyRisky": "With a short step your front heel comes off the floor and your weight moves onto the toes. That shifts load to the front of the knee and makes you wobble.",
+      "fix": "Take a longer step back so your whole front foot stays flat. Think of pushing the floor away with your front heel and the ball of your foot together.",
+      "figureWrong": "reverse-lunge/front-heel-lifting-wrong",
+      "figureRight": "reverse-lunge/front-heel-lifting-right",
+      "focus": ["ankleR", "kneeR"]
+    },
+    {
+      "id": "knee-caving",
+      "title": "Letting the front knee cave in",
+      "joint": "knee",
+      "whyRisky": "When the front knee falls inward past the foot, it bends at an angle instead of in line with the toes, which raises the load on the inside of the knee.",
+      "fix": "Keep your front knee in line with your toes on the way down and up. Step straight back, not across, and use less weight if the knee still drifts.",
+      "figureWrong": "reverse-lunge/knee-caving-wrong",
+      "figureRight": "reverse-lunge/knee-caving-right",
+      "focus": ["kneeR"]
+    },
+    {
+      "id": "chest-dropping",
+      "title": "Rounding the back and dropping the chest",
+      "joint": "back",
+      "whyRisky": "Folding through the spine instead of the hips makes the back hold the weight in a rounded position and pulls you off balance.",
+      "fix": "Brace your abs and keep a long, straight back. A forward lean is fine when it comes from the hips.",
+      "figureWrong": "reverse-lunge/chest-dropping-wrong",
+      "figureRight": "reverse-lunge/chest-dropping-right"
+    }
+  ],
+  "cues": {
+    "back": ["Brace, and keep a straight back even when you lean."],
+    "shoulders": ["Shoulders relaxed, dumbbells hanging at your sides."],
+    "knees": ["Front knee in line with your toes.", "Lower the back knee to just above the floor."],
+    "other": ["Whole front foot stays flat.", "Push up through the front foot, not the back one."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "reverse-lunge/start", "mid": "reverse-lunge/mid", "end": "reverse-lunge/end", "phases": "lower-first" }
+  },
+  "detailRegion": "thigh-front"
+}

@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { en } from '../i18n/en';
 import { EXERCISES, getExercise } from '../data/exercises';
 import { anatomy, bodyFile } from '../data/anatomy';
-import { getMuscle, MUSCLES } from '../data/muscles';
+import { getMuscle, MUSCLES, musclesByRegion } from '../data/muscles';
+import { EMPTY_FILTERS, searchExercises } from '../data/search';
 import { useDocumentTitle } from '../lib/hooks';
 import { fullName, muscleName } from '../lib/names';
+import { findVariation } from '../lib/roles';
 import { exerciseHref, muscleHref, navigate } from '../lib/router';
 import {
   coverageLevel,
@@ -14,123 +16,166 @@ import {
   planActions,
   REP_LIMITS,
   SET_LIMITS,
+  shownLoad,
   usePlan,
+  usePlanUnsaved,
   weeklyCoverage,
   type Day,
+  type LoadUnit,
   type PlanEntry,
 } from '../lib/plan';
 import { prepareSvg } from '../lib/svg';
 import { AnatomyFigure } from '../components/AnatomyFigure';
-import { today } from '../components/AddToPlan';
-import { More, Segmented } from '../components/ui';
+import { DaySelect, SetupSelect, today } from '../components/AddToPlan';
+import { More, NumberField, Segmented } from '../components/ui';
 
 const byName = [...EXERCISES].sort((a, b) => a.name.localeCompare(b.name));
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-function NumberField({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  optional,
-  onChange,
-}: {
-  label: string;
-  value: number | undefined;
-  min: number;
-  max: number;
-  step?: number;
-  optional?: boolean;
-  onChange: (v: number | undefined) => void;
-}) {
+/** Everyday order: what you type is searched like on the exercise list; the select keeps the result. */
+function ExercisePicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
+  const [q, setQ] = useState('');
+  const hits = useMemo(() => (q.trim() ? searchExercises({ ...EMPTY_FILTERS, q }).map((r) => r.exercise) : byName), [q]);
   return (
-    <label className="num-field">
-      <span>{label}</span>
+    <div className="plan-add-ex">
+      <label htmlFor="plan-find">{en.plan.find}</label>
       <input
-        type="number"
-        inputMode={step < 1 ? 'decimal' : 'numeric'}
-        min={min}
-        max={max}
-        step={step}
-        value={value ?? ''}
-        placeholder={optional ? en.plan.optional : undefined}
+        id="plan-find"
+        type="search"
+        value={q}
+        placeholder={en.exercises.searchPlaceholder}
+        autoComplete="off"
         onChange={(e) => {
-          const raw = e.currentTarget.value;
-          if (raw === '') return onChange(optional ? undefined : min);
-          const n = Number(raw);
-          if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)));
+          const text = e.currentTarget.value;
+          setQ(text);
+          onChange(text.trim() ? (searchExercises({ ...EMPTY_FILTERS, q: text })[0]?.exercise.id ?? '') : '');
         }}
       />
-    </label>
+      <label htmlFor="plan-exercise">{en.plan.exercise}</label>
+      <select id="plan-exercise" value={value} onChange={(e) => onChange(e.currentTarget.value)} required>
+        <option value="">{hits.length ? en.plan.chooseExercise : en.plan.noMatch}</option>
+        {hits.map((ex) => (
+          <option key={ex.id} value={ex.id}>
+            {ex.name}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 
 function AddForm() {
   const [exerciseId, setExerciseId] = useState('');
+  const [variationId, setVariationId] = useState('');
   const [day, setDay] = useState<Day>(today);
-  const [sets, setSets] = useState<number | undefined>(3);
+  const [sets, setSets] = useState(3);
   const [reps, setReps] = useState<number | undefined>(undefined);
   const [load, setLoad] = useState<number | undefined>(undefined);
+  const [formKey, setFormKey] = useState(0);
   const { unit } = usePlan();
+  const exercise = getExercise(exerciseId);
+  const pick = (id: string) => {
+    setExerciseId(id);
+    setVariationId('');
+  };
   return (
     <form
       className="plan-add"
       aria-label={en.plan.addFormLabel}
       onSubmit={(e) => {
         e.preventDefault();
-        if (!getExercise(exerciseId)) return;
-        planActions.add({ exerciseId, day, sets: Math.round(sets ?? 1), reps: reps === undefined ? undefined : Math.round(reps), load });
-        setExerciseId('');
+        if (!exercise) return;
+        planActions.add({ exerciseId, day, sets, reps, ...(load === undefined ? {} : { load, loadUnit: unit }), ...(variationId ? { variationId } : {}) });
+        pick('');
+        setLoad(undefined);
+        setFormKey((k) => k + 1);
       }}
     >
-      <label className="plan-add-ex">
-        <span>{en.plan.exercise}</span>
-        <select value={exerciseId} onChange={(e) => setExerciseId(e.currentTarget.value)} required>
-          <option value="">{en.plan.chooseExercise}</option>
-          {byName.map((ex) => (
-            <option key={ex.id} value={ex.id}>
-              {ex.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="num-field">
-        <span>{en.plan.day}</span>
-        <select value={day} onChange={(e) => setDay(Number(e.currentTarget.value) as Day)}>
-          {DAYS.map((d) => (
-            <option key={d} value={d}>
-              {en.plan.days[d]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <NumberField label={en.plan.sets} value={sets} min={SET_LIMITS.min} max={SET_LIMITS.max} onChange={setSets} />
+      <ExercisePicker key={formKey} value={exerciseId} onChange={pick} />
+      {exercise && <SetupSelect id="plan-setup" exercise={exercise} value={variationId} onChange={setVariationId} />}
+      <DaySelect id="plan-day" value={day} onChange={setDay} />
+      <NumberField label={en.plan.sets} value={sets} min={SET_LIMITS.min} max={SET_LIMITS.max} steppers onChange={(v) => v !== undefined && setSets(v)} />
       <NumberField label={en.plan.reps} value={reps} min={REP_LIMITS.min} max={REP_LIMITS.max} optional onChange={setReps} />
-      <NumberField label={en.plan.loadIn(unit)} value={load} min={LOAD_LIMITS.min} max={LOAD_LIMITS.max} step={0.5} optional onChange={setLoad} />
-      <button type="submit" className="btn btn-small" disabled={!exerciseId}>
-        {en.plan.addButton}
+      <NumberField label={en.plan.loadIn(unit)} value={load} min={LOAD_LIMITS[unit].min} max={LOAD_LIMITS[unit].max} decimal optional onChange={setLoad} />
+      <button type="submit" className="btn btn-small" disabled={!exercise}>
+        {en.plan.addSubmit}
       </button>
     </form>
   );
 }
 
-function EntryRow({ entry, unit }: { entry: PlanEntry; unit: string }) {
+function EntryRow({ entry, unit, onRemove }: { entry: PlanEntry; unit: LoadUnit; onRemove: () => void }) {
   const ex = getExercise(entry.exerciseId)!;
+  const variation = findVariation(ex, entry.variationId);
   return (
     <li className="plan-entry">
       <a className="plan-entry-name" href={exerciseHref(ex.id)}>
         {ex.name}
+        {variation && <span className="plan-entry-setup"> · {variation.label}</span>}
       </a>
       <div className="plan-entry-fields">
-        <NumberField label={en.plan.sets} value={entry.sets} min={SET_LIMITS.min} max={SET_LIMITS.max} onChange={(v) => planActions.update(entry.id, { sets: Math.round(v ?? 1) })} />
-        <NumberField label={en.plan.reps} value={entry.reps} min={REP_LIMITS.min} max={REP_LIMITS.max} optional onChange={(v) => planActions.update(entry.id, { reps: v === undefined ? undefined : Math.round(v) })} />
-        <NumberField label={en.plan.loadIn(unit)} value={entry.load} min={LOAD_LIMITS.min} max={LOAD_LIMITS.max} step={0.5} optional onChange={(v) => planActions.update(entry.id, { load: v })} />
-        <button type="button" className="icon-btn plan-remove" onClick={() => planActions.remove(entry.id)} aria-label={en.plan.remove(ex.name, en.plan.days[entry.day])}>
+        <NumberField label={en.plan.sets} value={entry.sets} min={SET_LIMITS.min} max={SET_LIMITS.max} steppers onChange={(v) => v !== undefined && planActions.update(entry.id, { sets: v })} />
+        <NumberField label={en.plan.reps} value={entry.reps} min={REP_LIMITS.min} max={REP_LIMITS.max} optional onChange={(reps) => planActions.update(entry.id, { reps })} />
+        <NumberField
+          label={en.plan.loadIn(unit)}
+          value={shownLoad(entry, unit)}
+          min={LOAD_LIMITS[unit].min}
+          max={LOAD_LIMITS[unit].max}
+          decimal
+          optional
+          onChange={(load) => planActions.update(entry.id, { load, loadUnit: load === undefined ? undefined : unit })}
+        />
+        <button type="button" className="icon-btn plan-remove" onClick={onRemove} aria-label={en.plan.remove(ex.name, en.plan.days[entry.day])}>
           <span aria-hidden="true">✕</span>
         </button>
       </div>
     </li>
+  );
+}
+
+/** Copy the plan out as text, or paste one back in: to move it to another browser or to the Home Screen app. */
+function Backup() {
+  const plan = usePlan();
+  const [text, setText] = useState('');
+  const [status, setStatus] = useState('');
+  const [shown, setShown] = useState(false);
+  const json = JSON.stringify(plan);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(json);
+      setStatus(en.plan.copied);
+    } catch {
+      setShown(true); // no clipboard access: show the text so it can be copied by hand
+      setStatus(en.plan.copyByHand);
+    }
+  };
+  return (
+    <More summary={en.plan.backupTitle} className="plan-backup">
+      <p>{en.plan.backupIntro}</p>
+      <p>
+        <button type="button" className="btn btn-small btn-ghost" onClick={copy} disabled={!plan.entries.length}>
+          {en.plan.copy}
+        </button>
+      </p>
+      {shown && <textarea readOnly rows={3} value={json} aria-label={en.plan.copy} onFocus={(e) => e.currentTarget.select()} />}
+      <label htmlFor="plan-import">{en.plan.pasteLabel}</label>
+      <textarea id="plan-import" rows={3} value={text} onChange={(e) => setText(e.currentTarget.value)} />
+      <p>
+        <button
+          type="button"
+          className="btn btn-small btn-ghost"
+          disabled={!text.trim()}
+          onClick={() => {
+            const n = planActions.importText(text);
+            setStatus(n === null ? en.plan.importBad : en.plan.imported(n));
+            if (n !== null) setText('');
+          }}
+        >
+          {en.plan.importButton}
+        </button>
+      </p>
+      <p role="status">{status}</p>
+    </More>
   );
 }
 
@@ -167,7 +212,14 @@ function CoverageMaps({ levels }: { levels: Record<string, number> }) {
 export function PlanPage() {
   useDocumentTitle(en.plan.title);
   const plan = usePlan();
+  const unsaved = usePlanUnsaved();
   const [confirmClear, setConfirmClear] = useState(false);
+  const [removed, setRemoved] = useState<{ entry: PlanEntry; index: number } | null>(null);
+  useEffect(() => {
+    if (!removed) return;
+    const t = window.setTimeout(() => setRemoved(null), 8000);
+    return () => window.clearTimeout(t);
+  }, [removed]);
   const coverage = useMemo(() => weeklyCoverage(plan.entries, getExercise), [plan.entries]);
   const levels = useMemo(() => Object.fromEntries([...coverage].map(([id, c]) => [id, coverageLevel(c.sets)])), [coverage]);
   const rows = useMemo(() => [...coverage].sort((a, b) => b[1].sets - a[1].sets), [coverage]);
@@ -180,6 +232,11 @@ export function PlanPage() {
         <h1 tabIndex={-1}>{en.plan.title}</h1>
         <p className="lead">{en.plan.intro}</p>
         <p className="hint">{en.plan.privacy}</p>
+        {unsaved && (
+          <p className="note" role="alert">
+            {en.plan.unsaved}
+          </p>
+        )}
       </header>
 
       <section className="section" aria-labelledby="plan-add-title">
@@ -213,13 +270,39 @@ export function PlanPage() {
                 <h3>{en.plan.days[d]}</h3>
                 <ul>
                   {list.map((e) => (
-                    <EntryRow key={e.id} entry={e} unit={plan.unit} />
+                    <EntryRow
+                      key={e.id}
+                      entry={e}
+                      unit={plan.unit}
+                      onRemove={() => {
+                        setRemoved({ entry: e, index: plan.entries.indexOf(e) });
+                        planActions.remove(e.id);
+                      }}
+                    />
                   ))}
                 </ul>
               </div>
             );
           })}
         </div>
+        <div className="plan-undo" role="status">
+          {removed && (
+            <>
+              <span>{en.plan.removed(getExercise(removed.entry.exerciseId)?.name ?? '')}</span>
+              <button
+                type="button"
+                className="btn btn-small"
+                onClick={() => {
+                  planActions.restore(removed.entry, removed.index);
+                  setRemoved(null);
+                }}
+              >
+                {en.plan.undo}
+              </button>
+            </>
+          )}
+        </div>
+        <Backup />
         {hasEntries && (
           <button
             type="button"
@@ -288,15 +371,19 @@ export function PlanPage() {
           <div className="plan-gaps">
             <h3>{en.plan.gapsTitle}</h3>
             <p className="hint">{en.plan.gapsIntro}</p>
-            <ul className="chip-row plan-gap-list">
-              {gaps.map((m) => (
-                <li key={m.id}>
-                  <a className="chip" href={muscleHref(m.id)}>
-                    {muscleName(m).common}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {musclesByRegion(gaps).map(({ region, muscles }) => (
+              <More key={region} summary={`${en.muscleRegions[region]} (${muscles.length})`}>
+                <ul className="chip-row plan-gap-list">
+                  {muscles.map((m) => (
+                    <li key={m.id}>
+                      <a className="chip chip-link" href={muscleHref(m.id)}>
+                        {muscleName(m).common}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </More>
+            ))}
           </div>
         )}
       </section>

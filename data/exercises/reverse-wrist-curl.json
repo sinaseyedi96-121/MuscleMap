@@ -1,0 +1,76 @@
+{
+  "id": "reverse-wrist-curl",
+  "name": "Reverse wrist curl",
+  "aliases": ["dumbbell reverse wrist curl", "barbell reverse wrist curl", "wrist extension", "wrist extensor curl", "palms-down wrist curl", "forearm extensor exercise"],
+  "family": "wrist-curl",
+  "equipment": ["dumbbell", "barbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Rest your forearms on your thighs with your palms down and lift light weights by bending only your wrists upward. It trains the wrist extensors, the muscles on the back of the forearm.",
+  "steps": {
+    "beginner": [
+      "Sit on the end of a bench with your feet flat and hold a light dumbbell in each hand.",
+      "Lean forward and rest your forearms on your thighs, palms down, with your wrists just past your knees.",
+      "Let your hands lower slowly until you feel a comfortable stretch on the back of your forearms.",
+      "Breathe out and lift the backs of your hands toward you as high as you can, moving only your wrists.",
+      "Pause for a moment at the top, then lower slowly, breathing in."
+    ],
+    "advanced": [
+      "The wrist extensors run along the back of the forearm to the hand and fingers and pull the back of the hand toward the forearm (wrist extension).",
+      "The wrist and finger flexors on the palm side keep the grip closed. When you grip hard, the extensors also work to stop the flexors from bending the wrist.",
+      "The extensors usually lift much less than the flexors, so start well below your normal wrist curl weight.",
+      "A handle that sits deep in the palm is easier to control than one held in the fingers."
+    ]
+  },
+  "muscles": { "primary": ["wrist-extensors"], "secondary": ["wrist-flexors"], "stabilizers": [] },
+  "variations": [
+    {
+      "id": "dumbbells",
+      "label": "Dumbbells",
+      "group": "Equipment",
+      "emphasis": { "primary": ["wrist-extensors"], "secondary": ["wrist-flexors"] },
+      "explanation": "Each wrist moves on its own, so your hands can find a comfortable angle and one side cannot help the other.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: with the palms down, the wrist extensors lift the hand. That dumbbells feel more comfortable for some people is coaching experience.",
+      "animation": { "start": "reverse-wrist-curl/start", "end": "reverse-wrist-curl/end" }
+    },
+    {
+      "id": "barbell",
+      "label": "Barbell",
+      "group": "Equipment",
+      "emphasis": { "primary": ["wrist-extensors"], "secondary": ["wrist-flexors"] },
+      "explanation": "The same movement with both hands on one bar. It is quick to load, but the straight bar fixes the angle of your wrists.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the movement and the working muscles are the same as with dumbbells.",
+      "animation": { "start": "barbell-wrist-curl/var-palms-down-start", "end": "barbell-wrist-curl/var-palms-down-end" }
+    }
+  ],
+  "variationNote": "Dumbbells and a barbell train the same muscles here, so these are two ways to load one movement rather than two different effects.",
+  "mistakes": [
+    {
+      "id": "too-heavy",
+      "title": "Using a weight you cannot lift high",
+      "joint": "wrist",
+      "whyRisky": "With too much weight the hands barely rise to the line of the forearms, so the wrist extensors skip the top of the movement and the wrists hang bent under the load.",
+      "fix": "Pick a weight that lets the backs of your hands rise clearly above your forearms on every rep.",
+      "figureWrong": "reverse-wrist-curl/too-heavy-wrong",
+      "figureRight": "reverse-wrist-curl/too-heavy-right"
+    },
+    {
+      "id": "forearms-lifting",
+      "title": "Lifting the forearms off the thighs",
+      "joint": "wrist",
+      "whyRisky": "When the forearms come up, the elbows and shoulders swing the weight and the wrist muscles do less of the work.",
+      "fix": "Keep your forearms resting on your thighs from start to finish and move only your hands.",
+      "figureWrong": "reverse-wrist-curl/forearms-lifting-wrong",
+      "figureRight": "reverse-wrist-curl/forearms-lifting-right"
+    }
+  ],
+  "cues": { "back": [], "shoulders": [], "knees": [], "other": ["Palms down, forearms resting on your thighs.", "Only the hands move.", "Go light and lower slowly."] },
+  "media": {
+    "photos": [],
+    "animation": { "start": "reverse-wrist-curl/start", "end": "reverse-wrist-curl/end", "phases": "lift-first" },
+    "handsFirst": true
+  },
+  "detailRegion": "forearm"
+}

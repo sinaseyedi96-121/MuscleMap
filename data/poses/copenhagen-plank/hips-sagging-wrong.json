@@ -1,0 +1,22 @@
+{
+  "view": "front",
+  "note": "Hold: hips sagging below the line from shoulders to feet.",
+  "joints": {
+    "head": [-7.9, 66.6, -0.4], "neck": [6.2, 55.4, -1.4], "thorax": [24, 40.9, -0.4], "lumbar": [38.1, 31.6, -1.4], "pelvis": [51.9, 25.6, -1.4],
+    "shoulderR": [0, 37, 0], "elbowR": [0, 4, -1], "wristR": [0, 4, 25], "handR": [1.1, 3.3, 32.4],
+    "hipR": [49.5, 16.9, -1.4], "kneeR": [92.8, 9.1, -1.4], "ankleR": [135.1, 1.4, -1.4], "toeR": [141.7, 0.2, 17],
+    "shoulderL": [22.6, 65.7, -0.2], "elbowL": [51.8, 60.3, -14.7], "wristL": [48.3, 41.3, 2.6], "handL": [53.1, 38.1, 7.4],
+    "hipL": [54.3, 34.3, -1.4], "kneeL": [98, 38.7, -1.4], "ankleL": [140.8, 43, -1.4], "toeL": [147.5, 43.7, 17]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [-3, -9, -3] },
+  "props": [
+    { "type": "pad", "from": [136.4, 34, -42], "to": [136.4, 34, 42], "thickness": 8, "width": 28, "widthAxis": [1, 0, 0] },
+    { "type": "frame", "from": [125.4, 0, -36], "to": [125.4, 30, -36], "width": 3 },
+    { "type": "frame", "from": [147.4, 0, -36], "to": [147.4, 30, -36], "width": 3 },
+    { "type": "frame", "from": [125.4, 0, 36], "to": [125.4, 30, 36], "width": 3 },
+    { "type": "frame", "from": [147.4, 0, 36], "to": [147.4, 30, 36], "width": 3 }
+  ],
+  "marks": [
+    { "type": "line", "from": { "mid": ["ankleL", "ankleR"] }, "to": { "mid": ["shoulderL", "shoulderR"] }, "dashed": true }
+  ]
+}

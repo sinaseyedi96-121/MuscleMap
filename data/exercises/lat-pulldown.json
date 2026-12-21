@@ -34,10 +34,10 @@
       "id": "wide-overhand",
       "label": "Wide overhand",
       "group": "Grip",
-      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "deltoid-posterior", "brachioradialis"] },
-      "explanation": "Palms facing away, hands well outside the shoulders, bar to the upper chest. The lats work at least as hard as with any other grip; it is not proven to build wider lats.",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "rhomboids", "deltoid-posterior", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
+      "explanation": "Palms facing away, hands well outside the shoulders, bar to the upper chest. The lats work about as hard as with other grips, and a wide grip has not been shown to build wider lats.",
       "evidence": "moderate",
-      "evidenceNote": "Two small EMG studies found more lat activity with palms facing away than toward you; in the second, grip width itself made little difference. No growth study shows that a wide grip builds more lat width.",
+      "evidenceNote": "One early study of 10 men found the most lat activity with a wide grip. Three later studies, including one of 40 trained men, found that grip width made little or no difference. No growth study was found.",
       "sources": [
         {
           "citation": "Signorile JF, Zink AJ, Szwed SP (2002). A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. J Strength Cond Res 16(4):539-546.",
@@ -46,6 +46,14 @@
         {
           "citation": "Lusk SJ, Hale BD, Russell DM (2010). Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res 24(7):1895-1900.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20543740/"
+        },
+        {
+          "citation": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G (2025). Electromyographic analysis of back muscle activation during lat pulldown exercise: effects of grip variations and forearm orientation. J Funct Morphol Kinesiol 10(3):345.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/"
+        },
+        {
+          "citation": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH (2014). Effects of grip width on muscle strength and activation in the lat pull-down. J Strength Cond Res 28(4):1135-1142.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/"
         }
       ],
       "animation": { "start": "lat-pulldown/start", "end": "lat-pulldown/end" }
@@ -57,11 +65,15 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
       "explanation": "Palms facing each other on a close handle: the elbows travel down in front of your body, the arms help a bit more and the lats still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "In one EMG study a close grip produced somewhat less lat activity than a wide grip to the front. Differences between grips are modest, and the choice mostly comes down to comfort.",
+      "evidenceNote": "In one EMG study a close grip produced somewhat less lat activity than a wide grip to the front. Differences between grips are modest, and the choice mostly comes down to comfort. A later study of 40 trained men found no significant lat difference between grips.",
       "sources": [
         {
           "citation": "Signorile JF, Zink AJ, Szwed SP (2002). A comparative electromyographical investigation of muscle utilization patterns using various hand positions during the lat pull-down. J Strength Cond Res 16(4):539-546.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12423182/"
+        },
+        {
+          "citation": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G (2025). Electromyographic analysis of back muscle activation during lat pulldown exercise: effects of grip variations and forearm orientation. J Funct Morphol Kinesiol 10(3):345.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/"
         }
       ],
       "animation": { "start": "lat-pulldown/var-close-neutral-start", "end": "lat-pulldown/var-close-neutral-end" }
@@ -70,10 +82,10 @@
       "id": "underhand",
       "label": "Underhand",
       "group": "Grip",
-      "emphasis": { "primary": ["latissimus-dorsi", "biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "teres-major", "pectoralis-major-sternocostal"] },
-      "explanation": "Palms facing you, hands about shoulder-width: the biceps are in a stronger position to help, while the lats still do most of the work.",
+      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["biceps-long-head", "biceps-short-head", "brachialis", "teres-major", "pectoralis-major-sternocostal"] },
+      "explanation": "Palms facing you, hands about shoulder-width: in theory the biceps are in a stronger position to help, but studies of the pulldown show little difference. The lats still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Fits forearm anatomy and a chin-up study that found more biceps activity with palms toward you. However, a pulldown study found similar biceps activity with both grips and slightly more lat activity with palms away.",
+      "evidenceNote": "Three EMG studies of the pulldown found similar biceps activity with both grips; one of them found slightly more lat activity with the palms away. A chin-up study did find more biceps activity with the palms toward you.",
       "sources": [
         {
           "citation": "Lusk SJ, Hale BD, Russell DM (2010). Grip width and forearm orientation effects on muscle activity during the lat pull-down. J Strength Cond Res 24(7):1895-1900.",
@@ -82,6 +94,14 @@
         {
           "citation": "Youdas JW, Amundson CL, Cicero KS, Hahn JJ, Harezlak DT, Hollman JH (2010). Surface electromyographic activation patterns and elbow joint motion during a pull-up, chin-up, or perfect-pullup rotational exercise. J Strength Cond Res 24(12):3404-3414.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21068680/"
+        },
+        {
+          "citation": "Lehman GJ, Buchan DD, Lundy A, Myers N, Nalborczyk A (2004). Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: an experimental study. Dyn Med 3(1):4.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15228624/"
+        },
+        {
+          "citation": "Buonsenso A, Di Fonza D, Di Claudio G, Carangelo M, Centorbi M, di Cagno A, Calcagno G, Fiorilli G (2025). Electromyographic analysis of back muscle activation during lat pulldown exercise: effects of grip variations and forearm orientation. J Funct Morphol Kinesiol 10(3):345.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/"
         }
       ],
       "animation": { "start": "lat-pulldown/var-underhand-start", "end": "lat-pulldown/var-underhand-end" }

@@ -25,7 +25,7 @@
   },
   "muscles": {
     "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"],
-    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"],
+    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"],
     "stabilizers": []
   },
   "variations": [
@@ -33,7 +33,7 @@
       "id": "lying",
       "label": "Lying (hips straight)",
       "group": "Machine",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
       "explanation": "Lying face down keeps the hips straight, so the two-joint hamstrings work at a shorter length. In a 12-week study they grew less than with seated curls.",
       "evidence": "moderate",
       "evidenceNote": "One 12-week MRI study of 20 adults trained one leg seated and the other lying. A single study, but it fits other findings on training at longer muscle lengths.",
@@ -49,7 +49,8 @@
       "id": "seated",
       "label": "Seated (hips bent)",
       "group": "Machine",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["biceps-femoris-short-head", "gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
+      "shift": { "more": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "less": [] },
       "explanation": "Sitting bends the hips, which stretches the two-joint hamstrings. In a 12-week study, seated curls grew them more than lying curls; the short head grew about the same.",
       "evidence": "moderate",
       "evidenceNote": "One 12-week MRI study of 20 adults: whole-hamstring growth was about 14% seated versus 9% lying, with more growth in each two-joint hamstring and similar growth in the short head. A single study, so not yet a settled finding.",
@@ -65,20 +66,42 @@
       "id": "feet-flexed",
       "label": "Feet flexed (toes toward shins)",
       "group": "Feet",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
-      "explanation": "Pulling your toes toward your shins lets the calf muscle, which also crosses the knee, help bend the knee, so you can usually lift more.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small.",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
+      "shift": { "more": ["gastrocnemius-medial", "gastrocnemius-lateral"], "less": [] },
+      "explanation": "Pulling your toes toward your shins lets the calf muscle, which also crosses the knee, help bend the knee, so you can usually do a little more work. The hamstrings grew about the same either way in a 10-week study.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week trial that trained each leg with a different foot position, plus small EMG studies, found no difference for the hamstrings.",
+      "sources": [
+        {
+          "citation": "Cadeo GM, Fujita RA, Villalba MM, Silva NRS, Júnior CI, Pearcey GEP, Gomes MM (2023). Myoelectric activity and improvements in strength and hypertrophy are unaffected by the ankle position during prone leg curl exercise - a within person randomized trial. Eur J Sport Sci 23(11):2200-2209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37194431/"
+        },
+        {
+          "citation": "Marchetti PH, Magalhaes RA, Gomes WA, da Silva JJ, Stecyk SD, Whiting WC (2021). Different knee and ankle positions affect force and muscle activation during prone leg curl in trained subjects. J Strength Cond Res 35(12):3322-3326.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31469769/"
+        }
+      ],
       "animation": { "start": "leg-curl/var-feet-flexed-start", "end": "leg-curl/var-feet-flexed-end" }
     },
     {
       "id": "feet-pointed",
       "label": "Feet pointed",
       "group": "Feet",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": [] },
-      "explanation": "Pointing your toes shortens the calf muscle at the ankle, so it helps less and the hamstrings do more of the work; you will usually lift less.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the gastrocnemius crossing both the knee and the ankle; studies on foot position in the leg curl are few and small.",
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
+      "shift": { "more": [], "less": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "Pointing your toes shortens the calf muscle at the ankle, so you may lift a little less. In a 10-week study the hamstrings grew about the same with the feet pointed or flexed.",
+      "evidence": "moderate",
+      "evidenceNote": "One 10-week trial that trained each leg with a different foot position, plus small EMG studies, found no difference for the hamstrings.",
+      "sources": [
+        {
+          "citation": "Cadeo GM, Fujita RA, Villalba MM, Silva NRS, Júnior CI, Pearcey GEP, Gomes MM (2023). Myoelectric activity and improvements in strength and hypertrophy are unaffected by the ankle position during prone leg curl exercise - a within person randomized trial. Eur J Sport Sci 23(11):2200-2209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37194431/"
+        },
+        {
+          "citation": "Marchetti PH, Magalhaes RA, Gomes WA, da Silva JJ, Stecyk SD, Whiting WC (2021). Different knee and ankle positions affect force and muscle activation during prone leg curl in trained subjects. J Strength Cond Res 35(12):3322-3326.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31469769/"
+        }
+      ],
       "animation": { "start": "leg-curl/var-feet-pointed-start", "end": "leg-curl/var-feet-pointed-end" }
     }
   ],

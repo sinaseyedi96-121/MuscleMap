@@ -27,7 +27,7 @@
   "muscles": {
     "primary": ["deltoid-posterior"],
     "secondary": ["infraspinatus", "teres-minor", "trapezius-middle", "rhomboids", "deltoid-lateral"],
-    "stabilizers": ["trapezius-lower", "erector-spinae", "gluteus-maximus", "biceps-femoris-long-head", "wrist-flexors"]
+    "stabilizers": ["trapezius-lower", "erector-spinae", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "wrist-flexors"]
   },
   "variations": [
     {
@@ -74,7 +74,8 @@
       "id": "arms-angled-back",
       "label": "Elbows angled toward the hips (about 45°)",
       "group": "Arm path",
-      "emphasis": { "primary": ["deltoid-posterior", "latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids"] },
+      "emphasis": { "primary": ["deltoid-posterior"], "secondary": ["latissimus-dorsi", "teres-major", "trapezius-middle", "rhomboids"] },
+      "shift": { "more": ["latissimus-dorsi", "teres-major"], "less": [] },
       "explanation": "Sweeping the arms back toward the hips moves the arm partly in the direction of a row, so the lats and teres major help more.",
       "evidence": "limited",
       "evidenceNote": "Follows from the line of pull of the lats and rear delts; not compared directly in studies.",

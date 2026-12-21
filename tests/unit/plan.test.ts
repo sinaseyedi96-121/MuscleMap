@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { coverageLevel, parsePlan, weeklyCoverage, type PlanEntry } from '../../src/lib/plan';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { coverageLevel, currentPlan, parsePlan, PLAN_KEY, planActions, shownLoad, weeklyCoverage, type PlanEntry } from '../../src/lib/plan';
 import type { Exercise } from '../../src/schema/exercise';
 
 const ex = (id: string, primary: string[], secondary: string[] = [], stabilizers: string[] = []) =>
@@ -39,9 +39,86 @@ describe('stored plan parsing', () => {
     });
     const p = parsePlan(raw, (id) => lib.has(id));
     expect(p.unit).toBe('lb');
-    expect(p.entries).toEqual([{ id: 'a', exerciseId: 'curl', day: 6, sets: 20, reps: 1, load: 12.3 }]);
+    expect(p.entries).toEqual([{ id: 'a', exerciseId: 'curl', day: 6, sets: 20, reps: 1, load: 12.3, loadUnit: 'lb' }]);
   });
   it('survives broken JSON', () => {
     expect(parsePlan('{oops')).toEqual({ entries: [], unit: 'kg' });
+  });
+});
+
+describe('the saved plan', () => {
+  let store: Record<string, string> = {};
+  let blocked = false;
+  beforeEach(() => {
+    store = {};
+    blocked = false;
+    const fail = () => {
+      if (blocked) throw new Error('blocked');
+    };
+    vi.stubGlobal('window', {
+      localStorage: {
+        getItem: (k: string) => (fail(), store[k] ?? null),
+        setItem: (k: string, v: string) => (fail(), void (store[k] = v)),
+      },
+    });
+    planActions.clear();
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('converts loads when the unit is switched, and back without drift', () => {
+    planActions.add({ exerciseId: 'curl', day: 0, sets: 3, load: 100, loadUnit: 'kg' });
+    planActions.add({ exerciseId: 'curl', day: 0, sets: 3, load: 5, loadUnit: 'lb' });
+    const shown = () => currentPlan().entries.map((e) => shownLoad(e, currentPlan().unit));
+    planActions.setUnit('lb');
+    expect(shown()).toEqual([220.5, 5]);
+    planActions.setUnit('kg');
+    expect(shown()).toEqual([100, 2.3]);
+    planActions.setUnit('lb');
+    expect(shown()).toEqual([220.5, 5]);
+    planActions.setUnit('kg');
+  });
+  it('reads old entries without a unit in the unit they were shown in, and leaves the number alone', () => {
+    store[PLAN_KEY] = JSON.stringify({ unit: 'lb', entries: [{ id: 'old', exerciseId: 'curl', day: 0, sets: 3, load: 100 }] });
+    expect(shownLoad(currentPlan().entries[0], 'lb')).toBe(100);
+    planActions.setUnit('kg');
+    expect(shownLoad(currentPlan().entries[0], 'kg')).toBe(45.4);
+  });
+  it('keeps the plan for the visit when storage is blocked, and saves again once it can', () => {
+    blocked = true;
+    planActions.add({ exerciseId: 'curl', day: 0, sets: 3 });
+    planActions.add({ exerciseId: 'row', day: 1, sets: 2 });
+    expect(currentPlan().entries).toHaveLength(2);
+    blocked = false;
+    planActions.add({ exerciseId: 'row', day: 2, sets: 2 });
+    expect(JSON.parse(store[PLAN_KEY]).entries).toHaveLength(3);
+  });
+  it('puts a removed entry back in its place', () => {
+    for (const day of [0, 1, 2] as const) planActions.add({ exerciseId: 'curl', day, sets: 3 });
+    const before = currentPlan().entries;
+    planActions.remove(before[1].id);
+    planActions.restore(before[1], 1);
+    expect(currentPlan().entries).toEqual(before);
+  });
+  it('imports a backup without replacing or duplicating anything', () => {
+    planActions.add({ exerciseId: 'curl', day: 0, sets: 3 });
+    const backup = JSON.stringify(currentPlan());
+    expect(planActions.importText(backup)).toBe(0);
+    planActions.clear();
+    planActions.add({ exerciseId: 'row', day: 3, sets: 4 });
+    expect(planActions.importText(backup)).toBe(1);
+    expect(currentPlan().entries.map((e) => e.exerciseId)).toEqual(['row', 'curl']);
+    expect(planActions.importText('hello')).toBeNull();
+    expect(planActions.importText('null')).toBeNull();
+  });
+});
+
+describe('coverage of a chosen variation', () => {
+  it('counts the roles of the variation; unlisted muscles keep their role', () => {
+    const e = { ...ex('wc', ['flexors'], ['brachialis']), variations: [{ id: 'down', emphasis: { primary: ['extensors'], secondary: ['flexors'] } }] } as unknown as Exercise;
+    const c = weeklyCoverage([{ ...entry('wc', 4), variationId: 'down' }], () => e);
+    expect(c.get('extensors')?.sets).toBe(4);
+    expect(c.get('flexors')?.sets).toBe(2);
+    expect(c.get('brachialis')?.sets).toBe(2);
+    expect(weeklyCoverage([{ ...entry('wc', 4), variationId: 'gone' }], () => e).get('flexors')?.sets).toBe(4);
   });
 });

@@ -1,0 +1,20 @@
+{
+  "view": "side",
+  "note": "Top: dumbbells curled up, upper arms still hanging straight down.",
+  "joints": {
+    "head": [0, 135, 55.5], "neck": [0, 125.5, 40.2], "thorax": [0, 109.1, 24.1], "lumbar": [0, 98.2, 11], "pelvis": [0, 88, 0],
+    "shoulderR": [-18.7, 120.3, 38.3], "elbowR": [-19.7, 87.3, 38.3], "wristR": [-19.7, 104, 58.2], "handR": [-19.7, 108.8, 64],
+    "hipR": [-9, 88, 0], "kneeR": [-12.2, 45.3, -10.1], "ankleR": [-13, 11, -36], "toeR": [-14.9, 2.3, -18.6],
+    "shoulderL": [18.7, 120.3, 38.3], "elbowL": [19.7, 87.3, 38.3], "wristL": [19.7, 104, 58.2], "handL": [19.7, 108.8, 64],
+    "hipL": [9, 88, 0], "kneeL": [12.2, 45.3, -10.1], "ankleL": [13, 11, -36], "toeL": [14.9, 2.3, -18.6]
+  },
+  "palms": { "R": [0.4, 7.7, -6.4], "L": [-0.4, 7.7, -6.4] },
+  "props": [
+    { "type": "pad", "from": [0, 68.1, 2.1], "to": [0, 103.5, 40.1], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [0, 69.3, 9.3], "to": [0, 2, 10.1], "width": 4 },
+    { "type": "frame", "from": [0, 82.9, 23.8], "to": [0, 2, 27.8], "width": 4 },
+    { "type": "frame", "from": [0, 2, -3.9], "to": [0, 2, 41.8], "width": 5 },
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

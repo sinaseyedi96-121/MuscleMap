@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The calf muscles point the foot (plantarflexion). The gastrocnemius crosses both the knee and the ankle, so with straight knees it is stretched and contributes fully; the soleus works in every knee position.",
-      "Use the full range: a deep stretch at the bottom and a full rise at the top. A short pause at the bottom takes the bounce out of the Achilles tendon, so the muscles do more of the work.",
+      "The stretched bottom half seems to matter most: in an 8-week study of young women, partial reps in the bottom half grew the inner calf head more than full reps. Use a deep stretch, pause briefly at the bottom, and add the full rise if you like.",
       "In a 12-week study, standing calf raises grew the gastrocnemius far more than seated raises, while the soleus grew about the same with both.",
       "Toe direction changes the share between the inner and outer calf heads somewhat; pointing the toes straight ahead is a good default."
     ]
@@ -33,14 +33,18 @@
       "id": "knees-straight",
       "label": "Knees straight (this exercise)",
       "group": "Knee angle",
-      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral"], "secondary": ["soleus"] },
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
       "explanation": "With straight knees the gastrocnemius, which crosses the knee, is stretched and does a large share; in a 12-week study, standing raises grew it far more than seated ones.",
       "evidence": "strong",
-      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both.",
+      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both. In a separate 8-week study, partial reps in the stretched half grew the inner calf head more than full reps.",
       "sources": [
         {
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
           "url": "https://doi.org/10.3389/fphys.2023.1272106"
+        },
+        {
+          "citation": "Kassiano W, Costa B, Kunevaliki G, Soares D, Zacarias G, Manske I, Takaki Y, Ruggiero MF, Stavinski N, Francsuel J, Tricoli I, Carneiro MAS, Cyrino ES (2023). Greater gastrocnemius muscle hypertrophy after partial range of motion training performed at long muscle lengths. J Strength Cond Res 37(9):1746-1753.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
         }
       ],
       "animation": { "start": "standing-calf-raise/start", "end": "standing-calf-raise/end" }
@@ -50,6 +54,7 @@
       "label": "Knees bent (seated raise)",
       "group": "Knee angle",
       "emphasis": { "primary": ["soleus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "shift": { "more": [], "less": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
       "explanation": "With the knees bent, as on a seated machine, the gastrocnemius is slack and contributes less, so the soleus does a bigger share of the work.",
       "evidence": "strong",
       "evidenceNote": "Basic two-joint muscle mechanics. A bigger share does not mean more growth: in a 12-week study the soleus grew about the same with seated and standing raises.",
@@ -65,7 +70,8 @@
       "id": "toes-out",
       "label": "Toes turned out",
       "group": "Toe direction",
-      "emphasis": { "primary": ["gastrocnemius-medial"], "secondary": ["gastrocnemius-lateral", "soleus"] },
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
+      "shift": { "more": ["gastrocnemius-medial"], "less": [] },
       "explanation": "Turning the toes out may shift more of the work to the inner calf head.",
       "evidence": "limited",
       "evidenceNote": "One EMG study and one 9-week study in young men (calf raises on a leg-press machine) found more activity and up to about twice the growth in the favored head. The finding has not been repeated.",
@@ -85,7 +91,8 @@
       "id": "toes-in",
       "label": "Toes turned in",
       "group": "Toe direction",
-      "emphasis": { "primary": ["gastrocnemius-lateral"], "secondary": ["gastrocnemius-medial", "soleus"] },
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
+      "shift": { "more": ["gastrocnemius-lateral"], "less": [] },
       "explanation": "Turning the toes in may shift more of the work to the outer calf head.",
       "evidence": "limited",
       "evidenceNote": "One EMG study and one 9-week study in young men (calf raises on a leg-press machine) found more activity and up to about twice the growth in the favored head. The finding has not been repeated.",

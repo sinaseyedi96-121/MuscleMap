@@ -19,7 +19,7 @@
     "advanced": [
       "The front delts raise the arms forward and up (shoulder flexion), the side delts help, especially with the elbows out to the sides, and the triceps straighten the elbows. The upper chest helps at the bottom of the press.",
       "As the arms go overhead, the shoulder blades rotate upward, driven by the serratus anterior and the upper and lower traps.",
-      "The fixed path and back pad mean less work for the trunk and the small stabilizing muscles than a standing barbell press, so you can usually handle more weight and train closer to failure safely.",
+      "The fixed path and back pad mean less work for the trunk and the small stabilizing muscles than a standing barbell press, so it is easier to take sets close to failure.",
       "The start height sets the range of motion: handles at shoulder height give a full range; starting far below the shoulders adds stretch on the front of the shoulder without much benefit.",
       "Machines that bring the handles slightly forward and together follow the shoulder's natural line and are often more comfortable than a straight vertical path."
     ]
@@ -34,7 +34,8 @@
       "id": "palms-forward",
       "label": "Palms forward (horizontal handles)",
       "group": "Grip",
-      "emphasis": { "primary": ["deltoid-anterior", "deltoid-lateral"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "trapezius-upper"] },
+      "shift": { "more": ["deltoid-lateral"], "less": [] },
       "explanation": "With the palms facing forward, the elbows point out to the sides and the side delts help a bit more.",
       "evidence": "limited",
       "evidenceNote": "Based on how the elbow position changes the line of pull of the delt parts; grips on shoulder press machines have not been compared directly.",
@@ -44,7 +45,8 @@
       "id": "palms-facing",
       "label": "Palms facing each other (vertical handles)",
       "group": "Grip",
-      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["deltoid-lateral", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-clavicular"] },
+      "shift": { "more": ["deltoid-anterior"], "less": ["deltoid-lateral"] },
       "explanation": "A neutral grip brings the elbows forward, in front of the body. The front delts lead, and many people find it easier on the shoulders.",
       "evidence": "limited",
       "evidenceNote": "The comfort benefit comes from coaching experience; the shift toward the front delts follows from the arm path. Not tested on machines.",

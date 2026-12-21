@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { en } from '../i18n/en';
 import type { EvidenceLevel, Role } from '../schema/constants';
 import type { Exercise, Photo } from '../schema/exercise';
@@ -109,17 +109,20 @@ export function Segmented<T extends string>({
 
 const EVIDENCE_BARS: Record<EvidenceLevel, number> = { strong: 4, moderate: 3, limited: 2, anecdotal: 1 };
 
-/** Evidence level as text plus a 4-step meter (never color alone). */
-export function EvidenceBadge({ level }: { level: EvidenceLevel }) {
+/** True for claims that rest on basic anatomy or mechanics, not on studies: rated strong, with no study to cite. */
+export const isBasic = (v: { evidence: EvidenceLevel; sources?: readonly unknown[] }) => v.evidence === 'strong' && !v.sources?.length;
+
+/** Evidence level as text plus a 4-step meter (never color alone). `basic`: not in doubt, but not a study result either. */
+export function EvidenceBadge({ level, basic = false }: { level: EvidenceLevel; basic?: boolean }) {
   const n = EVIDENCE_BARS[level];
   return (
-    <span className={`evidence ev-${level}`} title={en.evidenceHelp[level]}>
+    <span className={`evidence ev-${level}`} title={basic ? en.evidenceBasicHelp : en.evidenceHelp[level]}>
       <span className="ev-bars" aria-hidden="true">
         {[1, 2, 3, 4].map((i) => (
           <i key={i} className={i <= n ? 'on' : undefined} />
         ))}
       </span>
-      {en.evidence[level]}
+      {basic ? en.evidenceBasic : en.evidence[level]}
     </span>
   );
 }
@@ -137,8 +140,85 @@ export function DifficultyMeter({ level }: { level: 1 | 2 | 3 }) {
   );
 }
 
+/**
+ * A number input that lets you type freely and only then checks the value: it is saved on blur or Enter, limited to
+ * min…max. Left empty, an optional field is cleared and a required one keeps its old value.
+ */
+export function NumberField({
+  label,
+  value,
+  min,
+  max,
+  decimal = false,
+  optional = false,
+  steppers = false,
+  onChange,
+}: {
+  label: string;
+  value: number | undefined;
+  min: number;
+  max: number;
+  decimal?: boolean;
+  optional?: boolean;
+  /** Minus and plus buttons, so a phone keyboard is not needed. */
+  steppers?: boolean;
+  onChange: (v: number | undefined) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const fit = (n: number) => Math.min(max, Math.max(min, decimal ? Math.round(n * 10) / 10 : Math.round(n)));
+  const parse = (raw: string): number | undefined => {
+    const n = Number(raw.replace(',', '.'));
+    return raw.trim() === '' || !Number.isFinite(n) ? undefined : fit(n);
+  };
+  const commit = () => {
+    if (draft === null) return;
+    setDraft(null);
+    const n = parse(draft);
+    if (n !== undefined ? n !== value : optional && draft.trim() === '' && value !== undefined) onChange(n);
+  };
+  const nudge = (by: number) => {
+    const from = (draft === null ? undefined : parse(draft)) ?? value ?? min;
+    setDraft(null);
+    onChange(fit(from + by));
+  };
+  const input = (
+    <input
+      type="text"
+      inputMode={decimal ? 'decimal' : 'numeric'}
+      autoComplete="off"
+      aria-label={label}
+      value={draft ?? value ?? ''}
+      placeholder={optional ? en.plan.optional : undefined}
+      onFocus={(e) => e.currentTarget.select()}
+      onChange={(e) => setDraft(e.currentTarget.value)}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') commit();
+      }}
+    />
+  );
+  return (
+    <div className="num-field">
+      <span aria-hidden="true">{label}</span>
+      {steppers ? (
+        <span className="stepper">
+          <button type="button" onClick={() => nudge(-1)} disabled={value !== undefined && value <= min} aria-label={en.plan.less(label)}>
+            −
+          </button>
+          {input}
+          <button type="button" onClick={() => nudge(1)} disabled={value !== undefined && value >= max} aria-label={en.plan.more(label)}>
+            +
+          </button>
+        </span>
+      ) : (
+        input
+      )}
+    </div>
+  );
+}
+
 /** Link card for an exercise in lists (search results, muscle pages, detail cards). */
-export function ExerciseCard({ exercise, role, roleMuscle, compact = false }: { exercise: Exercise; role?: Role; roleMuscle?: string; compact?: boolean }) {
+export function ExerciseCard({ exercise, role, roleMuscle, via, compact = false }: { exercise: Exercise; role?: Role; roleMuscle?: string; via?: string; compact?: boolean }) {
   const works = joinNames(
     exercise.muscles.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n)),
   );
@@ -162,6 +242,7 @@ export function ExerciseCard({ exercise, role, roleMuscle, compact = false }: { 
         <span className="ex-card-role">
           <RoleSwatch kind={role} />
           {en.exercises.roleFor(en.roles[role], rm.commonName)}
+          {via && ` (${via})`}
         </span>
       )}
     </a>

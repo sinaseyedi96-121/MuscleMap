@@ -47,7 +47,7 @@
       "emphasis": { "primary": ["deltoid-anterior"], "secondary": ["pectoralis-major-clavicular", "biceps-long-head"] },
       "explanation": "Palms facing each other turns the arm slightly outward. Many people find it more comfortable for the shoulder; the front delt still does the work.",
       "evidence": "limited",
-      "evidenceNote": "The comfort benefit comes from coaching experience and shoulder anatomy (outward rotation keeps more room at the top of the shoulder); no growth study compares the grips.",
+      "evidenceNote": "The comfort benefit comes from coaching experience; no growth study compares the grips.",
       "animation": { "start": "dumbbell-front-raise/var-thumbs-up-start", "end": "dumbbell-front-raise/var-thumbs-up-end" }
     },
     {
@@ -85,7 +85,7 @@
       "id": "shrugging",
       "title": "Shrugging the shoulders up",
       "joint": "shoulder",
-      "whyRisky": "Hiking the shoulders toward the ears lets the upper traps lift the weight and crowds the space at the top of the shoulder joint as the arm rises.",
+      "whyRisky": "Hiking the shoulders toward the ears lets the upper traps do more of the lifting, so the front delts get less of the work.",
       "fix": "Keep your shoulders down and away from your ears and stop at about shoulder height.",
       "figureWrong": "dumbbell-front-raise/shrugging-wrong",
       "figureRight": "dumbbell-front-raise/shrugging-right"

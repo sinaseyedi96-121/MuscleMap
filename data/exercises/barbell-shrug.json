@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The shrug is shoulder blade elevation, done mainly by the upper traps, with help from the levator scapulae (a small neck muscle not shown here) and the rhomboids.",
-      "Straight up and down is all you need. Rolling the shoulders backward or forward in circles adds no useful work, because the traps lift the shoulder blades in a straight line.",
+      "Straight up and down is all you need. The weight pulls straight down, so rolling the shoulders in circles adds no useful resistance.",
       "Letting the shoulders sink fully at the bottom and pausing at the top uses the whole range; heavy partial reps mostly train the grip.",
       "Grip often gives out before the traps. Lifting straps are a common way around this; the forearm muscles otherwise work hard to hold the bar.",
       "The arms stay straight: bending the elbows turns the lift into a partial upright row and lets the biceps help."
@@ -27,7 +27,7 @@
   "muscles": {
     "primary": ["trapezius-upper"],
     "secondary": ["rhomboids", "trapezius-middle"],
-    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus"]
+    "stabilizers": ["wrist-flexors", "erector-spinae", "rectus-abdominis", "deltoid-lateral", "supraspinatus", "trapezius-lower", "serratus-anterior"]
   },
   "variations": [
     {
@@ -37,14 +37,15 @@
       "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The standard grip: the arms hang straight down and the upper traps lift the shoulder blades straight up.",
       "evidence": "strong",
-      "evidenceNote": "That the upper traps lift the shoulder blades in a shrug is basic, undisputed anatomy.",
+      "evidenceNote": "Raising the shoulder blades is a well-established job of the upper traps, shared with the levator scapulae.",
       "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
     },
     {
       "id": "wide-grip",
       "label": "Wide grip (arms angled out)",
       "group": "Grip width",
-      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["trapezius-lower", "trapezius-middle", "serratus-anterior"] },
+      "emphasis": { "primary": ["trapezius-upper"], "secondary": ["trapezius-lower", "trapezius-middle", "serratus-anterior", "rhomboids"] },
+      "shift": { "more": ["trapezius-upper", "trapezius-lower"], "less": [] },
       "explanation": "A wider grip holds the arms slightly out to the sides, which turns the shoulder blades slightly upward (upward rotation). In a related study this brought in more of the upper and lower traps.",
       "evidence": "limited",
       "evidenceNote": "One EMG study found more upper- and lower-trap activity in a shrug with the arms held about 30 degrees out to the sides than in a standard shrug. It did not test a wide barbell grip, which puts the arms in a similar but not identical position.",

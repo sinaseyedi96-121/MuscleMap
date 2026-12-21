@@ -34,20 +34,34 @@
       "id": "forward-lean",
       "label": "Forward lean",
       "group": "Torso angle",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "deltoid-anterior"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "shift": { "more": ["pectoralis-major-sternocostal"], "less": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Leaning your torso forward, with the elbows drifting slightly out, shifts more of the work to the chest.",
       "evidence": "limited",
-      "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly.",
+      "evidenceNote": "Widely taught and consistent with the line of pull of the lower chest fibers, but few studies have measured it directly. One EMG study of 15 men concluded that the bar dip works both the chest and the triceps.",
+      "sources": [
+        {
+          "citation": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W (2022). Fatigue increases muscle activations but does not change maximal joint angles during the bar dip. Int J Environ Res Public Health 19(21):14390.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36361276/"
+        }
+      ],
       "animation": { "start": "parallel-bar-dip/var-forward-lean-start", "end": "parallel-bar-dip/var-forward-lean-end" }
     },
     {
       "id": "upright",
       "label": "Upright torso",
       "group": "Torso angle",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "deltoid-anterior"] },
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"] },
+      "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": ["pectoralis-major-sternocostal"] },
       "explanation": "Keeping your torso upright and your elbows close to your sides puts more of the work on the triceps.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly.",
+      "evidenceNote": "Based on joint mechanics and coaching experience; few studies compare torso angles in the dip directly. One EMG study of 15 men concluded that the bar dip works both the chest and the triceps.",
+      "sources": [
+        {
+          "citation": "McKenzie A, Crowley-McHattan Z, Meir R, Whitting J, Volschenk W (2022). Fatigue increases muscle activations but does not change maximal joint angles during the bar dip. Int J Environ Res Public Health 19(21):14390.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36361276/"
+        }
+      ],
       "animation": { "start": "parallel-bar-dip/var-upright-start", "end": "parallel-bar-dip/var-upright-end" }
     }
   ],

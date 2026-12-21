@@ -1,0 +1,115 @@
+{
+  "id": "landmine-press",
+  "name": "Landmine press",
+  "aliases": ["one-arm landmine press", "single-arm landmine press", "landmine shoulder press", "half-kneeling landmine press", "angled barbell press", "standing landmine press"],
+  "family": "shoulder-press",
+  "equipment": ["barbell", "other"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Press the free end of a barbell up and forward while its other end pivots on the floor. The angled path sits between an incline press and an overhead press and trains the front delts and upper chest.",
+  "steps": {
+    "beginner": [
+      "Put one end of a barbell in a landmine holder, or wedge it securely in a corner, and load the other end lightly.",
+      "Stand facing the holder with the opposite foot forward and hold the end of the bar in front of your shoulder, elbow under your hand.",
+      "Brace your abs and lean slightly toward the bar.",
+      "Breathe out and press the bar up and forward until your arm is straight, letting your shoulder blade slide forward.",
+      "Breathe in and lower it slowly to the front of your shoulder. Finish the set and switch arms."
+    ],
+    "advanced": [
+      "The bar end moves on an arc around the pivot, so your hand travels up and forward. The front delts and upper chest raise the arm, and the triceps straighten the elbow.",
+      "Letting the shoulder blade move around the ribs at the top brings in the serratus anterior. On a bench, the pad holds the blades back.",
+      "The arm does not have to go straight overhead, so this press can suit people who find a full overhead press awkward.",
+      "With one arm, the load sits to one side, and the abs and obliques work to keep the trunk from twisting and leaning."
+    ]
+  },
+  "muscles": {
+    "primary": ["deltoid-anterior", "pectoralis-major-clavicular"],
+    "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior", "pectoralis-major-sternocostal", "deltoid-lateral"],
+    "stabilizers": [
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis",
+      "trapezius-lower",
+      "external-oblique",
+      "internal-oblique",
+      "rectus-abdominis",
+      "gluteus-maximus",
+      "wrist-flexors"
+    ]
+  },
+  "variations": [
+    {
+      "id": "one-arm",
+      "label": "One arm",
+      "group": "Hands",
+      "emphasis": {
+        "primary": ["deltoid-anterior", "pectoralis-major-clavicular"],
+        "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior", "pectoralis-major-sternocostal", "deltoid-lateral", "external-oblique"]
+      },
+      "explanation": "Pressing on one side makes your trunk resist twisting while the shoulder works.",
+      "evidence": "limited",
+      "evidenceNote": "The trunk work follows from the one-sided load. EMG or growth studies comparing one- and two-hand landmine presses are lacking.",
+      "animation": { "start": "landmine-press/start", "end": "landmine-press/end" }
+    },
+    {
+      "id": "two-hands",
+      "label": "Two hands",
+      "group": "Hands",
+      "emphasis": {
+        "primary": ["deltoid-anterior", "pectoralis-major-clavicular"],
+        "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior", "pectoralis-major-sternocostal", "deltoid-lateral"]
+      },
+      "shift": { "more": [], "less": ["external-oblique", "internal-oblique"] },
+      "explanation": "With both hands in front of your chest you can load more, and the trunk has less twisting to resist. The hands are close together, so the arms press inward more.",
+      "evidence": "limited",
+      "evidenceNote": "Reasoned from the hand position and the even load; not compared directly in studies we could check.",
+      "animation": { "start": "landmine-press/var-two-hands-start", "end": "landmine-press/var-two-hands-end" }
+    },
+    {
+      "id": "half-kneeling",
+      "label": "Half kneeling",
+      "group": "Posture",
+      "emphasis": {
+        "primary": ["deltoid-anterior", "pectoralis-major-clavicular"],
+        "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior", "pectoralis-major-sternocostal", "deltoid-lateral", "external-oblique"]
+      },
+      "explanation": "With one knee down your legs cannot help, and it is easier to feel when your lower back starts to arch. The pressing muscles stay the same.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience; landmine press postures have hardly been studied.",
+      "animation": { "start": "landmine-press/var-half-kneeling-start", "end": "landmine-press/var-half-kneeling-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back and arching",
+      "joint": "back",
+      "whyRisky": "Pushing the hips forward and leaning away bends the lower back under the load and moves the work away from the shoulder.",
+      "fix": "Keep your ribs down, squeeze your glutes and stay leaning slightly toward the bar.",
+      "figureWrong": "landmine-press/leaning-back-wrong",
+      "figureRight": "landmine-press/leaning-back-right"
+    },
+    {
+      "id": "elbow-flared",
+      "title": "Letting the elbow flare out",
+      "joint": "shoulder",
+      "whyRisky": "With the elbow lifted out to the side, the forearm is no longer lined up behind the bar, so part of your effort pushes sideways and the wrist and shoulder have to steady it.",
+      "fix": "Start with your elbow under your hand, close to your ribs, and press in line with the bar.",
+      "figureWrong": "landmine-press/elbow-flared-wrong",
+      "figureRight": "landmine-press/elbow-flared-right",
+      "focus": ["elbowR"]
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down, glutes tight, slight forward lean."],
+    "shoulders": ["Reach at the top; let the shoulder blade slide forward.", "Elbow under the hand at the start."],
+    "knees": [],
+    "other": ["Press up and forward along the bar's arc.", "Hold the end of the bar with a straight wrist."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "landmine-press/start", "end": "landmine-press/end", "phases": "lift-first" }
+  },
+  "detailRegion": "shoulder"
+}

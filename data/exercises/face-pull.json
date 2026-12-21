@@ -24,8 +24,8 @@
     ]
   },
   "muscles": {
-    "primary": ["deltoid-posterior", "trapezius-middle"],
-    "secondary": ["rhomboids", "trapezius-lower", "infraspinatus", "teres-minor", "deltoid-lateral", "brachialis"],
+    "primary": ["deltoid-posterior", "trapezius-middle", "infraspinatus", "teres-minor"],
+    "secondary": ["rhomboids", "trapezius-lower", "deltoid-lateral", "brachialis"],
     "stabilizers": ["supraspinatus", "rectus-abdominis", "wrist-flexors"]
   },
   "variations": [
@@ -33,7 +33,7 @@
       "id": "with-rotation",
       "label": "With outward rotation",
       "group": "Finish",
-      "emphasis": { "primary": ["infraspinatus", "teres-minor", "deltoid-posterior"], "secondary": ["trapezius-middle", "trapezius-lower", "rhomboids"] },
+      "emphasis": { "primary": ["deltoid-posterior", "trapezius-middle", "infraspinatus", "teres-minor"], "secondary": ["rhomboids", "trapezius-lower", "deltoid-lateral", "brachialis"] },
       "explanation": "Pulling the rope apart and turning your arms back until your hands are beside your ears adds work for the outward rotators of the shoulder.",
       "evidence": "limited",
       "evidenceNote": "Follows from what these muscles do (the infraspinatus and teres minor turn the arm outward); EMG comparisons of face-pull styles are scarce.",
@@ -43,7 +43,7 @@
       "id": "without-rotation",
       "label": "Without rotation (high row)",
       "group": "Finish",
-      "emphasis": { "primary": ["deltoid-posterior", "trapezius-middle", "rhomboids"], "secondary": ["infraspinatus", "teres-minor", "trapezius-lower"] },
+      "emphasis": { "primary": ["deltoid-posterior", "trapezius-middle"], "secondary": ["rhomboids", "infraspinatus", "teres-minor", "trapezius-lower", "deltoid-lateral", "brachialis"] },
       "explanation": "Pulling the rope straight toward your face with the elbows high, like a high row, keeps the focus on the rear delts, mid traps and rhomboids.",
       "evidence": "limited",
       "evidenceNote": "Follows from what these muscles do; EMG comparisons of face-pull styles are scarce.",

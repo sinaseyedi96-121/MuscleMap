@@ -17,7 +17,7 @@
       "Lower your hips under control until they are just above the floor, breathing in."
     ],
     "advanced": [
-      "The hip thrust loads the glutes most in the top position, where the hips are straight. That is the opposite of squats and deadlifts, which are hardest near the bottom.",
+      "The hip thrust loads the glutes most near the top, where the hips are straight, while squats are hardest near the bottom. That does not make it better for growth: in a 9-week study of beginners, hip thrusts and back squats grew the glutes about the same, and squats grew the quads and adductors more.",
       "The bench is the pivot: your upper back rolls on it while your torso and thighs move together. Keeping the chin tucked and the eyes forward lets the torso move as one unit.",
       "Shin angle sets the split between the quads and hamstrings; vertical shins at the top are the usual target.",
       "Use a bar pad or folded mat for comfort; the bar sits in the crease of the hips."
@@ -33,20 +33,34 @@
       "id": "feet-closer",
       "label": "Feet closer",
       "group": "Foot position",
-      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer to your hips bend the knees more, so the quads help more and the hamstrings less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies of foot position are few and small. In a 9-week trial, hip thrusts grew the quads less than squats did, and the hamstrings grew little or not at all.",
+      "sources": [
+        {
+          "citation": "Plotkin DL, Rodas MA, Vigotsky AD, McIntosh MC, Breeze E, Ubrik R, Robitzsch C, Agyin-Birikorang A, Mattingly ML, Michel JM, Kontos NJ, Lennon S, Frugé AD, Wilburn CM, Weimar WH, Bashir A, Beyers RJ, Henselmans M, Contreras BM, Roberts MD (2023). Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift. Front Physiol 14:1279170.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37877099/"
+        }
+      ],
       "animation": { "start": "barbell-hip-thrust/var-feet-closer-start", "end": "barbell-hip-thrust/var-feet-closer-end" }
     },
     {
       "id": "feet-farther",
       "label": "Feet farther away",
       "group": "Foot position",
-      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "shift": { "more": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "less": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet farther away straighten the knees more, so the hamstrings help more and the quads less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies are few and small, and the glutes do most of the work either way.",
+      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do; studies of foot position are few and small. In a 9-week trial, hip thrusts grew the quads less than squats did, and the hamstrings grew little or not at all.",
+      "sources": [
+        {
+          "citation": "Plotkin DL, Rodas MA, Vigotsky AD, McIntosh MC, Breeze E, Ubrik R, Robitzsch C, Agyin-Birikorang A, Mattingly ML, Michel JM, Kontos NJ, Lennon S, Frugé AD, Wilburn CM, Weimar WH, Bashir A, Beyers RJ, Henselmans M, Contreras BM, Roberts MD (2023). Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift. Front Physiol 14:1279170.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37877099/"
+        }
+      ],
       "animation": { "start": "barbell-hip-thrust/var-feet-farther-start", "end": "barbell-hip-thrust/var-feet-farther-end" }
     },
     {
@@ -63,10 +77,17 @@
       "id": "single-leg",
       "label": "Single leg",
       "group": "Stance",
-      "emphasis": { "primary": ["gluteus-maximus", "gluteus-medius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
+      "emphasis": { "primary": ["gluteus-maximus"], "secondary": ["gluteus-medius", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "shift": { "more": ["gluteus-medius"], "less": [] },
       "explanation": "Driving through one foot puts the whole load on one side, and the gluteus medius works to keep the pelvis level. Usually done with bodyweight or a light dumbbell.",
       "evidence": "limited",
-      "evidenceNote": "The higher load per leg is simple mechanics; the extra gluteus medius work is reasoning from its role in keeping the pelvis level.",
+      "evidenceNote": "The higher load per leg is simple mechanics. In a model-based study of 14 female footballers, the loaded single-leg hip thrust ranked among the top exercises for gluteus maximus force but not for the gluteus medius, so its extra work here is modest.",
+      "sources": [
+        {
+          "citation": "Collings TJ, Bourne MN, Barrett RS, Meinders E, Gonçalves BAM, Shield AJ, Diamond LE (2023). Gluteal muscle forces during hip-focused injury prevention and rehabilitation exercises. Med Sci Sports Exerc 55(4):650-660.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36918403/"
+        }
+      ],
       "animation": { "start": "barbell-hip-thrust/var-single-leg-start", "end": "barbell-hip-thrust/var-single-leg-end" }
     }
   ],

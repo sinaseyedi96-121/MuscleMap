@@ -1,0 +1,121 @@
+{
+  "id": "copenhagen-plank",
+  "name": "Copenhagen plank",
+  "aliases": ["copenhagen adduction", "copenhagen adduction exercise", "copenhagen adductor exercise", "copenhagen side plank", "copenhagens", "adductor side plank", "adductor plank", "groin plank"],
+  "family": "hip-adduction",
+  "equipment": ["bodyweight"],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "A side plank with your top leg on a bench: the inner thigh of that leg has to hold your body up. It is one of the hardest bodyweight exercises for the adductors. Start with your knee on the bench.",
+  "steps": {
+    "beginner": [
+      "Lie on your right side next to a flat bench, with your right elbow on the floor directly under your shoulder.",
+      "Place your left leg on the bench: the inside of the knee for the easier version, the ankle and lower leg for the harder one. Your right leg goes under the bench.",
+      "Brace your abs and press your top leg down into the bench.",
+      "Breathe out and lift your hips until your body is straight from head to feet. Bring your bottom leg up toward the bench.",
+      "Lower slowly for 2 to 3 seconds until your hips and bottom leg are just above the floor, breathing in.",
+      "Do all reps, then switch sides. You can also hold the top position. Start with a few reps per side, because the inner thighs often get sore at first."
+    ],
+    "advanced": [
+      "Pulling the thigh toward the midline is hip adduction. Here the top leg is fixed on the bench, so its adductors lift the body instead of the leg.",
+      "Where the bench supports you sets the load. At the ankle, the lever from the support to the hip is about twice as long as at the knee.",
+      "In a modeling study of eight exercises, the long-lever version was in the top group for every adductor muscle tested. The short-lever version was in the top group for the adductor longus and brevis.",
+      "In a small 8-week trial, young football players who added this exercise gained about 36% in inner-thigh strength while lowering under load. A later trial in 57 players found no clear strength difference between it and a simple squeezing exercise, so it is a good option, not the only one.",
+      "The trunk works as in a side plank, but the obliques and the shoulder of the supporting arm are holding you steady, not doing the lifting."
+    ]
+  },
+  "muscles": {
+    "primary": ["adductor-longus", "adductor-magnus", "adductor-brevis"],
+    "secondary": ["gracilis", "pectineus"],
+    "stabilizers": ["external-oblique", "internal-oblique", "quadratus-lumborum", "transversus-abdominis", "rectus-abdominis", "gluteus-medius", "serratus-anterior", "deltoid-lateral"]
+  },
+  "variations": [
+    {
+      "id": "long-lever",
+      "label": "Ankle on the bench (long lever)",
+      "group": "Lever length",
+      "emphasis": { "primary": ["adductor-longus", "adductor-magnus", "adductor-brevis"], "secondary": ["gracilis", "pectineus"] },
+      "explanation": "The full version: the support is far from your hip, so the inner thigh has to produce the most force.",
+      "evidence": "moderate",
+      "evidenceNote": "In 48 athletes, inner-thigh torque was highest with the long lever, and a modeling study of 15 people found high forces in all the adductors. An 8-week trial in 24 young football players found a large gain in adductor strength. Muscle growth was not measured.",
+      "sources": [
+        {
+          "citation": "O'Connor C, Duffy D, Thornton L, Lawley O, Mc Intyre M, Thorborg K (2026). Impact of lever length and added external weight on hip adduction torque during isometric Copenhagen adduction exercise variations. J Sport Rehabil, online ahead of print.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42933384/"
+        },
+        {
+          "citation": "Collings TJ, Horsman A, Hams AH, McGill A, Watts D, Hambly MJ, Barrett RS, Diamond LE, Bourne MN (2026). Hip adductor muscle forces during strength training and rehabilitation exercises. Med Sci Sports Exerc 58(8):1751-1763.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41931009/"
+        },
+        {
+          "citation": "Ishøi L, Sørensen CN, Kaae NM, Jørgensen LB, Hölmich P, Serner A (2016). Large eccentric strength increase using the Copenhagen Adduction exercise in football: a randomized controlled trial. Scand J Med Sci Sports 26(11):1334-1342.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26589483/"
+        }
+      ],
+      "animation": { "start": "copenhagen-plank/start", "end": "copenhagen-plank/end" }
+    },
+    {
+      "id": "short-lever",
+      "label": "Knee on the bench (short lever)",
+      "group": "Lever length",
+      "emphasis": { "primary": ["adductor-longus", "adductor-magnus", "adductor-brevis"], "secondary": ["gracilis", "pectineus"] },
+      "shift": { "more": [], "less": ["adductor-magnus", "gracilis"] },
+      "explanation": "The support is closer to your hip, so the exercise is clearly easier. The same muscles work, with less demand on the adductor magnus and gracilis. Start here.",
+      "evidence": "moderate",
+      "evidenceNote": "Torque was clearly lower with the short lever in a study of 48 athletes. In a modeling study of 15 people it stayed in the top group for the adductor longus and brevis, but not for the adductor magnus or gracilis.",
+      "sources": [
+        {
+          "citation": "O'Connor C, Duffy D, Thornton L, Lawley O, Mc Intyre M, Thorborg K (2026). Impact of lever length and added external weight on hip adduction torque during isometric Copenhagen adduction exercise variations. J Sport Rehabil, online ahead of print.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42933384/"
+        },
+        {
+          "citation": "Collings TJ, Horsman A, Hams AH, McGill A, Watts D, Hambly MJ, Barrett RS, Diamond LE, Bourne MN (2026). Hip adductor muscle forces during strength training and rehabilitation exercises. Med Sci Sports Exerc 58(8):1751-1763.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41931009/"
+        }
+      ],
+      "animation": { "start": "copenhagen-plank/var-short-lever-start", "end": "copenhagen-plank/var-short-lever-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-sagging",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips hang below the line from shoulders to feet, the lower back is held bent to the side and the inner thigh works at a poor angle.",
+      "fix": "Lift until your shoulders, hips and top foot form a straight line. If you cannot hold it, move your knee onto the bench.",
+      "figureWrong": "copenhagen-plank/hips-sagging-wrong",
+      "figureRight": "copenhagen-plank/hips-sagging-right"
+    },
+    {
+      "id": "chest-rolling",
+      "title": "Rolling the chest toward the floor",
+      "joint": "back",
+      "whyRisky": "Turning the chest down twists the lower back while it is under load, and other hip muscles take over from the inner thigh.",
+      "fix": "Keep your chest and hips facing straight ahead, with your top shoulder above the bottom one.",
+      "figureWrong": "copenhagen-plank/chest-rolling-wrong",
+      "figureRight": "copenhagen-plank/chest-rolling-right"
+    },
+    {
+      "id": "shoulder-sinking",
+      "title": "Sinking into the shoulder",
+      "joint": "shoulder",
+      "whyRisky": "With the elbow away from the shoulder and the shoulder up by the ear, the joint holds your weight at a poor angle and tires before your legs do.",
+      "fix": "Put your elbow directly under your shoulder and push the floor away so your neck stays long.",
+      "figureWrong": "copenhagen-plank/shoulder-sinking-wrong",
+      "figureRight": "copenhagen-plank/shoulder-sinking-right",
+      "focus": ["shoulderR"]
+    }
+  ],
+  "cues": {
+    "back": ["Straight line from head to feet."],
+    "shoulders": ["Elbow under the shoulder; push the floor away."],
+    "knees": ["Short version: the inside of the whole knee rests on the bench."],
+    "other": ["Press the top leg down into the bench.", "Lower slowly.", "Start with the knee version and few reps."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "copenhagen-plank/start", "end": "copenhagen-plank/end", "phases": "lift-first" },
+    "cover": { "pose": "copenhagen-plank/end", "view": "front" }
+  },
+  "detailRegion": "hip"
+}

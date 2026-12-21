@@ -1,7 +1,7 @@
 {
   "id": "conventional-deadlift",
   "name": "Conventional deadlift",
-  "aliases": ["deadlift", "barbell deadlift", "DL", "sumo deadlift", "trap bar deadlift", "hex bar deadlift"],
+  "aliases": ["deadlift", "barbell deadlift", "DL"],
   "family": "hip-hinge",
   "equipment": ["barbell"],
   "region": "back",
@@ -38,7 +38,7 @@
       "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet about hip-width, hands outside the legs: the torso leans further forward and the bar travels further than in the sumo style. The hips, hamstrings and lower back do most of the work in both styles.",
       "evidence": "moderate",
-      "evidenceNote": "Biomechanics and EMG studies comparing it with the sumo style found a more forward-leaning torso, a longer bar path and more calf activity, but similar hip demands and similar hamstring, glute and back-muscle activity. Short-term measures, small samples.",
+      "evidenceNote": "Studies found a more forward-leaning torso, a longer bar path and more calf activity than in the sumo style. Hip demands and hamstring activity were similar in older studies but higher in a 2025 study of 30 lifters. Short-term measures.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Fleisig GS, Barrentine SW, Welch CM, Kayes AV, Speer KP, Andrews JR (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275.",
@@ -47,6 +47,10 @@
         {
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        },
+        {
+          "citation": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC (2025). Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol 13:1597209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40497251/"
         }
       ],
       "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
@@ -56,9 +60,10 @@
       "label": "Sumo",
       "group": "Style",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis"], "less": [] },
       "explanation": "A wide stance with the toes turned out and the hands inside the legs keeps the torso more upright and the bar path shorter, and the quads work harder.",
       "evidence": "moderate",
-      "evidenceNote": "An EMG study found more quad activity in the sumo style but similar hamstring, glute and back-muscle activity; a study of competition lifters found a torso 5 to 10 degrees more upright, a shorter bar path and similar hip demands. In theory a more upright torso shortens the lever on the lower back, but that was not measured.",
+      "evidenceNote": "EMG studies agree that the quads work harder in the sumo style. They disagree on the hamstrings: one found similar activity, a newer one found more in the conventional style. A study of competing powerlifters estimated about 10% less turning force and 8% less shear at the lower back with sumo. Short-term measures only.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
@@ -67,6 +72,14 @@
         {
           "citation": "Escamilla RF, Francisco AC, Fleisig GS, Barrentine SW, Welch CM, Kayes AV, Speer KP, Andrews JR (2000). A three-dimensional biomechanical analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 32(7):1265-1275.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/10912892/"
+        },
+        {
+          "citation": "Cholewicki J, McGill SM, Norman RW (1991). Lumbar spine loads during the lifting of extremely heavy weights. Med Sci Sports Exerc 23(10):1179-1186.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1758295/"
+        },
+        {
+          "citation": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC (2025). Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol 13:1597209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40497251/"
         }
       ],
       "animation": { "start": "conventional-deadlift/var-sumo-start", "mid": "conventional-deadlift/var-sumo-mid", "end": "conventional-deadlift/var-sumo-end" }
@@ -75,14 +88,19 @@
       "id": "trap-bar",
       "label": "Trap bar (its own exercise)",
       "group": "Style",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae", "adductor-magnus"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
       "explanation": "Standing inside a hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
       "evidence": "moderate",
-      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar, and a heavier one-rep max. One study; no long-term comparison.",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar. An EMG study of 20 men found more quad and less hamstring activity. The two disagree on whether you can lift more. No long-term comparison.",
       "sources": [
         {
           "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
+        },
+        {
+          "citation": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB (2016). An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res 30(5):1183-1188.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
         }
       ],
       "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }

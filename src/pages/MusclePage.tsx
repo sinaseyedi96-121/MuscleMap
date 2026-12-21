@@ -1,8 +1,9 @@
 import { en } from '../i18n/en';
 import { ROLES } from '../schema/constants';
-import { usageOf } from '../data/indexes';
+import { usageOf, variationUsesOf } from '../data/indexes';
 import { getMuscle } from '../data/muscles';
 import { useDocumentTitle } from '../lib/hooks';
+import { compareHref } from '../lib/router';
 import { fullName, muscleName } from '../lib/names';
 import { MuscleLocator } from '../components/BodyMaps';
 import { NotFoundPage } from '../components/Shell';
@@ -15,6 +16,7 @@ export function MusclePage({ id }: { id: string }) {
 
   const n = muscleName(muscle);
   const usage = usageOf(muscle.id);
+  const viaVariation = variationUsesOf(muscle.id);
   const total = ROLES.reduce((s, r) => s + usage[r].length, 0);
 
   return (
@@ -27,7 +29,7 @@ export function MusclePage({ id }: { id: string }) {
         </h1>
         <p className="tags">
           <span className="tag">{muscle.parentGroup}</span>
-          <span className="tag">{en.muscleRegions[muscle.region]}</span>
+          {en.muscleRegions[muscle.region] !== muscle.parentGroup && <span className="tag">{en.muscleRegions[muscle.region]}</span>}
           <span className={`tag${muscle.layer === 'deep' ? ' tag-strong' : ''}`}>{muscle.layer === 'deep' ? en.muscle.layerDeep : en.muscle.layerSurface}</span>
         </p>
       </header>
@@ -51,7 +53,25 @@ export function MusclePage({ id }: { id: string }) {
         <h2 id="trained-title" className="section-title">
           {en.muscle.trainedBy}
         </h2>
-        {total === 0 && <p className="hint">{en.muscle.noExercises}</p>}
+        {total === 0 && viaVariation.length === 0 && <p className="hint">{en.muscle.noExercises}</p>}
+        {viaVariation.length > 0 && (
+          <div className="role-group via-variation">
+            <h3 className="role-group-title">
+              {en.muscle.viaVariation}
+              <span className="role-group-help">{en.muscle.viaVariationHelp}</span>
+            </h3>
+            <ul className="chip-row">
+              {viaVariation.map(({ exercise, variation, role }) => (
+                <li key={`${exercise.id}/${variation.id}`}>
+                  <a className="chip chip-link" href={compareHref(exercise.id, variation.id)}>
+                    <RoleSwatch kind={role} />
+                    {exercise.name}: {variation.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {ROLES.map((role) =>
           usage[role].length ? (
             <div className="role-group" key={role}>

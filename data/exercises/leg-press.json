@@ -34,27 +34,49 @@
       "id": "feet-high",
       "label": "Feet high",
       "group": "Foot height",
-      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "explanation": "Feet high on the platform bend the hips more and the knees less, so the glutes do a bigger share; the quads still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
+      "evidenceNote": "One EMG study of 14 women found more glute activity with feet high and more quad activity with feet low, but a systematic review found that studies of leg-press variants rarely agree. No growth data.",
+      "sources": [
+        {
+          "citation": "Da Silva EM, Brentano MA, Cadore EL, De Almeida AP, Kruel LF (2008). Analysis of muscle activation during different leg press exercises at submaximum effort levels. J Strength Cond Res 22(4):1059-1065.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18545207/"
+        },
+        {
+          "citation": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM (2020). Evaluation of the lower limb muscles' electromyographic activity during the leg press exercise and its variants: a systematic review. Int J Environ Res Public Health 17(13):4626.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32605065/"
+        }
+      ],
       "animation": { "start": "leg-press/var-feet-high-start", "end": "leg-press/var-feet-high-end" }
     },
     {
       "id": "feet-low",
       "label": "Feet low",
       "group": "Foot height",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus", "rectus-femoris"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["gluteus-maximus"] },
       "explanation": "Feet low on the platform let the knees bend and travel further forward, so the quads do a bigger share. Keep your heels down.",
       "evidence": "limited",
-      "evidenceNote": "Based on hip and knee angles; studies on leg-press foot position are few, and the quads dominate in every position.",
+      "evidenceNote": "One EMG study of 14 women found more quad activity with feet low and more glute activity with feet high, but a systematic review found that studies of leg-press variants rarely agree. No growth data.",
+      "sources": [
+        {
+          "citation": "Da Silva EM, Brentano MA, Cadore EL, De Almeida AP, Kruel LF (2008). Analysis of muscle activation during different leg press exercises at submaximum effort levels. J Strength Cond Res 22(4):1059-1065.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18545207/"
+        },
+        {
+          "citation": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM (2020). Evaluation of the lower limb muscles' electromyographic activity during the leg press exercise and its variants: a systematic review. Int J Environ Res Public Health 17(13):4626.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32605065/"
+        }
+      ],
       "animation": { "start": "leg-press/var-feet-low-start", "end": "leg-press/var-feet-low-end" }
     },
     {
       "id": "narrow-stance",
       "label": "Feet narrow",
       "group": "Stance width",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["gluteus-maximus"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
       "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
       "evidence": "limited",
       "evidenceNote": "Based on joint angles; studies on leg-press stance width are few and show the quads doing most of the work at any width.",
@@ -64,7 +86,8 @@
       "id": "wide-stance",
       "label": "Feet wide",
       "group": "Stance width",
-      "emphasis": { "primary": ["gluteus-maximus", "adductor-magnus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus"] },
+      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
       "explanation": "Feet wide with the toes turned out bring in more of the inner thighs and glutes; the quads still do most of the work.",
       "evidence": "limited",
       "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few.",
@@ -94,7 +117,7 @@
       "id": "knees-caving",
       "title": "Letting the knees cave in",
       "joint": "knee",
-      "whyRisky": "When the knees collapse toward each other, the knee bends at an angle instead of in a straight line over the foot, which raises the load on the inside of the knee.",
+      "whyRisky": "When the knees collapse toward each other, the knee bends at an angle instead of in a straight line over the foot, which adds sideways and twisting load to the knee.",
       "fix": "Keep your knees in line with your toes as you lower and press. Set your feet about shoulder-width apart with your toes turned out slightly and push through your whole foot.",
       "figureWrong": "leg-press/knees-caving-wrong",
       "figureRight": "leg-press/knees-caving-right"

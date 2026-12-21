@@ -5,6 +5,7 @@
  */
 import { EXERCISE_REGIONS, type Role } from '../schema/constants';
 import type { Exercise, Mistake, Variation } from '../schema/exercise';
+import { rolesOf } from '../lib/roles';
 import { getMuscle } from './muscles';
 
 const modules = import.meta.glob<unknown>('../../data/exercises/*.json', { eager: true, import: 'default' });
@@ -26,6 +27,7 @@ function cleanVariation(v: unknown): Variation | null {
     evidence: (['strong', 'moderate', 'limited', 'anecdotal'] as const).find((e) => e === v.evidence) ?? 'anecdotal',
     sources: Array.isArray(v.sources) ? (v.sources as Variation['sources'])?.filter((s) => isObj(s) && isStr(s.citation)) : undefined,
     emphasis: { primary, secondary },
+    shift: isObj(v.shift) ? { more: knownMuscles(v.shift.more), less: knownMuscles(v.shift.less) } : undefined,
   };
 }
 
@@ -92,13 +94,7 @@ export const getExercise = (id: string): Exercise | undefined => byId.get(id);
 export const familyOf = (ex: Exercise): Exercise[] => (ex.family ? EXERCISES.filter((e) => e.family === ex.family && e.id !== ex.id) : []);
 
 /** Muscle id → role in this exercise. */
-export function roleMap(ex: Exercise): Record<string, Role> {
-  const map: Record<string, Role> = {};
-  for (const id of ex.muscles.stabilizers) map[id] = 'stabilizer';
-  for (const id of ex.muscles.secondary) map[id] = 'secondary';
-  for (const id of ex.muscles.primary) map[id] = 'primary';
-  return map;
-}
+export const roleMap = (ex: Exercise): Record<string, Role> => rolesOf(ex);
 
 export function roleOf(ex: Exercise, muscleId: string): Role | undefined {
   if (ex.muscles.primary.includes(muscleId)) return 'primary';

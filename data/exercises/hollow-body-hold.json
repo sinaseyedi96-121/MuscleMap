@@ -1,0 +1,87 @@
+{
+  "id": "hollow-body-hold",
+  "name": "Hollow body hold",
+  "aliases": ["hollow hold", "hollow body", "hollow rock position", "gymnastics hollow hold", "tucked hollow hold", "dish hold"],
+  "family": "plank",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 2,
+  "summary": "Lie on your back, press your lower back into the floor and hold your shoulders and legs just off it. The abs hold the pelvis and ribs together against the weight of your arms and legs.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your legs straight and together and your arms stretched overhead.",
+      "Press your lower back into the floor by tucking your pelvis slightly.",
+      "Lift your head and shoulder blades a little off the floor, arms beside your ears.",
+      "Lift your straight legs just off the floor, as low as you can while your lower back stays down.",
+      "Hold and take small, steady breaths. Start with 10 to 20 seconds.",
+      "Lower everything to rest as soon as your lower back starts to lift.",
+      "Too hard? Bend your knees over your hips and reach your arms toward your feet."
+    ],
+    "advanced": [
+      "This is an isometric hold: the hip flexors hold up the legs, and their pull tips the pelvis forward. The abs stop that tilt, which keeps the lower back on the floor.",
+      "The farther your arms and legs reach from your middle, the longer the lever and the harder the hold.",
+      "Choose the hardest shape in which your lower back stays down. Raising the legs higher makes it easier straight away.",
+      "Gymnasts train this shape because they use it in handstands and on the bars. The name describes the slightly scooped front of the body."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis", "external-oblique"],
+    "secondary": ["internal-oblique", "transversus-abdominis", "iliopsoas", "rectus-femoris"],
+    "stabilizers": ["serratus-anterior", "deltoid-anterior", "adductor-longus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"]
+  },
+  "variations": [
+    {
+      "id": "long",
+      "label": "Arms overhead, legs straight",
+      "group": "Lever",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis", "iliopsoas", "rectus-femoris"] },
+      "explanation": "The full hold. Arms and legs are far from your middle, so they pull hardest on the abs and hip flexors.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the same limbs held farther away need more force to hold. We found no study that measured this exercise directly.",
+      "animation": { "start": "hollow-body-hold/start", "end": "hollow-body-hold/end" }
+    },
+    {
+      "id": "tucked",
+      "label": "Knees bent, arms forward (tucked)",
+      "group": "Lever",
+      "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["internal-oblique", "transversus-abdominis", "iliopsoas", "rectus-femoris"] },
+      "shift": { "more": [], "less": ["rectus-abdominis", "external-oblique", "iliopsoas", "rectus-femoris"] },
+      "explanation": "Bending your knees over your hips and reaching your arms toward your feet shortens the lever. The same muscles work, only less hard, so it is a good place to start.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a shorter lever needs less force. The muscles are the same.",
+      "animation": { "start": "hollow-body-hold/var-tucked-start", "end": "hollow-body-hold/var-tucked-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "lower-back-arching",
+      "title": "Letting the lower back lift",
+      "joint": "back",
+      "whyRisky": "When the abs can no longer hold the pelvis, the weight of the legs pulls the lower back into an arch. The lower back then holds a load that the abs should be holding.",
+      "fix": "Raise your legs, bend your knees or bring your arms forward until your lower back presses into the floor again.",
+      "figureWrong": "hollow-body-hold/lower-back-arching-wrong",
+      "figureRight": "hollow-body-hold/lower-back-arching-right"
+    },
+    {
+      "id": "chin-to-chest",
+      "title": "Pressing the chin to the chest",
+      "joint": "neck",
+      "whyRisky": "Pulling the head far forward bends the neck for the whole hold while the shoulder blades barely leave the floor.",
+      "fix": "Leave a small gap between your chin and chest and lift from your upper back.",
+      "figureWrong": "hollow-body-hold/chin-to-chest-wrong",
+      "figureRight": "hollow-body-hold/chin-to-chest-right"
+    }
+  ],
+  "cues": {
+    "back": ["Lower back pressed into the floor the whole time."],
+    "shoulders": ["Shoulder blades just off the floor."],
+    "knees": ["Legs together; bend your knees to make it easier."],
+    "other": ["Small gap between chin and chest.", "Keep breathing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "hollow-body-hold/start", "end": "hollow-body-hold/end", "phases": "hold" },
+    "cover": { "view": "side" }
+  },
+  "detailRegion": "core"
+}

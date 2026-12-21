@@ -1,0 +1,15 @@
+{
+  "view": "three-quarter",
+  "note": "Start: sitting tall on the floor, leaning back about 40°, feet flat, weight in front of the chest.",
+  "joints": {
+    "head": [0, 74.4, -34.1], "neck": [0, 56.8, -30.4], "thorax": [0, 37.6, -17.7], "lumbar": [0, 23, -9], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.6, 54.3, -25.1], "elbowR": [-33.1, 35.3, -2.4], "wristR": [-11, 47.8, 3.2], "handR": [-11, 51.9, 9.4],
+    "hipR": [-9, 11, 0], "kneeR": [-14.7, 42.6, 30.1], "ankleR": [-11, 7, 54], "toeR": [-12.7, 3, 73],
+    "shoulderL": [18.6, 54.3, -25.1], "elbowL": [33.1, 35.3, -2.4], "wristL": [11, 47.8, 3.2], "handL": [11, 51.9, 9.4],
+    "hipL": [9, 11, 0], "kneeL": [14.7, 42.6, 30.1], "ankleL": [11, 7, 54], "toeL": [12.7, 3, 73]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "axis": [22, 0, 0] }
+  ]
+}

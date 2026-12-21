@@ -1,0 +1,92 @@
+{
+  "id": "reverse-crunch",
+  "name": "Reverse crunch",
+  "aliases": ["reverse crunches", "lying hip raise", "reverse curl-up", "lower ab crunch", "lower abs exercise", "incline reverse crunch", "decline reverse crunch"],
+  "family": "crunch",
+  "equipment": ["bodyweight"],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Lie on your back with your knees bent and curl your hips off the floor toward your ribs. It is a crunch done from the other end: the shoulders stay down and the pelvis moves.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your arms beside you, palms down.",
+      "Lift your feet and bend your hips and knees to about 90 degrees, so your knees are over your hips.",
+      "Gently press your lower back into the floor.",
+      "Breathe out and curl your hips up off the floor, bringing your knees toward your chest.",
+      "Pause for a moment when your tailbone is off the floor. Keep your shoulders and head down.",
+      "Lower your hips slowly as you breathe in, and stop when your knees are over your hips again."
+    ],
+    "advanced": [
+      "The abs curl the pelvis toward the ribs, which bends the lower spine. The hip flexors only bring the thighs in, so the rep counts when the tailbone lifts.",
+      "The upper and lower parts of the rectus abdominis work together. In a small pilot study of 8 people, there was no clear difference between them in any of the six ab exercises tested, including a reverse curl-up.",
+      "Keep your knees bent at the same angle. Kicking the legs up uses momentum to lift the hips.",
+      "Press lightly with your hands for balance only. Pushing hard lets the arms help."
+    ]
+  },
+  "muscles": {
+    "primary": ["rectus-abdominis"],
+    "secondary": ["external-oblique", "internal-oblique", "iliopsoas"],
+    "stabilizers": ["transversus-abdominis", "rectus-femoris"]
+  },
+  "variations": [
+    {
+      "id": "flat",
+      "label": "Flat on the floor",
+      "group": "Surface",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique", "iliopsoas"] },
+      "explanation": "The standard version. The start is the hardest part, and it gets easier as the knees come over the chest.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the abs are the muscles that curl the pelvis toward the ribs.",
+      "animation": { "start": "reverse-crunch/start", "end": "reverse-crunch/end" }
+    },
+    {
+      "id": "incline",
+      "label": "On an incline bench, head high",
+      "group": "Surface",
+      "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique", "iliopsoas", "rectus-femoris"] },
+      "shift": { "more": ["rectus-abdominis", "internal-oblique", "rectus-femoris"], "less": [] },
+      "explanation": "With your head at the high end, you lift your hips up the slope, so the same movement is harder for the abs and hip flexors. Hold the bench beside your head.",
+      "evidence": "moderate",
+      "evidenceNote": "That the slope adds resistance is basic mechanics. In one EMG study of 21 adults, a reverse crunch on a 30-degree incline was among the exercises with the highest rectus abdominis, internal oblique and rectus femoris activity. EMG does not measure muscle growth.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Babb E, DeWitt R, Jew P, Kelleher P, Burnham T, Busch J, D'Anna K, Mowbray R, Imamura RT (2006). Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. Phys Ther 86(5):656-671.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/"
+        }
+      ],
+      "animation": { "start": "reverse-crunch/var-incline-start", "end": "reverse-crunch/var-incline-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "dropping-the-legs",
+      "title": "Dropping the legs too low",
+      "joint": "back",
+      "whyRisky": "When the legs drop low and away from you, they pull the pelvis forward and the lower back arches off the floor. The next rep then tends to start with a swing.",
+      "fix": "Lower slowly and stop with your knees over your hips and your lower back on the floor.",
+      "figureWrong": "reverse-crunch/dropping-the-legs-wrong",
+      "figureRight": "reverse-crunch/dropping-the-legs-right"
+    },
+    {
+      "id": "only-moving-the-knees",
+      "title": "Moving only the knees",
+      "joint": "back",
+      "whyRisky": "If the pelvis stays flat, the hip flexors do the moving and the abs only hold still, so you miss the part this exercise is for.",
+      "fix": "Think about lifting your tailbone, not your knees. A small lift with control is enough.",
+      "figureWrong": "reverse-crunch/only-moving-the-knees-wrong",
+      "figureRight": "reverse-crunch/only-moving-the-knees-right",
+      "focus": ["pelvis"]
+    }
+  ],
+  "cues": {
+    "back": ["Lower back on the floor between reps.", "Curl your tailbone up toward your ribs."],
+    "shoulders": ["Shoulders and head stay down."],
+    "knees": ["Keep the same bend in your knees."],
+    "other": ["Lower slowly; no swinging."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "reverse-crunch/start", "end": "reverse-crunch/end", "phases": "lift-first" }
+  },
+  "detailRegion": "core"
+}

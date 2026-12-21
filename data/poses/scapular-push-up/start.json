@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "camera": { "yaw": 78, "pitch": 12 },
+  "note": "Bottom: arms straight, chest sunk between the shoulders, shoulder blades together.",
+  "joints": {
+    "head": [1.9, 67.1, 11.8], "neck": [1.9, 59.4, -4.5], "thorax": [1.9, 50.4, -25.7], "lumbar": [1.9, 45.5, -41.9], "pelvis": [1.9, 40.2, -56],
+    "shoulderR": [-16.2, 62.5, -11.2], "elbowR": [-21.4, 30.2, -15.7], "wristR": [-21, 4.5, -11.9], "handR": [-21, 3, -4.5],
+    "hipR": [-7.1, 40.2, -56], "kneeR": [-9.4, 24.9, -97.2], "ankleR": [-11.7, 9.9, -137.4], "toeR": [-11, 1.2, -120],
+    "shoulderL": [19.9, 62.5, -11.2], "elbowL": [23.3, 30, -16.2], "wristL": [21, 4.5, -11.9], "handL": [21, 3, -4.5],
+    "hipL": [10.9, 40.2, -56], "kneeL": [13.2, 24.9, -97.2], "ankleL": [15.4, 9.9, -137.4], "toeL": [14.7, 1.2, -120]
+  },
+  "palms": { "R": [0, -9.8, -2], "L": [0, -9.8, -2] }
+}

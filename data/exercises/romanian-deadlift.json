@@ -43,10 +43,17 @@
       "id": "single-leg",
       "label": "Single leg",
       "group": "Stance",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["gluteus-medius", "adductor-magnus"] },
+      "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["gluteus-medius", "adductor-magnus", "erector-spinae"] },
+      "shift": { "more": ["gluteus-medius"], "less": [] },
       "explanation": "Standing on one leg makes the side glute (gluteus medius) work hard to keep the pelvis level, and each leg works on its own. You will use much less weight.",
       "evidence": "limited",
-      "evidenceNote": "Follows from single-leg balance mechanics (the gluteus medius keeps the pelvis level when you stand on one leg); direct comparisons with the two-leg version are few.",
+      "evidenceNote": "Follows from single-leg balance mechanics. In a model-based study of 14 female footballers, the loaded single-leg version ranked among the top exercises for gluteus medius and gluteus maximus force. Direct comparisons with the two-leg version are few.",
+      "sources": [
+        {
+          "citation": "Collings TJ, Bourne MN, Barrett RS, Meinders E, Gonçalves BAM, Shield AJ, Diamond LE (2023). Gluteal muscle forces during hip-focused injury prevention and rehabilitation exercises. Med Sci Sports Exerc 55(4):650-660.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36918403/"
+        }
+      ],
       "animation": { "start": "romanian-deadlift/var-single-leg-start", "end": "romanian-deadlift/var-single-leg-end" }
     }
   ],

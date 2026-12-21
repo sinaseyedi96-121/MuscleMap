@@ -22,27 +22,36 @@
       "Holding the shoulder blades back and down gives a stable base and keeps the ball of the shoulder centered in its socket; the rotator cuff works as a stabilizer the whole time.",
       "Bar path: the bar touches the lower chest with the forearms close to vertical, then travels up and slightly back to finish over the shoulders. Vertical forearms let the chest and triceps push straight against the load.",
       "Leg drive (pressing your feet into the floor) tightens the whole body and helps you stay planted. It should not lift your hips off the bench.",
-      "Grip width changes how far the elbows bend: a closer grip bends them more, so the triceps do more work; a wider grip shortens the distance the bar travels."
+      "Grip width changes how far the elbows bend: a closer grip bends them more, a wider grip shortens the distance the bar travels. In one study (Brandão 2020), bench pressing alone grew the long head of the triceps less than programs that included lying triceps extensions."
     ]
   },
   "muscles": {
     "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
     "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
-    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-middle", "rhomboids", "latissimus-dorsi", "wrist-flexors"]
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "serratus-anterior", "pectoralis-minor", "trapezius-middle", "rhomboids", "latissimus-dorsi", "wrist-flexors"]
   },
   "variations": [
     {
       "id": "wide-grip",
       "label": "Wide grip",
       "group": "Grip width",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
-      "explanation": "Hands well outside shoulder-width bend the elbows less, so the chest does a slightly bigger share of the work; the difference is small.",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": [], "less": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "explanation": "Hands well outside shoulder-width bend the elbows less, so the triceps do a little less. The chest works about as hard as with other grips.",
       "evidence": "limited",
-      "evidenceNote": "In one EMG study (isometric holds) the mid chest was a little more active with a wide grip than a narrow one, but the changes were small and no long-term muscle-growth study shows that a wide grip builds more chest.",
+      "evidenceNote": "One small study of isometric holds found the mid chest slightly more active with a wide grip, but two studies of full reps found no clear difference. No growth study shows that a wide grip builds more chest.",
       "sources": [
         {
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        },
+        {
+          "citation": "Saeterbakken AH, Mo DA, Scott S, Andersen V (2017). The effects of bench press variations in competitive athletes on muscle activity and performance. J Hum Kinet 57:61-71.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/"
+        },
+        {
+          "citation": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V (2021). The effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men. Int J Environ Res Public Health 18(12):6444.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34198674/"
         }
       ],
       "animation": { "start": "barbell-bench-press/var-wide-grip-start", "end": "barbell-bench-press/var-wide-grip-end" }
@@ -54,11 +63,19 @@
       "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "About one and a half times shoulder-width: the chest leads while the front delts and triceps assist. A good default grip.",
       "evidence": "moderate",
-      "evidenceNote": "One EMG study of isometric holds at narrow, medium and wide grips found the triceps more active and the mid chest slightly less active as the grip narrowed; it did not measure the front delts. That the chest leads at this width, with the front delts and triceps assisting, is standard bench press anatomy.",
+      "evidenceNote": "Three EMG studies compared grip widths and found only small differences. In one, front-delt activity was slightly higher with a medium than a narrow grip. That the chest leads, with the front delts and triceps assisting, is standard bench press anatomy.",
       "sources": [
         {
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        },
+        {
+          "citation": "Saeterbakken AH, Mo DA, Scott S, Andersen V (2017). The effects of bench press variations in competitive athletes on muscle activity and performance. J Hum Kinet 57:61-71.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/"
+        },
+        {
+          "citation": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V (2021). The effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men. Int J Environ Res Public Health 18(12):6444.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34198674/"
         }
       ],
       "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
@@ -67,14 +84,23 @@
       "id": "close-grip",
       "label": "Close grip",
       "group": "Grip width",
-      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular", "deltoid-anterior"] },
-      "explanation": "Hands about shoulder-width apart bend the elbows more, so the triceps do more of the work and the mid chest a little less.",
-      "evidence": "moderate",
-      "evidenceNote": "EMG studies, including Lehman (2005), find more triceps activity and slightly less mid-chest activity as the grip narrows. The changes are modest, and growth studies comparing grips are scarce.",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
+      "explanation": "Hands about shoulder-width apart bend the elbows more, so the triceps do a bit more of the work. The chest is still a main mover.",
+      "evidence": "limited",
+      "evidenceNote": "EMG studies are mixed: triceps activity is usually lowest with a wide grip, but two studies of full reps found no clear difference in the chest between grips. The changes are small, and growth studies comparing grips are lacking.",
       "sources": [
         {
           "citation": "Lehman GJ (2005). The influence of grip width and forearm pronation/supination on upper-body myoelectric activity during the flat bench press. J Strength Cond Res 19(3):587-591.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095407/"
+        },
+        {
+          "citation": "Saeterbakken AH, Mo DA, Scott S, Andersen V (2017). The effects of bench press variations in competitive athletes on muscle activity and performance. J Hum Kinet 57:61-71.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/"
+        },
+        {
+          "citation": "Saeterbakken AH, Stien N, Pedersen H, Solstad TEJ, Cumming KT, Andersen V (2021). The effect of grip width on muscle strength and electromyographic activity in bench press among novice- and resistance-trained men. Int J Environ Res Public Health 18(12):6444.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34198674/"
         }
       ],
       "animation": { "start": "barbell-bench-press/var-close-grip-start", "end": "barbell-bench-press/var-close-grip-end" }
@@ -85,7 +111,7 @@
       "id": "elbows-flared",
       "title": "Flaring the elbows out to 90°",
       "joint": "shoulder",
-      "whyRisky": "With the upper arms straight out to the sides, the bar tends to come down high on the chest and the front of the shoulder is pushed into a strained position at the bottom of each rep.",
+      "whyRisky": "With the upper arms straight out to the sides, the shoulders work in a wide position that many lifters find less comfortable at the bottom, and the bar tends to come down high on the chest instead of over vertical forearms.",
       "fix": "Angle your elbows about 45 to 60 degrees from your torso, pointing toward your hips, and lower the bar to your lower chest.",
       "figureWrong": "barbell-bench-press/elbows-flared-wrong",
       "figureRight": "barbell-bench-press/elbows-flared-right"

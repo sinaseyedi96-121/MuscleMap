@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "camera": { "yaw": 62, "pitch": 8 },
+  "note": "Half kneeling, top: arm straight, bar pressed up and forward.",
+  "joints": {
+    "head": [0, 120.7, 12.2], "neck": [0, 102.8, 9.9], "thorax": [0, 80.2, 6.1], "lumbar": [0, 63.8, 1.6], "pelvis": [0, 49, -1],
+    "shoulderR": [-18, 97, 14.5], "elbowR": [-20.1, 119.5, 38.6], "wristR": [-16.1, 140.3, 53.6], "handR": [-15.9, 145.7, 58.9],
+    "hipR": [-9, 49, -1], "kneeR": [-9, 5.8, -9.2], "ankleR": [-9, 9, -52.1], "toeR": [-9, 3.1, -70.7],
+    "shoulderL": [18.8, 97.7, 10.1], "elbowL": [26.5, 65.8, 6.8], "wristL": [32.4, 40.7, 9.7], "handL": [34.1, 33.4, 10.5],
+    "hipL": [9, 49, -1], "kneeL": [12.7, 49.7, 42.8], "ankleL": [11, 7, 38], "toeL": [13, 3, 57]
+  },
+  "palms": { "R": [10, -0.1, -0.1], "L": [-9.7, -2.3, 0.3] },
+  "props": [
+    { "type": "frame", "from": [-12, 0, 191], "to": [-12, 0, 209], "width": 6 },
+    { "type": "frame", "from": [-12, 1, 200], "to": [-12, 4, 200], "width": 5 },
+    { "type": "frame", "from": [-12, 4, 200], "to": [-16.1, 147, 53.2], "width": 3.4 },
+    { "type": "plates", "at": [-15.7, 131.7, 68.9], "axis": [0, 0.7, -0.7], "plates": "small" }
+  ]
+}

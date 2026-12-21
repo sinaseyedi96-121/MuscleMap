@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Start: standing tall, feet hip-width, a dumbbell in each hand.",
+  "joints": {
+    "head": [0, 166.2, 2.3], "neck": [0, 148.2, 1], "thorax": [0, 125.2, 1.6], "lumbar": [0, 108.3, 0.3], "pelvis": [0, 93.3, 0],
+    "shoulderR": [-18.8, 143.3, 2.1], "elbowR": [-22.2, 110.5, 3.6], "wristR": [-24.9, 84.9, 7.4], "handR": [-25.6, 77.5, 8.5],
+    "hipR": [-9, 93.3, 0], "kneeR": [-9.9, 49.7, 5.5], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 143.3, 2.1], "elbowL": [22.2, 110.5, 3.6], "wristL": [24.9, 84.9, 7.4], "handL": [25.6, 77.5, 8.5],
+    "hipL": [9, 93.3, 0], "kneeL": [9.9, 49.7, 5.5], "ankleL": [10, 7, 0], "toeL": [12, 3, 19]
+  },
+  "palms": { "R": [9.9, -1, 0.2], "L": [-9.9, -1, 0.2] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

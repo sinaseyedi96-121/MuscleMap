@@ -19,7 +19,7 @@
     "advanced": [
       "The side delt lifts the arm out to the side (abduction), helped by the supraspinatus, which also keeps the ball of the shoulder centered in its socket.",
       "A dumbbell pulls straight down, so it gives almost no resistance with the arm by your side and the most when the arm is level with the floor. The cable pulls toward the pulley, so the side delt already has to work at the bottom, and the resistance is more even through the range.",
-      "Starting with the hand slightly across the body lets the side delt work from a more stretched position than a dumbbell allows.",
+      "Starting with the hand slightly across the body lets the side delt work from a more stretched position. In an 8-week study of 24 trained lifters (Larsen 2025), though, cable and dumbbell raises built the side delt to a similar degree, so pick the one you prefer.",
       "Raising the arm about 30 degrees in front of straight out (the scapular plane) follows the shoulder's natural line of movement and is comfortable for most people.",
       "Training one arm at a time lets you hold the frame, keep your torso still and focus on the working shoulder."
     ]
@@ -34,7 +34,7 @@
       "id": "cable-in-front",
       "label": "Cable in front of the body",
       "group": "Cable path",
-      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-anterior", "supraspinatus"] },
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior", "deltoid-posterior"] },
       "explanation": "The usual setup: the cable crosses in front of your hips, and the arm rises slightly in front of the body, where most people find the shoulder comfortable.",
       "evidence": "limited",
       "evidenceNote": "Based on the line of pull and the scapular plane described in shoulder anatomy; the two cable paths have not been compared in studies.",
@@ -44,8 +44,8 @@
       "id": "cable-behind",
       "label": "Cable behind the body",
       "group": "Cable path",
-      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["deltoid-posterior", "supraspinatus"] },
-      "explanation": "Running the cable behind your back pulls the arm slightly backward as it rises, so the rear delt helps a little more. Some lifters prefer the feel; the side delt still does most of the work.",
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "deltoid-anterior", "deltoid-posterior"] },
+      "explanation": "Running the cable behind your back changes the angle of pull slightly. Some lifters prefer the feel; the side delt still does most of the work.",
       "evidence": "anecdotal",
       "evidenceNote": "Popular among coaches and lifters; there is no direct study comparing it with the front path.",
       "animation": { "start": "cable-lateral-raise/var-cable-behind-start", "end": "cable-lateral-raise/var-cable-behind-end" }
@@ -67,7 +67,13 @@
       "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["supraspinatus", "external-oblique", "internal-oblique"] },
       "explanation": "Holding the frame and leaning your body away lets the arm start farther across the body, so the side delt begins each rep from a more stretched position. The muscles are the same; the obliques work to hold the lean.",
       "evidence": "limited",
-      "evidenceNote": "The larger range follows from the body angle. Whether starting from a more stretched position builds more side delt has not been tested for this exercise.",
+      "evidenceNote": "The larger range follows from the body angle. Leaning away has not been tested for growth. In one 8-week trial, cable raises, which load the start of the lift more, built no more side delt than dumbbell raises.",
+      "sources": [
+        {
+          "citation": "Larsen S, Wolf M, Schoenfeld BJ, et al. (2025). Dumbbell versus cable lateral raises for lateral deltoid hypertrophy: an experimental study. Front Physiol 16:1611468.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40692697/"
+        }
+      ],
       "animation": { "start": "cable-lateral-raise/var-leaning-away-start", "end": "cable-lateral-raise/var-leaning-away-end" }
     },
     {
@@ -105,7 +111,7 @@
       "id": "shrugging",
       "title": "Shrugging the shoulder up",
       "joint": "shoulder",
-      "whyRisky": "Hiking the shoulder toward the ear as you lift lets the upper traps take over and crowds the space at the top of the shoulder joint as the arm rises.",
+      "whyRisky": "Hiking the shoulders toward the ears lets the upper traps do more of the lifting, so the side delts get less of the work.",
       "fix": "Keep your shoulder down, away from your ear, lead with your elbow and stop at about shoulder height.",
       "figureWrong": "cable-lateral-raise/shrugging-wrong",
       "figureRight": "cable-lateral-raise/shrugging-right"

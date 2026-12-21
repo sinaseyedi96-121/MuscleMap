@@ -1,0 +1,130 @@
+{
+  "id": "decline-barbell-bench-press",
+  "name": "Decline barbell bench press",
+  "aliases": ["decline bench press", "decline bench", "decline press", "decline barbell press", "lower chest press", "lower chest bench press"],
+  "family": "bench-press",
+  "equipment": ["barbell"],
+  "region": "chest",
+  "difficulty": 2,
+  "summary": "A bench press on a bench that slopes down toward your head, with your legs hooked in place. It trains the chest and triceps much like the flat bench press, with a little less work for the front delts.",
+  "steps": {
+    "beginner": [
+      "Set the bench to a slight decline, about 15 degrees. Hook your feet under the pads before you lie back.",
+      "Grip the bar about one and a half times shoulder-width apart, wrists straight, and pull your shoulder blades back and down.",
+      "Have a spotter help you lift the bar out, and hold it over your shoulders with straight arms.",
+      "Breathe in and lower the bar under control to your lower chest, elbows about 45 to 60 degrees from your body.",
+      "Touch lightly, then press the bar back up over your shoulders, breathing out.",
+      "Rack the bar before you sit up. Use a spotter or safety arms, because you cannot easily roll the bar off on a decline."
+    ],
+    "advanced": [
+      "The mid and lower chest fibers (the sternocostal head of the pectoralis major) bring the upper arms across and slightly down toward the body, which matches the direction of a decline press.",
+      "The arms press at a lower angle relative to the torso than on a flat bench, so the front delts have less to do.",
+      "The bar still travels straight up against gravity. Because the torso is tilted, it touches lower on the chest than on a flat bench, and the path is often a little shorter.",
+      "A steeper decline is not needed: about 15 degrees is the angle used in the study cited here. With your head lower than your hips, sit up slowly after the set."
+    ]
+  },
+  "muscles": {
+    "primary": ["pectoralis-major-sternocostal"],
+    "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-middle", "rhomboids", "latissimus-dorsi", "wrist-flexors"]
+  },
+  "variations": [
+    {
+      "id": "decline",
+      "label": "Decline (about 15°)",
+      "group": "Bench angle",
+      "emphasis": {
+        "primary": ["pectoralis-major-sternocostal"],
+        "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
+      },
+      "explanation": "The front delts do less than on a flat bench, while the mid and lower chest works about as hard.",
+      "evidence": "moderate",
+      "evidenceNote": "One EMG study of 10 competitive bodybuilders found similar mid-chest activity on a 15-degree decline and a flat bench, with less front-delt activity on the decline. No long-term growth data.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E (2020). Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders. Eur J Sport Sci 20(5):571-579.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/"
+        }
+      ],
+      "animation": { "start": "decline-barbell-bench-press/start", "end": "decline-barbell-bench-press/end" }
+    },
+    {
+      "id": "flat",
+      "label": "Flat (compared with the bench press)",
+      "group": "Bench angle",
+      "emphasis": {
+        "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+        "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
+      },
+      "shift": { "more": ["deltoid-anterior"], "less": [] },
+      "explanation": "A flat bench trains the mid and lower chest just as well and asks more of the front delts, so the decline is an option, not a must.",
+      "evidence": "moderate",
+      "evidenceNote": "Same EMG study: mid-chest activity was similar on both benches and front-delt activity was higher on the flat bench. The idea that only a decline builds the lower chest is not supported.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E (2020). Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders. Eur J Sport Sci 20(5):571-579.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/"
+        }
+      ],
+      "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
+    },
+    {
+      "id": "medium-grip",
+      "label": "Medium grip",
+      "group": "Grip width",
+      "emphasis": {
+        "primary": ["pectoralis-major-sternocostal"],
+        "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
+      },
+      "explanation": "About one and a half times shoulder-width: the chest leads and the triceps assist. A good default.",
+      "evidence": "limited",
+      "evidenceNote": "Based on flat bench press research and standard pressing anatomy; grip width has hardly been studied on a decline bench.",
+      "animation": { "start": "decline-barbell-bench-press/var-medium-grip-start", "end": "decline-barbell-bench-press/var-medium-grip-end" }
+    },
+    {
+      "id": "close-grip",
+      "label": "Close grip (about shoulder-width)",
+      "group": "Grip width",
+      "emphasis": {
+        "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+        "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"]
+      },
+      "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
+      "explanation": "A narrower grip bends the elbows more, so the triceps do a bigger share of the work.",
+      "evidence": "limited",
+      "evidenceNote": "Flat bench studies find more triceps activity with a closer grip. The same mechanics apply here, but it has not been tested on a decline.",
+      "animation": { "start": "decline-barbell-bench-press/var-close-grip-start", "end": "decline-barbell-bench-press/var-close-grip-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-flared",
+      "title": "Flaring the elbows out to 90°",
+      "joint": "shoulder",
+      "whyRisky": "With the upper arms straight out to the sides, the bar comes down high, near the neck, and the shoulders are stretched wide at the bottom of the rep.",
+      "fix": "Angle your elbows about 45 to 60 degrees from your torso and lower the bar to your lower chest.",
+      "figureWrong": "decline-barbell-bench-press/elbows-flared-wrong",
+      "figureRight": "decline-barbell-bench-press/elbows-flared-right"
+    },
+    {
+      "id": "wrists-bent-back",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "When the wrists bend far back, the bar sits behind the forearms and levers the wrists backward instead of resting over the forearm bones.",
+      "fix": "Set the bar low in your palms, over your forearms, and keep your wrists nearly straight.",
+      "figureWrong": "decline-barbell-bench-press/wrists-bent-back-wrong",
+      "figureRight": "decline-barbell-bench-press/wrists-bent-back-right"
+    }
+  ],
+  "cues": {
+    "back": ["Feet hooked securely before you lie back.", "Hips and upper back stay on the bench."],
+    "shoulders": ["Shoulder blades back and down before you unrack.", "Elbows about 45 to 60 degrees from your sides."],
+    "knees": [],
+    "other": ["Lower to the lower chest, under control.", "Use a spotter or safety arms."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "decline-barbell-bench-press/start", "end": "decline-barbell-bench-press/end", "phases": "lower-first" }
+  },
+  "detailRegion": "chest"
+}

@@ -27,7 +27,7 @@
   "muscles": {
     "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"],
     "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
-    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "trapezius-middle", "rhomboids", "wrist-flexors"]
+    "stabilizers": ["supraspinatus", "infraspinatus", "teres-minor", "subscapularis", "serratus-anterior", "trapezius-middle", "rhomboids", "wrist-flexors"]
   },
   "variations": [
     {
@@ -37,7 +37,7 @@
       "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Around 30 degrees works the upper chest hard while the mid chest still helps a good deal.",
       "evidence": "moderate",
-      "evidenceNote": "EMG studies with a barbell: one found upper-chest activity highest at 30 degrees, another found it highest near 44 degrees. Both found the mid chest working less as the bench gets steeper. These are short-term measures; growth studies comparing angles are few.",
+      "evidenceNote": "Barbell studies: one EMG study found upper-chest activity highest at 30 degrees, another near 44 degrees. In an 8-week trial in 47 untrained men, incline pressing grew the chest more than flat pressing at one of three measured sites, near the second rib space. A short study with one session a week. Not tested here with dumbbells.",
       "sources": [
         {
           "citation": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM (2020). Effect of five bench inclinations on the electromyographic activity of the pectoralis major, anterior deltoid, and triceps brachii during the bench press exercise. Int J Environ Res Public Health 17(19):7339.",
@@ -46,6 +46,10 @@
         {
           "citation": "Trebs AA, Brandenburg JP, Pitney WA (2010). An electromyography analysis of 3 muscles surrounding the shoulder joint during the performance of a chest press exercise at several angles. J Strength Cond Res 24(7):1925-1930.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20512064/"
+        },
+        {
+          "citation": "Chaves SFN, Rocha-Júnior VA, Encarnação IGA, et al. (2020). Effects of horizontal and incline bench press on neuromuscular adaptations in untrained young men. Int J Exerc Sci 13(6):859-872.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32922646/"
         }
       ],
       "animation": { "start": "incline-dumbbell-press/var-low-incline-start", "end": "incline-dumbbell-press/var-low-incline-end" }
@@ -54,7 +58,8 @@
       "id": "steep-incline",
       "label": "Steep incline (45–60°)",
       "group": "Bench angle",
-      "emphasis": { "primary": ["deltoid-anterior", "pectoralis-major-clavicular"], "secondary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal", "deltoid-anterior"], "secondary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["deltoid-anterior"], "less": ["pectoralis-major-sternocostal"] },
       "explanation": "A steeper bench makes the front delts take over more of the work while the mid chest does less.",
       "evidence": "moderate",
       "evidenceNote": "Two EMG studies agree that front-delt activity rises and mid-chest activity falls as the bench gets steeper; one found front-delt activity highest at 60 degrees. Short-term measures with a barbell, not long-term growth data.",
@@ -84,7 +89,7 @@
       "id": "neutral-grip",
       "label": "Palms facing each other",
       "group": "Grip",
-      "emphasis": { "primary": ["pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "pectoralis-major-sternocostal"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Turning the palms in brings the elbows closer to your sides. Many lifters find it easier on the shoulders; the front delts and triceps may do a little more.",
       "evidence": "anecdotal",
       "evidenceNote": "The comfort benefit and the shift toward the front delts and triceps come from coaching experience and comparison with close-grip pressing; not compared directly.",
@@ -96,7 +101,7 @@
       "id": "elbows-flared",
       "title": "Flaring the elbows out to 90°",
       "joint": "shoulder",
-      "whyRisky": "With the upper arms straight out to the sides at the bottom, the front of the shoulder is pushed into a strained position under load.",
+      "whyRisky": "With the upper arms straight out to the sides, the shoulders work in a wide position that many lifters find less comfortable at the bottom, and the dumbbells are harder to keep over your elbows.",
       "fix": "Keep your elbows about 45 to 60 degrees from your torso and slightly in front of your body, with your forearms vertical under the dumbbells.",
       "figureWrong": "incline-dumbbell-press/elbows-flared-wrong",
       "figureRight": "incline-dumbbell-press/elbows-flared-right"

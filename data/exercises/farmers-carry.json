@@ -1,0 +1,93 @@
+{
+  "id": "farmers-carry",
+  "name": "Farmer's carry",
+  "aliases": ["farmer's walk", "farmers walk", "farmers carry", "farmer carry", "farmer walk", "loaded carry", "dumbbell carry", "suitcase carry", "suitcase walk", "one-arm carry"],
+  "family": "carry",
+  "equipment": ["dumbbell", "kettlebell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Pick up a heavy weight in each hand and walk with short steps, standing tall. The forearms hold the grip, the upper traps hold up the shoulders, and the trunk keeps you upright while you move.",
+  "steps": {
+    "beginner": [
+      "Stand between two heavy dumbbells or kettlebells. Bend your hips and knees, grip the middle of each handle and stand up with a flat back.",
+      "Let your arms hang straight at your sides, palms facing your thighs, and squeeze the handles hard.",
+      "Stand tall: ribs over your hips, shoulders level, eyes ahead.",
+      "Walk with short, even steps. Keep the weights still beside you.",
+      "Breathe steadily while you keep your abs braced.",
+      "Walk a set distance or time, such as 20 to 40 meters, and stop while you can still hold your posture.",
+      "Bend your hips and knees to set the weights down with control."
+    ],
+    "advanced": [
+      "The finger flexors keep the hand closed around the handle the whole way, so grip is often what ends the set. In the app they are shown with the wrist flexors.",
+      "The weights pull the shoulder blades down. The upper traps hold them up without moving them, with help from the middle traps and rhomboids.",
+      "At each step you stand on one leg, so the hip abductors (gluteus medius and minimus) keep the pelvis level.",
+      "Thicker handles are harder to hold. Straps take the grip out of the exercise, so use them only when grip is not what you want to train."
+    ]
+  },
+  "muscles": {
+    "primary": ["wrist-flexors", "trapezius-upper"],
+    "secondary": ["trapezius-middle", "external-oblique", "internal-oblique", "quadratus-lumborum", "erector-spinae", "gluteus-medius"],
+    "stabilizers": ["rhomboids", "rectus-abdominis", "transversus-abdominis", "multifidus", "gluteus-minimus", "deltoid-lateral", "supraspinatus"]
+  },
+  "variations": [
+    {
+      "id": "two-hand",
+      "label": "Two hands (a weight on each side)",
+      "group": "Load",
+      "emphasis": { "primary": ["wrist-flexors", "trapezius-upper"], "secondary": ["trapezius-middle", "external-oblique", "internal-oblique", "quadratus-lumborum", "erector-spinae", "gluteus-medius"] },
+      "explanation": "The weights balance each other, so you can carry more in total. Grip and upper traps do most of the holding, and the trunk works to stay stiff.",
+      "evidence": "limited",
+      "evidenceNote": "The roles follow from anatomy and from where the weights hang. Lab studies of loaded carries are few and very small.",
+      "animation": { "start": "farmers-carry/start", "end": "farmers-carry/end", "mid": "farmers-carry/mid" }
+    },
+    {
+      "id": "one-hand",
+      "label": "One hand (suitcase carry)",
+      "group": "Load",
+      "emphasis": { "primary": ["wrist-flexors", "trapezius-upper", "external-oblique", "internal-oblique", "quadratus-lumborum"], "secondary": ["trapezius-middle", "erector-spinae", "gluteus-medius"] },
+      "shift": { "more": ["external-oblique", "internal-oblique", "quadratus-lumborum"], "less": [] },
+      "explanation": "With a weight on one side only, your trunk has to stop you from bending toward it. The obliques and quadratus lumborum on the free side do much of that work. Do both sides.",
+      "evidence": "moderate",
+      "evidenceNote": "The sideways pull is basic mechanics. In one lab study of 6 people, 30 kg in one hand loaded the lower back more than 30 kg in each hand. That study estimated spine load, not muscle growth.",
+      "sources": [
+        {
+          "citation": "McGill SM, Marshall L, Andersen J (2013). Low back loads while walking and carrying: comparing the load carried in one hand or in both hands. Ergonomics 56(2):293-302.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23384188/"
+        }
+      ],
+      "animation": { "start": "farmers-carry/var-one-hand-start", "end": "farmers-carry/var-one-hand-end", "mid": "farmers-carry/var-one-hand-mid" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-to-the-side",
+      "title": "Leaning to the side",
+      "joint": "back",
+      "whyRisky": "Bending toward a one-sided weight lets it hang on a bent spine, and leaning away uses body weight to balance it. Either way the side muscles of the trunk do less of the holding.",
+      "fix": "Stand tall with your shoulders level and your ribs over your hips. If you cannot stay straight, use a lighter weight.",
+      "figureWrong": "farmers-carry/leaning-to-the-side-wrong",
+      "figureRight": "farmers-carry/leaning-to-the-side-right"
+    },
+    {
+      "id": "shoulders-slumping",
+      "title": "Letting the shoulders slump forward",
+      "joint": "shoulder",
+      "whyRisky": "When the upper back rounds, the weights swing in front of the body. The upper back and the lower back then have to hold a longer lever with every step.",
+      "fix": "Lift your chest, look ahead and keep the weights beside your thighs. Shorten the walk if your posture fades.",
+      "figureWrong": "farmers-carry/shoulders-slumping-wrong",
+      "figureRight": "farmers-carry/shoulders-slumping-right",
+      "focus": ["shoulderR", "thorax"]
+    }
+  ],
+  "cues": {
+    "back": ["Ribs over your hips, shoulders level."],
+    "shoulders": ["Keep the weights beside your thighs, not in front."],
+    "knees": [],
+    "other": ["Squeeze the handles hard.", "Short, even steps.", "Keep breathing as you walk."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "farmers-carry/start", "end": "farmers-carry/end", "mid": "farmers-carry/mid", "phases": "trunk-hold" }
+  },
+  "detailRegion": "forearm"
+}

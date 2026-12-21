@@ -18,22 +18,22 @@
     ],
     "advanced": [
       "The elbow flexors are the biceps (both heads), the brachialis and the brachioradialis. With the palms up, the biceps works at its best leverage; turning the palms down wraps its tendon around the radius and shifts work to the brachialis and brachioradialis.",
-      "The load feels heaviest when your forearms are level with the floor, because that is where the bar is farthest from your elbow. At the very top and bottom the bar sits almost under the elbow and the effort drops.",
+      "The load feels heaviest when your forearms are level with the floor, because that is where the bar is farthest from your elbow. At the very top and bottom the bar sits almost directly above or below the elbow, and the effort drops.",
       "A little forward elbow travel at the top keeps tension on the biceps. A lot of it turns the curl into a front-raise for the front delts.",
       "Slowing the lowering phase is an easy way to make a light bar harder without adding weight."
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
-    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae"]
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae", "wrist-extensors"]
   },
   "variations": [
     {
       "id": "palms-up",
       "label": "Palms up (straight bar)",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Palms facing up gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
@@ -44,27 +44,48 @@
       "id": "ez-bar",
       "label": "EZ bar (palms angled)",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "The angled grip is often more comfortable for the wrists and elbows; the biceps still does most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Differences in muscle emphasis between a straight bar and an EZ bar appear small; the comfort benefit is mainly reported by lifters.",
+      "evidenceNote": "One EMG study of 12 people found only small differences between a straight bar and an EZ bar and called the choice a matter of comfort. No growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A (2018). Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl. PeerJ 6:e5165.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/"
+        }
+      ],
       "animation": { "start": "barbell-curl/var-ez-bar-start", "mid": "barbell-curl/var-ez-bar-mid", "end": "barbell-curl/var-ez-bar-end" }
     },
     {
       "id": "palms-down",
       "label": "Palms down (reverse curl)",
       "group": "Grip",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head", "wrist-extensors"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "shift": { "more": ["wrist-extensors"], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "With the palms down the biceps loses leverage, so the brachialis and brachioradialis take over and you will lift noticeably less.",
       "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "evidenceNote": "EMG studies agree that the biceps is less active with the palms down. They do not agree that the brachioradialis becomes more active; its larger share comes mainly from the biceps doing less. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Chen Y, Shen P, Dong G, Zou M, Huang S, Zhang Z, Liu C, Shi Z (2026). Effects of elbow angle and forearm rotation on elbow flexion torque and elbow-flexor surface electromyographic amplitudes. Front Physiol 17:1741384.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43053970/"
+        }
+      ],
       "animation": { "start": "barbell-curl/var-palms-down-start", "end": "barbell-curl/var-palms-down-end" }
     },
     {
       "id": "close-grip",
       "label": "Close grip (hands inside the shoulders)",
       "group": "Grip width",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Lifters often say a close grip works the outer (long) head more. It is a plausible idea from shoulder position, but the effect, if any, is small and not established.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching claim; a reliable difference between the biceps heads with grip width has not been shown.",
@@ -74,7 +95,7 @@
       "id": "wide-grip",
       "label": "Wide grip (hands outside the shoulders)",
       "group": "Grip width",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Lifters often say a wide grip works the inner (short) head more. As with the close grip, the effect is not established; choose the width that is comfortable for your wrists and elbows.",
       "evidence": "anecdotal",
       "evidenceNote": "Coaching claim; a reliable difference between the biceps heads with grip width has not been shown.",
@@ -95,7 +116,7 @@
       "id": "wrists-bent-back",
       "title": "Letting the wrists bend back",
       "joint": "wrist",
-      "whyRisky": "When the hands tip back under the bar, the wrist and the tendons on the palm side of the forearm take strain that should be handled by the elbow flexors.",
+      "whyRisky": "When the hands tip back under the bar, the weight sits farther from the wrist joint, so the wrist and the forearm muscles on the palm side have to work harder to hold it.",
       "fix": "Keep your wrists straight, knuckles in line with your forearms. If a straight bar bothers your wrists, try an EZ bar or dumbbells.",
       "figureWrong": "barbell-curl/wrists-bent-back-wrong",
       "figureRight": "barbell-curl/wrists-bent-back-right"

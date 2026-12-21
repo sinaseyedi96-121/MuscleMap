@@ -21,12 +21,12 @@
       "Keeping the hips straight is the key: the hamstrings then have to hold the hips and bend against the knees at the same time. Bending at the hips shortens the lever and makes the exercise easier.",
       "The load rises the further you lean, so most people can only control the first part of the range at first. A band attached high behind you, or a partial range, lets you build up.",
       "The calves (gastrocnemius) also help bend the knee, and the glutes hold the hips straight.",
-      "The hamstrings do their work while they lengthen under a heavy load, close to their longest position near the bottom of the lowering."
+      "The hamstrings work while they lengthen under a heavy load, but because the hips stay straight they are not at their longest. In a 12-week study, curls with the hips bent grew the hamstrings more overall, while Nordic curls did more for the knee benders that do not straighten the hip, such as the short head. A hip hinge or a seated leg curl fills that gap."
     ]
   },
   "muscles": {
     "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"],
-    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"],
+    "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"],
     "stabilizers": ["gluteus-maximus", "erector-spinae", "rectus-abdominis"]
   },
   "variations": [
@@ -34,17 +34,23 @@
       "id": "full",
       "label": "Full range, unassisted",
       "group": "Assistance",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
       "explanation": "Lowering all the way to the floor with no help is the hardest version.",
       "evidence": "strong",
-      "evidenceNote": "Simple mechanics: the further you lean, the longer the lever the hamstrings must resist. The muscles are the same in every version.",
+      "evidenceNote": "Simple mechanics: the further you lean, the longer the lever the hamstrings must resist. The muscles are the same in every version. In a 12-week MRI study, Nordic training grew the hamstrings, but less than curls done with the hips bent.",
+      "sources": [
+        {
+          "citation": "Maeo S, Balshaw TG, Nin DZ, Mc Dermott EJ, Osborne T, Cooper NB, Massey GJ, Kong PW, Pain MTG, Folland JP (2024). Hamstrings hypertrophy is specific to the training exercise: Nordic hamstring versus lengthened state eccentric training. Med Sci Sports Exerc 56(10):1893-1905.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38857522/"
+        }
+      ],
       "animation": { "start": "nordic-hamstring-curl/start", "end": "nordic-hamstring-curl/end" }
     },
     {
       "id": "band-assisted",
       "label": "Band-assisted",
       "group": "Assistance",
-      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "emphasis": { "primary": ["biceps-femoris-long-head", "biceps-femoris-short-head", "semitendinosus", "semimembranosus"], "secondary": ["gastrocnemius-medial", "gastrocnemius-lateral", "gracilis", "sartorius"] },
       "explanation": "A band attached high behind you and looped around your chest takes part of your weight, so you can control a longer range.",
       "evidence": "strong",
       "evidenceNote": "Simple mechanics: the band supports part of the body's weight. The muscles are the same in every version.",

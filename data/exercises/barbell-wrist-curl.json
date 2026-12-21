@@ -1,7 +1,7 @@
 {
   "id": "barbell-wrist-curl",
   "name": "Barbell wrist curl",
-  "aliases": ["wrist curl", "seated wrist curl", "forearm curl", "reverse wrist curl", "wrist flexion curl"],
+  "aliases": ["wrist curl", "seated wrist curl", "forearm curl", "wrist flexion curl"],
   "family": "wrist-curl",
   "equipment": ["barbell"],
   "region": "arms",
@@ -41,10 +41,10 @@
     },
     {
       "id": "palms-down",
-      "label": "Palms down (reverse wrist curl)",
+      "label": "Palms down (reverse wrist curl, a different movement)",
       "group": "Grip",
       "emphasis": { "primary": ["wrist-extensors"], "secondary": ["wrist-flexors"] },
-      "explanation": "With the palms down, the extensors on the back of the forearm lift the bar; the flexors still grip it. Use much less weight.",
+      "explanation": "This is a different movement: with the palms down, the extensors on the back of the forearm lift the bar, and the flexors only grip it. Use much less weight.",
       "evidence": "strong",
       "evidenceNote": "Basic anatomy: the wrist extensors pull the hand back (wrist extension).",
       "animation": { "start": "barbell-wrist-curl/var-palms-down-start", "end": "barbell-wrist-curl/var-palms-down-end" }

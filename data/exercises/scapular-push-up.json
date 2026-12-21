@@ -1,0 +1,128 @@
+{
+  "id": "scapular-push-up",
+  "name": "Scapular push-up",
+  "aliases": ["scap push-up", "scapula push-up", "scapular pushup", "serratus push-up", "push-up plus", "serratus anterior exercise", "scapular protraction"],
+  "family": "push-up",
+  "equipment": ["bodyweight"],
+  "region": "chest",
+  "difficulty": 1,
+  "summary": "Hold the top of a push-up with straight arms and move only your shoulder blades: let your chest sink, then push the floor away. It trains the serratus anterior on the side of your ribs.",
+  "steps": {
+    "beginner": [
+      "Start at the top of a push-up: hands under your shoulders, arms straight, body in one line from head to heels.",
+      "Keep your elbows straight and let your chest sink a few centimeters as your shoulder blades slide together.",
+      "Breathe out and push the floor away until your shoulder blades spread apart and your upper back rises.",
+      "Hold the top for a second, then sink back slowly.",
+      "Keep your hips still. The movement is small."
+    ],
+    "advanced": [
+      "The serratus anterior runs from the side of the ribs to the inner edge of the shoulder blade and pulls the blade forward around the rib cage (protraction). The pectoralis minor assists.",
+      "Because the elbows stay straight, the chest and triceps mostly hold the position instead of moving the body.",
+      "On the way down the serratus anterior lengthens under control. If you drop between your shoulders, it does little of that work.",
+      "The extra push at the top of a push-up is the same action. Coaches and researchers call that version the push-up plus."
+    ]
+  },
+  "muscles": {
+    "primary": ["serratus-anterior"],
+    "secondary": ["pectoralis-minor"],
+    "stabilizers": [
+      "pectoralis-major-sternocostal",
+      "pectoralis-major-clavicular",
+      "deltoid-anterior",
+      "triceps-lateral-head",
+      "triceps-medial-head",
+      "triceps-long-head",
+      "trapezius-lower",
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis",
+      "rectus-abdominis",
+      "external-oblique",
+      "transversus-abdominis",
+      "gluteus-maximus"
+    ]
+  },
+  "variations": [
+    {
+      "id": "on-toes",
+      "label": "On the toes",
+      "group": "Version",
+      "emphasis": { "primary": ["serratus-anterior"], "secondary": ["pectoralis-minor"] },
+      "explanation": "The standard version: only the shoulder blades move, and your trunk works to hold a straight line.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the serratus anterior pulls the shoulder blade forward around the ribs, which is the whole movement here.",
+      "animation": { "start": "scapular-push-up/start", "end": "scapular-push-up/end" }
+    },
+    {
+      "id": "knees",
+      "label": "On the knees",
+      "group": "Version",
+      "emphasis": { "primary": ["serratus-anterior"], "secondary": ["pectoralis-minor"] },
+      "explanation": "Resting on your knees puts less weight on your hands, so it is easier to learn. The target muscle stays the same.",
+      "evidence": "moderate",
+      "evidenceNote": "In an EMG study of 19 young women, this movement on the knees gave serratus activity similar to a full knee push-up plus. The study did not compare it with the version on the toes.",
+      "sources": [
+        {
+          "citation": "Horsak B, Kiener M, Pötzelsberger A, Siragy T (2017). Serratus anterior and trapezius muscle activity during knee push-up plus and knee-plus exercises performed on a stable, an unstable surface and during sling-suspension. Phys Ther Sport 23:86-92.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27693098/"
+        }
+      ],
+      "animation": { "start": "scapular-push-up/var-knees-start", "end": "scapular-push-up/var-knees-end" }
+    },
+    {
+      "id": "push-up-plus",
+      "label": "Push-up plus",
+      "group": "Version",
+      "emphasis": {
+        "primary": ["serratus-anterior", "pectoralis-major-sternocostal", "pectoralis-major-clavicular"],
+        "secondary": ["pectoralis-minor", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
+      },
+      "shift": {
+        "more": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+        "less": []
+      },
+      "explanation": "Do a full push-up, then add the extra push at the top. The chest, front delts and triceps now move your body too.",
+      "evidence": "moderate",
+      "evidenceNote": "In an EMG study of 12 people, holding the extra push at the top raised upper serratus activity compared with the way up of a push-up. The chest and triceps work follows from the full push-up.",
+      "sources": [
+        {
+          "citation": "Park SY, Yoo WG (2011). Differential activation of parts of the serratus anterior muscle during push-up variations on stable and unstable bases of support. J Electromyogr Kinesiol 21(5):861-867.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21807535/"
+        }
+      ],
+      "animation": { "start": "scapular-push-up/var-push-up-plus-start", "mid": "scapular-push-up/var-push-up-plus-mid", "end": "scapular-push-up/var-push-up-plus-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-bending",
+      "title": "Bending the elbows",
+      "joint": "elbow",
+      "whyRisky": "Bending the elbows turns the rep into a small push-up, so the chest and triceps move you and the shoulder blades hardly slide.",
+      "fix": "Keep your elbows straight but not jammed, and think of moving your chest between your shoulders.",
+      "figureWrong": "scapular-push-up/elbows-bending-wrong",
+      "figureRight": "scapular-push-up/elbows-bending-right"
+    },
+    {
+      "id": "hips-sagging",
+      "title": "Letting the hips sag",
+      "joint": "back",
+      "whyRisky": "When the hips drop, the lower back arches and carries the position instead of the abs, and it gets harder to feel the shoulder blades move.",
+      "fix": "Squeeze your glutes and brace your abs so your body stays in one line. Go to your knees if you cannot hold it.",
+      "figureWrong": "scapular-push-up/hips-sagging-wrong",
+      "figureRight": "scapular-push-up/hips-sagging-right"
+    }
+  ],
+  "cues": {
+    "back": ["One straight line from head to heels; hips do not move."],
+    "shoulders": ["Push the floor away at the top.", "Shoulders away from your ears."],
+    "knees": [],
+    "other": ["Elbows stay straight.", "Small, slow movement."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "scapular-push-up/start", "end": "scapular-push-up/end", "phases": "lift-first" }
+  },
+  "detailRegion": "chest"
+}

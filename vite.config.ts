@@ -7,8 +7,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     // The main chunk carries every exercise file (needed at once for search and the body map):
-    // about 860 kB, 220 kB gzipped, for 84 exercises. Anatomy SVGs and pose figures are split out and lazy-loaded.
-    chunkSizeWarningLimit: 1100,
+    // about 1.3 MB, 320 kB gzipped, for 102 exercises. Anatomy SVGs and pose figures are split out and lazy-loaded.
+    chunkSizeWarningLimit: 1500,
   },
   test: {
     environment: 'node',

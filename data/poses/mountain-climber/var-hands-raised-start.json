@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "note": "Hands on a flat bench: right knee toward the chest, body in a straight, steeper line.",
+  "joints": {
+    "head": [-0.9, 126.4, 96], "neck": [-0.9, 113.3, 83.7], "thorax": [-0.9, 97.2, 67.3], "lumbar": [-0.9, 85.7, 54.7], "pelvis": [-0.9, 74.9, 44.3],
+    "shoulderR": [-19.4, 107.2, 82.7], "elbowR": [-19.2, 74.3, 80.3], "wristR": [-19, 48.5, 83.7], "handR": [-18.3, 47.8, 91.1],
+    "hipR": [-9.9, 74.9, 44.3], "kneeR": [-11.1, 51.5, 81.5], "ankleR": [-9, 20, 52.3], "toeR": [-9, 4.4, 64],
+    "shoulderL": [17.6, 107.2, 82.7], "elbowL": [17.4, 74.3, 80.3], "wristL": [17.2, 48.5, 83.7], "handL": [16.5, 47.8, 91.1],
+    "hipL": [8.1, 74.9, 44.3], "kneeL": [9.6, 43.3, 13.7], "ankleL": [11.1, 12.4, -16.2], "toeL": [11, 1.5, 0]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [0.1, -10, -1] },
+  "props": [
+    { "type": "pad", "from": [-55, 38, 89.7], "to": [55, 38, 89.7], "thickness": 8, "width": 28 },
+    { "type": "frame", "from": [-42, 34, 89.7], "to": [-42, 0, 89.7], "width": 4 },
+    { "type": "frame", "from": [42, 34, 89.7], "to": [42, 0, 89.7], "width": 4 }
+  ]
+}

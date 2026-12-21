@@ -1,0 +1,15 @@
+{
+  "view": "side",
+  "note": "Bar just off the floor: hips already high, legs nearly straight, torso close to level.",
+  "joints": {
+    "head": [0, 106.3, 30.2], "neck": [0, 95, 16.1], "thorax": [0, 85.5, -4.8], "lumbar": [0, 80, -20.9], "pelvis": [0, 74.4, -34.8],
+    "shoulderR": [-18.8, 92, 12], "elbowR": [-18.8, 59.7, 5.4], "wristR": [-17, 33.8, 6], "handR": [-16.5, 26.3, 6.2],
+    "hipR": [-9, 74.4, -34.8], "kneeR": [-31.5, 48.9, -6.9], "ankleR": [-38, 7, 0], "toeR": [-49.8, 3, 15],
+    "shoulderL": [18.8, 92, 12], "elbowL": [18.8, 59.7, 5.4], "wristL": [17, 33.8, 6], "handL": [16.5, 26.3, 6.2],
+    "hipL": [9, 74.4, -34.8], "kneeL": [31.5, 48.9, -6.9], "ankleL": [38, 7, 0], "toeL": [49.8, 3, 15]
+  },
+  "palms": { "R": [0, -0.2, -10], "L": [0, -0.2, -10] },
+  "props": [
+    { "type": "barbell", "at": { "mid": ["wristR", "handR", "wristL", "handL"], "dy": -3 }, "plates": "large" }
+  ]
+}

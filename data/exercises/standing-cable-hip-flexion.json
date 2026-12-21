@@ -1,0 +1,107 @@
+{
+  "id": "standing-cable-hip-flexion",
+  "name": "Standing cable hip flexion",
+  "aliases": ["cable hip flexion", "cable knee raise", "cable knee drive", "standing cable knee raise", "hip flexor cable raise", "cable hip flexor exercise", "psoas exercise", "iliopsoas exercise"],
+  "family": "hip-flexion",
+  "equipment": ["cable"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Strap a low cable to one ankle, face away from the machine and lift your knee to hip height. It trains the hip flexors, mainly the iliopsoas, one leg at a time.",
+  "steps": {
+    "beginner": [
+      "Attach an ankle strap to a low pulley and fasten it around your right ankle.",
+      "Face away from the machine and step forward until the cable is tight with your right leg slightly behind you.",
+      "Stand tall on your left leg with a soft knee. Hold on to a post or the machine frame and brace your abs.",
+      "Breathe out and lift your right knee forward and up to about hip height, letting the knee bend.",
+      "Pause briefly without leaning back.",
+      "Let the leg return slowly until it is slightly behind you, breathing in. Finish the set, then switch legs."
+    ],
+    "advanced": [
+      "Lifting the thigh toward the trunk is hip flexion. The iliopsoas (the psoas and iliacus together) is the strongest hip flexor, and the rectus femoris, sartorius, tensor fasciae latae and pectineus help.",
+      "EMG studies of related exercises suggest that the iliopsoas becomes more active once the hip is bent 30 to 60 degrees, so do not cut the top of the lift short.",
+      "The cable pulls backward on the ankle, so the quads also work to stop the knee from bending further. That is one reason the rectus femoris, which crosses both joints, takes part.",
+      "The psoas attaches to the lower spine. Bracing your abs keeps the pelvis still, so the lift comes from the hip and not from arching the back.",
+      "The standing leg works too: its gluteus medius keeps the pelvis level."
+    ]
+  },
+  "muscles": {
+    "primary": ["iliopsoas"],
+    "secondary": ["rectus-femoris", "sartorius", "tensor-fasciae-latae", "pectineus"],
+    "stabilizers": ["rectus-abdominis", "transversus-abdominis", "external-oblique", "gluteus-medius", "gluteus-minimus", "erector-spinae", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"]
+  },
+  "variations": [
+    {
+      "id": "knee-bent",
+      "label": "Knee bending as you lift",
+      "group": "Knee position",
+      "emphasis": { "primary": ["iliopsoas"], "secondary": ["rectus-femoris", "sartorius", "tensor-fasciae-latae", "pectineus"] },
+      "explanation": "The standard version: the knee bends as it rises, which keeps the lever short and lets you lift the thigh to hip height.",
+      "evidence": "moderate",
+      "evidenceNote": "A six-week trial in 33 healthy adults found that heavy hip-flexor training raised hip-flexion strength by 17%. It used elastic bands, not a cable. A review of nine EMG studies found more iliopsoas activity with the hip bent further.",
+      "sources": [
+        {
+          "citation": "Thorborg K, Bandholm T, Zebis M, Andersen LL, Jensen J, Hölmich P (2016). Large strengthening effect of a hip-flexor training programme: a randomized controlled trial. Knee Surg Sports Traumatol Arthrosc 24(7):2346-2352.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25796586/"
+        },
+        {
+          "citation": "Juan J, Leff G, Kevorken K, Jeanfavre M (2024). Hip flexor muscle activation during common rehabilitation and strength exercises. J Clin Med 13(21):6617.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39518756/"
+        }
+      ],
+      "animation": { "start": "standing-cable-hip-flexion/start", "end": "standing-cable-hip-flexion/end" }
+    },
+    {
+      "id": "leg-straight",
+      "label": "Leg straight",
+      "group": "Knee position",
+      "emphasis": { "primary": ["iliopsoas"], "secondary": ["rectus-femoris", "sartorius", "tensor-fasciae-latae", "pectineus"] },
+      "shift": { "more": ["rectus-femoris"], "less": [] },
+      "explanation": "With a straight knee the lever is longer, so use much less weight, and the range is shorter. The rectus femoris probably does more, because it bends the hip and keeps the knee straight at the same time.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from anatomy and mechanics; we found no study that compares the two on a cable.",
+      "animation": { "start": "standing-cable-hip-flexion/var-leg-straight-start", "end": "standing-cable-hip-flexion/var-leg-straight-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-back",
+      "title": "Leaning back to swing the leg up",
+      "joint": "back",
+      "whyRisky": "Throwing the torso back arches the lower back under load and moves the weight with momentum instead of the hip flexors.",
+      "fix": "Stand tall, ribs down, and lift only as high as you can without your torso moving. Use less weight if you have to swing.",
+      "figureWrong": "standing-cable-hip-flexion/leaning-back-wrong",
+      "figureRight": "standing-cable-hip-flexion/leaning-back-right"
+    },
+    {
+      "id": "curling-down",
+      "title": "Curling the chest down to the knee",
+      "joint": "back",
+      "whyRisky": "Rounding the back brings the chest toward the knee, so it feels like a full rep although the hip has bent less.",
+      "fix": "Keep your chest up and bring the knee to you, not your chest to the knee.",
+      "figureWrong": "standing-cable-hip-flexion/curling-down-wrong",
+      "figureRight": "standing-cable-hip-flexion/curling-down-right"
+    },
+    {
+      "id": "hiking-hip",
+      "title": "Hiking the hip and leaning sideways",
+      "joint": "back",
+      "whyRisky": "Lifting one side of the pelvis bends the lower back sideways and lets the side of the trunk do part of the lift.",
+      "fix": "Keep both hip bones level and stand tall over the standing leg. Hold on to something steady and use a lighter weight.",
+      "figureWrong": "standing-cable-hip-flexion/hiking-hip-wrong",
+      "figureRight": "standing-cable-hip-flexion/hiking-hip-right",
+      "focus": ["pelvis", "lumbar"]
+    }
+  ],
+  "cues": {
+    "back": ["Stand tall, ribs down, abs braced."],
+    "shoulders": [],
+    "knees": ["Soft knee on the standing leg."],
+    "other": ["Knee to hip height.", "Hips level.", "Return slowly; do not let the cable pull your leg back."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "standing-cable-hip-flexion/start", "end": "standing-cable-hip-flexion/end", "phases": "lift-first" },
+    "cover": { "pose": "standing-cable-hip-flexion/end", "view": "side" }
+  },
+  "detailRegion": "hip"
+}

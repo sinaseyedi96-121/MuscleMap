@@ -18,14 +18,14 @@
     ],
     "advanced": [
       "The pad fixes the upper arm in front of the body, so you cannot swing or use the shoulders; the elbow flexors do all the lifting.",
-      "Because the arm is angled forward, the load is hardest near the bottom, where the forearm is level with the floor. That is also where the biceps are most stretched, so control this part of the rep.",
+      "Because the arm is angled forward, the load is hardest near the bottom, where the forearm is level with the floor. That is also where the biceps are most stretched, so control this part of the rep. In one 8-week study, training only the bottom half of the curl built more muscle near the elbow than training only the top half.",
       "With the arm in front of the body, the long head of the biceps is shortened at the shoulder, so it is less stretched than in an incline curl. The brachialis works the same in any arm position.",
       "An EZ bar angles the palms slightly inward, which many lifters find easier on the wrists and elbows."
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
     "stabilizers": ["wrist-flexors"]
   },
   "variations": [
@@ -33,7 +33,7 @@
       "id": "palms-up",
       "label": "Palms up",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "Palms facing up (a straight bar, EZ bar or dumbbells) gives the biceps its best leverage, so it does the biggest share of the work.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
@@ -43,10 +43,25 @@
       "id": "neutral",
       "label": "Thumbs up (neutral)",
       "group": "Grip",
-      "emphasis": { "primary": ["brachialis", "brachioradialis"], "secondary": ["biceps-long-head", "biceps-short-head"] },
+      "emphasis": { "primary": ["brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"], "secondary": [] },
+      "shift": { "more": [], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "Dumbbells or a hammer bar with the thumbs up shift more of the work to the brachialis and brachioradialis.",
-      "evidence": "moderate",
-      "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "evidence": "limited",
+      "evidenceNote": "The shift is reasoned from leverage; one curl study found a little less biceps activity than with the palms up. EMG studies do not agree that the brachioradialis works harder this way: it was about as active, or slightly more active, with the palms up. No long-term growth comparison was found.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        },
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Caufriez B, Dugailly PM, Brassinne E, Schuind F (2018). The role of the muscle brachioradialis in elbow flexion: an electromyographic study. J Hand Surg Asian Pac Vol 23(1):102-110.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29409427/"
+        }
+      ],
       "animation": { "start": "preacher-curl/var-neutral-start", "end": "preacher-curl/var-neutral-end" }
     }
   ],
@@ -64,7 +79,7 @@
       "id": "wrists-bent-back",
       "title": "Letting the wrists bend back",
       "joint": "wrist",
-      "whyRisky": "When the hands tip back under the bar, the wrist and the tendons on the palm side of the forearm take strain that should be handled by the elbow flexors.",
+      "whyRisky": "When the hands tip back under the bar, the weight sits farther from the wrist joint, so the wrist and the forearm muscles on the palm side have to work harder to hold it.",
       "fix": "Keep your wrists straight, knuckles in line with your forearms. An EZ bar or dumbbells can be easier on the wrists.",
       "figureWrong": "preacher-curl/wrists-bent-back-wrong",
       "figureRight": "preacher-curl/wrists-bent-back-right"

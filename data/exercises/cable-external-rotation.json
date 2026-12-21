@@ -1,0 +1,125 @@
+{
+  "id": "cable-external-rotation",
+  "name": "Cable external rotation",
+  "aliases": [
+    "external rotation",
+    "shoulder external rotation",
+    "rotator cuff exercise",
+    "cable rotator cuff",
+    "standing external rotation",
+    "side-lying external rotation",
+    "dumbbell external rotation",
+    "infraspinatus exercise"
+  ],
+  "family": "external-rotation",
+  "equipment": ["cable", "dumbbell"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Keep your elbow bent at your side and turn your forearm outward against a light cable. It trains the infraspinatus and teres minor, the rotator cuff muscles that turn the upper arm outward.",
+  "steps": {
+    "beginner": [
+      "Set the pulley at elbow height and stand side-on to it, with the working arm on the far side.",
+      "Hold the handle with your thumb up, bend your elbow to about 90 degrees and keep it close to your side.",
+      "Start with your forearm across your stomach and the cable lightly pulling.",
+      "Breathe out and turn your forearm outward as far as you comfortably can, keeping your elbow in place.",
+      "Pause briefly, then return slowly, breathing in. Finish the set and switch sides."
+    ],
+    "advanced": [
+      "The infraspinatus and teres minor run from the back of the shoulder blade to the outside of the upper arm bone and turn it outward (external rotation). The rear delt helps.",
+      "Bending the elbow to 90 degrees turns the forearm into a lever, so a small weight is already a real load for these muscles.",
+      "A rolled towel between your elbow and your side is a handy reminder to keep the elbow in place.",
+      "The cable pulls sideways, so the load stays on through most of the range. A dumbbell held the same way while standing would pull straight down and would not resist the turn."
+    ]
+  },
+  "muscles": {
+    "primary": ["infraspinatus", "teres-minor"],
+    "secondary": ["deltoid-posterior"],
+    "stabilizers": ["supraspinatus", "subscapularis", "deltoid-lateral", "trapezius-middle", "trapezius-lower", "rhomboids", "wrist-extensors"]
+  },
+  "variations": [
+    {
+      "id": "elbow-at-side",
+      "label": "Standing, elbow at your side",
+      "group": "Arm position",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor"], "secondary": ["deltoid-posterior"] },
+      "explanation": "With the elbow at your side, the arm needs little support, so the outward turn is easy to feel and control.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: these two muscles turn the upper arm outward. An EMG study of seven external rotation exercises measured both of them in this position too.",
+      "sources": [
+        {
+          "citation": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR (2004). Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. J Orthop Sports Phys Ther 34(7):385-394.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+        }
+      ],
+      "animation": { "start": "cable-external-rotation/start", "end": "cable-external-rotation/end" }
+    },
+    {
+      "id": "arm-raised",
+      "label": "Standing, arm raised to 90°",
+      "group": "Arm position",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor"], "secondary": ["deltoid-posterior", "supraspinatus", "deltoid-lateral"] },
+      "shift": { "more": ["deltoid-lateral", "supraspinatus"], "less": [] },
+      "explanation": "With the upper arm held out at shoulder height, the side delt and supraspinatus also have to hold the arm up. It takes more control, so use less weight.",
+      "evidence": "limited",
+      "evidenceNote": "The extra holding work follows from anatomy. An EMG study included a standing version at 90 degrees, but its abstract does not report a direct advantage for it.",
+      "sources": [
+        {
+          "citation": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR (2004). Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. J Orthop Sports Phys Ther 34(7):385-394.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+        }
+      ],
+      "animation": { "start": "cable-external-rotation/var-arm-raised-start", "end": "cable-external-rotation/var-arm-raised-end" }
+    },
+    {
+      "id": "side-lying",
+      "label": "Side-lying with a dumbbell",
+      "group": "Arm position",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor"], "secondary": ["deltoid-posterior"] },
+      "shift": { "more": ["infraspinatus", "teres-minor"], "less": [] },
+      "explanation": "Lying on your side lets a dumbbell resist the turn without a cable. In one study it gave the highest activity of the two target muscles.",
+      "evidence": "moderate",
+      "evidenceNote": "In an EMG study of 10 people, side-lying external rotation gave the highest infraspinatus and teres minor activity of seven exercises. Small sample, short-term measures, no growth data.",
+      "sources": [
+        {
+          "citation": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR (2004). Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. J Orthop Sports Phys Ther 34(7):385-394.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+        }
+      ],
+      "animation": { "start": "cable-external-rotation/var-side-lying-start", "end": "cable-external-rotation/var-side-lying-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbow-drifting",
+      "title": "Letting the elbow drift away from your side",
+      "joint": "shoulder",
+      "whyRisky": "When the elbow swings out, the delts lift the whole arm and the movement stops being a turn of the upper arm, so the rotator cuff gets less of the work.",
+      "fix": "Keep your elbow lightly against your side, or hold a rolled towel there, and turn only the forearm.",
+      "figureWrong": "cable-external-rotation/elbow-drifting-wrong",
+      "figureRight": "cable-external-rotation/elbow-drifting-right",
+      "focus": ["elbowR"]
+    },
+    {
+      "id": "torso-twisting",
+      "title": "Turning the whole body",
+      "joint": "shoulder",
+      "whyRisky": "Twisting the trunk moves the handle without turning the arm at the shoulder, so the target muscles do little. It usually means the weight is too heavy.",
+      "fix": "Keep your chest facing forward and use a weight you can move with your forearm alone.",
+      "figureWrong": "cable-external-rotation/torso-twisting-wrong",
+      "figureRight": "cable-external-rotation/torso-twisting-right",
+      "focus": ["neck", "shoulderR"]
+    }
+  ],
+  "cues": {
+    "back": [],
+    "shoulders": ["Elbow stays in place; the forearm swings like a gate.", "Shoulder down, away from your ear."],
+    "knees": [],
+    "other": ["Go light and move slowly both ways.", "Keep your wrist straight."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "cable-external-rotation/start", "end": "cable-external-rotation/end", "phases": "lift-first" },
+    "cover": { "pose": "cable-external-rotation/end", "view": "back" }
+  },
+  "detailRegion": "shoulder"
+}

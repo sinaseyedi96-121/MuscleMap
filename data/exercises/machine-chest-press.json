@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The chest (both heads of the pectoralis major) brings the upper arms forward and toward the midline, the front delts help raise them forward and the triceps straighten the elbows, as in the bench press.",
-      "Because the machine fixes the path, the stabilizing muscles of the shoulder work less than with a barbell or dumbbells, and you can take sets close to failure safely without a spotter.",
+      "Because the machine fixes the path, you spend less effort steadying the weight than with a barbell or dumbbells, and you can take sets close to failure without a spotter.",
       "Seat height changes the angle of the press relative to your torso: hands level with the mid chest press like a flat bench; a lower seat (hands higher) presses more like an incline.",
       "Many machines have a foot lever or adjustable start position. Set the start so the handles begin just in front of your chest, not far behind it.",
       "Converging machines bring the hands together as you press, adding a little of the fly movement at the end."
@@ -44,7 +44,8 @@
       "id": "seat-low",
       "label": "Seat lower (handles at upper-chest height)",
       "group": "Seat height",
-      "emphasis": { "primary": ["pectoralis-major-clavicular", "deltoid-anterior"], "secondary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-clavicular", "pectoralis-major-sternocostal"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "shift": { "more": ["pectoralis-major-clavicular", "deltoid-anterior"], "less": ["pectoralis-major-sternocostal"] },
       "explanation": "Lowering the seat raises the handles relative to your shoulders, so you press forward and slightly up, more like an incline press: the upper chest and front delts take a bigger share.",
       "evidence": "limited",
       "evidenceNote": "By analogy with incline bench press EMG studies, where the upper chest and front delts work more as the press angle rises. Not tested on machines.",
@@ -64,7 +65,7 @@
       "id": "vertical-handles",
       "label": "Vertical handles (palms facing in)",
       "group": "Grip",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal"], "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Palms facing each other keep the elbows closer to your sides; many people find this more comfortable for the shoulders, and the triceps may help a little more.",
       "evidence": "anecdotal",
       "evidenceNote": "Based on coaching experience and on comparison with close-grip pressing; not compared directly on machines.",

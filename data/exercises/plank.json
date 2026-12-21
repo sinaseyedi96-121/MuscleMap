@@ -43,6 +43,7 @@
       "label": "On the hands, arms straight",
       "group": "Arm support",
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique"], "secondary": ["serratus-anterior", "deltoid-anterior", "transversus-abdominis"] },
+      "shift": { "more": ["serratus-anterior", "deltoid-anterior"], "less": ["rectus-abdominis", "external-oblique"] },
       "explanation": "Holding the top of a push-up raises the shoulders, which makes the hold slightly easier for the abs and asks more of the shoulders and serratus anterior.",
       "evidence": "limited",
       "evidenceNote": "Follows from the body angle and from the shoulder carrying the weight on a straight arm; not compared directly in studies.",

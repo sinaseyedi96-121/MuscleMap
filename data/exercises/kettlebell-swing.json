@@ -51,7 +51,8 @@
       "id": "squat-swing",
       "label": "Squat style (more knee bend)",
       "group": "Swing style",
-      "emphasis": { "primary": ["gluteus-maximus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "adductor-magnus"] },
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "adductor-magnus", "erector-spinae"] },
+      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Bending the knees more at the bottom makes the swing more like a squat: the quads help more and the hamstrings less.",
       "evidence": "moderate",
       "evidenceNote": "The same EMG study found less hamstring activity in the squat-style swing; it did not measure the quads, so their larger role is reasoning from the knee angle.",
@@ -77,10 +78,17 @@
       "id": "one-hand",
       "label": "One hand",
       "group": "Hands",
-      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["external-oblique", "internal-oblique", "erector-spinae"] },
-      "explanation": "Swinging with one hand pulls the body to one side, so the obliques and back muscles work to keep the trunk square. The grip also works harder.",
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus"], "secondary": ["erector-spinae"] },
+      "shift": { "more": ["wrist-flexors"], "less": [] },
+      "explanation": "Swinging with one hand pulls the body to one side, so the upper back muscles opposite the bell work harder to keep you square. The obliques worked about the same in one study. The grip also works harder.",
       "evidence": "limited",
-      "evidenceNote": "The off-center load is simple mechanics; the extra trunk work has not been measured in direct comparisons.",
+      "evidenceNote": "One EMG study of 16 men compared both versions with a 16 kg bell. The upper back muscles worked harder on the side opposite the bell, but external oblique and lower back activity were similar. Short-term measures only.",
+      "sources": [
+        {
+          "citation": "Andersen V, Fimland MS, Gunnarskog A, Jungård GA, Slåttland RA, Vraalsen ØF, Saeterbakken AH (2016). Core muscle activation in one-armed and two-armed kettlebell swing. J Strength Cond Res 30(5):1196-1204.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26473519/"
+        }
+      ],
       "animation": { "start": "kettlebell-swing/var-one-hand-start", "end": "kettlebell-swing/var-one-hand-end" }
     }
   ],

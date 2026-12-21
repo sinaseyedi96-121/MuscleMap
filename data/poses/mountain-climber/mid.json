@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Halfway through the switch: both knees bent, feet off the floor, hands and shoulders still.",
+  "joints": {
+    "head": [-0.9, 76.8, 138.6], "neck": [-0.9, 70, 121.9], "thorax": [-0.9, 63.8, 99.8], "lumbar": [-0.9, 60.8, 83], "pelvis": [-0.9, 57.4, 68.4],
+    "shoulderR": [-19.4, 65.2, 118.1], "elbowR": [-19.2, 32.3, 115.8], "wristR": [-19, 6.5, 119.1], "handR": [-18.3, 5.8, 126.5],
+    "hipR": [-9.9, 57.4, 68.4], "kneeR": [-13.7, 13.8, 63.9], "ankleR": [-10, 28, 23.4], "toeR": [-10, 12.4, 35.1],
+    "shoulderL": [17.6, 65.2, 118.1], "elbowL": [17.4, 32.3, 115.8], "wristL": [17.2, 6.5, 119.1], "handL": [16.5, 5.8, 126.5],
+    "hipL": [8.1, 57.4, 68.4], "kneeL": [15, 14.2, 63.9], "ankleL": [10, 28, 23.4], "toeL": [10, 12.4, 35.1]
+  },
+  "palms": { "R": [-0.1, -10, -1], "L": [0.1, -10, -1] }
+}

@@ -19,7 +19,7 @@
     "advanced": [
       "Lifting the elbows out to the sides is shoulder abduction, done by the side delts with help from the supraspinatus and front delts. As the arms rise, the upper traps and serratus anterior rotate the shoulder blades upward and the upper traps lift them.",
       "The biceps, brachialis and brachioradialis bend the elbows; with a narrow grip they do more of the work.",
-      "In the upright row the upper arm is turned inward while it rises. Combined with a narrow grip and a high pull, this narrows the space at the top of the shoulder, which some people find uncomfortable. A grip at least shoulder-width and a stop at about shoulder height keep it comfortable for most.",
+      "In the upright row the upper arm is turned inward while it rises, and some people find that uncomfortable, especially with a narrow grip and a high pull. A grip at least shoulder-width and a stop at about shoulder height is comfortable for most.",
       "Grip width changes the work: in one EMG study, a wider grip increased side-delt and trap activity and reduced biceps activity.",
       "An EZ bar lets the wrists turn slightly, which many lifters find easier on the wrists."
     ]
@@ -34,9 +34,10 @@
       "id": "narrow-grip",
       "label": "Narrow grip (hands close together)",
       "group": "Grip width",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["deltoid-lateral", "trapezius-upper", "deltoid-anterior", "brachialis"] },
+      "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head", "brachialis", "brachioradialis"] },
+      "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": ["deltoid-lateral", "trapezius-upper"] },
       "explanation": "Hands about half shoulder-width apart: the elbows bend more, so the biceps work harder, and the side delts and traps do relatively less.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study of 16 trained men compared grips of half, one and two times shoulder width: biceps activity was highest with the narrowest grip, and delt and trap activity lowest. Short-term measures, no growth data.",
       "sources": [
         {
@@ -52,7 +53,7 @@
       "group": "Grip width",
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head"] },
       "explanation": "A good default: the side delts and upper traps share the work, and most people find the shoulders comfortable.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "In the same EMG study, side-delt and trap activity rose and biceps activity fell from the narrow to the wider grips. One study, short-term measures.",
       "sources": [
         {
@@ -67,8 +68,9 @@
       "label": "Wide grip (about twice shoulder-width)",
       "group": "Grip width",
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-posterior", "trapezius-middle", "deltoid-anterior"] },
+      "shift": { "more": ["deltoid-lateral", "trapezius-upper"], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "A wide grip makes the lift more like a lateral raise with bent arms: side-delt and trap activity are highest and the biceps help least.",
-      "evidence": "moderate",
+      "evidence": "limited",
       "evidenceNote": "One EMG study of 16 trained men found the highest side-delt, rear-delt and trap activity and the lowest biceps activity with a grip twice shoulder width. Short-term measures, no growth data.",
       "sources": [
         {
@@ -84,7 +86,7 @@
       "id": "pulling-too-high",
       "title": "Pulling the bar up to the chin",
       "joint": "shoulder",
-      "whyRisky": "Pulling the bar to the chin with a narrow grip lifts the elbows well above the shoulders while the upper arms are turned inward, which narrows the space at the top of the shoulder where the rotator cuff tendons run.",
+      "whyRisky": "Pulling the bar to the chin with a narrow grip lifts the elbows well above the shoulders while the upper arms are turned inward, a position many people find uncomfortable. It also bends the wrists sharply.",
       "fix": "Use a grip at least shoulder-width and stop when your upper arms are about level with your shoulders, the bar around your lower chest.",
       "figureWrong": "barbell-upright-row/pulling-too-high-wrong",
       "figureRight": "barbell-upright-row/pulling-too-high-right"

@@ -19,8 +19,8 @@
     "advanced": [
       "The chest brings the upper arms toward each other across the body (horizontal adduction) with the elbow angle fixed, as in the dumbbell fly, so the triceps do not help.",
       "Unlike a dumbbell fly, the machine's cam keeps resistance on the chest when the hands come together, so the inner part of the range is loaded too.",
-      "The start position sets how far the chest is stretched. A little behind the body is enough; going far behind loads the front of the shoulder more than the chest.",
-      "Seat height changes the angle of the arms: hands at chest height line up with the mid chest; a lower seat, with the hands at shoulder height or above, brings in more of the upper chest and the front delts.",
+      "The start position sets how far the chest is stretched. A little behind the body is enough for most people; go further only if your shoulders stay comfortable.",
+      "Seat height changes the angle of the arms. Hands at chest height is a comfortable default; with a lower seat the hands move at shoulder height, and the whole chest still does the work.",
       "Keeping the shoulder blades against the pad stops the shoulders from rolling forward at the end of each rep."
     ]
   },
@@ -44,10 +44,10 @@
       "id": "hands-shoulder-height",
       "label": "Seat lower (hands at shoulder height)",
       "group": "Seat height",
-      "emphasis": { "primary": ["pectoralis-major-clavicular", "deltoid-anterior"], "secondary": ["pectoralis-major-sternocostal"] },
-      "explanation": "With the arms higher, the sweep lines up more with the upper chest fibers and the front delts help more.",
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior"] },
+      "explanation": "With the arms a little higher, they still sweep straight across the body: the whole chest does the work, with help from the front delts.",
       "evidence": "limited",
-      "evidenceNote": "Reasoning from fiber direction and from incline press studies; not tested on the pec deck directly.",
+      "evidenceNote": "Reasoning from the direction of the movement; seat heights on the pec deck have hardly been compared in studies.",
       "animation": { "start": "pec-deck/var-hands-shoulder-height-start", "end": "pec-deck/var-hands-shoulder-height-end" }
     },
     {
@@ -76,7 +76,7 @@
       "id": "start-too-far-back",
       "title": "Starting with the arms far behind the body",
       "joint": "shoulder",
-      "whyRisky": "Setting the start position so the hands begin far behind the body stretches the front of the shoulder under load at the start of every rep, which loads the shoulder joint more than the chest.",
+      "whyRisky": "Setting the start position far behind the body puts the shoulder at the end of its range under load at the start of every rep, which many people find uncomfortable and hard to control.",
       "fix": "Set the machine so your hands start level with your body or slightly behind it, where you feel a comfortable stretch across the chest.",
       "figureWrong": "pec-deck/start-too-far-back-wrong",
       "figureRight": "pec-deck/start-too-far-back-right"

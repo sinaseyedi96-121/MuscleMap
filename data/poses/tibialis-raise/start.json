@@ -1,0 +1,18 @@
+{
+  "view": "side",
+  "note": "Start: hips and back on the wall, legs straight, feet flat about a foot length in front of the wall.",
+  "joints": {
+    "head": [0, 160.1, -0.3], "neck": [0, 142.1, -1], "thorax": [0, 119.1, 0.5], "lumbar": [0, 102.1, -0.3], "pelvis": [0, 87.1, 0],
+    "shoulderR": [-18.8, 137.2, 0.3], "elbowR": [-23.9, 104.7, 2.8], "wristR": [-28, 79.6, 8.3], "handR": [-29.1, 72.3, 9.9],
+    "hipR": [-9, 87.1, 0], "kneeR": [-9.4, 48.6, 21.3], "ankleR": [-9, 7, 32], "toeR": [-10.7, 3, 51],
+    "shoulderL": [18.8, 137.2, 0.3], "elbowL": [23.9, 104.7, 2.8], "wristL": [28, 79.6, 8.3], "handL": [29.1, 72.3, 9.9],
+    "hipL": [9, 87.1, 0], "kneeL": [9.4, 48.6, 21.3], "ankleL": [9, 7, 32], "toeL": [10.7, 3, 51]
+  },
+  "palms": { "R": [9.9, -1.5, 0.3], "L": [-9.9, -1.5, 0.3] },
+  "props": [
+    { "type": "frame", "from": [-44, 0, -14.5], "to": [-44, 186, -14.5], "width": 3 },
+    { "type": "frame", "from": [44, 0, -14.5], "to": [44, 186, -14.5], "width": 3 },
+    { "type": "frame", "from": [-44, 186, -14.5], "to": [44, 186, -14.5], "width": 3 },
+    { "type": "frame", "from": [-44, 1.5, -14.5], "to": [44, 1.5, -14.5], "width": 3 }
+  ]
+}

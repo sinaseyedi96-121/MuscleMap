@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Start: lying flat, arms overhead, legs straight and together.",
+  "joints": {
+    "head": [0, 10.9, -73], "neck": [0, 11, -55], "thorax": [0, 11, -32], "lumbar": [0, 11, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.6, 13.6, -50], "elbowR": [-18.7, 14.8, -83], "wristR": [-18.6, 14.8, -109], "handR": [-18.6, 14.8, -116.5],
+    "hipR": [-9, 11, 0], "kneeR": [-9, 7.9, 43.9], "ankleR": [-9, 4.9, 86.8], "toeR": [-9, 16.4, 102.6],
+    "shoulderL": [18.6, 13.6, -50], "elbowL": [18.7, 14.8, -83], "wristL": [18.6, 14.8, -109], "handL": [18.6, 14.8, -116.5],
+    "hipL": [9, 11, 0], "kneeL": [9, 7.9, 43.9], "ankleL": [9, 4.9, 86.8], "toeL": [9, 16.4, 102.6]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] }
+}

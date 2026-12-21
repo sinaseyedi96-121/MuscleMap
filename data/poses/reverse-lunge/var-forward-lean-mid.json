@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Leaning forward, stepping back.",
+  "joints": {
+    "head": [0, 148.2, 2.9], "neck": [0, 130.6, -1.2], "thorax": [0, 108.7, -8.1], "lumbar": [0, 93.1, -14.9], "pelvis": [0, 79, -20],
+    "shoulderR": [-18.8, 125.6, -1.8], "elbowR": [-23.3, 93.1, -5.6], "wristR": [-24.4, 67.6, -0.8], "handR": [-24.8, 60.2, 0.6],
+    "hipR": [-9, 79, -20], "kneeR": [-11.3, 48.4, 11.5], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 125.6, -1.8], "elbowL": [23.3, 93.1, -5.6], "wristL": [24.4, 67.6, -0.8], "handL": [24.8, 60.2, 0.6],
+    "hipL": [9, 79, -20], "kneeL": [10.5, 36.2, -30], "ankleL": [10, 21.9, -70.5], "toeL": [10, 7, -58]
+  },
+  "palms": { "R": [10, -0.4, 0.1], "L": [-10, -0.4, 0.1] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

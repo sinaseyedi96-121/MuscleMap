@@ -1,0 +1,120 @@
+{
+  "id": "spider-curl",
+  "name": "Spider curl",
+  "aliases": ["spider curls", "prone incline curl", "chest-supported curl", "incline spider curl", "dumbbell spider curl", "prone curl"],
+  "family": "biceps-curl",
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "A curl done lying chest-down on an incline bench with your arms hanging straight down in front of it. The bench supports your trunk, so it is hard to swing the weight.",
+  "steps": {
+    "beginner": [
+      "Set an incline bench to about 45 degrees and pick up a dumbbell in each hand.",
+      "Lie with your chest on the pad and your shoulders just past its top end. Put the balls of your feet on the floor behind you.",
+      "Let your arms hang straight down, palms facing forward.",
+      "Breathe out and curl the dumbbells up. Keep your upper arms hanging straight down.",
+      "Squeeze briefly at the top.",
+      "Lower slowly, breathing in, until your arms are straight again."
+    ],
+    "advanced": [
+      "The upper arms hang in front of the trunk, so the long head of the biceps, which crosses the shoulder, is a little shorter than in a standing or incline curl.",
+      "The load on the elbow is small at the bottom and greatest when the forearms are level with the floor, about halfway up. A preacher curl, with its sloped pad, is hard much earlier in the rep.",
+      "With the chest supported, you cannot lean back to finish a rep. Expect to use less weight than in a standing curl.",
+      "An EZ bar works too. It turns the palms slightly inward, which some lifters find easier on the wrists."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head"],
+    "secondary": ["brachialis", "brachioradialis"],
+    "stabilizers": ["wrist-flexors", "deltoid-anterior", "trapezius-middle", "rhomboids"]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palms up",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "explanation": "With the palms up, the biceps can use its full leverage at the elbow.",
+      "evidence": "moderate",
+      "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies of forearm position; few long-term studies compare muscle growth between grips.",
+      "animation": { "start": "spider-curl/start", "end": "spider-curl/end" }
+    },
+    {
+      "id": "neutral",
+      "label": "Thumbs up (neutral)",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "shift": { "more": ["brachialis", "brachioradialis"], "less": ["biceps-long-head", "biceps-short-head"] },
+      "explanation": "With the thumbs up, the biceps loses some leverage, so the brachialis and brachioradialis take a larger share. The biceps still works hard.",
+      "evidence": "limited",
+      "evidenceNote": "Based on forearm anatomy; the size of the change is uncertain, and it has not been tested in the spider curl.",
+      "animation": { "start": "spider-curl/var-neutral-start", "end": "spider-curl/var-neutral-end" }
+    },
+    {
+      "id": "arms-in-front",
+      "label": "Arms in front of the body (spider)",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "shift": { "more": ["brachialis", "brachioradialis"], "less": [] },
+      "explanation": "The arms hang in front of the trunk, so the biceps works in a slightly shorter position and the brachialis and brachioradialis may gain a little more.",
+      "evidence": "limited",
+      "evidenceNote": "The spider curl itself was not tested. In a 12-week MRI study of 21 untrained adults, preacher curls, which also hold the arm in front, grew the brachialis and brachioradialis more than incline curls did. Total growth did not differ.",
+      "sources": [
+        {
+          "citation": "Kobayashi Y, Maeo S, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2026). Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training. J Sports Sci 44(23):3288-3301.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/"
+        }
+      ],
+      "animation": { "start": "spider-curl/start", "end": "spider-curl/end" }
+    },
+    {
+      "id": "arms-behind",
+      "label": "Arms behind the body (compared with the incline curl)",
+      "group": "Arm position",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": ["brachialis", "brachioradialis"] },
+      "explanation": "In an incline curl you lie on your back and the arms hang behind the trunk, which stretches the biceps more. It may favor the biceps slightly.",
+      "evidence": "limited",
+      "evidenceNote": "One 12-week MRI study of 21 untrained adults: the biceps grew 22% with incline curls and 19% with preacher curls, a small difference. Spider curls were not tested.",
+      "sources": [
+        {
+          "citation": "Kobayashi Y, Maeo S, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2026). Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training. J Sports Sci 44(23):3288-3301.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42829982/"
+        }
+      ],
+      "animation": { "start": "incline-dumbbell-curl/start", "end": "incline-dumbbell-curl/end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbows-swinging-forward",
+      "title": "Swinging the elbows forward",
+      "joint": "shoulder",
+      "whyRisky": "When the upper arms swing up, the front of the shoulder helps lift the weight and the elbow flexors lose tension at the top.",
+      "fix": "Keep your upper arms hanging straight down, like pillars. Only your forearms move.",
+      "figureWrong": "spider-curl/elbows-swinging-forward-wrong",
+      "figureRight": "spider-curl/elbows-swinging-forward-right",
+      "focus": ["elbowR", "shoulderR"]
+    },
+    {
+      "id": "chest-off-the-pad",
+      "title": "Lifting the chest off the pad",
+      "joint": "back",
+      "whyRisky": "Throwing the chest up arches the lower back to start the weight moving, so the back does work meant for the arms.",
+      "fix": "Keep your chest on the pad from the first rep to the last. If you have to lift it, use lighter dumbbells.",
+      "figureWrong": "spider-curl/chest-off-the-pad-wrong",
+      "figureRight": "spider-curl/chest-off-the-pad-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest stays on the pad."],
+    "shoulders": ["Upper arms hang straight down and stay still."],
+    "knees": [],
+    "other": ["Straighten your arms fully at the bottom.", "Lower slowly."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "spider-curl/start", "end": "spider-curl/end", "phases": "lift-first" }
+  },
+  "detailRegion": "upper-arm"
+}

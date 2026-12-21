@@ -34,27 +34,48 @@
       "id": "close-neutral",
       "label": "Close V-handle (palms facing)",
       "group": "Handle",
-      "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-middle", "rhomboids", "brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "brachialis", "brachioradialis"] },
       "explanation": "The classic handle: hands close together with palms facing, so the elbows stay near the body and travel back toward the hips, in line with the lats.",
       "evidence": "limited",
-      "evidenceNote": "Based on the lats' line of pull (they draw the upper arm down and back toward the hip). Handles on the T-bar row have not been compared directly.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "t-bar-row/start", "end": "t-bar-row/end" }
     },
     {
       "id": "wide-overhand",
       "label": "Wide handles, palms down",
       "group": "Handle",
-      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "deltoid-posterior"], "secondary": ["latissimus-dorsi", "teres-major", "trapezius-lower"] },
+      "emphasis": { "primary": ["trapezius-middle", "rhomboids", "latissimus-dorsi"], "secondary": ["deltoid-posterior", "trapezius-lower", "teres-major"] },
+      "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "Wide handles move the elbows out from the body, which shifts more of the work to the upper back and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Follows from anatomy: with the elbows out, the pull becomes a backward sweep of the arm, the rear delt's main job. Direct studies are few.",
+      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ],
       "animation": { "start": "t-bar-row/var-wide-overhand-start", "end": "t-bar-row/var-wide-overhand-end" }
     },
     {
       "id": "torso-45",
       "label": "Torso at about 45°",
       "group": "Torso angle",
-      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior", "erector-spinae"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior"] },
       "explanation": "The usual position: easier on the lower back for heavy sets, with a slightly shorter pull than a flatter torso.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from the direction of the pull relative to the torso; torso angles in rowing have been studied very little.",
@@ -64,7 +85,8 @@
       "id": "torso-low",
       "label": "Torso lower, closer to parallel",
       "group": "Torso angle",
-      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "erector-spinae", "teres-major"] },
+      "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major"] },
+      "shift": { "more": ["erector-spinae"], "less": [] },
       "explanation": "Leaning further forward pulls the arms straight back toward the torso over a longer range, but the lower back has to work harder to hold the position.",
       "evidence": "limited",
       "evidenceNote": "Reasoning from mechanics (a more horizontal torso is a longer lever on the lower back); not compared directly for muscle growth.",

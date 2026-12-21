@@ -1,0 +1,123 @@
+{
+  "id": "sumo-deadlift",
+  "name": "Sumo deadlift",
+  "aliases": ["sumo", "sumo DL", "sumo pull", "wide stance deadlift", "barbell sumo deadlift", "semi-sumo deadlift"],
+  "family": "hip-hinge",
+  "equipment": ["barbell"],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "Lift a barbell from the floor with a wide stance, toes turned out and hands inside your knees. It trains the quads, glutes, hamstrings and spinal erectors with a more upright torso than the conventional deadlift.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet wide, so your shins are about vertical from the front when you are down at the bar. Turn your toes out about 30 to 45 degrees.",
+      "Set the bar over the middle of your feet, close to your shins.",
+      "Push your knees out over your toes, sink your hips and grip the bar inside your knees with straight arms, about shoulder-width.",
+      "Lift your chest, flatten your back, take a big breath and brace. Pull the slack out of the bar.",
+      "Push the floor away and spread it with your feet. Your hips and shoulders rise together and the bar stays against your legs.",
+      "Finish standing tall with your hips and knees straight. Do not lean back.",
+      "Lower the bar under control: hips back, knees out. Set it down, breathe and brace again before the next rep."
+    ],
+    "advanced": [
+      "The quads straighten the knees, while the glutes, hamstrings and adductor magnus (the largest inner-thigh muscle) straighten the hips. The spinal erectors hold the back still.",
+      "Turning the legs out brings the hips closer to the bar when seen from the side. That is what lets the torso stay more upright than in a conventional deadlift.",
+      "The bar travels a shorter distance because the wide stance brings you lower. That does not make the lift easy: the start is often the hardest part.",
+      "The wide stance does not turn it into an inner-thigh exercise. A modeling study put the sumo and the ordinary deadlift in the same top group for the hamstring-like part of the adductor magnus.",
+      "How wide to stand depends on your hips. Use the widest stance in which your knees still stay over your toes and your back stays flat."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"],
+    "secondary": ["adductor-magnus"],
+    "stabilizers": ["gluteus-medius", "adductor-longus", "rectus-femoris", "latissimus-dorsi", "trapezius-upper", "trapezius-middle", "rhomboids", "wrist-flexors", "multifidus", "rectus-abdominis", "transversus-abdominis", "tibialis-anterior"]
+  },
+  "variations": [
+    {
+      "id": "wide",
+      "label": "Wide stance (full sumo)",
+      "group": "Stance",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
+      "explanation": "The full sumo stance: feet wide, toes well out, torso upright. Compared with the conventional deadlift, the quads work harder, while the hips and back do about as much.",
+      "evidence": "moderate",
+      "evidenceNote": "An EMG study of 13 football players found more activity in the inner and outer quads with the sumo style. A newer study of 11 trained women found similar loads at the hips near lockout in both styles. Small samples, short-term measures.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        },
+        {
+          "citation": "Gundersen AH, van den Tillaar R, Falch HN, Fredriksen AB, Larsen S (2025). A biomechanical comparison between conventional, sumo, and hex-bar deadlifts among resistance trained women. J Strength Cond Res 39(3):281-288.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39705135/"
+        }
+      ],
+      "animation": { "start": "sumo-deadlift/start", "mid": "sumo-deadlift/mid", "end": "sumo-deadlift/end" }
+    },
+    {
+      "id": "semi-sumo",
+      "label": "Semi-sumo (medium stance)",
+      "group": "Stance",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
+      "explanation": "Feet only a little wider than your shoulders, hands still just inside the knees. It sits between the two styles: more forward lean than full sumo, and less hip mobility needed.",
+      "evidence": "anecdotal",
+      "evidenceNote": "Coaching experience and simple geometry; we found no study that compares this stance with full sumo.",
+      "animation": { "start": "sumo-deadlift/var-semi-sumo-start", "mid": "sumo-deadlift/var-semi-sumo-mid", "end": "sumo-deadlift/var-semi-sumo-end" }
+    },
+    {
+      "id": "conventional",
+      "label": "Conventional (compared with sumo)",
+      "group": "Stance",
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
+      "shift": { "more": [], "less": ["vastus-lateralis", "vastus-medialis"] },
+      "explanation": "Feet hip-width, hands outside the legs: the torso leans further forward. The same muscles work, with somewhat less from the quads and more from the calves.",
+      "evidence": "moderate",
+      "evidenceNote": "An EMG study of 13 football players found less activity in the inner and outer quads and more in the inner calf with the conventional style. Neither style has been shown to build more muscle over time.",
+      "sources": [
+        {
+          "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        }
+      ],
+      "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knees-caving",
+      "title": "Letting the knees drop inward",
+      "joint": "knee",
+      "whyRisky": "When the knees fall inside the feet, they bend at an angle instead of in line with the toes, which raises the load on the inside of the knee. The hips also move away from the bar.",
+      "fix": "Push your knees out over your toes before the bar leaves the floor and keep them there. If you cannot, bring your feet in a little or turn your toes out less.",
+      "figureWrong": "sumo-deadlift/knees-caving-wrong",
+      "figureRight": "sumo-deadlift/knees-caving-right"
+    },
+    {
+      "id": "rounded-back",
+      "title": "Rounding the lower back",
+      "joint": "back",
+      "whyRisky": "Pulling with a rounded lower back loads the spine in a flexed position, and the heavier the bar, the greater that load.",
+      "fix": "Set your chest up and your back flat before you pull. Brace, pull the slack out first, and use a weight you can start without losing that shape.",
+      "figureWrong": "sumo-deadlift/rounded-back-wrong",
+      "figureRight": "sumo-deadlift/rounded-back-right"
+    },
+    {
+      "id": "hips-shooting-up",
+      "title": "Letting the hips shoot up first",
+      "joint": "back",
+      "whyRisky": "If the hips rise before the bar does, the legs straighten too soon and the torso tips forward. The bar is then farther from your lower back, which has to hold more.",
+      "fix": "Start with your hips only as low as you can hold them. Push the floor away so your chest and hips rise at the same speed.",
+      "figureWrong": "sumo-deadlift/hips-shooting-up-wrong",
+      "figureRight": "sumo-deadlift/hips-shooting-up-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest up, back flat, brace before every rep."],
+    "shoulders": ["Arms straight, shoulders over the bar or just in front of it."],
+    "knees": ["Knees out over your toes from start to finish."],
+    "other": ["Spread the floor with your feet.", "Keep the bar against your legs.", "Be patient off the floor; do not jerk the bar."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "sumo-deadlift/start", "mid": "sumo-deadlift/mid", "end": "sumo-deadlift/end", "phases": "lift-first" },
+    "cover": { "pose": "sumo-deadlift/start", "view": "front" }
+  },
+  "detailRegion": "hip"
+}
