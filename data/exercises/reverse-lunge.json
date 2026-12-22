@@ -47,11 +47,15 @@
       "shift": { "more": ["gluteus-maximus", "biceps-femoris-long-head"], "less": [] },
       "explanation": "Folding forward about 30 degrees at the hips with a straight back asks more of the front leg's glute and hamstrings.",
       "evidence": "moderate",
-      "evidenceNote": "A small study of 10 adults found more glute and hamstring activity with the trunk leaning forward. It tested the forward lunge; the same mechanics should apply when you step back.",
+      "evidenceNote": "A small study of 10 adults found more glute and hamstring activity with the trunk leaning forward in a forward lunge, and a study of 21 female athletes found the same for the glute max and biceps femoris in the Bulgarian split squat. The same mechanics should apply when you step back.",
       "sources": [
         {
           "citation": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM (2008). Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. J Orthop Sports Phys Ther 38(7):403-409.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/18591759/"
+        },
+        {
+          "citation": "Aygun-Polat E, Guzel NA, Guruhan S, Polat Y, Karatas N (2025). Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution. BMC Sports Sci Med Rehabil 17(1):251.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/"
         }
       ],
       "animation": { "start": "reverse-lunge/var-forward-lean-start", "mid": "reverse-lunge/var-forward-lean-mid", "end": "reverse-lunge/var-forward-lean-end" }

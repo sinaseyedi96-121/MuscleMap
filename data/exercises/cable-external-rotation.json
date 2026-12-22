@@ -61,11 +61,15 @@
       "shift": { "more": ["deltoid-lateral", "supraspinatus"], "less": [] },
       "explanation": "With the upper arm held out at shoulder height, the side delt and supraspinatus also have to hold the arm up. It takes more control, so use less weight.",
       "evidence": "limited",
-      "evidenceNote": "The extra holding work follows from anatomy. An EMG study included a standing version at 90 degrees, but its abstract does not report a direct advantage for it.",
+      "evidenceNote": "An EMG study of 30 people compared five external rotation exercises: the side delt and supraspinatus were most active in the standing version with the arm at 90 degrees. Short-term measures, no growth data.",
       "sources": [
         {
           "citation": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR (2004). Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. J Orthop Sports Phys Ther 34(7):385-394.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+        },
+        {
+          "citation": "Alizadehkhaiyat O, Hawkes DH, Kemp GJ, Frostick SP (2015). Electromyographic analysis of the shoulder girdle musculature during external rotation exercises. Orthop J Sports Med 3(11):2325967115613988.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26740950/"
         }
       ],
       "animation": { "start": "cable-external-rotation/var-arm-raised-start", "end": "cable-external-rotation/var-arm-raised-end" }
@@ -78,11 +82,15 @@
       "shift": { "more": ["infraspinatus", "teres-minor"], "less": [] },
       "explanation": "Lying on your side lets a dumbbell resist the turn without a cable. In one study it gave the highest activity of the two target muscles.",
       "evidence": "moderate",
-      "evidenceNote": "In an EMG study of 10 people, side-lying external rotation gave the highest infraspinatus and teres minor activity of seven exercises. Small sample, short-term measures, no growth data.",
+      "evidenceNote": "In an EMG study of 10 people, side-lying external rotation gave the highest infraspinatus and teres minor activity of seven exercises. A second study of 30 people also recorded higher average infraspinatus activity side-lying than standing, although a different side-lying exercise scored highest. Small samples, short-term measures, no growth data.",
       "sources": [
         {
           "citation": "Reinold MM, Wilk KE, Fleisig GS, Zheng N, Barrentine SW, Chmielewski T, Cody RC, Jameson GG, Andrews JR (2004). Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. J Orthop Sports Phys Ther 34(7):385-394.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/15296366/"
+        },
+        {
+          "citation": "Ha SM, Kwon OY, Cynn HS, Lee WH, Kim SJ, Park KN (2013). Selective activation of the infraspinatus muscle. J Athl Train 48(3):346-352.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23675794/"
         }
       ],
       "animation": { "start": "cable-external-rotation/var-side-lying-start", "end": "cable-external-rotation/var-side-lying-end" }

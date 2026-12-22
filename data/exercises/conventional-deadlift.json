@@ -92,7 +92,7 @@
       "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"] },
       "explanation": "Standing inside a hexagonal bar puts the load in line with your body: the knees do more of the work, and the lower back and hips less.",
       "evidence": "moderate",
-      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar. An EMG study of 20 men found more quad and less hamstring activity. The two disagree on whether you can lift more. No long-term comparison.",
+      "evidenceNote": "A biomechanics study of 19 powerlifters found lower peak loads at the lower back, hips and ankles and a higher load at the knees with the hexagonal bar. A study of 11 trained women also found higher loads at the knees. An EMG study of 20 men found more quad and less hamstring activity. The first and last disagree on whether you can lift more. No long-term comparison.",
       "sources": [
         {
           "citation": "Swinton PA, Stewart A, Agouris I, Keogh JW, Lloyd R (2011). A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads. J Strength Cond Res 25(7):2000-2009.",
@@ -101,6 +101,10 @@
         {
           "citation": "Camara KD, Coburn JW, Dunnick DD, Brown LE, Galpin AJ, Costa PB (2016). An examination of muscle activation and power characteristics while performing the deadlift exercise with straight and hexagonal barbells. J Strength Cond Res 30(5):1183-1188.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26840440/"
+        },
+        {
+          "citation": "Gundersen AH, van den Tillaar R, Falch HN, Fredriksen AB, Larsen S (2025). A biomechanical comparison between conventional, sumo, and hex-bar deadlifts among resistance trained women. J Strength Cond Res 39(3):281-288.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39705135/"
         }
       ],
       "animation": { "start": "trap-bar-deadlift/start", "end": "trap-bar-deadlift/end" }

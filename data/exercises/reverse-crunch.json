@@ -37,7 +37,13 @@
       "explanation": "The standard version. The start is the hardest part, and it gets easier as the knees come over the chest.",
       "evidence": "strong",
       "evidenceNote": "Basic anatomy: the abs are the muscles that curl the pelvis toward the ribs.",
-      "animation": { "start": "reverse-crunch/start", "end": "reverse-crunch/end" }
+      "animation": { "start": "reverse-crunch/start", "end": "reverse-crunch/end" },
+      "sources": [
+        {
+          "citation": "Clark KM, Holt LE, Sinyard J (2003). Electromyographic comparison of the upper and lower rectus abdominis during abdominal exercises. J Strength Cond Res 17(3):475-483.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12930172/"
+        }
+      ]
     },
     {
       "id": "incline",

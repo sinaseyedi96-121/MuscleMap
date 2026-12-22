@@ -36,9 +36,9 @@
       "label": "Wide stance (full sumo)",
       "group": "Stance",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
-      "explanation": "The full sumo stance: feet wide, toes well out, torso upright. Compared with the conventional deadlift, the quads work harder, while the hips and back do about as much.",
+      "explanation": "The full sumo stance: feet wide, toes well out, torso upright. Compared with the conventional deadlift, the quads work a little harder, while the hips and back do about as much or slightly less.",
       "evidence": "moderate",
-      "evidenceNote": "An EMG study of 13 football players found more activity in the inner and outer quads with the sumo style. A newer study of 11 trained women found similar loads at the hips near lockout in both styles. Small samples, short-term measures.",
+      "evidenceNote": "An EMG study of 13 football players found more activity in the inner and outer quads with the sumo style, and a study of 30 male lifters found the same for the outer quad early in the lift. Results for the hips are mixed: that study found a higher hip load with the conventional style, while a study of 11 trained women found similar loads near lockout. Short-term measures.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
@@ -47,6 +47,14 @@
         {
           "citation": "Gundersen AH, van den Tillaar R, Falch HN, Fredriksen AB, Larsen S (2025). A biomechanical comparison between conventional, sumo, and hex-bar deadlifts among resistance trained women. J Strength Cond Res 39(3):281-288.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39705135/"
+        },
+        {
+          "citation": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC (2025). Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol 13:1597209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40497251/"
+        },
+        {
+          "citation": "Collings TJ, Horsman A, Hams AH, McGill A, Watts D, Hambly MJ, Barrett RS, Diamond LE, Bourne MN (2026). Hip adductor muscle forces during strength training and rehabilitation exercises. Med Sci Sports Exerc 58(8):1751-1763.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41931009/"
         }
       ],
       "animation": { "start": "sumo-deadlift/start", "mid": "sumo-deadlift/mid", "end": "sumo-deadlift/end" }
@@ -65,15 +73,19 @@
       "id": "conventional",
       "label": "Conventional (compared with sumo)",
       "group": "Stance",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus"] },
+      "emphasis": { "primary": ["gluteus-maximus", "biceps-femoris-long-head", "semitendinosus", "semimembranosus", "erector-spinae"], "secondary": ["adductor-magnus", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
       "shift": { "more": [], "less": ["vastus-lateralis", "vastus-medialis"] },
       "explanation": "Feet hip-width, hands outside the legs: the torso leans further forward. The same muscles work, with somewhat less from the quads and more from the calves.",
       "evidence": "moderate",
-      "evidenceNote": "An EMG study of 13 football players found less activity in the inner and outer quads and more in the inner calf with the conventional style. Neither style has been shown to build more muscle over time.",
+      "evidenceNote": "An EMG study of 13 football players found less activity in the inner and outer quads and more in the inner calf with the conventional style. A study of 30 male lifters found a higher hip load and more hamstring activity. We found no study showing that either style builds more muscle over time.",
       "sources": [
         {
           "citation": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd (2002). An electromyographic analysis of sumo and conventional style deadlifts. Med Sci Sports Exerc 34(4):682-688.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+        },
+        {
+          "citation": "Hanen NC, Ben Mansour K, Ertel GN, Duchene Y, Gauchard GC (2025). Biomechanical analysis of conventional and sumo deadlift. Front Bioeng Biotechnol 13:1597209.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40497251/"
         }
       ],
       "animation": { "start": "conventional-deadlift/start", "mid": "conventional-deadlift/mid", "end": "conventional-deadlift/end" }

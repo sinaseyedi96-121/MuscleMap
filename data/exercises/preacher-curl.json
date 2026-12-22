@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The pad fixes the upper arm in front of the body, so you cannot swing or use the shoulders; the elbow flexors do all the lifting.",
-      "Because the arm is angled forward, the load is hardest near the bottom, where the forearm is level with the floor. That is also where the biceps are most stretched, so control this part of the rep. In one 8-week study, training only the bottom half of the curl built more muscle near the elbow than training only the top half.",
+      "Because the arm is angled forward, the load is hardest near the bottom, where the forearm is level with the floor. That is also where the biceps are most stretched, so control this part of the rep. In one 8-week study of 19 young women (Pedrosa 2023), training only the bottom half of the curl built more muscle near the elbow than training only the top half.",
       "With the arm in front of the body, the long head of the biceps is shortened at the shoulder, so it is less stretched than in an incline curl. The brachialis works the same in any arm position.",
       "An EZ bar angles the palms slightly inward, which many lifters find easier on the wrists and elbows."
     ]
@@ -34,9 +34,15 @@
       "label": "Palms up",
       "group": "Grip",
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
-      "explanation": "Palms facing up (a straight bar, EZ bar or dumbbells) gives the biceps its best leverage, so it does the biggest share of the work.",
+      "explanation": "Palms facing up (a straight bar, EZ bar or dumbbells) gives the biceps its best leverage, so it does more of the work than in other grips.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "preacher-curl/start", "end": "preacher-curl/end" }
     },
     {

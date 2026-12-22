@@ -6,7 +6,7 @@
   "equipment": ["barbell"],
   "region": "chest",
   "difficulty": 2,
-  "summary": "A bench press on a bench that slopes down toward your head, with your legs hooked in place. It trains the chest and triceps much like the flat bench press, with a little less work for the front delts.",
+  "summary": "A bench press on a bench that slopes down toward your head, with your legs hooked in place. It trains the chest and triceps much like the flat bench press, perhaps with a little less work for the front delts.",
   "steps": {
     "beginner": [
       "Set the bench to a slight decline, about 15 degrees. Hook your feet under the pads before you lie back.",
@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The mid and lower chest fibers (the sternocostal head of the pectoralis major) bring the upper arms across and slightly down toward the body, which matches the direction of a decline press.",
-      "The arms press at a lower angle relative to the torso than on a flat bench, so the front delts have less to do.",
+      "The arms press at a lower angle relative to the torso than on a flat bench, so the front delts may have a little less to do.",
       "The bar still travels straight up against gravity. Because the torso is tilted, it touches lower on the chest than on a flat bench, and the path is often a little shorter.",
       "A steeper decline is not needed: about 15 degrees is the angle used in the study cited here. With your head lower than your hips, sit up slowly after the set."
     ]
@@ -37,13 +37,17 @@
         "primary": ["pectoralis-major-sternocostal"],
         "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
       },
-      "explanation": "The front delts do less than on a flat bench, while the mid and lower chest works about as hard.",
-      "evidence": "moderate",
-      "evidenceNote": "One EMG study of 10 competitive bodybuilders found similar mid-chest activity on a 15-degree decline and a flat bench, with less front-delt activity on the decline. No long-term growth data.",
+      "explanation": "The mid and lower chest works about as hard as on a flat bench. The front delts may do a little less.",
+      "evidence": "limited",
+      "evidenceNote": "EMG studies are mixed on the front delts. One of 10 competitive bodybuilders found less front-delt activity on a 15-degree decline than on a flat bench; one of 12 competitive bench pressers found no clear difference. Both found similar chest activity. No long-term growth data.",
       "sources": [
         {
           "citation": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E (2020). Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders. Eur J Sport Sci 20(5):571-579.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/"
+        },
+        {
+          "citation": "Saeterbakken AH, Mo DA, Scott S, Andersen V (2017). The effects of bench press variations in competitive athletes on muscle activity and performance. J Hum Kinet 57:61-71.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/"
         }
       ],
       "animation": { "start": "decline-barbell-bench-press/start", "end": "decline-barbell-bench-press/end" }
@@ -57,13 +61,17 @@
         "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
       },
       "shift": { "more": ["deltoid-anterior"], "less": [] },
-      "explanation": "A flat bench trains the mid and lower chest just as well and asks more of the front delts, so the decline is an option, not a must.",
-      "evidence": "moderate",
-      "evidenceNote": "Same EMG study: mid-chest activity was similar on both benches and front-delt activity was higher on the flat bench. The idea that only a decline builds the lower chest is not supported.",
+      "explanation": "A flat bench trains the mid and lower chest about as well and may ask a little more of the front delts, so the decline is an option, not a must.",
+      "evidence": "limited",
+      "evidenceNote": "Two small EMG studies found similar chest activity on both benches. Only one of them found more front-delt activity on the flat bench. The idea that only a decline builds the lower chest is not supported.",
       "sources": [
         {
           "citation": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E (2020). Specific prime movers' excitation during free-weight bench press variations and chest press machine in competitive bodybuilders. Eur J Sport Sci 20(5):571-579.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/31397215/"
+        },
+        {
+          "citation": "Saeterbakken AH, Mo DA, Scott S, Andersen V (2017). The effects of bench press variations in competitive athletes on muscle activity and performance. J Hum Kinet 57:61-71.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28713459/"
         }
       ],
       "animation": { "start": "barbell-bench-press/start", "end": "barbell-bench-press/end" }
@@ -86,8 +94,8 @@
       "label": "Close grip (about shoulder-width)",
       "group": "Grip width",
       "emphasis": {
-        "primary": ["pectoralis-major-sternocostal", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
-        "secondary": ["pectoralis-major-clavicular", "deltoid-anterior"]
+        "primary": ["pectoralis-major-sternocostal"],
+        "secondary": ["pectoralis-major-clavicular", "deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"]
       },
       "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
       "explanation": "A narrower grip bends the elbows more, so the triceps do a bigger share of the work.",

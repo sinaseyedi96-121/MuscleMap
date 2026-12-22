@@ -68,8 +68,18 @@
       "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["gluteus-maximus"] },
       "explanation": "Heels on a small plate or wedge let the knees travel further forward and the torso stay more upright, which shifts more of the work to the quads.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in knee and hip angles; direct studies on muscle activity or growth are lacking.",
-      "animation": { "start": "goblet-squat/var-heels-raised-start", "end": "goblet-squat/var-heels-raised-end" }
+      "evidenceNote": "Follows from the change in knee and hip angles. Barbell squat studies are mixed: one of 20 adults found more outer-quad activity with raised heels, while one of 14 men found less forward lean and less load at the hip but no change in muscle activity. Not studied in the goblet squat itself, and there is no growth data.",
+      "animation": { "start": "goblet-squat/var-heels-raised-start", "end": "goblet-squat/var-heels-raised-end" },
+      "sources": [
+        {
+          "citation": "Lu Z, Li X, Xuan R, Song Y, Bíró I, Liang M, Gu Y (2022). Effect of heel lift insoles on lower extremity muscle activation and joint work during barbell squats. Bioengineering (Basel) 9(7):301.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35877352/"
+        },
+        {
+          "citation": "Charlton JM, Hammond CA, Cochrane CK, Hatfield GL, Hunt MA (2017). The effects of a heel wedge on hip, pelvis and trunk biomechanics during squatting in resistance trained individuals. J Strength Cond Res 31(6):1678-1687.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28538320/"
+        }
+      ]
     }
   ],
   "mistakes": [

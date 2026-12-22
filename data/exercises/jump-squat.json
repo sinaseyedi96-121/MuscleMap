@@ -75,11 +75,17 @@
       },
       "explanation": "Swinging your arms helps you jump higher.",
       "evidence": "strong",
-      "evidenceNote": "Basic mechanics: the rising arms add to your upward push.",
+      "evidenceNote": "In a study of 20 men, an arm swing added about 9 cm to jump height. The arms add to your upward push and let the hips do more work.",
       "animation": {
         "start": "jump-squat/start",
         "end": "jump-squat/end"
-      }
+      },
+      "sources": [
+        {
+          "citation": "Lees A, Vanrenterghem J, De Clercq D (2004). Understanding how an arm swing enhances performance in the vertical jump. J Biomech 37(12):1929-1940.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15519601/"
+        }
+      ]
     },
     {
       "id": "hands-on-hips",

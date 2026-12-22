@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The calf muscles point the foot (plantarflexion). The gastrocnemius crosses both the knee and the ankle, so with straight knees it is stretched and contributes fully; the soleus works in every knee position.",
-      "The stretched bottom half seems to matter most: in an 8-week study of young women, partial reps in the bottom half grew the inner calf head more than full reps. Use a deep stretch, pause briefly at the bottom, and add the full rise if you like.",
+      "The stretched bottom half seems to matter most: in an 8-week study of young women doing calf raises on a leg-press machine, partial reps in the bottom half grew the inner calf head more than full reps. Use a deep stretch, pause briefly at the bottom, and add the full rise if you like.",
       "In a 12-week study, standing calf raises grew the gastrocnemius far more than seated raises, while the soleus grew about the same with both.",
       "Toe direction changes the share between the inner and outer calf heads somewhat; pointing the toes straight ahead is a good default."
     ]
@@ -36,7 +36,7 @@
       "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
       "explanation": "With straight knees the gastrocnemius, which crosses the knee, is stretched and does a large share; in a 12-week study, standing raises grew it far more than seated ones.",
       "evidence": "strong",
-      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both. In a separate 8-week study, partial reps in the stretched half grew the inner calf head more than full reps.",
+      "evidenceNote": "Basic two-joint muscle mechanics, backed by a 12-week MRI training study: the gastrocnemius grew far more with standing raises, while the soleus grew about the same with both. In a separate 8-week study on a leg-press machine, partial reps in the stretched half grew the inner calf head more than full reps; the difference in the outer head was not clear.",
       "sources": [
         {
           "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
@@ -74,7 +74,7 @@
       "shift": { "more": ["gastrocnemius-medial"], "less": [] },
       "explanation": "Turning the toes out may shift more of the work to the inner calf head.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study and one 9-week study in young men (calf raises on a leg-press machine) found more activity and up to about twice the growth in the favored head. The finding has not been repeated.",
+      "evidenceNote": "Two EMG studies found more activity in the inner head than the outer head with the toes out. One 9-week study in young men (calf raises on a leg-press machine) found about twice the inner-head growth compared with toes in. We found no second growth study.",
       "sources": [
         {
           "citation": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG (2011). Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions. J Strength Cond Res 25(3):634-639.",
@@ -83,6 +83,10 @@
         {
           "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
+        },
+        {
+          "citation": "Cibulka M, Wenthe A, Boyle Z, Callier D, Schwerdt A, Jarman D, Strube MJ (2017). Variation in medial and lateral gastrocnemius muscle activity with foot position. Int J Sports Phys Ther 12(2):233-241.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515978/"
         }
       ],
       "animation": { "start": "standing-calf-raise/var-toes-out-start", "end": "standing-calf-raise/var-toes-out-end" }
@@ -95,7 +99,7 @@
       "shift": { "more": ["gastrocnemius-lateral"], "less": [] },
       "explanation": "Turning the toes in may shift more of the work to the outer calf head.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study and one 9-week study in young men (calf raises on a leg-press machine) found more activity and up to about twice the growth in the favored head. The finding has not been repeated.",
+      "evidenceNote": "EMG studies disagree: one found more activity in the outer head than the inner head with the toes in, another found no difference. One 9-week study in young men (calf raises on a leg-press machine) found more outer-head growth than with toes out. We found no second growth study.",
       "sources": [
         {
           "citation": "Riemann BL, Limbaugh GK, Eitner JD, LeFavi RG (2011). Medial and lateral gastrocnemius activation differences during heel-raise exercise with three different foot positions. J Strength Cond Res 25(3):634-639.",
@@ -104,6 +108,10 @@
         {
           "citation": "Nunes JP, Costa BDV, Kassiano W, Kunevaliki G, Castro-E-Souza P, Rodacki ALF, Fortes LS, Cyrino ES (2020). Different foot positioning during calf training to induce portion-specific gastrocnemius muscle hypertrophy. J Strength Cond Res 34(8):2347-2351.",
           "url": "https://doi.org/10.1519/JSC.0000000000003674"
+        },
+        {
+          "citation": "Cibulka M, Wenthe A, Boyle Z, Callier D, Schwerdt A, Jarman D, Strube MJ (2017). Variation in medial and lateral gastrocnemius muscle activity with foot position. Int J Sports Phys Ther 12(2):233-241.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28515978/"
         }
       ],
       "animation": { "start": "standing-calf-raise/var-toes-in-start", "end": "standing-calf-raise/var-toes-in-end" }

@@ -34,9 +34,15 @@
       "label": "Palms up (straight bar)",
       "group": "Grip",
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
-      "explanation": "Palms facing up gives the biceps its best leverage, so it does the biggest share of the work.",
+      "explanation": "Palms facing up gives the biceps its best leverage, so it does more of the work than in other grips.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare muscle growth between grips.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "barbell-curl/start", "end": "barbell-curl/end" },
       "view": "three-quarter"
     },
@@ -45,13 +51,17 @@
       "label": "EZ bar (palms angled)",
       "group": "Grip",
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
-      "explanation": "The angled grip is often more comfortable for the wrists and elbows; the biceps still does most of the work.",
+      "explanation": "The angled grip is often more comfortable for the wrists and elbows; the same muscles do the work.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study of 12 people found only small differences between a straight bar and an EZ bar and called the choice a matter of comfort. No growth comparison was found.",
+      "evidenceNote": "Two EMG studies, of 12 and 10 people, found only small differences between a straight bar and an EZ bar. One called the choice a matter of comfort. No growth comparison was found.",
       "sources": [
         {
           "citation": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A (2018). Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl. PeerJ 6:e5165.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30013836/"
+        },
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Esposito F, Cè E (2023). Bilateral biceps curl shows distinct biceps brachii and anterior deltoid excitation comparing straight vs. EZ barbell coupled with arms flexion/no-flexion. J Funct Morphol Kinesiol 8(1):13.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36810497/"
         }
       ],
       "animation": { "start": "barbell-curl/var-ez-bar-start", "mid": "barbell-curl/var-ez-bar-mid", "end": "barbell-curl/var-ez-bar-end" }

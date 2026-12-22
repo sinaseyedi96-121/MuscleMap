@@ -57,7 +57,7 @@
       "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "A wide overhand bar with the elbows out at about 60 to 90 degrees from the body shifts work to the mid traps, rhomboids and rear delts.",
       "evidence": "moderate",
-      "evidenceNote": "Two EMG studies of the seated row (14 and 21 people) found more lat activity with a narrow grip or the elbows close, and more trap activity with a wide grip or the elbows out. All these muscles still work in both. No growth data.",
+      "evidenceNote": "Two EMG studies of the seated row (14 and 21 people) found more lat activity with a narrow grip or the elbows close, and more trap activity with a wide grip or the elbows out. Only one of them found more rear-delt activity with the elbows out, and neither measured the rhomboids. All these muscles still work in both. No growth data.",
       "sources": [
         {
           "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
@@ -78,7 +78,7 @@
       "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": [] },
       "explanation": "An underhand grip about shoulder-width keeps the elbows close to the body and gives the biceps better leverage, so the arms help more.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study of 21 people found more biceps activity with an underhand or neutral grip than with an overhand grip, but less than in a curl. No growth data.",
+      "evidenceNote": "One EMG study of 21 people found more biceps activity with an underhand or neutral grip than with an overhand grip and the elbows close. Rowing with the elbows out at 90 degrees also raised it, and a curl gave the most. No growth data.",
       "sources": [
         {
           "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
@@ -94,8 +94,18 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["deltoid-posterior", "teres-major", "brachioradialis"] },
       "explanation": "A wide handle with the palms facing each other puts the elbows between the two paths above: the lats and the mid back share the work, and many lifters find the grip comfortable.",
       "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; handle types on the cable row have not been compared directly.",
-      "animation": { "start": "seated-cable-row/var-wide-neutral-start", "end": "seated-cable-row/var-wide-neutral-end" }
+      "evidenceNote": "Coaching experience; studies have compared other grips on the cable row, but we found none that tested a wide handle with the palms facing.",
+      "animation": { "start": "seated-cable-row/var-wide-neutral-start", "end": "seated-cable-row/var-wide-neutral-end" },
+      "sources": [
+        {
+          "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
+          "url": "https://doi.org/10.47206/ijsc.v3i1.190"
+        },
+        {
+          "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        }
+      ]
     }
   ],
   "mistakes": [

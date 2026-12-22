@@ -56,7 +56,7 @@
       "label": "Arms crossed on the chest",
       "group": "Arm position",
       "emphasis": { "primary": ["rectus-abdominis"], "secondary": ["external-oblique", "internal-oblique"] },
-      "explanation": "The easiest arm position: the arms' weight sits close to the hips, so the lever is short.",
+      "explanation": "An easier arm position: the arms' weight sits closer to the hips than overhead, so the lever is shorter.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the farther the arms are from the hips, the longer the lever. The muscles are the same.",
       "animation": { "start": "crunch/start", "end": "crunch/end" }

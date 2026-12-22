@@ -37,19 +37,35 @@
       "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["gluteus-maximus"] },
       "explanation": "A shorter stride with an upright torso lets the front knee travel further forward, so the quads do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "animation": { "start": "bulgarian-split-squat/var-short-upright-start", "end": "bulgarian-split-squat/var-short-upright-end" }
+      "evidenceNote": "In a study of 20 men, shorter steps bent the knee more and lowered the load at the hip in a split squat, but quad activity was not higher. The larger quad share is mostly reasoning from joint angles.",
+      "animation": { "start": "bulgarian-split-squat/var-short-upright-start", "end": "bulgarian-split-squat/var-short-upright-end" },
+      "sources": [
+        {
+          "citation": "Song Q, Ma M, Liu H, Wei X, Chen X (2023). Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement. Front Bioeng Biotechnol 11:1277493.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38026855/"
+        }
+      ]
     },
     {
       "id": "long-lean",
       "label": "Long stride, forward lean",
       "group": "Stride and torso",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
-      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
-      "explanation": "A longer stride with a slight forward lean bends the front hip more, so the glutes and adductors do a bigger share.",
+      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
+      "explanation": "A longer stride with a slight forward lean bends the front hip more, so the glutes and adductors do a bigger share; the quads still work hard.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "animation": { "start": "bulgarian-split-squat/var-long-lean-start", "end": "bulgarian-split-squat/var-long-lean-end" }
+      "evidenceNote": "One study of 20 men found more glute and hamstring activity and more load at the hip with longer steps in a split squat. Another, of 21 female athletes, found more glute max activity with a forward lean in this exercise. Neither found a clear drop in quad activity, and there is no growth data.",
+      "animation": { "start": "bulgarian-split-squat/var-long-lean-start", "end": "bulgarian-split-squat/var-long-lean-end" },
+      "sources": [
+        {
+          "citation": "Song Q, Ma M, Liu H, Wei X, Chen X (2023). Effects of step lengths on biomechanical characteristics of lower extremity during split squat movement. Front Bioeng Biotechnol 11:1277493.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38026855/"
+        },
+        {
+          "citation": "Aygun-Polat E, Guzel NA, Guruhan S, Polat Y, Karatas N (2025). Targeted muscle activation in Bulgarian split squat variations: effects of trunk position and suspension-based execution. BMC Sports Sci Med Rehabil 17(1):251.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40867012/"
+        }
+      ]
     }
   ],
   "mistakes": [

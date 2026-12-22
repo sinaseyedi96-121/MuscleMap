@@ -1,5 +1,5 @@
 import { AddToPlan } from '../components/AddToPlan';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { en } from '../i18n/en';
 import type { Exercise } from '../schema/exercise';
 import { getExercise } from '../data/exercises';
@@ -7,6 +7,7 @@ import { getMuscle } from '../data/muscles';
 import { photosFor, type ShownPhoto } from '../data/photos';
 import { useDocumentTitle, useReducedMotion } from '../lib/hooks';
 import { navigate } from '../lib/router';
+import { scrollToSection } from '../lib/scrollTo';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
 import { coverOf, MistakeList, PoseAnimation, PoseCover } from '../components/Poses';
@@ -47,10 +48,13 @@ function PhotoFigure({ photo }: { photo: ShownPhoto }) {
 
 function useJump() {
   const reduced = useReducedMotion();
+  const stop = useRef<() => void>(undefined);
+  useEffect(() => () => stop.current?.(), []);
   return (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    stop.current?.();
+    stop.current = scrollToSection(el, !reduced);
     el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   };
 }
@@ -92,8 +96,15 @@ function ExerciseContent({ exercise, zoom, compare }: { exercise: Exercise; zoom
   // Opened from "this variation trains it": go straight to the comparison.
   useEffect(() => {
     if (!compare) return;
-    const t = window.setTimeout(() => document.getElementById('variations')?.scrollIntoView({ block: 'start' }), 350);
-    return () => window.clearTimeout(t);
+    let stop: (() => void) | undefined;
+    const t = window.setTimeout(() => {
+      const el = document.getElementById('variations');
+      if (el) stop = scrollToSection(el, false);
+    }, 350);
+    return () => {
+      window.clearTimeout(t);
+      stop?.();
+    };
   }, [compare]);
 
   const cues = CUE_KEYS.filter((k) => exercise.cues[k].length > 0);

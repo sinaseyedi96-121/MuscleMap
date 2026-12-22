@@ -37,6 +37,12 @@
       "explanation": "The standard grip: palm facing up gives the biceps its best leverage.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "concentration-curl/start", "end": "concentration-curl/end" }
     },
     {

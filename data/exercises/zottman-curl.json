@@ -67,7 +67,7 @@
         ],
         "less": []
       },
-      "explanation": "The biceps does most of the lifting.",
+      "explanation": "The biceps pulls well with the palms up, so it does more of the lifting here than on the way down.",
       "evidence": "strong",
       "evidenceNote": "Basic anatomy: the biceps turns the palm up and bends the elbow.",
       "animation": {
@@ -91,18 +91,25 @@
         ]
       },
       "shift": {
-        "more": [
-          "brachioradialis",
-          "wrist-extensors"
-        ],
+        "more": ["wrist-extensors"],
         "less": [
           "biceps-long-head",
           "biceps-short-head"
         ]
       },
       "explanation": "The brachialis, brachioradialis and wrist extensors take a bigger share.",
-      "evidence": "strong",
-      "evidenceNote": "Basic anatomy: with the palm down the biceps tendon is wound around the bone and pulls less well.",
+      "evidence": "moderate",
+      "evidenceNote": "With the palm down the biceps tendon is wound around the bone and pulls less well, and EMG studies agree that the biceps is less active. They do not show that the brachioradialis becomes more active; its larger share comes mainly from the biceps doing less. The Zottman curl itself was not tested.",
+      "sources": [
+        {
+          "citation": "Boland MR, Spigelman T, Uhl TL (2008). The function of brachioradialis. J Hand Surg Am 33(10):1853-1859.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19084189/"
+        },
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": {
         "start": "zottman-curl/var-palms-down-start",
         "end": "zottman-curl/var-palms-down-end"

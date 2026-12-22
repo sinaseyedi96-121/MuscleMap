@@ -36,8 +36,14 @@
       "emphasis": { "primary": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus", "gluteus-maximus"], "secondary": ["adductor-magnus", "erector-spinae"] },
       "explanation": "Both feet on the floor: the hamstrings and glutes do the work while the back holds still, and you can load it heavily.",
       "evidence": "limited",
-      "evidenceNote": "Follows from what the hip extensors do; studies comparing the two-leg and single-leg versions directly are few.",
-      "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end" }
+      "evidenceNote": "Follows from what the hip extensors do. In a modeling study of 20 adults, the two-leg version put more force through two of the hamstrings than six other exercises did. Studies comparing the two-leg and single-leg versions directly are few.",
+      "animation": { "start": "romanian-deadlift/start", "end": "romanian-deadlift/end" },
+      "sources": [
+        {
+          "citation": "Breed R, Hulm S, Hickey JT, Timmins RG, Opar D, Banyard HG, Maniar N (2026). Hamstring force and stretch during progressively increasing running speeds and the eccentric phase of resistance training exercises commonly used for injury prevention and rehabilitation. Br J Sports Med 60(6):420-428.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41730607/"
+        }
+      ]
     },
     {
       "id": "single-leg",

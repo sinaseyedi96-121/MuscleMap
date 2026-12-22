@@ -37,6 +37,12 @@
       "explanation": "Palms up on a bar gives the biceps its best leverage; an EZ bar angles the wrists a little for comfort.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with EMG studies of forearm position; long-term growth data are limited.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "cable-curl/start", "end": "cable-curl/end" },
       "view": "three-quarter"
     },
@@ -110,7 +116,7 @@
       "id": "elbows-forward",
       "title": "Letting the elbows drift forward",
       "joint": "shoulder",
-      "whyRisky": "Letting the elbows travel far in front of the body turns the curl into a front raise: the front of the shoulder holds the load and the biceps lose tension at the top.",
+      "whyRisky": "Letting the elbows travel far in front of the body turns the curl into a front raise: the front of the shoulder does part of the lifting, and it is harder to keep reps the same.",
       "fix": "Keep your elbows by your sides and stop when your forearms are close to vertical.",
       "figureWrong": "cable-curl/elbows-forward-wrong",
       "figureRight": "cable-curl/elbows-forward-right"

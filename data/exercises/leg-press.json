@@ -79,8 +79,14 @@
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
       "explanation": "Feet about hip-width apart: the quads lead, much like the standard stance.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles; studies on leg-press stance width are few and show the quads doing most of the work at any width.",
-      "animation": { "start": "leg-press/var-narrow-stance-start", "end": "leg-press/var-narrow-stance-end" }
+      "evidenceNote": "One EMG study found that stance width made no difference to the muscles it measured, mainly the quads and the gluteus medius. Any larger quad share is reasoning from joint angles.",
+      "animation": { "start": "leg-press/var-narrow-stance-start", "end": "leg-press/var-narrow-stance-end" },
+      "sources": [
+        {
+          "citation": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM (2022). Influence of feet position and execution velocity on muscle activation and kinematic parameters during the inclined leg press exercise. Sports Health 14(3):317-327.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34085847/"
+        }
+      ]
     },
     {
       "id": "wide-stance",
@@ -90,8 +96,14 @@
       "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
       "explanation": "Feet wide with the toes turned out bring in more of the inner thighs and glutes; the quads still do most of the work.",
       "evidence": "limited",
-      "evidenceNote": "Based on joint angles and squat studies; studies on leg-press stance width are few.",
-      "animation": { "start": "leg-press/var-wide-stance-start", "end": "leg-press/var-wide-stance-end" }
+      "evidenceNote": "One EMG study found that stance width and foot rotation made no difference to the muscles it measured, mainly the quads and the gluteus medius. The extra glute and inner-thigh work is reasoning from joint angles and squat studies.",
+      "animation": { "start": "leg-press/var-wide-stance-start", "end": "leg-press/var-wide-stance-end" },
+      "sources": [
+        {
+          "citation": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM (2022). Influence of feet position and execution velocity on muscle activation and kinematic parameters during the inclined leg press exercise. Sports Health 14(3):317-327.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34085847/"
+        }
+      ]
     }
   ],
   "mistakes": [

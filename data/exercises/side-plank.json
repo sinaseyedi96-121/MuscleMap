@@ -38,7 +38,13 @@
       "explanation": "Supporting yourself on your bottom knee shortens the lever, so the hold is easier. A good starting point.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a shorter body lever means less load on the trunk muscles. The same muscles work.",
-      "animation": { "start": "side-plank/var-knees-bent-start", "end": "side-plank/var-knees-bent-end" }
+      "animation": { "start": "side-plank/var-knees-bent-start", "end": "side-plank/var-knees-bent-end" },
+      "sources": [
+        {
+          "citation": "Escamilla RF, Lewis C, Pecson A, Imamura R, Andrews JR (2016). Muscle activation among supine, prone, and side position exercises with and without a Swiss ball. Sports Health 8(4):372-379.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27302152/"
+        }
+      ]
     },
     {
       "id": "legs-straight",

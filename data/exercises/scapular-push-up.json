@@ -61,11 +61,15 @@
       "emphasis": { "primary": ["serratus-anterior"], "secondary": ["pectoralis-minor"] },
       "explanation": "Resting on your knees puts less weight on your hands, so it is easier to learn. The target muscle stays the same.",
       "evidence": "moderate",
-      "evidenceNote": "In an EMG study of 19 young women, this movement on the knees gave serratus activity similar to a full knee push-up plus. The study did not compare it with the version on the toes.",
+      "evidenceNote": "In an EMG study of 19 young women, this movement on the knees gave serratus activity similar to a full knee push-up plus. In another study of 30 people, the push-up plus on the toes worked the serratus harder than the easier versions, including the one on the knees.",
       "sources": [
         {
           "citation": "Horsak B, Kiener M, Pötzelsberger A, Siragy T (2017). Serratus anterior and trapezius muscle activity during knee push-up plus and knee-plus exercises performed on a stable, an unstable surface and during sling-suspension. Phys Ther Sport 23:86-92.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27693098/"
+        },
+        {
+          "citation": "Ludewig PM, Hoff MS, Osowski EE, Meschke SA, Rundquist PJ (2004). Relative balance of serratus anterior and upper trapezius muscle activity during push-up exercises. Am J Sports Med 32(2):484-493.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14977678/"
         }
       ],
       "animation": { "start": "scapular-push-up/var-knees-start", "end": "scapular-push-up/var-knees-end" }

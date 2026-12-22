@@ -47,8 +47,14 @@
       "shift": { "more": [], "less": ["deltoid-anterior", "trapezius-lower", "external-oblique", "internal-oblique"] },
       "explanation": "Lifting only the leg is easier to balance; the glute and back extensors do the work.",
       "evidence": "limited",
-      "evidenceNote": "Follows from which muscles lift the leg back (hip extension); not compared directly in studies.",
-      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-leg-only-end" }
+      "evidenceNote": "Follows from which muscles lift the leg back (hip extension). One EMG study of 30 women compared the versions for the trunk muscles only; the multifidus on one side was more active with the leg alone than in the full bird dog. The glutes were not measured.",
+      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-leg-only-end" },
+      "sources": [
+        {
+          "citation": "Pirouzi S, Emami F, Taghizadeh S, Ghanbari A (2013). Is abdominal muscle activity different from lumbar muscle activity during four-point kneeling? Iran J Med Sci 38(4):327-333.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24293787/"
+        }
+      ]
     },
     {
       "id": "arm-only",
@@ -58,8 +64,14 @@
       "shift": { "more": [], "less": ["gluteus-maximus", "gluteus-medius", "erector-spinae", "multifidus"] },
       "explanation": "Lifting only the arm is the easiest step: the front delt and lower traps raise it, and the back and trunk muscles have less to hold.",
       "evidence": "limited",
-      "evidenceNote": "Follows from which muscles raise the arm overhead; not compared directly in studies.",
-      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-arm-only-end" }
+      "evidenceNote": "Follows from which muscles raise the arm overhead. In one EMG study of 30 women, lifting only the arm gave less activity in most of the measured trunk muscles than the full bird dog.",
+      "animation": { "start": "bird-dog/start", "end": "bird-dog/var-arm-only-end" },
+      "sources": [
+        {
+          "citation": "Pirouzi S, Emami F, Taghizadeh S, Ghanbari A (2013). Is abdominal muscle activity different from lumbar muscle activity during four-point kneeling? Iran J Med Sci 38(4):327-333.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24293787/"
+        }
+      ]
     }
   ],
   "mistakes": [

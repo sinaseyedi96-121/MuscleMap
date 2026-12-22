@@ -28,7 +28,7 @@
       "Muscles can control more weight on the way down than they can lift, so going up on two feet lets you train the lowering harder.",
       "Straight knee: all the calf muscles work. Bent knee: the soleus does more of the job.",
       "To progress, wear a backpack with weight or hold a dumbbell.",
-      "In studies of painful Achilles tendons, slow heavy lifting worked about as well as heel drops, so choose what you will keep doing."
+      "In one trial of 58 people with long-lasting Achilles tendon pain, slow heavy lifting and heel drops worked about equally well."
     ]
   },
   "muscles": {
@@ -89,11 +89,17 @@
       },
       "explanation": "The gastrocnemius goes slack, so the soleus underneath does more of the work.",
       "evidence": "strong",
-      "evidenceNote": "Basic anatomy: bending the knee shortens the gastrocnemius.",
+      "evidenceNote": "Basic anatomy: bending the knee shortens the gastrocnemius. In a 12-week MRI study of 14 adults, calf raises with bent knees barely grew the gastrocnemius, while the soleus grew about the same as with straight knees.",
       "animation": {
         "start": "eccentric-heel-drop/var-knee-bent-start",
         "end": "eccentric-heel-drop/var-knee-bent-end"
-      }
+      },
+      "sources": [
+        {
+          "citation": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T (2023). Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training. Front Physiol 14:1272106.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+        }
+      ]
     },
     {
       "id": "hold",

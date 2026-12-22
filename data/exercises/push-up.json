@@ -34,7 +34,7 @@
       "id": "wide-hands",
       "label": "Hands wide",
       "group": "Hand width",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
       "shift": { "more": [], "less": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
       "explanation": "Hands well outside the shoulders bend the elbows less, so the triceps do less. It is often said to target the chest, but a study found the chest no more active than with hands close.",
       "evidence": "limited",
@@ -51,7 +51,7 @@
       "id": "shoulder-width",
       "label": "Hands shoulder-width",
       "group": "Hand width",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
       "explanation": "Hands just outside the shoulders: the standard push-up, with the chest leading and the front delts and triceps assisting.",
       "evidence": "moderate",
       "evidenceNote": "The reference position in push-up EMG studies, which show the chest and triceps both working hard. Short-term measures only.",
@@ -59,6 +59,10 @@
         {
           "citation": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH (2005). Comparison of muscle activation using various hand positions during the push-up exercise. J Strength Cond Res 19(3):628-633.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16095413/"
+        },
+        {
+          "citation": "Kowalski KL, Connelly DM, Jakobi JM, Sadi J (2022). Shoulder electromyography activity during push-up variations: a scoping review. Shoulder Elbow 14(3):326-340.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35599715/"
         }
       ],
       "animation": { "start": "push-up/start", "mid": "push-up/mid", "end": "push-up/end" }
@@ -67,7 +71,7 @@
       "id": "narrow-hands",
       "label": "Hands narrow",
       "group": "Hand width",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
       "shift": { "more": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "less": [] },
       "explanation": "Hands close together under the chest bend the elbows more, so the triceps work harder. In one study the chest also worked harder than with hands wide.",
       "evidence": "limited",
@@ -84,7 +88,7 @@
       "id": "knees",
       "label": "On the knees",
       "group": "Body angle",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
       "explanation": "Resting on your knees shortens the lever, so you push less of your weight. A good way to build up to full push-ups.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: a shorter body lever means less load on the arms, and the same muscles work. In a small 8-week trial, push-ups adjusted to a light bench press load built the chest and triceps about as well as the bench press.",
@@ -92,6 +96,10 @@
         {
           "citation": "Kikuchi N, Nakazato K (2017). Low-load bench press and push-up induce similar muscle hypertrophy and strength gain. J Exerc Sci Fit 15(1):37-42.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/"
+        },
+        {
+          "citation": "Ebben WP, Wurm B, VanderZanden TL, Spadavecchia ML, Durocher JJ, Bickham CT, Petushek EJ (2011). Kinetic analysis of several variations of push-ups. J Strength Cond Res 25(10):2891-2894.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21873902/"
         }
       ],
       "animation": { "start": "push-up/var-knees-start", "end": "push-up/var-knees-end" }
@@ -100,10 +108,16 @@
       "id": "hands-elevated",
       "label": "Hands on a bench (incline)",
       "group": "Body angle",
-      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head"] },
+      "emphasis": { "primary": ["pectoralis-major-sternocostal", "pectoralis-major-clavicular"], "secondary": ["deltoid-anterior", "triceps-lateral-head", "triceps-medial-head", "triceps-long-head", "serratus-anterior"] },
       "explanation": "With your hands raised, more of your weight rests on your feet, so the push-up is easier. The arms push slightly downward relative to the body.",
       "evidence": "strong",
       "evidenceNote": "Basic mechanics: the higher the hands, the smaller the share of bodyweight on them. The muscles are the same.",
+      "sources": [
+        {
+          "citation": "Ebben WP, Wurm B, VanderZanden TL, Spadavecchia ML, Durocher JJ, Bickham CT, Petushek EJ (2011). Kinetic analysis of several variations of push-ups. J Strength Cond Res 25(10):2891-2894.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21873902/"
+        }
+      ],
       "animation": { "start": "push-up/var-hands-elevated-start", "end": "push-up/var-hands-elevated-end" }
     },
     {
@@ -115,6 +129,12 @@
       "explanation": "With your feet raised, more of your weight is on your hands, so the push-up is harder, and the arms push more upward relative to the body, which brings in more upper chest and front delt.",
       "evidence": "limited",
       "evidenceNote": "The heavier load is simple mechanics; the shift toward the upper chest and front delts is reasoning from the arm angle, as in incline presses, and has not been well tested for push-ups.",
+      "sources": [
+        {
+          "citation": "Ebben WP, Wurm B, VanderZanden TL, Spadavecchia ML, Durocher JJ, Bickham CT, Petushek EJ (2011). Kinetic analysis of several variations of push-ups. J Strength Cond Res 25(10):2891-2894.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21873902/"
+        }
+      ],
       "animation": { "start": "push-up/var-feet-elevated-start", "end": "push-up/var-feet-elevated-end" }
     }
   ],

@@ -64,7 +64,7 @@
       "id": "above-shoulder-height",
       "label": "Above shoulder height",
       "group": "Height",
-      "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["serratus-anterior", "supraspinatus"] },
+      "emphasis": { "primary": ["deltoid-lateral"], "secondary": ["trapezius-upper", "serratus-anterior", "supraspinatus"] },
       "shift": { "more": ["trapezius-upper", "serratus-anterior"], "less": [] },
       "explanation": "Above shoulder height the shoulder blades have to rotate further upward, so the upper traps and serratus anterior work harder.",
       "evidence": "strong",

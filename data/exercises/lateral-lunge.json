@@ -60,7 +60,7 @@
       "id": "cossack",
       "label": "Cossack squat (deep)",
       "group": "Version",
-      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "adductor-magnus"], "secondary": ["adductor-longus", "rectus-femoris"] },
+      "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "adductor-longus", "rectus-femoris"] },
       "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
       "explanation": "A wider stance and a much deeper squat over one leg, with the straight leg's toes turned up. The glute and inner thighs work through a longer range, and you need more mobility and less weight.",
       "evidence": "limited",

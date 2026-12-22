@@ -37,7 +37,7 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "biceps-long-head", "biceps-short-head", "brachialis"] },
       "explanation": "Palms facing each other and elbows tucked, rowing toward the hips: the pull lines up with the lats.",
       "evidence": "limited",
-      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "evidenceNote": "A preliminary EMG study of only 3 people tested this row on an incline bench and found the highest trap and rear-delt activity with the elbows out. Two EMG studies of the seated cable row found more trap activity with the elbows out or a wide grip, and more lat activity with the elbows close or a narrow grip. No growth data.",
       "sources": [
         {
           "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
@@ -46,6 +46,10 @@
         {
           "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        },
+        {
+          "citation": "García-Jaén M, Sanchis-Soler G, Carrión-Adán A, Cortell-Tormo JM (2021). Electromyographical responses of the lumbar, dorsal and shoulder musculature during the bent-over row exercise: a comparison between standing and bench postures (a preliminary study). J Phys Educ Sport 21(4):1871-1877.",
+          "url": "https://doi.org/10.7752/jpes.2021.04236"
         }
       ],
       "animation": { "start": "chest-supported-dumbbell-row/start", "end": "chest-supported-dumbbell-row/end" }
@@ -58,7 +62,7 @@
       "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "Palms facing your feet and elbows flared out, rowing toward the chest: the work shifts to the mid traps, rhomboids and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "evidenceNote": "A preliminary EMG study of only 3 people tested this row on an incline bench and found the highest trap and rear-delt activity with the elbows out. Two EMG studies of the seated cable row found more trap activity with the elbows out or a wide grip, and more lat activity with the elbows close or a narrow grip. No growth data.",
       "sources": [
         {
           "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
@@ -67,6 +71,10 @@
         {
           "citation": "Padovan R, Cè E, Longo S, Tornatore G, Trentin C, Esposito F, Coratella G (2025). High-density surface electromyography excitation of prime movers in the narrow vs. wide grip seated row exercise. J Hum Kinet 104:71-86.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/"
+        },
+        {
+          "citation": "García-Jaén M, Sanchis-Soler G, Carrión-Adán A, Cortell-Tormo JM (2021). Electromyographical responses of the lumbar, dorsal and shoulder musculature during the bent-over row exercise: a comparison between standing and bench postures (a preliminary study). J Phys Educ Sport 21(4):1871-1877.",
+          "url": "https://doi.org/10.7752/jpes.2021.04236"
         }
       ],
       "animation": { "start": "chest-supported-dumbbell-row/var-elbows-out-start", "end": "chest-supported-dumbbell-row/var-elbows-out-end" }

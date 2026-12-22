@@ -38,7 +38,7 @@
       "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": ["deltoid-lateral", "trapezius-upper"] },
       "explanation": "Hands about half shoulder-width apart: the elbows bend more, so the biceps work harder, and the side delts and traps do relatively less.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study of 16 trained men compared grips of half, one and two times shoulder width: biceps activity was highest with the narrowest grip, and delt and trap activity lowest. Short-term measures, no growth data.",
+      "evidenceNote": "One EMG study of 16 trained men compared grips of half, one and two times shoulder width. Side-delt activity was lower with the narrowest grip than with the widest. Biceps activity was higher and trap activity lower, but these differences were clear only while lowering the bar. Short-term measures, no growth data.",
       "sources": [
         {
           "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
@@ -54,7 +54,7 @@
       "emphasis": { "primary": ["deltoid-lateral", "trapezius-upper"], "secondary": ["deltoid-anterior", "biceps-long-head", "biceps-short-head"] },
       "explanation": "A good default: the side delts and upper traps share the work, and most people find the shoulders comfortable.",
       "evidence": "limited",
-      "evidenceNote": "In the same EMG study, side-delt and trap activity rose and biceps activity fell from the narrow to the wider grips. One study, short-term measures.",
+      "evidenceNote": "In the same EMG study, side-delt activity rose from the narrow to the widest grip. Trap activity also rose and biceps activity fell, but clearly only while lowering the bar. One study, short-term measures.",
       "sources": [
         {
           "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",
@@ -71,7 +71,7 @@
       "shift": { "more": ["deltoid-lateral", "trapezius-upper"], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "A wide grip makes the lift more like a lateral raise with bent arms: side-delt and trap activity are highest and the biceps help least.",
       "evidence": "limited",
-      "evidenceNote": "One EMG study of 16 trained men found the highest side-delt, rear-delt and trap activity and the lowest biceps activity with a grip twice shoulder width. Short-term measures, no growth data.",
+      "evidenceNote": "One EMG study of 16 trained men found the highest side-delt and rear-delt activity with a grip twice shoulder width. Trap activity was also highest and biceps activity lowest, but clearly only while lowering the bar. Short-term measures, no growth data.",
       "sources": [
         {
           "citation": "McAllister MJ, Schilling BK, Hammond KG, Weiss LW, Farney TM (2013). Effect of grip width on electromyographic activity during the upright row. J Strength Cond Res 27(1):181-187.",

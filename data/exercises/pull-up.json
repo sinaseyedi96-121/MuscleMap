@@ -94,8 +94,14 @@
       "emphasis": { "primary": ["latissimus-dorsi"], "secondary": ["teres-major", "trapezius-lower", "rhomboids", "deltoid-posterior", "brachialis", "brachioradialis", "biceps-long-head", "biceps-short-head"] },
       "explanation": "Hands well outside the shoulders shorten the pull. The popular claim that it builds wider lats is not established.",
       "evidence": "limited",
-      "evidenceNote": "EMG studies show the lats working hard with every grip width; no study shows that a wide grip builds more lat width than other grips.",
-      "animation": { "start": "pull-up/var-wide-overhand-start", "mid": "pull-up/var-wide-overhand-mid", "end": "pull-up/var-wide-overhand-end" }
+      "evidenceNote": "In the closely related lat pulldown, a study of 15 men found similar lat activity with narrow, medium and wide grips. No study was found that shows a wide grip builds more lat width than other grips.",
+      "animation": { "start": "pull-up/var-wide-overhand-start", "mid": "pull-up/var-wide-overhand-mid", "end": "pull-up/var-wide-overhand-end" },
+      "sources": [
+        {
+          "citation": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH (2014). Effects of grip width on muscle strength and activation in the lat pull-down. J Strength Cond Res 28(4):1135-1142.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/"
+        }
+      ]
     }
   ],
   "mistakes": [

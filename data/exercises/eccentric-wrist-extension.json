@@ -52,11 +52,19 @@
       },
       "explanation": "The free hand helps up; the working hand lowers alone.",
       "evidence": "limited",
-      "evidenceNote": "A review of 12 studies supports it as one part of a program for tennis elbow. The one study of it alone found no extra pain relief.",
+      "evidenceNote": "A review of 12 studies supports it as one part of a program for tennis elbow. In one trial of 120 people, slow lowering eased pain a little faster than slow lifting, but daily function ended up the same. These were people with elbow pain, so this does not show that it prevents injury.",
       "sources": [
         {
           "citation": "Cullinane FL, Boocock MG, Trevelyan FC (2014). Is eccentric exercise an effective treatment for lateral epicondylitis? A systematic review. Clin Rehabil 28(1):3-19.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/23881334/"
+        },
+        {
+          "citation": "Peterson M, Butler S, Eriksson M, Svärdsudd K (2014). A randomized controlled trial of eccentric vs. concentric graded exercise in chronic tennis elbow (lateral elbow tendinopathy). Clin Rehabil 28(9):862-872.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24634444/"
+        },
+        {
+          "citation": "Yoon SY, Kim YW, Shin IS, Kang S, Moon HI, Lee SC (2021). The beneficial effects of eccentric exercise in the management of lateral elbow tendinopathy: a systematic review and meta-analysis. J Clin Med 10(17):3968.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34501416/"
         }
       ],
       "animation": {
@@ -76,7 +84,17 @@
       },
       "explanation": "Keep your hand level and still for 20 to 45 seconds. Useful when moving feels awkward.",
       "evidence": "limited",
-      "evidenceNote": "Carried over from other tendons, where holds and slow reps gave similar results. We did not find that comparison for this one.",
+      "evidenceNote": "In a trial of 40 people with tennis elbow, 8 weeks of daily holds improved pain and disability scores more than waiting, but not grip strength or how much better people felt overall. In a trial of 34 people, adding holds to slow reps worked better than slow reps without them. We found no trial of holds alone against slow lowering alone.",
+      "sources": [
+        {
+          "citation": "Vuvan V, Vicenzino B, Mellor R, Heales LJ, Coombes BK (2020). Unsupervised isometric exercise versus wait-and-see for lateral elbow tendinopathy. Med Sci Sports Exerc 52(2):287-295.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31425384/"
+        },
+        {
+          "citation": "Stasinopoulos D, Stasinopoulos I (2017). Comparison of effects of eccentric training, eccentric-concentric training, and eccentric-concentric training combined with isometric contraction in the treatment of lateral elbow tendinopathy. J Hand Ther 30(1):13-19.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27823901/"
+        }
+      ],
       "animation": {
         "start": "eccentric-wrist-extension/start",
         "end": "eccentric-wrist-extension/var-hold-end"

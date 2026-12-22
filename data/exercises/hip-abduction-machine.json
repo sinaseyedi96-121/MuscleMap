@@ -18,7 +18,7 @@
     ],
     "advanced": [
       "The hip abductors (gluteus medius and minimus, with help from the TFL and the upper fibers of the glute max) move the thigh out to the side. In everyday movement their main job is keeping the pelvis level when you stand on one leg.",
-      "Sitting with the hips bent changes which fibers line up with the movement, which is why torso position is said to change the feel. Claims that leaning forward targets the glute max rest on lifters' experience.",
+      "Sitting with the hips bent changes which fibers line up with the movement. In one study, the glute max joined in more during hip abduction when the hip was bent more. Whether leaning forward on this machine does the same has not been tested.",
       "Use a range you can control and keep the weight stack from crashing between reps.",
       "The machine trains the abductors in isolation; single-leg exercises such as split squats train the same muscles in their stabilizing role."
     ]
@@ -45,10 +45,16 @@
       "group": "Torso position",
       "emphasis": { "primary": ["gluteus-medius", "gluteus-minimus"], "secondary": ["gluteus-maximus", "tensor-fasciae-latae"] },
       "shift": { "more": ["gluteus-maximus"], "less": [] },
-      "explanation": "Leaning forward bends the hips more, which many lifters say lets them feel the glute max more. This comes from gym experience, not research.",
-      "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience only. There is a plausible anatomical reason (with the hip bent, the upper glute max fibers help move the thigh outward), but it has not been tested directly.",
-      "animation": { "start": "hip-abduction-machine/var-lean-forward-start", "end": "hip-abduction-machine/var-lean-forward-end" }
+      "explanation": "Leaning forward bends the hips more. In a study of static holds, a more bent hip brought in more of the glute max, which fits what many lifters report. It has not been tested on this machine.",
+      "evidence": "limited",
+      "evidenceNote": "One EMG study of 27 men found that the glute max worked harder during hip abduction as the hip was bent more, up to 80 degrees, while the gluteus medius did not change. It used static holds, not this machine, and we found no study that compared leaning forward with sitting upright.",
+      "animation": { "start": "hip-abduction-machine/var-lean-forward-start", "end": "hip-abduction-machine/var-lean-forward-end" },
+      "sources": [
+        {
+          "citation": "Fujisawa H, Suzuki H, Yamaguchi E, Yoshiki H, Wada Y, Watanabe A (2014). Hip muscle activity during isometric contraction of hip abduction. J Phys Ther Sci 26(2):187-190.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24648628/"
+        }
+      ]
     }
   ],
   "mistakes": [

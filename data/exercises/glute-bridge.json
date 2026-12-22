@@ -38,11 +38,15 @@
       "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["biceps-femoris-long-head", "semitendinosus", "semimembranosus"] },
       "explanation": "Feet closer bend the knees more, so the quads help a little and the hamstrings less.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the knee angle and what the two-joint hamstrings do. One EMG study of 16 men found the glutes worked about the same at every knee angle.",
+      "evidenceNote": "In an EMG study of 28 adults, bending the knee more in a single-leg bridge cut hamstring activity sharply while the glutes worked about as hard. A study of 16 men also found the same glute activity at every knee angle. The extra quad work is reasoning from the knee angle.",
       "sources": [
         {
           "citation": "Hirose N, Tsuruike M (2018). Differences in the electromyographic activity of the hamstring, gluteus maximus, and erector spinae muscles in a variety of kinetic changes. J Strength Cond Res 32(12):3357-3363.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30102684/"
+        },
+        {
+          "citation": "Lehecka BJ, Edwards M, Haverkamp R, Martin L, Porter K, Thach K, Sack RJ, Hakansson NA (2017). Building a better gluteal bridge: electromyographic analysis of hip muscle activity during modified single-leg bridges. Int J Sports Phys Ther 12(4):543-549.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/"
         }
       ],
       "animation": { "start": "glute-bridge/var-feet-closer-start", "end": "glute-bridge/var-feet-closer-end" }

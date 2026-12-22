@@ -35,9 +35,15 @@
       "label": "Palms up the whole time",
       "group": "Grip",
       "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
-      "explanation": "Palms facing up from bottom to top gives the biceps its best leverage, so it does the biggest share of the work.",
+      "explanation": "Palms facing up from bottom to top gives the biceps its best leverage, so it does more of the work than in other grips.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies; few long-term studies compare grips for muscle growth.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "dumbbell-curl/start", "end": "dumbbell-curl/end" },
       "view": "front"
     },
@@ -87,7 +93,7 @@
       "id": "elbows-forward",
       "title": "Letting the elbows drift forward",
       "joint": "shoulder",
-      "whyRisky": "Letting the elbows drift well in front of the body at the top turns the curl into a front raise: the front of the shoulder holds the weight out in front and the elbow flexors lose tension at the top.",
+      "whyRisky": "Letting the elbows drift well in front of the body at the top turns the curl into a front raise: the front of the shoulder does part of the lifting, and it is harder to keep reps the same.",
       "fix": "Keep your elbows by your sides and stop the curl when your forearms are close to vertical.",
       "figureWrong": "dumbbell-curl/elbows-forward-wrong",
       "figureRight": "dumbbell-curl/elbows-forward-right"

@@ -19,7 +19,7 @@
     "advanced": [
       "Each step is a single-leg squat for the front leg: its quads straighten the knee and its glute and adductor magnus straighten the hip, while the gluteus medius and minimus keep the pelvis level.",
       "Walking adds a balance and braking demand: each landing must be absorbed by the front leg before you push off again.",
-      "Step length and torso lean set the split: shorter steps with an upright torso favor the quads, longer steps with a slight forward lean favor the glutes.",
+      "Step length and torso lean change the split a little: longer steps with a slight forward lean ask more of the glutes. Shorter steps with an upright torso are often used to favor the quads, but the evidence for that is mixed.",
       "The front knee traveling past the toes is normal, especially with shorter steps; keep it in line with the foot."
     ]
   },
@@ -34,22 +34,38 @@
       "label": "Short step, upright torso",
       "group": "Step and torso",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
-      "shift": { "more": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "less": ["gluteus-maximus"] },
-      "explanation": "Shorter steps with an upright torso let the front knee travel further forward, so the quads do a bigger share.",
+      "shift": { "more": [], "less": ["gluteus-maximus"] },
+      "explanation": "Shorter steps with an upright torso let the front knee travel further forward, so the quads may do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "animation": { "start": "walking-lunge/var-short-upright-start", "end": "walking-lunge/var-short-upright-end" }
+      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice, but the evidence is mixed. In an EMG study of 20 people, short steps gave more quad activity only when the feet stayed in place; when stepping, long steps gave more.",
+      "animation": { "start": "walking-lunge/var-short-upright-start", "end": "walking-lunge/var-short-upright-end" },
+      "sources": [
+        {
+          "citation": "Escamilla RF, Thompson IS, Asuncion R, Bravo J, Chang T, Fournier T, Garcia H, Hockenbery E, Nagasawa K, Ozor J, Snoeberger H, Wilk KE, Bizzini M (2025). Effects of step length and stride variation during forward lunges on lower-extremity muscle activity. J Funct Morphol Kinesiol 10(1):42.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39982282/"
+        }
+      ]
     },
     {
       "id": "long-lean",
       "label": "Long step, forward lean",
       "group": "Step and torso",
       "emphasis": { "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"], "secondary": ["adductor-magnus", "rectus-femoris"] },
-      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius"] },
+      "shift": { "more": ["gluteus-maximus", "adductor-magnus"], "less": [] },
       "explanation": "Longer steps with a slight forward lean bend the front hip more, so the glutes and adductors do a bigger share.",
       "evidence": "limited",
-      "evidenceNote": "Follows from the change in hip and knee angles and is common coaching advice; direct studies are few.",
-      "animation": { "start": "walking-lunge/var-long-lean-start", "end": "walking-lunge/var-long-lean-end" }
+      "evidenceNote": "In an EMG study of 10 people, leaning forward raised glute and hamstring activity. In another of 20 people, long steps raised glute activity, but quad activity too when stepping. Short-term measures, small samples.",
+      "animation": { "start": "walking-lunge/var-long-lean-start", "end": "walking-lunge/var-long-lean-end" },
+      "sources": [
+        {
+          "citation": "Escamilla RF, Thompson IS, Asuncion R, Bravo J, Chang T, Fournier T, Garcia H, Hockenbery E, Nagasawa K, Ozor J, Snoeberger H, Wilk KE, Bizzini M (2025). Effects of step length and stride variation during forward lunges on lower-extremity muscle activity. J Funct Morphol Kinesiol 10(1):42.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39982282/"
+        },
+        {
+          "citation": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM (2008). Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. J Orthop Sports Phys Ther 38(7):403-409.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18591759/"
+        }
+      ]
     }
   ],
   "mistakes": [

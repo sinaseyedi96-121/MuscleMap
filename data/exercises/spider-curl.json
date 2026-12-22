@@ -24,8 +24,8 @@
     ]
   },
   "muscles": {
-    "primary": ["biceps-long-head", "biceps-short-head"],
-    "secondary": ["brachialis", "brachioradialis"],
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
     "stabilizers": ["wrist-flexors", "deltoid-anterior", "trapezius-middle", "rhomboids"]
   },
   "variations": [
@@ -33,17 +33,23 @@
       "id": "palms-up",
       "label": "Palms up",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "explanation": "With the palms up, the biceps can use its full leverage at the elbow.",
       "evidence": "moderate",
       "evidenceNote": "Follows from forearm anatomy and is consistent with muscle-activity (EMG) studies of forearm position; few long-term studies compare muscle growth between grips.",
+      "sources": [
+        {
+          "citation": "Coratella G, Tornatore G, Longo S, Toninelli N, Padovan R, Esposito F, Cè E (2023). Biceps brachii and brachioradialis excitation in biceps curl exercise: different handgrips, different synergy. Sports (Basel) 11(3):64.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36976950/"
+        }
+      ],
       "animation": { "start": "spider-curl/start", "end": "spider-curl/end" }
     },
     {
       "id": "neutral",
       "label": "Thumbs up (neutral)",
       "group": "Grip",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "shift": { "more": ["brachialis", "brachioradialis"], "less": ["biceps-long-head", "biceps-short-head"] },
       "explanation": "With the thumbs up, the biceps loses some leverage, so the brachialis and brachioradialis take a larger share. The biceps still works hard.",
       "evidence": "limited",
@@ -54,7 +60,7 @@
       "id": "arms-in-front",
       "label": "Arms in front of the body (spider)",
       "group": "Arm position",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "shift": { "more": ["brachialis", "brachioradialis"], "less": [] },
       "explanation": "The arms hang in front of the trunk, so the biceps works in a slightly shorter position and the brachialis and brachioradialis may gain a little more.",
       "evidence": "limited",
@@ -71,7 +77,7 @@
       "id": "arms-behind",
       "label": "Arms behind the body (compared with the incline curl)",
       "group": "Arm position",
-      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head"], "secondary": ["brachialis", "brachioradialis"] },
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
       "shift": { "more": ["biceps-long-head", "biceps-short-head"], "less": ["brachialis", "brachioradialis"] },
       "explanation": "In an incline curl you lie on your back and the arms hang behind the trunk, which stretches the biceps more. It may favor the biceps slightly.",
       "evidence": "limited",
@@ -90,7 +96,7 @@
       "id": "elbows-swinging-forward",
       "title": "Swinging the elbows forward",
       "joint": "shoulder",
-      "whyRisky": "When the upper arms swing up, the front of the shoulder helps lift the weight and the elbow flexors lose tension at the top.",
+      "whyRisky": "When the upper arms swing up, the front of the shoulder does part of the lifting, and it is harder to keep reps the same.",
       "fix": "Keep your upper arms hanging straight down, like pillars. Only your forearms move.",
       "figureWrong": "spider-curl/elbows-swinging-forward-wrong",
       "figureRight": "spider-curl/elbows-swinging-forward-right",

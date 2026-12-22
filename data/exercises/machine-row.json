@@ -58,7 +58,7 @@
       "shift": { "more": ["trapezius-middle", "deltoid-posterior"], "less": ["latissimus-dorsi"] },
       "explanation": "Palms down on the wide handles lets the elbows travel out to the sides, which shifts work to the mid traps, rhomboids and rear delts.",
       "evidence": "limited",
-      "evidenceNote": "Two EMG studies of the seated cable row support this split; no study of it in this exercise was found. No growth data.",
+      "evidenceNote": "Two EMG studies of the seated cable row found more trap activity and less lat activity with a wide grip or the elbows out. Only one of them found more rear-delt activity, and neither measured the rhomboids. No study of it in this exercise was found. No growth data.",
       "sources": [
         {
           "citation": "de Abreu Vasconcelos CMW, Lopes CR, Almeida VM, Neto WK, Soares E (2023). Effect of different grip position and shoulder-abduction angle on muscle strength and activation during the seated cable row. Int J Strength Cond 3(1).",
@@ -88,9 +88,15 @@
       "emphasis": { "primary": ["latissimus-dorsi", "trapezius-middle", "rhomboids"], "secondary": ["teres-major", "deltoid-posterior"] },
       "shift": { "more": ["external-oblique"], "less": [] },
       "explanation": "Rowing one side at a time lets you reach a little further and focus on each side; the trunk works slightly to keep you from twisting.",
-      "evidence": "anecdotal",
-      "evidenceNote": "Coaching experience; one-arm and two-arm machine rows have not been compared in studies.",
-      "animation": { "start": "machine-row/var-one-arm-start", "end": "machine-row/var-one-arm-end" }
+      "evidence": "limited",
+      "evidenceNote": "One EMG study of 15 trained men compared one-arm and two-arm rows, including a machine row. The obliques worked clearly harder with one arm, and the lower-back muscles worked less. Back and arm muscles were not compared. Short-term measures, no growth data.",
+      "animation": { "start": "machine-row/var-one-arm-start", "end": "machine-row/var-one-arm-end" },
+      "sources": [
+        {
+          "citation": "Saeterbakken A, Andersen V, Brudeseth A, Lund H, Fimland MS (2015). The effect of performing bi- and unilateral row exercises on core muscle activation. Int J Sports Med 36(11):900-905.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26134664/"
+        }
+      ]
     }
   ],
   "mistakes": [

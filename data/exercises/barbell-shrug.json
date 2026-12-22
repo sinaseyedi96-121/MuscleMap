@@ -37,8 +37,14 @@
       "emphasis": { "primary": ["trapezius-upper"], "secondary": ["rhomboids", "trapezius-middle"] },
       "explanation": "The standard grip: the arms hang straight down and the upper traps lift the shoulder blades straight up.",
       "evidence": "strong",
-      "evidenceNote": "Raising the shoulder blades is a well-established job of the upper traps, shared with the levator scapulae.",
-      "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" }
+      "evidenceNote": "Raising the shoulder blades is a well-established job of the upper traps, shared with the levator scapulae. In an EMG study of 30 people, a shrug gave the highest upper-trap activity of 10 exercises.",
+      "animation": { "start": "barbell-shrug/start", "end": "barbell-shrug/end" },
+      "sources": [
+        {
+          "citation": "Ekstrom RA, Donatelli RA, Soderberg GL (2003). Surface electromyographic analysis of exercises for the trapezius and serratus anterior muscles. J Orthop Sports Phys Ther 33(5):247-258.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+        }
+      ]
     },
     {
       "id": "wide-grip",

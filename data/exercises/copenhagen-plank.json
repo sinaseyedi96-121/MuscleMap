@@ -50,6 +50,10 @@
         {
           "citation": "Ishøi L, Sørensen CN, Kaae NM, Jørgensen LB, Hölmich P, Serner A (2016). Large eccentric strength increase using the Copenhagen Adduction exercise in football: a randomized controlled trial. Scand J Med Sci Sports 26(11):1334-1342.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26589483/"
+        },
+        {
+          "citation": "Pippas C, Gioftsos G, Korakakis V, Serner A (2025). Strength effects of the Copenhagen adduction exercise vs an adductor squeeze exercise in male football players - a randomized controlled trial. Sci Med Footb 9(4):382-391.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39444266/"
         }
       ],
       "animation": { "start": "copenhagen-plank/start", "end": "copenhagen-plank/end" }

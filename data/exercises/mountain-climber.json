@@ -36,8 +36,14 @@
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "iliopsoas"], "secondary": ["internal-oblique", "transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"] },
       "explanation": "The standard version: each knee travels toward the chest on its own side while the trunk stays still.",
       "evidence": "limited",
-      "evidenceNote": "The roles follow from anatomy and from research on planks. We found no study that measured this exact exercise.",
-      "animation": { "start": "mountain-climber/start", "end": "mountain-climber/end", "mid": "mountain-climber/mid" }
+      "evidenceNote": "The roles follow from anatomy and from research on planks. One small EMG study of 10 men measured this exercise, but only to compare hand heights.",
+      "animation": { "start": "mountain-climber/start", "end": "mountain-climber/end", "mid": "mountain-climber/mid" },
+      "sources": [
+        {
+          "citation": "Park JH, Jung JH, Kim JG, Chae WS (2021). The effects of different surface level on muscle activity of the upper body and exercise intensity during mountain climbing exercise. Korean J Sport Biomech 31(1):72-78.",
+          "url": "https://doi.org/10.5103/KJSB.2021.31.1.72"
+        }
+      ]
     },
     {
       "id": "cross-body",
@@ -55,11 +61,17 @@
       "label": "Hands on a bench",
       "group": "Hand height",
       "emphasis": { "primary": ["rectus-abdominis", "external-oblique", "iliopsoas"], "secondary": ["internal-oblique", "transversus-abdominis", "rectus-femoris", "serratus-anterior", "deltoid-anterior"] },
-      "shift": { "more": [], "less": ["rectus-abdominis", "external-oblique", "deltoid-anterior", "serratus-anterior"] },
-      "explanation": "Raising your hands puts more of your weight on your feet, so the arms, shoulders and abs hold less. It also gives the knees more room.",
-      "evidence": "strong",
-      "evidenceNote": "Basic mechanics: the steeper the body, the less weight the hands carry. The muscles are the same.",
-      "animation": { "start": "mountain-climber/var-hands-raised-start", "end": "mountain-climber/var-hands-raised-end", "mid": "mountain-climber/var-hands-raised-mid" }
+      "shift": { "more": [], "less": ["deltoid-anterior", "serratus-anterior"] },
+      "explanation": "Raising your hands puts more of your weight on your feet, so the arms and shoulders hold less and the exercise is easier overall. It also gives the knees more room.",
+      "evidence": "limited",
+      "evidenceNote": "That the hands carry less weight is basic mechanics. In one EMG study of 10 men, raising the hands lowered the heart rate, but ab activity did not drop: the upper abs were more active at the highest step.",
+      "animation": { "start": "mountain-climber/var-hands-raised-start", "end": "mountain-climber/var-hands-raised-end", "mid": "mountain-climber/var-hands-raised-mid" },
+      "sources": [
+        {
+          "citation": "Park JH, Jung JH, Kim JG, Chae WS (2021). The effects of different surface level on muscle activity of the upper body and exercise intensity during mountain climbing exercise. Korean J Sport Biomech 31(1):72-78.",
+          "url": "https://doi.org/10.5103/KJSB.2021.31.1.72"
+        }
+      ]
     }
   ],
   "mistakes": [

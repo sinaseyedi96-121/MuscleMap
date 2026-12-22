@@ -63,13 +63,23 @@
         ]
       },
       "explanation": "Your feet stay down only if you curl up smoothly.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "evidence": "moderate",
+      "evidenceNote": "Small EMG studies found less hip flexor activity with the feet free than with the feet held. Results for the abs were mixed. Short-term measures, no growth data.",
       "animation": {
         "start": "sit-up/start",
         "end": "sit-up/end",
         "mid": "sit-up/mid"
-      }
+      },
+      "sources": [
+        {
+          "citation": "Parfrey KC, Docherty D, Workman RC, Behm DG (2008). The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature. Appl Physiol Nutr Metab 33(5):888-895.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/"
+        },
+        {
+          "citation": "Burden AM, Redmond CG (2013). Abdominal and hip flexor muscle activity during 2 minutes of sit-ups and curl-ups. J Strength Cond Res 27(8):2119-2128.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23207881/"
+        }
+      ]
     },
     {
       "id": "feet-anchored",
@@ -93,13 +103,27 @@
         ],
         "less": []
       },
-      "explanation": "With your feet held, the hip flexors can pull harder, so the lift gets easier and the abs do a smaller share.",
-      "evidence": "limited",
-      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "explanation": "With your feet held, the hip flexors can pull harder, so the lift gets easier and they do a bigger share of it.",
+      "evidence": "moderate",
+      "evidenceNote": "Three small EMG studies (6 to 23 people) found more hip flexor activity when the feet or legs were held. Results for the abs were mixed: lower in one study, about the same or higher in the others. Short-term measures, no growth data.",
       "animation": {
         "start": "sit-up/var-anchored-start",
         "end": "sit-up/var-anchored-end"
-      }
+      },
+      "sources": [
+        {
+          "citation": "Parfrey KC, Docherty D, Workman RC, Behm DG (2008). The effects of different sit- and curl-up positions on activation of abdominal and hip flexor musculature. Appl Physiol Nutr Metab 33(5):888-895.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18923563/"
+        },
+        {
+          "citation": "Burden AM, Redmond CG (2013). Abdominal and hip flexor muscle activity during 2 minutes of sit-ups and curl-ups. J Strength Cond Res 27(8):2119-2128.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23207881/"
+        },
+        {
+          "citation": "Andersson EA, Nilsson J, Ma Z, Thorstensson A (1997). Abdominal and hip flexor muscle activation during various training exercises. Eur J Appl Physiol Occup Physiol 75(2):115-123.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9118976/"
+        }
+      ]
     }
   ],
   "mistakes": [
