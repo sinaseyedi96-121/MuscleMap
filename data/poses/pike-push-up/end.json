@@ -1,0 +1,12 @@
+{
+  "view": "side",
+  "note": "Bottom: elbows bent, head lowered toward the floor in front of the hands, hips still high.",
+  "joints": {
+    "head": [0, 18.7, 16.2], "neck": [0, 30.3, 2.4], "thorax": [0, 44.6, -15.6], "lumbar": [0, 55.7, -28.5], "pelvis": [0, 65.3, -40],
+    "shoulderR": [-19.3, 31, 0], "elbowR": [-38.6, 13.5, -20.3], "wristR": [-25, 4.5, 0], "handR": [-25, 3, 7.4],
+    "hipR": [-9, 65.3, -40], "kneeR": [-9.5, 29.1, -65.1], "ankleR": [-9.7, 18.9, -106.8], "toeR": [-10, 2, -97],
+    "shoulderL": [19.3, 31, 0], "elbowL": [38.6, 13.5, -20.3], "wristL": [25, 4.5, 0], "handL": [25, 3, 7.4],
+    "hipL": [9, 65.3, -40], "kneeL": [9.5, 29.1, -65.1], "ankleL": [9.7, 18.9, -106.8], "toeL": [10, 2, -97]
+  },
+  "palms": { "R": [0, -9.8, -2], "L": [0, -9.8, -2] }
+}

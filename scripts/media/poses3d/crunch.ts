@@ -10,7 +10,7 @@ const sides = ['R', 'L'] as const;
 const sg = (s: 'R' | 'L') => (s === 'R' ? -1 : 1);
 
 /** Spine segment angles (degrees, lower / mid / upper) turned into fk3d flexion (the kit adds a standing curve). */
-const seg = (a: number, b: number, c: number): [number, number, number] => [a, b - 3.4, c + 5.9];
+export const seg = (a: number, b: number, c: number): [number, number, number] => [a, b - 3.4, c + 5.9];
 
 type Arms = 'crossed' | 'beside-head' | 'pulling' | 'overhead';
 interface Opt {
@@ -21,7 +21,7 @@ interface Opt {
   twist?: [number, number, number];
   side?: [number, number, number];
 }
-function lifter(o: Opt): Figure {
+export function lifter(o: Opt): Figure {
   const f = figure({ pelvis: [0, 11, 0], pitch: o.pitch ?? -90 })
     .spine({ flex: o.spine, twist: o.twist ?? [0, 0, 0], side: o.side ?? [0, 0, 0] })
     .head({ flex: o.head })

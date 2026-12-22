@@ -1,0 +1,144 @@
+{
+  "id": "clamshell",
+  "name": "Clamshell",
+  "aliases": [
+    "clam shell",
+    "clamshells",
+    "clams",
+    "side-lying clam",
+    "banded clamshell"
+  ],
+  "family": "hip-abduction",
+  "equipment": [
+    "bodyweight",
+    "other"
+  ],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Lie on your side with bent knees and open the top knee like a shell. A small movement for the side and back of the hip.",
+  "steps": {
+    "beginner": [
+      "Lie on your side with your hips and knees bent and your feet together.",
+      "Rest your head on your lower arm and put your top hand on the floor in front of you.",
+      "Keep your feet touching and lift your top knee.",
+      "Stop before your pelvis starts to roll back.",
+      "Lower slowly. Do all reps, then switch sides."
+    ],
+    "advanced": [
+      "The knee opens because the hip turns out and moves away from the other leg.",
+      "The gluteus medius and the upper part of the gluteus maximus do most of the work.",
+      "The load is light. Use a band, or move on to standing exercises when 20 reps feel easy.",
+      "It is a good first exercise for the side hip tendons."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "gluteus-medius",
+      "gluteus-maximus"
+    ],
+    "secondary": [
+      "gluteus-minimus"
+    ],
+    "stabilizers": [
+      "transversus-abdominis",
+      "external-oblique",
+      "quadratus-lumborum"
+    ]
+  },
+  "variations": [
+    {
+      "id": "no-band",
+      "label": "Without a band",
+      "group": "Load",
+      "emphasis": {
+        "primary": [
+          "gluteus-medius",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "gluteus-minimus"
+        ]
+      },
+      "explanation": "Only the weight of your leg. Learn the movement here.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: these muscles turn the hip out and move it sideways.",
+      "animation": {
+        "start": "clamshell/start",
+        "end": "clamshell/end"
+      }
+    },
+    {
+      "id": "band",
+      "label": "With a band",
+      "group": "Load",
+      "emphasis": {
+        "primary": [
+          "gluteus-medius",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "gluteus-minimus"
+        ]
+      },
+      "shift": {
+        "more": [
+          "gluteus-medius",
+          "gluteus-maximus"
+        ],
+        "less": []
+      },
+      "explanation": "A band above the knees gives more resistance the further you open.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a stretched band pulls harder.",
+      "animation": {
+        "start": "clamshell/var-band-start",
+        "end": "clamshell/var-band-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "rolling-back",
+      "title": "Rolling the hips back",
+      "joint": "back",
+      "whyRisky": "The knee looks higher, but your whole body turned instead of the hip.",
+      "fix": "Keep one hip on top of the other. A smaller lift is fine.",
+      "figureWrong": "clamshell/rolling-back-wrong",
+      "figureRight": "clamshell/rolling-back-right"
+    },
+    {
+      "id": "feet-apart",
+      "title": "Feet coming apart",
+      "joint": "knee",
+      "whyRisky": "Lifting the whole leg makes it another exercise with less hip rotation.",
+      "fix": "Press your heels together the whole time.",
+      "figureWrong": "clamshell/feet-apart-wrong",
+      "figureRight": "clamshell/feet-apart-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Hips stacked."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Lift only the knee."
+    ],
+    "other": [
+      "Heels stay together."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "clamshell/start",
+      "end": "clamshell/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "clamshell/end",
+      "view": "front"
+    }
+  },
+  "detailRegion": "hip"
+}

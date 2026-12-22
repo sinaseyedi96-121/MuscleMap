@@ -5,6 +5,7 @@ import type { MuscleInfo, ShapeDef } from './model';
 export const ATTR = {
   muscle: 'fill="#3a404c" stroke="#0b0d11" stroke-width="1" stroke-linejoin="round"',
   silhouette: 'fill="#1b1f27" stroke="#3a414d" stroke-width="1" stroke-linejoin="round"',
+  tendon: 'fill="#f6ecd2" stroke="#2a2417" stroke-width="1" stroke-linejoin="round"',
   line: 'fill="none" stroke="#0b0d11" stroke-opacity="0.55" stroke-width="0.6" stroke-linecap="round"',
 };
 

@@ -25,6 +25,11 @@
   --role-primary-outline: #ffffff;
   --role-secondary: #ffe066;
   --role-stabilizer: #3e9bff;
+  --role-secondary-outline: #ffe066;
+  --role-stabilizer-outline: #3e9bff;
+  /* Tendons: neutral ivory, never a role color */
+  --tendon: #f6ecd2;
+  --tendon-line: #2a2417;
 
   /* Anatomy base */
   --muscle-inactive: #2c323c;
@@ -71,4 +76,96 @@
   --font-display: 'Segoe UI Black', 'Arial Black', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --maxw: 1180px;
   --header-h: 56px;
+
+  /* Stages behind figures, overlays and lines */
+  --stage: #1a1e26;
+  --stage-edge: #12151b;
+  --header-bg: rgba(15, 17, 21, 0.94);
+  --border-strong: #353c48;
+  --label-bg: rgba(12, 14, 18, 0.9);
+  --leader: rgba(233, 237, 243, 0.75);
+  --ring-under: #05070a;
+  --muscle-deep: #4d5566;
+  --shadow-up: 0 -12px 32px rgba(0, 0, 0, 0.55);
+  --wrong-line: rgba(255, 107, 94, 0.55);
+  --right-line: rgba(70, 211, 154, 0.55);
+  --palm-line: #e8b984;
+  --palm-text: #f3d3ad;
+
+  /* Weekly coverage bands, low to high */
+  --cov-1: #2f6f69;
+  --cov-2: #4fb3a8;
+  --cov-3: #8ff7ea;
+
+  /* Parts of a repetition */
+  --phase-concentric: #72f5e6;
+  --phase-eccentric: #b28cff;
+  --phase-pause: #5b6472;
+  --phase-setup: #3a414d;
+  --phase-hold: #ffa94d;
+  --phase-trunk: #ffa94d;
+}
+
+/*
+ * Light theme. index.html sets data-theme before the first paint (src/lib/theme.ts keeps it up to date).
+ * The role fills and patterns stay the same in both themes, so the 3D figures, maps and legends always match;
+ * only the outlines turn dark, because white or yellow lines would vanish on a light page.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #eaeef2;
+  --surface-3: #dfe5eb;
+  --border: #cfd6de;
+  --border-strong: #b3bdc8;
+  --text: #232b36;
+  --text-strong: #0d131b;
+  --text-muted: #515d6c;
+  --text-faint: #5f6b7a;
+
+  --role-primary-outline: #14181f;
+  --role-secondary-outline: #6b5500;
+  --role-stabilizer-outline: #0b57b3;
+  --tendon: #fffaf0;
+  --tendon-line: #4a3f24;
+
+  --muscle-inactive: #c5cdd7;
+  --muscle-stroke: #f7f9fb;
+  --muscle-neutral: #aab5c2;
+  --muscle-neutral-hover: #8e9bab;
+  --muscle-deep: #8995a5;
+  --silhouette: #e3e8ee;
+  --silhouette-stroke: #a9b4c0;
+  --anatomy-detail-line: rgba(255, 255, 255, 0.75);
+
+  --accent: #08756b;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(8, 117, 107, 0.11);
+  --accent-line: rgba(8, 117, 107, 0.5);
+  --focus-ring: 0 0 0 3px #0d131b, 0 0 0 5px #ffffff;
+
+  --stage: #ffffff;
+  --stage-edge: #eef2f6;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --label-bg: rgba(255, 255, 255, 0.94);
+  --leader: rgba(35, 43, 54, 0.7);
+  --ring-under: #ffffff;
+  --shadow: 0 12px 32px rgba(20, 30, 45, 0.18);
+  --shadow-up: 0 -12px 32px rgba(20, 30, 45, 0.2);
+  --wrong-line: rgba(200, 45, 32, 0.55);
+  --right-line: rgba(14, 130, 85, 0.55);
+  --palm-line: #a8692a;
+  --palm-text: #7a4714;
+
+  --cov-1: #9ad3cc;
+  --cov-2: #3f9f95;
+  --cov-3: #07564f;
+
+  --phase-concentric: #0f9488;
+  --phase-eccentric: #7a4fe0;
+  --phase-pause: #8f9aa8;
+  --phase-setup: #c0c8d2;
+  --phase-hold: #d9760a;
+  --phase-trunk: #d9760a;
 }

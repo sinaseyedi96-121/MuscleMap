@@ -1,0 +1,170 @@
+{
+  "id": "eccentric-heel-drop",
+  "name": "Eccentric heel drop",
+  "aliases": [
+    "heel drop",
+    "heel drops",
+    "eccentric calf raise",
+    "alfredson heel drop",
+    "achilles heel drop",
+    "calf negatives"
+  ],
+  "family": "calf-raise",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Rise on both feet at the edge of a step, then lower slowly on one leg. The slow lowering loads the calf and the Achilles tendon with more than two feet share.",
+  "steps": {
+    "beginner": [
+      "Stand with the balls of your feet on the edge of a step and hold a rail.",
+      "Rise up on both feet.",
+      "Shift your weight to one leg and lift the other foot.",
+      "Lower that heel for about 3 seconds until it is below the step.",
+      "Put the other foot back and rise on both feet again."
+    ],
+    "advanced": [
+      "Muscles can control more weight on the way down than they can lift, so going up on two feet lets you train the lowering harder.",
+      "Straight knee: all the calf muscles work. Bent knee: the soleus does more of the job.",
+      "To progress, wear a backpack with weight or hold a dumbbell.",
+      "In studies of painful Achilles tendons, slow heavy lifting worked about as well as heel drops, so choose what you will keep doing."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral",
+      "soleus"
+    ],
+    "secondary": [],
+    "stabilizers": [
+      "gluteus-medius",
+      "tibialis-anterior",
+      "rectus-abdominis"
+    ]
+  },
+  "variations": [
+    {
+      "id": "knee-straight",
+      "label": "Knee straight",
+      "group": "Knee",
+      "emphasis": {
+        "primary": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ],
+        "secondary": []
+      },
+      "explanation": "Both calf muscles work through a long stretch.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the gastrocnemius crosses the knee, so it pulls best with the knee straight.",
+      "animation": {
+        "start": "eccentric-heel-drop/start",
+        "end": "eccentric-heel-drop/end"
+      }
+    },
+    {
+      "id": "knee-bent",
+      "label": "Knee bent",
+      "group": "Knee",
+      "emphasis": {
+        "primary": [
+          "soleus"
+        ],
+        "secondary": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral"
+        ]
+      },
+      "shift": {
+        "more": [
+          "soleus"
+        ],
+        "less": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral"
+        ]
+      },
+      "explanation": "The gastrocnemius goes slack, so the soleus underneath does more of the work.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: bending the knee shortens the gastrocnemius.",
+      "animation": {
+        "start": "eccentric-heel-drop/var-knee-bent-start",
+        "end": "eccentric-heel-drop/var-knee-bent-end"
+      }
+    },
+    {
+      "id": "hold",
+      "label": "Hold halfway",
+      "group": "Way of working",
+      "emphasis": {
+        "primary": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ],
+        "secondary": []
+      },
+      "explanation": "Stay still on one leg with the heel a little above the step for 30 to 45 seconds.",
+      "evidence": "moderate",
+      "evidenceNote": "In a review of 27 studies, load mattered for tendons; lifting, lowering or holding did not make a clear difference.",
+      "sources": [
+        {
+          "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+        }
+      ],
+      "animation": {
+        "start": "eccentric-heel-drop/start",
+        "end": "eccentric-heel-drop/var-hold-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "short-range",
+      "title": "Stopping with the heel level",
+      "joint": "knee",
+      "whyRisky": "You skip the stretched part, so the calf works through only half of the range.",
+      "fix": "Lower until the heel is clearly below the step, as far as feels comfortable.",
+      "figureWrong": "eccentric-heel-drop/short-range-wrong",
+      "figureRight": "eccentric-heel-drop/short-range-right"
+    },
+    {
+      "id": "hips-back",
+      "title": "Leaning on the rail",
+      "joint": "back",
+      "whyRisky": "With the hips back and the chest on the rail, your arms carry part of your weight.",
+      "fix": "Stand tall over the working foot. Use the rail for balance only.",
+      "figureWrong": "eccentric-heel-drop/hips-back-wrong",
+      "figureRight": "eccentric-heel-drop/hips-back-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Stand tall."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Keep the knee angle the same all the way down."
+    ],
+    "other": [
+      "Lower for about 3 seconds."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "eccentric-heel-drop/start",
+      "end": "eccentric-heel-drop/end",
+      "phases": "lower-first"
+    },
+    "cover": {
+      "pose": "eccentric-heel-drop/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "lower-leg"
+}

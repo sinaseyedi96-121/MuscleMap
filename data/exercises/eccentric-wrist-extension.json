@@ -1,0 +1,129 @@
+{
+  "id": "eccentric-wrist-extension",
+  "name": "Eccentric wrist extension",
+  "aliases": [
+    "slow wrist extension",
+    "wrist extension negative",
+    "wrist extensor eccentric",
+    "tennis elbow exercise",
+    "dumbbell wrist extension negative"
+  ],
+  "family": "wrist-curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Help a light dumbbell up with your free hand, then lower it slowly with your palm down. It trains the wrist extensors and the tendon on the outside of the elbow.",
+  "steps": {
+    "beginner": [
+      "Sit down and rest one forearm on your thigh, palm down, with your hand past your knee.",
+      "Hold a light dumbbell and use your free hand to help lift the back of your hand up.",
+      "Let go with the free hand.",
+      "Lower the dumbbell slowly for 3 to 5 seconds.",
+      "Help it back up and repeat."
+    ],
+    "advanced": [
+      "Muscles can lower more than they can lift. Helping on the way up lets you use a slightly heavier weight on the way down.",
+      "The wrist extensors share one tendon at the outer elbow.",
+      "They also work whenever you grip, so count your pulling days as extra load.",
+      "Add weight in very small steps."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "wrist-extensors"
+    ],
+    "secondary": [],
+    "stabilizers": [
+      "wrist-flexors"
+    ]
+  },
+  "variations": [
+    {
+      "id": "slow-lowering",
+      "label": "Slow lowering",
+      "group": "Way of working",
+      "emphasis": {
+        "primary": [
+          "wrist-extensors"
+        ],
+        "secondary": []
+      },
+      "explanation": "The free hand helps up; the working hand lowers alone.",
+      "evidence": "limited",
+      "evidenceNote": "A review of 12 studies supports it as one part of a program for tennis elbow. The one study of it alone found no extra pain relief.",
+      "sources": [
+        {
+          "citation": "Cullinane FL, Boocock MG, Trevelyan FC (2014). Is eccentric exercise an effective treatment for lateral epicondylitis? A systematic review. Clin Rehabil 28(1):3-19.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23881334/"
+        }
+      ],
+      "animation": {
+        "start": "eccentric-wrist-extension/start",
+        "end": "eccentric-wrist-extension/end"
+      }
+    },
+    {
+      "id": "hold",
+      "label": "Hold level",
+      "group": "Way of working",
+      "emphasis": {
+        "primary": [
+          "wrist-extensors"
+        ],
+        "secondary": []
+      },
+      "explanation": "Keep your hand level and still for 20 to 45 seconds. Useful when moving feels awkward.",
+      "evidence": "limited",
+      "evidenceNote": "Carried over from other tendons, where holds and slow reps gave similar results. We did not find that comparison for this one.",
+      "animation": {
+        "start": "eccentric-wrist-extension/start",
+        "end": "eccentric-wrist-extension/var-hold-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "stopping-early",
+      "title": "Stopping halfway down",
+      "joint": "wrist",
+      "whyRisky": "The muscle works through a short range and misses its stretched part.",
+      "fix": "Lower until your hand hangs past your knee, as far as feels comfortable. Use less weight if you cannot.",
+      "figureWrong": "eccentric-wrist-extension/stopping-early-wrong",
+      "figureRight": "eccentric-wrist-extension/stopping-early-right"
+    },
+    {
+      "id": "forearm-lifting",
+      "title": "Forearm coming off the thigh",
+      "joint": "elbow",
+      "whyRisky": "The elbow bends to help, so the wrist extensors do less.",
+      "fix": "Press your forearm into your thigh and move only the hand.",
+      "figureWrong": "eccentric-wrist-extension/forearm-lifting-wrong",
+      "figureRight": "eccentric-wrist-extension/forearm-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": [],
+    "shoulders": [],
+    "knees": [],
+    "other": [
+      "Forearm stays on the thigh.",
+      "Count 3 to 5 seconds down."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "eccentric-wrist-extension/start",
+      "end": "eccentric-wrist-extension/end",
+      "phases": "lower-first"
+    },
+    "cover": {
+      "pose": "eccentric-wrist-extension/end",
+      "view": "side"
+    },
+    "handsFirst": true
+  },
+  "detailRegion": "forearm"
+}

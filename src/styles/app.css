@@ -349,7 +349,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(15, 17, 21, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -359,7 +359,7 @@ select {
   padding: 6px 12px 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  grid-template-areas: 'brand .' 'nav nav';
+  grid-template-areas: 'brand theme' 'nav nav';
   align-items: center;
   column-gap: 12px;
 }
@@ -738,26 +738,26 @@ svg.anat {
   stroke-width: 2.25px;
 }
 .anat .mo-secondary :is(path, polygon, polyline, ellipse, circle, rect) {
-  stroke: var(--role-secondary);
+  stroke: var(--role-secondary-outline);
   stroke-width: 1.25px;
 }
 .anat .mo-stabilizer :is(path, polygon, polyline, ellipse, circle, rect) {
-  stroke: var(--role-stabilizer);
+  stroke: var(--role-stabilizer-outline);
   stroke-width: 2px;
   stroke-dasharray: 3 2.5;
 }
 .anat .mo-hl :is(path, polygon, polyline, ellipse, circle, rect) {
-  stroke: #ffffff;
+  stroke: var(--role-primary-outline);
   stroke-width: 2px;
 }
 .anat .mo-deep :is(path, polygon, polyline, ellipse, circle, rect) {
-  stroke: #ffffff;
+  stroke: var(--role-primary-outline);
   stroke-width: 1.75px;
   stroke-dasharray: 6 3.5;
 }
 /* Focus, hover and selection rings */
 .anat .ring-under :is(path, polygon, polyline, ellipse, circle, rect) {
-  stroke: #05070a;
+  stroke: var(--ring-under);
   stroke-width: 6.5px;
 }
 .anat .ring:not(.ring-under) :is(path, polygon, polyline, ellipse, circle, rect) {
@@ -791,7 +791,7 @@ svg.anat {
   fill: var(--muscle-neutral-hover);
 }
 .fig-home.show-deep [data-layer='deep'] .m :is(path, polygon, polyline, ellipse, circle, rect) {
-  fill: #4d5566;
+  fill: var(--muscle-deep);
 }
 .fig-placeholder {
   display: grid;
@@ -808,7 +808,7 @@ svg.anat {
   margin: 0;
   padding: 10px 6px 8px;
   border-radius: var(--radius);
-  background: radial-gradient(120% 70% at 50% 35%, #1a1e26 0%, #12151b 70%);
+  background: radial-gradient(120% 70% at 50% 35%, var(--stage) 0%, var(--stage-edge) 70%);
   border: 1px solid var(--border);
 }
 .bodyfig figcaption,
@@ -964,7 +964,7 @@ svg.anat {
   padding: 0 0 8px;
   overflow: hidden;
   border-radius: var(--radius);
-  background: radial-gradient(120% 70% at 50% 35%, #1a1e26 0%, #12151b 70%);
+  background: radial-gradient(120% 70% at 50% 35%, var(--stage) 0%, var(--stage-edge) 70%);
   border: 1px solid var(--border);
 }
 .trained-by {
@@ -1135,7 +1135,7 @@ svg.anat {
 .pose-anim {
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: radial-gradient(120% 80% at 50% 40%, #1a1e26 0%, #12151b 75%);
+  background: radial-gradient(120% 80% at 50% 40%, var(--stage) 0%, var(--stage-edge) 75%);
   padding: 10px;
 }
 .pose-anim .pose-live,
@@ -1333,7 +1333,7 @@ svg.anat {
 .var-fig {
   position: relative;
   border-radius: 10px;
-  background: #12151b;
+  background: var(--stage-edge);
   border: 1px solid var(--border);
   overflow: hidden;
   padding: 4px;
@@ -1435,14 +1435,14 @@ svg.anat {
   gap: 6px;
   padding: 8px;
   border-radius: 12px;
-  background: #12151b;
+  background: var(--stage-edge);
   border: 2px solid var(--border);
 }
 .pair-fig.is-wrong {
-  border-color: rgba(255, 107, 94, 0.55);
+  border-color: var(--wrong-line);
 }
 .pair-fig.is-right {
-  border-color: rgba(70, 211, 154, 0.55);
+  border-color: var(--right-line);
 }
 .pair-fig .pose {
   max-height: 300px;
@@ -1608,7 +1608,7 @@ dialog.detail::backdrop {
   position: relative;
   margin: 0;
   border-radius: var(--radius);
-  background: radial-gradient(110% 70% at 50% 40%, #181c24 0%, #10131a 75%);
+  background: radial-gradient(110% 70% at 50% 40%, var(--stage) 0%, var(--stage-edge) 75%);
   border: 1px solid var(--border);
 }
 .dpanel-fig {
@@ -1645,12 +1645,12 @@ dialog.detail::backdrop {
   pointer-events: none;
 }
 .dleaders line {
-  stroke: rgba(233, 237, 243, 0.75);
+  stroke: var(--leader);
   stroke-width: 1.25;
 }
 .dleaders circle {
-  fill: #ffffff;
-  stroke: #05070a;
+  fill: var(--text-strong);
+  stroke: var(--ring-under);
   stroke-width: 1.5;
 }
 .dleaders .is-selected line {
@@ -1672,8 +1672,8 @@ dialog.detail::backdrop {
   max-width: min(46%, 190px);
   padding: 4px 7px;
   border-radius: 8px;
-  border: 1px solid #353c48;
-  background: rgba(12, 14, 18, 0.9);
+  border: 1px solid var(--border-strong);
+  background: var(--label-bg);
   color: var(--text-strong);
   font-size: 12px;
   line-height: 1.22;
@@ -1706,7 +1706,7 @@ dialog.detail::backdrop {
   padding: 2px 6px;
   font-size: 11px;
   font-style: italic;
-  background: rgba(12, 14, 18, 0.8);
+  background: var(--label-bg);
 }
 .dlabel-part .dlabel-common {
   font-weight: 700;
@@ -1783,7 +1783,7 @@ dialog.detail::backdrop {
   background: var(--surface-2);
   border-top: 2px solid var(--accent);
   border-radius: 18px 18px 0 0;
-  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-up);
 }
 .has-card .detail-main {
   padding-bottom: 56vh;
@@ -1911,8 +1911,8 @@ dialog.detail::backdrop {
 /* ------------------------------------------------------------------ wider screens */
 @media (min-width: 720px) {
   .header-bar {
-    grid-template-columns: auto 1fr;
-    grid-template-areas: 'brand nav';
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav theme';
     padding: 6px 20px;
   }
   .main-nav {
@@ -2071,9 +2071,6 @@ dialog.detail::backdrop {
 /* ------------------------------------------------------------------ my week (plan) */
 :root {
   --cov-0: var(--muscle-neutral);
-  --cov-1: #2f6f69;
-  --cov-2: #4fb3a8;
-  --cov-3: #8ff7ea;
 }
 .anat .m.m-lv1 :is(path, polygon, polyline, ellipse, circle, rect) {
   fill: var(--cov-1);
@@ -2346,7 +2343,7 @@ dialog.detail::backdrop {
   max-height: 260px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #12151b;
+  background: var(--stage-edge);
 }
 .cmp-empty {
   aspect-ratio: 1;
@@ -2509,8 +2506,10 @@ textarea,
 @media (max-width: 719px) {
   /* One header row; About stays in the footer. */
   .header-bar {
-    grid-template-areas: 'brand nav';
-    padding: 6px 12px 0;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav theme';
+    column-gap: 4px;
+    padding: 6px 8px 0 12px;
   }
   .brand-name,
   .main-nav a[href='#/about'] {
@@ -2531,4 +2530,126 @@ textarea,
   .filters-done {
     display: none;
   }
+}
+
+/* ------------------------------------------------------------------ appearance (light / dark) */
+.theme-btn {
+  grid-area: theme;
+  justify-self: end;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+}
+.theme-btn:hover {
+  color: var(--text-strong);
+  background: var(--surface-2);
+}
+.theme-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.appearance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 8px 0;
+}
+
+/* ------------------------------------------------------------------ tendons */
+.anat .tendon :is(path, rect) {
+  fill: var(--tendon);
+  stroke: var(--tendon-line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.anat .tendon .hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 16px;
+  pointer-events: all;
+}
+.anat .tendon[role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.anat.show-tendons [data-layer='superficial'] .m,
+.anat.show-tendons [data-layer='details'] {
+  opacity: 0.55;
+}
+.explorer-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.explorer-deep-hint .swatch {
+  vertical-align: -4px;
+}
+.tendon-chips {
+  justify-content: center;
+}
+.map-tendons .swatch {
+  margin-right: 4px;
+}
+.map-tendons {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.chip-note {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.ex-card-note {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+.tendon-pain {
+  margin: 14px 0 20px;
+  max-width: 46em;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.tendon-page .trained-by .lead,
+.tendon-guide .lead {
+  max-width: 42em;
+}
+.tendon-page .trained-by h2 + .role-group {
+  margin-top: 4px;
+}
+.tendon-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 4px 28px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.tendon-rules h2 {
+  margin-bottom: 4px;
+  font-size: 1.125rem;
+}
+.tendon-sources {
+  font-size: 0.875rem;
+}
+
+/* Body outline, bones and fiber lines follow the theme. */
+.anat [data-layer='silhouette'] :is(path, polygon, ellipse, circle, rect) {
+  fill: var(--silhouette);
+  stroke: var(--silhouette-stroke);
+}
+.anat :is([data-layer='details'], [data-layer='deep-details']) :is(path, polyline, line, ellipse, circle) {
+  stroke: var(--anatomy-detail-line);
+  stroke-opacity: 1;
 }

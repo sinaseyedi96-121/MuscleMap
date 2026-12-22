@@ -9,7 +9,7 @@ import { figure, madd3, mul3, norm3, reject3, sub3, type Figure, type V3 } from 
 const DEG = Math.PI / 180;
 const sides = ['R', 'L'] as const;
 const sg = (s: 'R' | 'L') => (s === 'R' ? -1 : 1);
-const BENCH: Prop[] = [
+export const BENCH: Prop[] = [
   { type: 'pad', from: [0, 40, -50], to: [0, 40, 8], thickness: 8, width: 28 },
   { type: 'frame', from: [0, 36, -38], to: [0, 0, -38], width: 3 },
   { type: 'frame', from: [0, 36, -4], to: [0, 0, -4], width: 3 },
@@ -18,7 +18,7 @@ const DUMBBELLS: Prop[] = sides.map((s) => ({ type: 'dumbbell', at: { mid: [`wri
 const WRIST: V3 = [16, 61.5, 43];
 
 /** `up`: degrees the back of the hand is lifted above the forearm line (− = hanging below it). */
-function lifter(up: number, lift: V3 = [0, 0, 0]): Figure {
+export function lifter(up: number, lift: V3 = [0, 0, 0]): Figure {
   const f = figure({ pelvis: [0, 53, -8], pitch: 20 })
     .spine({ flex: [4, 6, 5] })
     .head({ flex: 8 });

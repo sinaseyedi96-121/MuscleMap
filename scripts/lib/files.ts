@@ -7,6 +7,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const DATA = join(ROOT, 'data');
 export const PATHS = {
   muscles: join(DATA, 'muscles.json'),
+  tendons: join(DATA, 'tendons.json'),
   exercises: join(DATA, 'exercises'),
   poses: join(DATA, 'poses'),
   anatomy: join(DATA, 'anatomy'),

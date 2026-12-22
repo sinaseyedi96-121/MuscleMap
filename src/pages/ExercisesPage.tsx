@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { en } from '../i18n/en';
 import { EQUIPMENT, EXERCISE_REGIONS } from '../schema/constants';
 import { musclesByRegion } from '../data/muscles';
-import { activeFilterCount, filtersToQuery, parseFilters, searchExercises, searchMuscles, type Filters, type Level } from '../data/search';
+import { activeFilterCount, filtersToQuery, parseFilters, searchExercises, searchMuscles, searchTendons, type Filters, type Level } from '../data/search';
 import { useDocumentTitle } from '../lib/hooks';
 import { fullNameWithLayer, muscleName } from '../lib/names';
-import { muscleHref, navigate } from '../lib/router';
+import { muscleHref, navigate, tendonHref } from '../lib/router';
 import { ExerciseCard } from '../components/ui';
 
 function toggle<T>(list: T[], v: T): T[] {
@@ -47,6 +47,7 @@ export function ExercisesPage({ query }: { query: URLSearchParams }) {
   const update = (patch: Partial<Filters>) => navigate(`/exercises${filtersToQuery({ ...filters, ...patch })}`, { replace: true });
   const results = useMemo(() => searchExercises(filters), [filters]);
   const muscleHits = useMemo(() => searchMuscles(filters.q), [filters.q]);
+  const tendonHits = useMemo(() => searchTendons(filters.q), [filters.q]);
   const active = activeFilterCount(filters);
 
   return (
@@ -129,6 +130,20 @@ export function ExercisesPage({ query }: { query: URLSearchParams }) {
           <p className="results-count" aria-live="polite">
             {en.exercises.results(results.length)}
           </p>
+          {tendonHits.length > 0 && (
+            <div className="muscle-hits">
+              <h2 className="hits-title">{en.exercises.matchingTendons}</h2>
+              <ul className="chip-row">
+                {tendonHits.map((t) => (
+                  <li key={t.id}>
+                    <a className="chip chip-link" href={tendonHref(t.id)}>
+                      {t.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {muscleHits.length > 0 && (
             <div className="muscle-hits">
               <h2 className="hits-title">{en.exercises.matchingMuscles}</h2>

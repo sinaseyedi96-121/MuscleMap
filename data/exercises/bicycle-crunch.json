@@ -1,0 +1,147 @@
+{
+  "id": "bicycle-crunch",
+  "name": "Bicycle crunch",
+  "aliases": [
+    "bicycle crunches",
+    "bicycles",
+    "bicycle sit-up",
+    "elbow to knee crunch",
+    "air bike"
+  ],
+  "family": "crunch",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "core",
+  "difficulty": 2,
+  "summary": "Lie on your back and turn one shoulder toward the opposite knee while the other leg reaches out. It trains the abs and obliques together.",
+  "steps": {
+    "beginner": [
+      "Lie on your back, hands beside your head, knees above your hips.",
+      "Curl your shoulders off the floor.",
+      "Turn your left shoulder toward your right knee and reach your left leg out.",
+      "Come back through the middle and switch sides.",
+      "Move slowly and keep breathing."
+    ],
+    "advanced": [
+      "Turning the chest to the right uses the left external oblique and the right internal oblique together.",
+      "Turn from your ribs. Moving only the elbow does nothing for the obliques.",
+      "The hip flexors hold and move the legs the whole time.",
+      "The lower the outstretched leg, the harder the abs work to keep the lower back down."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "rectus-abdominis",
+      "external-oblique",
+      "internal-oblique"
+    ],
+    "secondary": [
+      "iliopsoas",
+      "rectus-femoris"
+    ],
+    "stabilizers": [
+      "transversus-abdominis",
+      "tensor-fasciae-latae"
+    ]
+  },
+  "variations": [
+    {
+      "id": "leg-low",
+      "label": "Leg lower",
+      "group": "Leg height",
+      "emphasis": {
+        "primary": [
+          "rectus-abdominis",
+          "external-oblique",
+          "internal-oblique"
+        ],
+        "secondary": [
+          "iliopsoas",
+          "rectus-femoris"
+        ]
+      },
+      "explanation": "A longer lever: the abs have to work harder to stop the lower back from arching.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "bicycle-crunch/start",
+        "end": "bicycle-crunch/end"
+      }
+    },
+    {
+      "id": "leg-high",
+      "label": "Leg higher",
+      "group": "Leg height",
+      "emphasis": {
+        "primary": [
+          "rectus-abdominis",
+          "external-oblique",
+          "internal-oblique"
+        ],
+        "secondary": [
+          "iliopsoas",
+          "rectus-femoris"
+        ]
+      },
+      "shift": {
+        "more": [],
+        "less": [
+          "rectus-abdominis"
+        ]
+      },
+      "explanation": "Easier to keep your lower back down. Start here.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "bicycle-crunch/start",
+        "end": "bicycle-crunch/var-leg-high-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "pulling-neck",
+      "title": "Pulling on the neck",
+      "joint": "neck",
+      "whyRisky": "Your hands push the head forward and bend the neck, and the turn gets smaller.",
+      "fix": "Keep your fingertips light beside your head and your elbows wide.",
+      "figureWrong": "bicycle-crunch/pulling-neck-wrong",
+      "figureRight": "bicycle-crunch/pulling-neck-right"
+    },
+    {
+      "id": "back-arching",
+      "title": "Lower back lifting off the floor",
+      "joint": "back",
+      "whyRisky": "When the leg drops too low, the hip flexors tip the pelvis and the abs lose control of the lower back.",
+      "fix": "Keep your outstretched leg higher and slow down.",
+      "figureWrong": "bicycle-crunch/back-arching-wrong",
+      "figureRight": "bicycle-crunch/back-arching-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Lower back stays down."
+    ],
+    "shoulders": [
+      "Turn the shoulder, not just the elbow."
+    ],
+    "knees": [],
+    "other": [
+      "Slow beats fast."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "bicycle-crunch/start",
+      "end": "bicycle-crunch/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "bicycle-crunch/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "core"
+}

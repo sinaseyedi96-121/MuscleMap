@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "camera": { "yaw": 58, "pitch": 8 },
+  "note": "Leaning back to swing the dumbbells up.",
+  "joints": {
+    "head": [0, 160.4, -22.3], "neck": [0, 143.7, -15.6], "thorax": [0, 122.8, -6.1], "lumbar": [0, 106.7, -0.6], "pelvis": [0, 92.4, 4],
+    "shoulderR": [-18.8, 139.6, -12.6], "elbowR": [-20.2, 115.2, 9.6], "wristR": [-19.5, 140.2, 16.6], "handR": [-19.3, 147.4, 18.7],
+    "hipR": [-9, 92.4, 4], "kneeR": [-12, 48.9, 9.7], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 139.6, -12.6], "elbowL": [20.2, 115.2, 9.6], "wristL": [19.5, 140.2, 16.6], "handL": [19.3, 147.4, 18.7],
+    "hipL": [9, 92.4, 4], "kneeL": [12, 48.9, 9.7], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0.3, 2.7, -9.6], "L": [-0.3, 2.7, -9.6] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

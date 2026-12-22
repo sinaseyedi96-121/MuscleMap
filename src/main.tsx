@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { getExercise } from './data/exercises';
 import { setKnownExercises } from './lib/plan';
+import { startTheme } from './lib/theme';
 import './styles/tokens.css';
 import './styles/app.css';
 
@@ -12,6 +13,8 @@ try {
 } catch {
   /* storage blocked */
 }
+
+startTheme();
 
 // Ignore saved plan entries for exercises the app no longer has.
 setKnownExercises((id) => Boolean(getExercise(id)));

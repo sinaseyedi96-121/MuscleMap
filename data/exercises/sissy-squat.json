@@ -1,0 +1,145 @@
+{
+  "id": "sissy-squat",
+  "name": "Sissy squat",
+  "aliases": [
+    "sissy squats",
+    "assisted sissy squat",
+    "knees-forward squat"
+  ],
+  "family": "squat",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 3,
+  "summary": "Lean back with straight hips while your knees travel far forward. It works the quads almost alone, including the one that crosses the hip.",
+  "steps": {
+    "beginner": [
+      "Hold a post with one hand and stand on the balls of your feet.",
+      "Squeeze your glutes so your hips stay straight.",
+      "Bend your knees and let them travel forward while your torso leans back.",
+      "Go down only as far as you can control.",
+      "Push through the balls of your feet to come back up."
+    ],
+    "advanced": [
+      "With straight hips the rectus femoris is long at the bottom, so it works harder than in a normal squat.",
+      "The glutes and hamstrings help very little.",
+      "The knees bend deeply under load. Start with a small range and hold on to something.",
+      "It pairs well with hip exercises, since it leaves the hips out."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "rectus-femoris",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "secondary": [],
+    "stabilizers": [
+      "gluteus-maximus",
+      "rectus-abdominis",
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral",
+      "soleus"
+    ]
+  },
+  "variations": [
+    {
+      "id": "full",
+      "label": "Deep",
+      "group": "Range",
+      "emphasis": {
+        "primary": [
+          "rectus-femoris",
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": []
+      },
+      "explanation": "A long range with a big stretch on the quads. For experienced lifters.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "sissy-squat/start",
+        "end": "sissy-squat/end"
+      }
+    },
+    {
+      "id": "half",
+      "label": "Half range",
+      "group": "Range",
+      "emphasis": {
+        "primary": [
+          "rectus-femoris",
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": []
+      },
+      "shift": {
+        "more": [],
+        "less": [
+          "rectus-femoris",
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ]
+      },
+      "explanation": "A smaller knee bend and less load. Start here.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a smaller lean means a shorter lever at the knee.",
+      "animation": {
+        "start": "sissy-squat/start",
+        "end": "sissy-squat/var-shallow-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-bending",
+      "title": "Bending at the hips",
+      "joint": "back",
+      "whyRisky": "Sitting back turns it into a normal squat and takes the stretch off the rectus femoris.",
+      "fix": "Squeeze your glutes and keep knees, hips and shoulders in one line.",
+      "figureWrong": "sissy-squat/hips-bending-wrong",
+      "figureRight": "sissy-squat/hips-bending-right"
+    },
+    {
+      "id": "knees-caving",
+      "title": "Knees falling inward",
+      "joint": "knee",
+      "whyRisky": "The knees leave the line of the feet, so control is lost where the load is highest.",
+      "fix": "Keep your knees as wide as your feet and use a smaller range.",
+      "figureWrong": "sissy-squat/knees-caving-wrong",
+      "figureRight": "sissy-squat/knees-caving-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "One line from knees to shoulders."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Knees point over the toes."
+    ],
+    "other": [
+      "Hold on to something."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "sissy-squat/start",
+      "end": "sissy-squat/end",
+      "phases": "lower-first"
+    },
+    "cover": {
+      "pose": "sissy-squat/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "thigh-front"
+}

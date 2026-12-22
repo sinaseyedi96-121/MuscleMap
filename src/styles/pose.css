@@ -50,8 +50,8 @@
   margin-left: 6px;
 }
 .view-hands[aria-pressed='true'] {
-  border-color: #e8b984;
-  color: #f3d3ad;
+  border-color: var(--palm-line);
+  color: var(--palm-text);
 }
 .view-reset {
   display: inline-flex;
@@ -73,7 +73,7 @@
   display: block;
   aspect-ratio: 1 / 1;
   border-radius: calc(var(--radius) - 2px);
-  background: radial-gradient(120% 90% at 50% 40%, #1a1e26 0%, #12151b 80%);
+  background: radial-gradient(120% 90% at 50% 40%, var(--stage) 0%, var(--stage-edge) 80%);
   overflow: hidden;
 }
 .pose-cover > svg {
@@ -106,14 +106,6 @@
 }
 
 /* ------------------------------------------------------------------ playback (timeline, phase, tempo) */
-:root {
-  --phase-concentric: #72f5e6;
-  --phase-eccentric: #b28cff;
-  --phase-pause: #5b6472;
-  --phase-setup: #3a414d;
-  --phase-hold: #ffa94d;
-  --phase-trunk: #ffa94d;
-}
 .playback {
   margin-top: 8px;
   display: grid;
@@ -241,4 +233,19 @@
   margin: 0;
   padding: 0;
   font-size: 0.8125rem;
+}
+
+/* The figures carry their own colors (they are drawn as plain SVG). Thin pale lines need a dark tone on the light stage. */
+:root[data-theme='light'] .pose [stroke='#F1F4F8'],
+:root[data-theme='light'] .pose-cover [stroke='#F1F4F8'] {
+  stroke: #1b2330;
+}
+:root[data-theme='light'] .pose [fill='#F1F4F8'] {
+  fill: #1b2330;
+}
+:root[data-theme='light'] :is(.pose, .pose-cover) [stroke='#C9D0DA'] {
+  stroke: #6b7686;
+}
+:root[data-theme='light'] :is(.pose, .pose-cover) [stroke='#4A525E'] {
+  stroke: #a3adba;
 }

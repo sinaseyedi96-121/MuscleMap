@@ -1,0 +1,150 @@
+{
+  "id": "sit-up",
+  "name": "Sit-up",
+  "aliases": [
+    "situp",
+    "sit ups",
+    "situps",
+    "full sit-up",
+    "bent-knee sit-up"
+  ],
+  "family": "crunch",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Curl your whole torso up from the floor to your thighs. The abs start the movement and the hip flexors finish it.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your knees bent and your feet flat.",
+      "Cross your arms on your chest.",
+      "Breathe out and curl up: head, shoulders, then your back.",
+      "Keep going until your chest is close to your thighs.",
+      "Lower slowly, one part of your back at a time."
+    ],
+    "advanced": [
+      "The first third is a crunch: the abs bend the spine.",
+      "After that the spine stays bent and the hip flexors lift the torso.",
+      "That makes it less of a pure ab exercise than the crunch, but it moves through a larger range.",
+      "If your lower back does not like it, crunches or planks train the abs too."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "rectus-abdominis",
+      "iliopsoas"
+    ],
+    "secondary": [
+      "external-oblique",
+      "internal-oblique",
+      "rectus-femoris"
+    ],
+    "stabilizers": [
+      "transversus-abdominis",
+      "tensor-fasciae-latae",
+      "sartorius"
+    ]
+  },
+  "variations": [
+    {
+      "id": "feet-free",
+      "label": "Feet free",
+      "group": "Feet",
+      "emphasis": {
+        "primary": [
+          "rectus-abdominis",
+          "iliopsoas"
+        ],
+        "secondary": [
+          "external-oblique",
+          "internal-oblique",
+          "rectus-femoris"
+        ]
+      },
+      "explanation": "Your feet stay down only if you curl up smoothly.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "sit-up/start",
+        "end": "sit-up/end",
+        "mid": "sit-up/mid"
+      }
+    },
+    {
+      "id": "feet-anchored",
+      "label": "Feet anchored",
+      "group": "Feet",
+      "emphasis": {
+        "primary": [
+          "rectus-abdominis",
+          "iliopsoas"
+        ],
+        "secondary": [
+          "external-oblique",
+          "internal-oblique",
+          "rectus-femoris"
+        ]
+      },
+      "shift": {
+        "more": [
+          "iliopsoas",
+          "rectus-femoris"
+        ],
+        "less": []
+      },
+      "explanation": "With your feet held, the hip flexors can pull harder, so the lift gets easier and the abs do a smaller share.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "sit-up/var-anchored-start",
+        "end": "sit-up/var-anchored-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "pulling-neck",
+      "title": "Pulling on the neck",
+      "joint": "neck",
+      "whyRisky": "Your arms drag the head forward and bend the neck, while the abs get no extra work.",
+      "fix": "Cross your arms on your chest and look at your knees.",
+      "figureWrong": "sit-up/pulling-neck-wrong",
+      "figureRight": "sit-up/pulling-neck-right"
+    },
+    {
+      "id": "feet-lifting",
+      "title": "Feet flying up",
+      "joint": "back",
+      "whyRisky": "Throwing the body up uses momentum and yanks at the hips instead of curling.",
+      "fix": "Curl up slowly. Move your feet a little further from your hips if they still lift.",
+      "figureWrong": "sit-up/feet-lifting-wrong",
+      "figureRight": "sit-up/feet-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Curl up one part at a time."
+    ],
+    "shoulders": [],
+    "knees": [],
+    "other": [
+      "Breathe out on the way up.",
+      "Lower slowly."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "sit-up/start",
+      "end": "sit-up/end",
+      "phases": "lift-first",
+      "mid": "sit-up/mid"
+    },
+    "cover": {
+      "pose": "sit-up/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "core"
+}

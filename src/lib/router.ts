@@ -196,4 +196,5 @@ export const href = (path: string) => `#${path}`;
 export const exerciseHref = (id: string) => href(`/exercise/${encodeURIComponent(id)}`);
 /** An exercise page opened at its setup comparison, with this variation picked. */
 export const compareHref = (id: string, variation: string) => href(`/exercise/${encodeURIComponent(id)}?compare=${encodeURIComponent(variation)}`);
+export const tendonHref = (id: string) => href(`/tendon/${encodeURIComponent(id)}`);
 export const muscleHref = (id: string) => href(`/muscle/${encodeURIComponent(id)}`);

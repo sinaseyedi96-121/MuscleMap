@@ -1,0 +1,186 @@
+{
+  "id": "wall-sit",
+  "name": "Wall sit",
+  "aliases": [
+    "wall squat hold",
+    "wall sits",
+    "isometric squat hold",
+    "chair hold",
+    "wall chair"
+  ],
+  "family": "squat",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Slide down a wall until your thighs are level and hold. It works the quads without moving and gives the tendons around the kneecap long, steady tension.",
+  "steps": {
+    "beginner": [
+      "Stand with your back against a wall and your feet about two foot lengths in front of it, hip-width apart.",
+      "Slide down until your knees are bent about 90 degrees and sit above your ankles.",
+      "Press your lower back and shoulder blades into the wall and let your arms hang.",
+      "Keep breathing and hold for 20 to 45 seconds.",
+      "Push through your feet to slide back up."
+    ],
+    "advanced": [
+      "This is an isometric exercise: the muscles work hard but do not change length.",
+      "The wall holds your torso, so the glutes and back do much less than in a free squat.",
+      "The deeper you sit, the longer the lever at the knee, up to thighs level.",
+      "To progress, add time, hold a weight on your thighs, or use one leg."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "secondary": [
+      "rectus-femoris",
+      "gluteus-maximus"
+    ],
+    "stabilizers": [
+      "adductor-magnus",
+      "soleus"
+    ]
+  },
+  "variations": [
+    {
+      "id": "thighs-level",
+      "label": "Thighs level",
+      "group": "Depth",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "gluteus-maximus"
+        ]
+      },
+      "explanation": "Knees bent about 90 degrees: the hardest two-leg version.",
+      "evidence": "limited",
+      "evidenceNote": "In 9 men, 12 weeks of holds with the knee bent 100 degrees made the tendon at the knee stiffer; holds at 50 degrees did not. That study used a leg-extension machine, not a wall sit.",
+      "sources": [
+        {
+          "citation": "Kubo K, Ohgo K, Takeishi R, Yoshinaga K, et al. (2006). Effects of isometric training at different knee angles on the muscle-tendon complex in vivo. Scand J Med Sci Sports 16(3):159-67.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16643193/"
+        }
+      ],
+      "animation": {
+        "start": "wall-sit/start",
+        "end": "wall-sit/end"
+      }
+    },
+    {
+      "id": "high",
+      "label": "Higher",
+      "group": "Depth",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "gluteus-maximus"
+        ]
+      },
+      "shift": {
+        "more": [],
+        "less": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ]
+      },
+      "explanation": "Knees bent about 60 degrees: the same muscles, but easier. A good place to start.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: a smaller knee bend means a shorter lever for your body weight.",
+      "animation": {
+        "start": "wall-sit/start",
+        "end": "wall-sit/var-high-end"
+      }
+    },
+    {
+      "id": "one-leg",
+      "label": "One leg",
+      "group": "Legs",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "gluteus-maximus"
+        ]
+      },
+      "shift": {
+        "more": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "less": []
+      },
+      "explanation": "One leg carries everything, and the side glutes have to keep your pelvis level.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "wall-sit/var-one-leg-start",
+        "end": "wall-sit/var-one-leg-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hands-on-thighs",
+      "title": "Pushing on the thighs with your hands",
+      "joint": "back",
+      "whyRisky": "Your arms take part of the load and your back comes off the wall, so the quads do less than you think.",
+      "fix": "Let your arms hang or cross them on your chest. If you need your hands, sit a little higher.",
+      "figureWrong": "wall-sit/hands-on-thighs-wrong",
+      "figureRight": "wall-sit/hands-on-thighs-right"
+    },
+    {
+      "id": "feet-too-close",
+      "title": "Feet too close to the wall",
+      "joint": "knee",
+      "whyRisky": "The knees go far past the toes and the heels lift, so you balance on the front of your feet and the knees bend much more than planned.",
+      "fix": "Walk your feet out until your shins are upright and your soles are flat.",
+      "figureWrong": "wall-sit/feet-too-close-wrong",
+      "figureRight": "wall-sit/feet-too-close-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Back flat on the wall."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Knees above the ankles."
+    ],
+    "other": [
+      "Keep breathing; do not hold your breath."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "wall-sit/start",
+      "end": "wall-sit/end",
+      "phases": "hold"
+    },
+    "cover": {
+      "pose": "wall-sit/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "thigh-front"
+}

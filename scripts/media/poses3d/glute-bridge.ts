@@ -19,6 +19,8 @@ interface Setup {
   head?: number;
   ankleZ?: number;
   knees?: 'in';
+  /** On the heels, toes up. */
+  heels?: boolean;
   liftL?: LegSpec;
 }
 
@@ -62,7 +64,7 @@ function place(s: Setup, pitch: number): Figure {
       continue;
     }
     const pole: V3 = s.knees === 'in' ? [-sgn * 0.12, 1, 0.25] : [sgn * 0.12, 1, 0.3];
-    f.legTo(side, [sgn * ANKLE_X, 7, az], { foot: flat(sgn), pole });
+    f.legTo(side, [sgn * ANKLE_X, s.heels ? 9 : 7, az], { foot: s.heels ? [sgn * 0.12, 0.75, 0.65] : flat(sgn), pole });
   }
   // Arms on the floor by the sides, palms down, reaching toward the feet.
   for (const side of ['R', 'L'] as const) {
@@ -87,7 +89,7 @@ function hipLine(f: Figure): number {
   return dot3(sub3(k, t), up) < 0 ? a : -a;
 }
 
-function solve(s: Setup): Figure {
+export function solve(s: Setup): Figure {
   let lo = -120;
   let hi = -10;
   const target = s.hips === 'flat' ? 13 : typeof s.hips === 'number' ? s.hips : NaN;

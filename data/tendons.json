@@ -1,0 +1,611 @@
+[
+  {
+    "id": "rotator-cuff",
+    "name": "Rotator cuff tendon",
+    "anatomicalName": "Supraspinatus tendon (with the other cuff tendons)",
+    "region": "shoulder",
+    "view": "both",
+    "muscles": [
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis"
+    ],
+    "connects": "From the shoulder-blade muscles to the top of the upper-arm bone.",
+    "function": "Four cuff tendons blend into one cap over the shoulder joint and keep the ball centered while you lift your arm. The map marks the top part, the supraspinatus tendon.",
+    "training": "Rotate the arm against light, controlled resistance and raise it in small steps. This tendon does not need very heavy weights to work hard.",
+    "exercises": [
+      {
+        "id": "cable-external-rotation",
+        "kind": "heavy",
+        "note": "Loads the back of the cuff directly."
+      },
+      {
+        "id": "face-pull",
+        "kind": "heavy"
+      },
+      {
+        "id": "dumbbell-lateral-raise",
+        "kind": "heavy",
+        "note": "The cuff helps lift the arm."
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "Resistance exercise is widely used for painful rotator cuffs, but a 2023 review found limited evidence for what it changes in the tendon itself.",
+    "sources": [
+      {
+        "citation": "Vila-Dieguez O, Heindel MD, Awokuse D, Kulig K, et al. (2023). Exercise for rotator cuff tendinopathy: proposed mechanisms of recovery. Shoulder Elbow 15(3):233-249.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37325389/"
+      }
+    ]
+  },
+  {
+    "id": "biceps-shoulder",
+    "name": "Biceps tendon at the shoulder",
+    "anatomicalName": "Biceps brachii, long head tendon",
+    "region": "shoulder",
+    "view": "front",
+    "muscles": [
+      "biceps-long-head"
+    ],
+    "connects": "From the long head of the biceps, through a groove in the upper-arm bone, to the rim of the shoulder socket.",
+    "function": "A long, thin tendon that runs over the front of the shoulder. You can sometimes feel it as a cord at the front of the joint.",
+    "training": "Curls with the elbows behind the body stretch it the most. Start light and lower slowly.",
+    "exercises": [
+      {
+        "id": "incline-dumbbell-curl",
+        "kind": "heavy",
+        "note": "Arms behind the body: the tendon is on stretch."
+      },
+      {
+        "id": "dumbbell-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "barbell-curl",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "biceps-elbow",
+    "name": "Biceps tendon at the elbow",
+    "anatomicalName": "Distal biceps tendon",
+    "region": "upper-arm",
+    "view": "front",
+    "muscles": [
+      "biceps-long-head",
+      "biceps-short-head"
+    ],
+    "connects": "From both biceps heads to the radius, just below the elbow crease.",
+    "function": "The cord you feel in the crook of your elbow. It bends the elbow and turns the palm up.",
+    "training": "Heavy, slow curls with the palm up. Lower all the way under control and avoid jerking a heavy weight off the bottom.",
+    "exercises": [
+      {
+        "id": "barbell-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "zottman-curl",
+        "kind": "heavy",
+        "note": "Palms up on the way up."
+      },
+      {
+        "id": "preacher-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "dead-hang",
+        "kind": "hold",
+        "note": "With an underhand grip."
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "pectoralis",
+    "name": "Chest tendon",
+    "anatomicalName": "Pectoralis major tendon",
+    "region": "chest",
+    "view": "front",
+    "muscles": [
+      "pectoralis-major-clavicular",
+      "pectoralis-major-sternocostal"
+    ],
+    "connects": "From the chest muscle to the front of the upper-arm bone.",
+    "function": "A flat, folded tendon at the front of the armpit that pulls the arm across the body.",
+    "training": "Presses with a slow, controlled bottom position. Raise the weight in small steps: at the bottom of a heavy press the tendon is loaded and stretched together.",
+    "exercises": [
+      {
+        "id": "barbell-bench-press",
+        "kind": "heavy"
+      },
+      {
+        "id": "dumbbell-bench-press",
+        "kind": "heavy"
+      },
+      {
+        "id": "dumbbell-fly",
+        "kind": "heavy",
+        "note": "Lighter weight, long stretch."
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "triceps",
+    "name": "Triceps tendon",
+    "anatomicalName": "Triceps brachii tendon",
+    "region": "upper-arm",
+    "view": "back",
+    "muscles": [
+      "triceps-long-head",
+      "triceps-lateral-head",
+      "triceps-medial-head"
+    ],
+    "connects": "From all three triceps heads to the point of the elbow.",
+    "function": "A broad, flat tendon at the back of the elbow that straightens the arm.",
+    "training": "Heavy, slow elbow extensions and presses. Deep elbow bends load it hard, so build up to them.",
+    "exercises": [
+      {
+        "id": "cable-triceps-pushdown",
+        "kind": "heavy",
+        "note": "The easiest place to start."
+      },
+      {
+        "id": "lying-triceps-extension",
+        "kind": "heavy"
+      },
+      {
+        "id": "parallel-bar-dip",
+        "kind": "heavy"
+      },
+      {
+        "id": "barbell-bench-press",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "wrist-extensor-origin",
+    "name": "Outer elbow tendon",
+    "anatomicalName": "Common extensor tendon (the \"tennis elbow\" tendon)",
+    "region": "forearm",
+    "view": "back",
+    "muscles": [
+      "wrist-extensors"
+    ],
+    "connects": "From the wrist and finger extensors to the bony bump on the outside of the elbow.",
+    "function": "The shared tendon of the muscles that lift the back of your hand. It also works every time you grip, because the extensors hold the wrist steady.",
+    "training": "Slow wrist extensions with a light dumbbell, with extra time on the way down.",
+    "exercises": [
+      {
+        "id": "eccentric-wrist-extension",
+        "kind": "heavy",
+        "note": "Made for this tendon."
+      },
+      {
+        "id": "reverse-wrist-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "zottman-curl",
+        "kind": "heavy",
+        "note": "Palms down on the way down."
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "In people with tennis elbow, a review of 12 studies supported slow lowering as one part of a program. The single, low-quality study that tested it alone found no extra pain relief.",
+    "sources": [
+      {
+        "citation": "Cullinane FL, Boocock MG, Trevelyan FC (2014). Is eccentric exercise an effective treatment for lateral epicondylitis? A systematic review. Clin Rehabil 28(1):3-19.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23881334/"
+      }
+    ]
+  },
+  {
+    "id": "wrist-flexor-origin",
+    "name": "Inner elbow tendon",
+    "anatomicalName": "Common flexor tendon (the \"golfer's elbow\" tendon)",
+    "region": "forearm",
+    "view": "front",
+    "muscles": [
+      "wrist-flexors"
+    ],
+    "connects": "From the wrist and finger flexors to the bony bump on the inside of the elbow.",
+    "function": "The shared tendon of the muscles that close your hand and bend your wrist.",
+    "training": "Wrist curls, hangs and carries. Pulling and grip work already loads it, so add extra work slowly.",
+    "exercises": [
+      {
+        "id": "barbell-wrist-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "dead-hang",
+        "kind": "hold"
+      },
+      {
+        "id": "farmers-carry",
+        "kind": "hold"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "finger-flexors",
+    "name": "Finger tendons",
+    "anatomicalName": "Finger flexor tendons",
+    "region": "forearm",
+    "view": "front",
+    "muscles": [
+      "wrist-flexors"
+    ],
+    "connects": "From the forearm muscles, through the wrist, to the finger bones.",
+    "function": "There are no muscles in your fingers: these long tendons pull them closed from the forearm.",
+    "training": "Hold on to something heavy. Hangs and carries give long, steady tension.",
+    "exercises": [
+      {
+        "id": "dead-hang",
+        "kind": "hold"
+      },
+      {
+        "id": "farmers-carry",
+        "kind": "hold"
+      },
+      {
+        "id": "conventional-deadlift",
+        "kind": "hold",
+        "note": "Hold the bar without straps."
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "gluteal",
+    "name": "Side hip tendons",
+    "anatomicalName": "Gluteus medius and minimus tendons",
+    "region": "hip",
+    "view": "back",
+    "muscles": [
+      "gluteus-medius",
+      "gluteus-minimus"
+    ],
+    "connects": "From the side glutes to the bony point on the outside of the hip.",
+    "function": "They keep your pelvis level whenever you stand on one leg.",
+    "training": "Side-lying and standing work that lifts the leg out, then single-leg exercises. Keep the pelvis level.",
+    "exercises": [
+      {
+        "id": "clamshell",
+        "kind": "heavy",
+        "note": "The easiest place to start."
+      },
+      {
+        "id": "hip-abduction-machine",
+        "kind": "heavy"
+      },
+      {
+        "id": "side-plank",
+        "kind": "hold"
+      },
+      {
+        "id": "dumbbell-step-up",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "adductors",
+    "name": "Groin tendon",
+    "anatomicalName": "Adductor longus tendon (and its neighbors)",
+    "region": "hip",
+    "view": "front",
+    "muscles": [
+      "adductor-longus",
+      "adductor-brevis",
+      "gracilis",
+      "pectineus"
+    ],
+    "connects": "From the inner-thigh muscles to the pubic bone.",
+    "function": "The firm cord you can feel high on the inner thigh. It pulls the legs together and steadies you when you change direction.",
+    "training": "Squeezing holds first, then slow lifts through a wider range.",
+    "exercises": [
+      {
+        "id": "copenhagen-plank",
+        "kind": "hold",
+        "note": "Hard: start with the knee on the bench."
+      },
+      {
+        "id": "hip-adduction-machine",
+        "kind": "heavy"
+      },
+      {
+        "id": "lateral-lunge",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "hamstring-origin",
+    "name": "Upper hamstring tendon",
+    "anatomicalName": "Proximal hamstring tendon",
+    "region": "hip",
+    "view": "back",
+    "muscles": [
+      "biceps-femoris-long-head",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "connects": "From three of the hamstrings to the sit bone, under the glutes.",
+    "function": "It anchors the hamstrings and works hard when you hinge, sprint or climb.",
+    "training": "Start with holds with the hip fairly straight, then add slow hinges. A deep hip bend also presses the tendon against the sit bone, so go deep last.",
+    "exercises": [
+      {
+        "id": "hamstring-bridge-hold",
+        "kind": "hold",
+        "note": "A good starting point."
+      },
+      {
+        "id": "romanian-deadlift",
+        "kind": "heavy"
+      },
+      {
+        "id": "back-extension-45",
+        "kind": "heavy"
+      },
+      {
+        "id": "good-morning",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "A 2016 expert review found no controlled trials for this tendon and borrows its advice from the Achilles and patellar tendons. In healthy people, 10 weeks of Nordic curls or hip extensions gave little evidence of a bigger hamstring tendon.",
+    "sources": [
+      {
+        "citation": "Goom TS, Malliaras P, Reiman MP, Purdam CR (2016). Proximal hamstring tendinopathy: clinical aspects of assessment and management. J Orthop Sports Phys Ther 46(6):483-93.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27084841/"
+      },
+      {
+        "citation": "Lazarczuk SL, Collings TJ, Hams AH, Timmins RG, et al. (2024). Hamstring muscle-tendon geometric adaptations to resistance training using the hip extension and Nordic hamstring exercises. Scand J Med Sci Sports 34(9):e14728.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39297348/"
+      }
+    ]
+  },
+  {
+    "id": "hamstring-knee",
+    "name": "Lower hamstring tendons",
+    "anatomicalName": "Distal hamstring tendons",
+    "region": "thigh",
+    "view": "back",
+    "muscles": [
+      "biceps-femoris-long-head",
+      "biceps-femoris-short-head",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "connects": "From the hamstrings to the shin bones on both sides of the knee.",
+    "function": "The two cords you feel behind your bent knee. They bend the knee and steady it against twisting.",
+    "training": "Heavy leg curls and Nordic curls, lowered slowly.",
+    "exercises": [
+      {
+        "id": "nordic-hamstring-curl",
+        "kind": "heavy",
+        "note": "Very heavy lowering."
+      },
+      {
+        "id": "leg-curl",
+        "kind": "heavy"
+      },
+      {
+        "id": "hamstring-bridge-hold",
+        "kind": "hold"
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "After 10 weeks of Nordic curls, one of these tendons (the semimembranosus) grew slightly. The others did not clearly change.",
+    "sources": [
+      {
+        "citation": "Lazarczuk SL, Collings TJ, Hams AH, Timmins RG, et al. (2024). Hamstring muscle-tendon geometric adaptations to resistance training using the hip extension and Nordic hamstring exercises. Scand J Med Sci Sports 34(9):e14728.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39297348/"
+      }
+    ]
+  },
+  {
+    "id": "quadriceps",
+    "name": "Quad tendon",
+    "anatomicalName": "Quadriceps tendon",
+    "region": "thigh",
+    "view": "front",
+    "muscles": [
+      "rectus-femoris",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "connects": "From all four quads to the top of the kneecap.",
+    "function": "A thick tendon just above the kneecap that carries the whole pull of the quads.",
+    "training": "Heavy, slow squats and leg extensions. The deeper the knee bend, the harder it works.",
+    "exercises": [
+      {
+        "id": "leg-press",
+        "kind": "heavy"
+      },
+      {
+        "id": "barbell-back-squat",
+        "kind": "heavy"
+      },
+      {
+        "id": "leg-extension",
+        "kind": "heavy"
+      },
+      {
+        "id": "wall-sit",
+        "kind": "hold"
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "Knee-extension training is well studied for the patellar tendon just below. The quad tendon itself has rarely been measured.",
+    "sources": [
+      {
+        "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+      }
+    ]
+  },
+  {
+    "id": "patellar",
+    "name": "Kneecap tendon",
+    "anatomicalName": "Patellar tendon",
+    "region": "thigh",
+    "view": "front",
+    "muscles": [
+      "rectus-femoris",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "connects": "From the bottom of the kneecap to the bump on the front of the shin.",
+    "function": "It passes the pull of the quads on to the shin. It works hard when you jump, land and squat.",
+    "training": "Heavy, slow squats or leg extensions, or long holds with the knee well bent. Jumps come after that.",
+    "exercises": [
+      {
+        "id": "spanish-squat",
+        "kind": "hold",
+        "note": "A strong quad hold with an upright body."
+      },
+      {
+        "id": "single-leg-decline-squat",
+        "kind": "heavy",
+        "note": "The highest load of 35 exercises tested."
+      },
+      {
+        "id": "leg-extension",
+        "kind": "heavy"
+      },
+      {
+        "id": "barbell-back-squat",
+        "kind": "heavy"
+      },
+      {
+        "id": "leg-press",
+        "kind": "heavy"
+      },
+      {
+        "id": "jump-squat",
+        "kind": "spring"
+      }
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "Reviews of training studies found stiffer tendons after high-load training. In 9 men, 12 weeks of holds stiffened the tendon with the knee well bent, but not with it only slightly bent. A 20-person study ranked how much 35 exercises load this tendon.",
+    "sources": [
+      {
+        "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+      },
+      {
+        "citation": "Lazarczuk SL, Maniar N, Opar DA, Duhig SJ, et al. (2022). Mechanical, material and morphological adaptations of healthy lower limb tendons to mechanical loading: a systematic review and meta-analysis. Sports Med 52(10):2405-2429.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35657492/"
+      },
+      {
+        "citation": "Kubo K, Ohgo K, Takeishi R, Yoshinaga K, et al. (2006). Effects of isometric training at different knee angles on the muscle-tendon complex in vivo. Scand J Med Sci Sports 16(3):159-67.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16643193/"
+      },
+      {
+        "citation": "Scattone Silva R, Song KE, Hullfish TJ, Sprague A, et al. (2024). Patellar tendon load progression during rehabilitation exercises: implications for the treatment of patellar tendon injuries. Med Sci Sports Exerc 56(3):545-552.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37847102/"
+      },
+      {
+        "citation": "Kongsgaard M, Kovanen V, Aagaard P, Doessing S, et al. (2009). Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports 19(6):790-802.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19793213/"
+      }
+    ]
+  },
+  {
+    "id": "tibialis-anterior",
+    "name": "Front ankle tendon",
+    "anatomicalName": "Tibialis anterior tendon",
+    "region": "lower-leg",
+    "view": "front",
+    "muscles": [
+      "tibialis-anterior"
+    ],
+    "connects": "From the shin muscle, across the front of the ankle, to the inner side of the foot.",
+    "function": "The cord that stands out at the front of your ankle when you pull your toes up. It lowers your foot gently with each step.",
+    "training": "Tibialis raises with a slow way down.",
+    "exercises": [
+      {
+        "id": "tibialis-raise",
+        "kind": "heavy"
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+  },
+  {
+    "id": "achilles",
+    "name": "Achilles tendon",
+    "anatomicalName": "Achilles (calcaneal) tendon",
+    "region": "lower-leg",
+    "view": "back",
+    "muscles": [
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral",
+      "soleus"
+    ],
+    "connects": "From the calf muscles to the heel bone.",
+    "function": "The thickest and strongest tendon in the body. It stores energy like a spring when you walk, run and jump.",
+    "training": "Heavy, slow calf raises and slow heel drops first, with both straight and bent knees. Add hops when those feel easy.",
+    "exercises": [
+      {
+        "id": "eccentric-heel-drop",
+        "kind": "heavy",
+        "note": "Slow lowering on one leg."
+      },
+      {
+        "id": "standing-calf-raise",
+        "kind": "heavy"
+      },
+      {
+        "id": "seated-calf-raise",
+        "kind": "heavy",
+        "note": "A gentle start: seated heel raises gave the lowest load in one study."
+      },
+      {
+        "id": "pogo-hops",
+        "kind": "spring",
+        "note": "Add last."
+      }
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "Reviews of training studies found stiffer Achilles tendons after high-load training. In 58 people with a painful Achilles, heavy slow lifting and slow heel drops worked equally well over 12 weeks and a year. One study of 8 people found that peak load ranged from 0.5 times body weight (seated heel raise) to 7.3 times (single-leg hop).",
+    "sources": [
+      {
+        "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+      },
+      {
+        "citation": "Lazarczuk SL, Maniar N, Opar DA, Duhig SJ, et al. (2022). Mechanical, material and morphological adaptations of healthy lower limb tendons to mechanical loading: a systematic review and meta-analysis. Sports Med 52(10):2405-2429.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35657492/"
+      },
+      {
+        "citation": "Beyer R, Kongsgaard M, Hougs Kjær B, Øhlenschlæger T, et al. (2015). Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial. Am J Sports Med 43(7):1704-11.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26018970/"
+      },
+      {
+        "citation": "Baxter JR, Corrigan P, Hullfish TJ, O'Rourke P, et al. (2021). Exercise progression to incrementally load the Achilles tendon. Med Sci Sports Exerc 53(1):124-130.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32658037/"
+      }
+    ]
+  }
+]

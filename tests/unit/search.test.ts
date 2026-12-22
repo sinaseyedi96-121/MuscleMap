@@ -21,7 +21,7 @@ describe('search finds what people type', () => {
 
   it('does not match letters across words ("rdl" is not in "forward lunge")', () => expect(ids('rdl')).not.toContain('walking-lunge'));
   it('understands body parts', () => {
-    expect(ids('abs').slice(0, 12)).toEqual(expect.arrayContaining(['crunch', 'cable-crunch']));
+    expect(ids('abs').slice(0, 16)).toEqual(expect.arrayContaining(['crunch', 'cable-crunch']));
     expect(searchExercises({ ...EMPTY_FILTERS, q: 'leg day' })[0].exercise.region).toBe('legs');
     expect(searchExercises({ ...EMPTY_FILTERS, q: 'chest' })[0].exercise.region).toBe('chest');
     expect(searchExercises({ ...EMPTY_FILTERS, q: 'back' })[0].exercise.region).toBe('back');

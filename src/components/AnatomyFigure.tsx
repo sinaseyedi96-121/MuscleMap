@@ -8,22 +8,26 @@ interface Props {
   style?: CSSProperties;
   /** A muscle button was activated (tap, click, Enter or Space). */
   onMuscle?: (id: string, el: Element) => void;
+  /** A tendon button was activated. */
+  onTendon?: (id: string) => void;
   /** Tap on the figure outside any muscle button. */
   onBackground?: () => void;
-  /** Muscle under the mouse or keyboard focus (null when none). */
-  onHover?: (id: string | null) => void;
+  /** Muscle or tendon under the mouse or keyboard focus (null when none). */
+  onHover?: (id: string | null, tendon: boolean) => void;
   /** Muscles drawn with the selection ring. */
   selected?: string | null;
 }
 
 const muscleButton = (t: EventTarget | null): Element | null =>
-  t instanceof Element ? t.closest('[data-muscle][role="button"]') : null;
+  t instanceof Element ? t.closest(':is([data-muscle], [data-tendon])[role="button"]') : null;
+/** Muscle id of a button, or null for a tendon. */
+const muscleId = (g: Element | null) => g?.getAttribute('data-muscle') ?? null;
 
 /**
  * An inlined anatomy SVG. Muscle regions are real buttons (tabindex, role, aria-label set by prepareSvg);
  * events are handled here by delegation. Focus, hover and selection rings are drawn as clones on top.
  */
-export function AnatomyFigure({ html, className, style, onMuscle, onBackground, onHover, selected }: Props) {
+export function AnatomyFigure({ html, className, style, onMuscle, onTendon, onBackground, onHover, selected }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   // Keep hatching and dots about the same size on screen, whatever the figure's scale.
@@ -45,7 +49,12 @@ export function AnatomyFigure({ html, className, style, onMuscle, onBackground, 
     setRing(root, groups, 'sel');
   }, [selected, html]);
 
-  const activate = (g: Element) => onMuscle?.(g.getAttribute('data-muscle') ?? '', g);
+  const activate = (g: Element) => {
+    const tendon = g.getAttribute('data-tendon');
+    if (tendon) onTendon?.(tendon);
+    else onMuscle?.(muscleId(g) ?? '', g);
+  };
+  const hover = (g: Element | null) => onHover?.(g?.getAttribute('data-tendon') ?? muscleId(g), Boolean(g?.hasAttribute('data-tendon')));
 
   const onClick = (e: MouseEvent) => {
     const g = muscleButton(e.target);
@@ -70,21 +79,21 @@ export function AnatomyFigure({ html, className, style, onMuscle, onBackground, 
       onFocus={(e) => {
         const g = muscleButton(e.target);
         if (ref.current) setRing(ref.current, g, 'focus');
-        if (g) onHover?.(g.getAttribute('data-muscle'));
+        if (g) hover(g);
       }}
       onBlur={() => {
         if (ref.current) setRing(ref.current, null, 'focus');
-        onHover?.(null);
+        hover(null);
       }}
       onPointerOver={(e) => {
         if (e.pointerType !== 'mouse') return;
         const g = muscleButton(e.target);
         if (ref.current) setRing(ref.current, g, 'hover');
-        onHover?.(g ? g.getAttribute('data-muscle') : null);
+        hover(g);
       }}
       onPointerLeave={() => {
         if (ref.current) setRing(ref.current, null, 'hover');
-        onHover?.(null);
+        hover(null);
       }}
       dangerouslySetInnerHTML={{ __html: html }}
     />

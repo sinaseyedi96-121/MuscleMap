@@ -41,6 +41,8 @@ export interface PrepareOptions {
   panel?: string;
   /** "used": keep only deep muscles with a role or highlight (body maps). "all": keep everything (CSS decides). */
   deep?: 'used' | 'all';
+  /** Tendon layer: left out unless given. `ids` keeps only these; `interactive` makes them buttons named by `label`. */
+  tendons?: { ids?: readonly string[]; interactive?: boolean; label?: (id: string) => string };
   viewBox?: Box;
   /** Accessible name of the figure. */
   title?: string;
@@ -154,7 +156,8 @@ export function svgAnchors(raw: string): { muscles: MuscleAnchor[]; parts: PartA
 
 function outlineClone(g: Element, cls: string): Element {
   const c = g.cloneNode(true) as Element;
-  for (const a of ['data-muscle', 'data-anchor', 'tabindex', 'role', 'aria-label']) c.removeAttribute(a);
+  for (const h of Array.from(c.querySelectorAll('.hit'))) h.remove();
+  for (const a of ['data-muscle', 'data-tendon', 'data-anchor', 'tabindex', 'role', 'aria-label']) c.removeAttribute(a);
   for (const el of Array.from(c.querySelectorAll('[data-part],[data-part-anchor]'))) {
     el.removeAttribute('data-part');
     el.removeAttribute('data-part-anchor');
@@ -211,6 +214,30 @@ export function prepareSvg(raw: string, o: PrepareOptions = {}): string {
     }
   }
   if (o.deep === 'used') for (const d of Array.from(svg.querySelectorAll('[data-layer="deep-details"]'))) d.replaceChildren();
+
+  const keepTendons = o.tendons ? new Set(o.tendons.ids ?? Array.from(svg.querySelectorAll('[data-tendon]')).map((g) => g.getAttribute('data-tendon') ?? '')) : null;
+  if (!keepTendons) for (const l of Array.from(svg.querySelectorAll('[data-layer="tendons"]'))) l.remove();
+  else {
+    for (const g of Array.from(svg.querySelectorAll('[data-tendon]'))) {
+      const id = g.getAttribute('data-tendon') ?? '';
+      if (!keepTendons.has(id)) {
+        g.remove();
+        continue;
+      }
+      g.setAttribute('class', 'tendon');
+      if (!o.tendons?.interactive) continue;
+      // Tendons are thin: an invisible wide outline makes them easy to tap.
+      for (const s of Array.from(g.querySelectorAll(SHAPES))) {
+        const hit = s.cloneNode(false) as Element;
+        hit.setAttribute('class', 'hit');
+        g.insertBefore(hit, g.firstChild);
+      }
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', o.tendons.label?.(id) ?? id);
+      interactive++;
+    }
+  }
 
   // Outline clones go after their siblings (same coordinate system), strongest role on top.
   outlines.sort((a, b) => a.order - b.order);
@@ -273,6 +300,7 @@ export function setRing(scope: Element, target: Element | readonly Element[] | n
 interface Measured {
   /** One box per muscle (all its shapes, e.g. both sides of the body). */
   muscles: Map<string, Box>;
+  tendons: Map<string, Box>;
   /** One box per shape of each muscle (left and right side separately when drawn as separate shapes). */
   shapes: Map<string, Box[]>;
   panels: { name: string; box: Box }[];
@@ -294,11 +322,11 @@ export const unionBoxes = (boxes: Box[]): Box | null => (boxes.length ? boxes.re
 export function measureSvg(raw: string): Measured {
   const hit = measured.get(raw);
   if (hit) return hit;
-  const result: Measured = { muscles: new Map(), shapes: new Map(), panels: [] };
+  const result: Measured = { muscles: new Map(), tendons: new Map(), shapes: new Map(), panels: [] };
   const host = document.createElement('div');
   host.setAttribute('aria-hidden', 'true');
   host.style.cssText = 'position:absolute;left:-20000px;top:0;width:1000px;visibility:hidden;pointer-events:none;contain:layout';
-  host.innerHTML = prepareSvg(raw, { deep: 'all' });
+  host.innerHTML = prepareSvg(raw, { deep: 'all', tendons: {} });
   document.body.appendChild(host);
   try {
     const svg = host.querySelector('svg') as SVGSVGElement | null;
@@ -325,6 +353,7 @@ export function measureSvg(raw: string): Measured {
           }
           result.shapes.set(id, list);
         }
+        for (const g of Array.from(svg.querySelectorAll('[data-tendon]'))) result.tendons.set(g.getAttribute('data-tendon') ?? '', toUser(g.getBoundingClientRect()));
         for (const p of Array.from(svg.querySelectorAll('[data-panel]'))) {
           const r = p.getBoundingClientRect();
           if (r.width <= 0 && r.height <= 0) continue;

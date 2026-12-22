@@ -77,7 +77,7 @@ export function neckForReach(h: Omit<Hang, 'neck'> & { z: number }, reach: numbe
   return (lo + hi) / 2;
 }
 
-function barProps(grip: Grip): Prop[] {
+export function barProps(grip: Grip): Prop[] {
   const main: Prop[] = [
     { type: 'bar', at: [0, BAR, 0], length: 130 },
     { type: 'frame', from: [-65, BAR, 0], to: [-65, BAR + 26, 22], width: 4 },

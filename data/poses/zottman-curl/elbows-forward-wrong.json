@@ -1,0 +1,17 @@
+{
+  "view": "side",
+  "camera": { "yaw": 58, "pitch": 8 },
+  "note": "Elbows drifting far forward.",
+  "joints": {
+    "head": [0, 165.3, 3.1], "neck": [0, 147.3, 2.1], "thorax": [0, 124.3, 1.9], "lumbar": [0, 107.4, 0.3], "pelvis": [0, 92.4, 0],
+    "shoulderR": [-18.8, 142.3, 3], "elbowR": [-22.2, 120, 27.1], "wristR": [-19.8, 145.2, 33], "handR": [-19.2, 152.5, 34.7],
+    "hipR": [-9, 92.4, 0], "kneeR": [-12, 49.2, 8], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 142.3, 3], "elbowL": [22.2, 120, 27.1], "wristL": [19.8, 145.2, 33], "handL": [19.2, 152.5, 34.7],
+    "hipL": [9, 92.4, 0], "kneeL": [12, 49.2, 8], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0.7, 2.2, -9.7], "L": [-0.7, 2.2, -9.7] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, -0.1, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0.1, 0] }
+  ]
+}

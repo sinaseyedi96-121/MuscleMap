@@ -1,0 +1,156 @@
+{
+  "id": "zottman-curl",
+  "name": "Zottman curl",
+  "aliases": [
+    "zottman curls",
+    "zottman",
+    "rotating dumbbell curl"
+  ],
+  "family": "biceps-curl",
+  "equipment": [
+    "dumbbell"
+  ],
+  "region": "arms",
+  "difficulty": 2,
+  "summary": "Curl up with your palms up, turn your hands at the top and lower with your palms down. The biceps lift, and the forearms take over on the way down.",
+  "steps": {
+    "beginner": [
+      "Stand with a dumbbell in each hand, palms facing forward.",
+      "Curl up with your elbows by your sides.",
+      "At the top, turn your palms to face down.",
+      "Lower slowly for about 3 seconds with your palms down.",
+      "At the bottom, turn your palms forward again."
+    ],
+    "advanced": [
+      "With palms up the biceps pulls well. With palms down it has a poor line of pull.",
+      "So on the way down the brachialis and brachioradialis carry more, and the wrist extensors keep the wrist straight.",
+      "You can usually lower less with palms down than you can curl with palms up. The way down sets the weight.",
+      "The figure shows the way up; pick the palms-down version below to see the way down."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "biceps-long-head",
+      "biceps-short-head",
+      "brachialis",
+      "brachioradialis"
+    ],
+    "secondary": [
+      "wrist-extensors"
+    ],
+    "stabilizers": [
+      "deltoid-anterior",
+      "wrist-flexors",
+      "trapezius-upper",
+      "erector-spinae"
+    ]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Way up: palms up",
+      "group": "Half of the rep",
+      "emphasis": {
+        "primary": [
+          "biceps-long-head",
+          "biceps-short-head",
+          "brachialis"
+        ],
+        "secondary": [
+          "brachioradialis"
+        ]
+      },
+      "shift": {
+        "more": [
+          "biceps-long-head",
+          "biceps-short-head"
+        ],
+        "less": []
+      },
+      "explanation": "The biceps does most of the lifting.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the biceps turns the palm up and bends the elbow.",
+      "animation": {
+        "start": "zottman-curl/start",
+        "end": "zottman-curl/end"
+      }
+    },
+    {
+      "id": "palms-down",
+      "label": "Way down: palms down",
+      "group": "Half of the rep",
+      "emphasis": {
+        "primary": [
+          "brachialis",
+          "brachioradialis"
+        ],
+        "secondary": [
+          "biceps-long-head",
+          "biceps-short-head",
+          "wrist-extensors"
+        ]
+      },
+      "shift": {
+        "more": [
+          "brachioradialis",
+          "wrist-extensors"
+        ],
+        "less": [
+          "biceps-long-head",
+          "biceps-short-head"
+        ]
+      },
+      "explanation": "The brachialis, brachioradialis and wrist extensors take a bigger share.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: with the palm down the biceps tendon is wound around the bone and pulls less well.",
+      "animation": {
+        "start": "zottman-curl/var-palms-down-start",
+        "end": "zottman-curl/var-palms-down-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "swinging",
+      "title": "Leaning back to swing the weight",
+      "joint": "back",
+      "whyRisky": "Your hips and lower back throw the dumbbells up, so the arms do less.",
+      "fix": "Stand still with your ribs down. Use a lighter weight.",
+      "figureWrong": "zottman-curl/swinging-wrong",
+      "figureRight": "zottman-curl/swinging-right"
+    },
+    {
+      "id": "elbows-forward",
+      "title": "Elbows drifting forward",
+      "joint": "elbow",
+      "whyRisky": "At the top the forearms stand upright and the weight rests on the joints instead of the muscles.",
+      "fix": "Keep your elbows by your sides.",
+      "figureWrong": "zottman-curl/elbows-forward-wrong",
+      "figureRight": "zottman-curl/elbows-forward-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Torso still."
+    ],
+    "shoulders": [],
+    "knees": [],
+    "other": [
+      "Turn your hands only at the top and bottom.",
+      "Wrists straight on the way down."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "zottman-curl/start",
+      "end": "zottman-curl/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "zottman-curl/end",
+      "view": "three-quarter"
+    }
+  },
+  "detailRegion": "upper-arm"
+}

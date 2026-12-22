@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "note": "Start: standing on the right leg on a board that slopes down toward the toes.",
+  "joints": {
+    "head": [-2, 174.8, 5.3], "neck": [-2, 156.9, 3.6], "thorax": [-2, 133.9, 3.4], "lumbar": [-2, 117, 1.5], "pelvis": [-2, 102, 1],
+    "shoulderR": [-20.8, 151.9, 4.6], "elbowR": [-22.7, 139.8, 35.2], "wristR": [-18.7, 143.9, 60.6], "handR": [-17.6, 145.1, 67.9],
+    "hipR": [-11, 102, 1], "kneeR": [-10, 60.7, 16.1], "ankleR": [-7.6, 20.7, 0.4], "toeR": [-9, 9, 16],
+    "shoulderL": [16.8, 151.9, 4.6], "elbowL": [19, 139.8, 35.2], "wristL": [15.1, 143.9, 60.6], "handL": [14, 145.1, 67.9],
+    "hipL": [7, 102, 1], "kneeL": [10.1, 62.5, 20.2], "ankleL": [12.4, 20.9, 9.8], "toeL": [16.1, 11.1, 26.2]
+  },
+  "palms": { "R": [0.2, -9.9, 1.6], "L": [-0.2, -9.9, 1.6] },
+  "props": [
+    { "type": "pad", "from": [0, 18, -13], "to": [0, 2.2, 21], "thickness": 3, "width": 44 },
+    { "type": "frame", "from": [-20, 1.5, -13], "to": [-20, 16, -13], "width": 3 },
+    { "type": "frame", "from": [20, 1.5, -13], "to": [20, 16, -13], "width": 3 },
+    { "type": "frame", "from": [-20, 1.5, -13], "to": [-20, 1.5, 20], "width": 3 },
+    { "type": "frame", "from": [20, 1.5, -13], "to": [20, 1.5, 20], "width": 3 }
+  ]
+}

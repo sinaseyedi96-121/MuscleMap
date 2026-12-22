@@ -1,0 +1,144 @@
+{
+  "id": "dead-hang",
+  "name": "Dead hang",
+  "aliases": [
+    "bar hang",
+    "hanging",
+    "passive hang",
+    "pull-up bar hang",
+    "grip hang"
+  ],
+  "family": "hang",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Hang from a bar with straight arms. It trains your grip and gives the finger and forearm tendons long, steady tension.",
+  "steps": {
+    "beginner": [
+      "Step on a box so you can reach the bar without jumping.",
+      "Hold the bar a little wider than your shoulders with your thumbs around it.",
+      "Take your feet off the box and let your body hang still.",
+      "Breathe calmly and hold for 10 to 40 seconds.",
+      "Put your feet back on the box before your grip gives out."
+    ],
+    "advanced": [
+      "The finger flexors in the forearm keep your hands closed. They nearly always give out first.",
+      "The weight pulls your shoulders up toward your ears. Pull them down a little if that feels better.",
+      "To make it easier, keep part of your weight on the box.",
+      "To progress, add time first, then weight."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "wrist-flexors"
+    ],
+    "secondary": [
+      "latissimus-dorsi"
+    ],
+    "stabilizers": [
+      "brachioradialis",
+      "biceps-long-head",
+      "biceps-short-head",
+      "trapezius-lower",
+      "teres-major",
+      "rectus-abdominis"
+    ]
+  },
+  "variations": [
+    {
+      "id": "overhand",
+      "label": "Overhand",
+      "group": "Grip",
+      "emphasis": {
+        "primary": [
+          "wrist-flexors"
+        ],
+        "secondary": [
+          "latissimus-dorsi"
+        ]
+      },
+      "explanation": "Palms facing forward: the usual grip.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: closing the hand against your weight is finger flexor work in every grip.",
+      "animation": {
+        "start": "dead-hang/start",
+        "end": "dead-hang/end"
+      }
+    },
+    {
+      "id": "underhand",
+      "label": "Underhand",
+      "group": "Grip",
+      "emphasis": {
+        "primary": [
+          "wrist-flexors"
+        ],
+        "secondary": [
+          "latissimus-dorsi"
+        ]
+      },
+      "shift": {
+        "more": [
+          "biceps-long-head",
+          "biceps-short-head"
+        ],
+        "less": []
+      },
+      "explanation": "Palms facing you: the biceps tendon is turned toward the load, and many people find it feels different at the shoulder.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "dead-hang/var-underhand-start",
+        "end": "dead-hang/var-underhand-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "swinging",
+      "title": "Swinging",
+      "joint": "shoulder",
+      "whyRisky": "Swinging adds force in changing directions, so your grip fails sooner and the shoulders have to catch your body.",
+      "fix": "Squeeze your legs together, tighten your abs and wait until you hang still.",
+      "figureWrong": "dead-hang/swinging-wrong",
+      "figureRight": "dead-hang/swinging-right"
+    },
+    {
+      "id": "bent-elbows",
+      "title": "Hanging with bent elbows",
+      "joint": "elbow",
+      "whyRisky": "Half-bent arms turn the hang into a pull-up hold, so your arms tire before your grip.",
+      "fix": "Let your arms get long. Do pull-ups if you want to train the bend.",
+      "figureWrong": "dead-hang/bent-elbows-wrong",
+      "figureRight": "dead-hang/bent-elbows-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Ribs down, body still."
+    ],
+    "shoulders": [
+      "Shoulders comfortable, not forced."
+    ],
+    "knees": [],
+    "other": [
+      "Thumbs around the bar.",
+      "Step down; do not drop."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "dead-hang/start",
+      "end": "dead-hang/end",
+      "phases": "hold"
+    },
+    "cover": {
+      "pose": "dead-hang/end",
+      "view": "three-quarter"
+    }
+  },
+  "detailRegion": "forearm"
+}

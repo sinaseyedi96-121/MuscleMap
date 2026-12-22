@@ -1,0 +1,13 @@
+{
+  "view": "side",
+  "camera": { "yaw": 62, "pitch": 20 },
+  "note": "Start: shoulders off the floor, both knees over the hips, hands beside the head.",
+  "joints": {
+    "head": [0, 42.6, -62.5], "neck": [0, 29.3, -50.4], "thorax": [0, 16.5, -31.3], "lumbar": [0, 11.8, -15], "pelvis": [0, 11, 0],
+    "shoulderR": [-18.7, 28.5, -45], "elbowR": [-36, 48.3, -64.8], "wristR": [-11, 41.3, -64], "handR": [-11, 45.2, -70.4],
+    "hipR": [-9, 11, 0], "kneeR": [-9, 55, 1.1], "ankleR": [-9, 52, 44], "toeR": [-9, 57.6, 62.7],
+    "shoulderL": [18.7, 28.5, -45], "elbowL": [36, 48.3, -64.8], "wristL": [11, 41.3, -64], "handL": [11, 45.2, -70.4],
+    "hipL": [9, 11, 0], "kneeL": [9, 55, 1.1], "ankleL": [9, 52, 44], "toeL": [9, 57.6, 62.7]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "superman",
+  "name": "Superman",
+  "aliases": [
+    "superman hold",
+    "supermans",
+    "prone back extension",
+    "floor back extension",
+    "prone superman"
+  ],
+  "family": "back-extension",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "core",
+  "difficulty": 1,
+  "summary": "Lie face down and lift your chest, arms and legs a little. It trains the muscles along the spine and the glutes with no equipment.",
+  "steps": {
+    "beginner": [
+      "Lie face down with your arms reaching forward and your legs straight.",
+      "Look at the floor.",
+      "Squeeze your glutes and lift your chest, arms and legs a few centimeters.",
+      "Hold for 2 to 5 seconds.",
+      "Lower slowly and repeat."
+    ],
+    "advanced": [
+      "The spinal muscles lift the chest; the glutes and hamstrings lift the thighs.",
+      "Lifting higher mostly bends the lower back more. It does not train the muscles much better.",
+      "Arms forward make a longer lever than arms by your sides.",
+      "If lying on your belly is uncomfortable, the bird dog is a good alternative."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "erector-spinae",
+      "gluteus-maximus"
+    ],
+    "secondary": [
+      "multifidus",
+      "biceps-femoris-long-head",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "stabilizers": [
+      "trapezius-lower",
+      "deltoid-posterior",
+      "quadratus-lumborum"
+    ]
+  },
+  "variations": [
+    {
+      "id": "arms-forward",
+      "label": "Arms forward",
+      "group": "Arms",
+      "emphasis": {
+        "primary": [
+          "erector-spinae",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "multifidus",
+          "biceps-femoris-long-head",
+          "semitendinosus",
+          "semimembranosus"
+        ]
+      },
+      "explanation": "The longest lever, and the shoulders have to hold your arms up too.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: weight further from the hips is harder to lift.",
+      "animation": {
+        "start": "superman/start",
+        "end": "superman/end"
+      }
+    },
+    {
+      "id": "arms-back",
+      "label": "Arms by your sides",
+      "group": "Arms",
+      "emphasis": {
+        "primary": [
+          "erector-spinae",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "multifidus",
+          "biceps-femoris-long-head",
+          "semitendinosus",
+          "semimembranosus"
+        ]
+      },
+      "shift": {
+        "more": [],
+        "less": [
+          "erector-spinae"
+        ]
+      },
+      "explanation": "A shorter lever, so the back works less. Start here.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the arms are closer to the hips.",
+      "animation": {
+        "start": "superman/var-arms-back-start",
+        "end": "superman/var-arms-back-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "neck-craning",
+      "title": "Looking up",
+      "joint": "neck",
+      "whyRisky": "Tipping the head back bends the neck hard and does not lift the chest any further.",
+      "fix": "Keep your eyes on the floor and your neck long.",
+      "figureWrong": "superman/neck-craning-wrong",
+      "figureRight": "superman/neck-craning-right"
+    },
+    {
+      "id": "bending-knees",
+      "title": "Bending the knees",
+      "joint": "knee",
+      "whyRisky": "The feet go up but the thighs stay down, so the glutes do little.",
+      "fix": "Keep your legs straight and lift your thighs off the floor.",
+      "figureWrong": "superman/bending-knees-wrong",
+      "figureRight": "superman/bending-knees-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Lift a little, not as high as you can."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Legs long."
+    ],
+    "other": [
+      "Squeeze your glutes first."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "superman/start",
+      "end": "superman/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "superman/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "lower-back"
+}

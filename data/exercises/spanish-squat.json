@@ -1,0 +1,164 @@
+{
+  "id": "spanish-squat",
+  "name": "Spanish squat",
+  "aliases": [
+    "spanish squats",
+    "strap squat",
+    "band spanish squat",
+    "isometric spanish squat"
+  ],
+  "family": "squat",
+  "equipment": [
+    "other",
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "A squat with a strong strap or band behind your knees. The strap lets you sit back with upright shins, so the quads and the kneecap tendon work hard while the torso stays tall.",
+  "steps": {
+    "beginner": [
+      "Loop a rigid strap or a very strong band around a solid post at knee height and step into it, facing the post.",
+      "Walk back until the strap is tight behind both knees.",
+      "Sit back and down with upright shins and a tall chest until your thighs are close to level.",
+      "Hold for 30 to 45 seconds, or lower and rise slowly.",
+      "Push through your whole foot to stand up."
+    ],
+    "advanced": [
+      "The strap pulls the shins forward, which lets you sit behind your feet without falling over.",
+      "Your weight stays far behind the knees, so the quads have a long lever to work against.",
+      "The hips bend less than in a normal squat at this depth, so the glutes and back help less.",
+      "Check the post and strap before every set: they carry a lot of force."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "secondary": [
+      "rectus-femoris",
+      "gluteus-maximus"
+    ],
+    "stabilizers": [
+      "adductor-magnus",
+      "erector-spinae",
+      "rectus-abdominis",
+      "soleus",
+      "tibialis-anterior"
+    ]
+  },
+  "variations": [
+    {
+      "id": "body-weight",
+      "label": "Body weight",
+      "group": "Load",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "gluteus-maximus"
+        ]
+      },
+      "explanation": "Hold the bottom or do slow reps. Enough for many people at first.",
+      "evidence": "moderate",
+      "evidenceNote": "In a study of 35 exercises in 20 adults, the Spanish squat loaded the kneecap tendon more than a lunge or a two-leg full squat, and less than a single-leg decline squat.",
+      "sources": [
+        {
+          "citation": "Scattone Silva R, Song KE, Hullfish TJ, Sprague A, et al. (2024). Patellar tendon load progression during rehabilitation exercises: implications for the treatment of patellar tendon injuries. Med Sci Sports Exerc 56(3):545-552.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37847102/"
+        }
+      ],
+      "animation": {
+        "start": "spanish-squat/start",
+        "end": "spanish-squat/end"
+      }
+    },
+    {
+      "id": "weighted",
+      "label": "Holding a weight",
+      "group": "Load",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "gluteus-maximus"
+        ]
+      },
+      "shift": {
+        "more": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius"
+        ],
+        "less": []
+      },
+      "explanation": "A dumbbell at your chest makes the same position harder.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: more weight, more force at the knee. Reviews find that tendons respond to how heavy the load is.",
+      "sources": [
+        {
+          "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+        }
+      ],
+      "animation": {
+        "start": "spanish-squat/var-weighted-start",
+        "end": "spanish-squat/var-weighted-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-forward",
+      "title": "Folding forward",
+      "joint": "back",
+      "whyRisky": "When the chest drops, the hips and back take over load that should go to the quads.",
+      "fix": "Reach your arms forward and keep your chest tall over your hips.",
+      "figureWrong": "spanish-squat/leaning-forward-wrong",
+      "figureRight": "spanish-squat/leaning-forward-right"
+    },
+    {
+      "id": "knees-forward",
+      "title": "Knees sliding forward",
+      "joint": "knee",
+      "whyRisky": "If the shins tip forward, the strap goes slack and you are doing a normal squat.",
+      "fix": "Sit back into the strap and keep your shins upright.",
+      "figureWrong": "spanish-squat/knees-forward-wrong",
+      "figureRight": "spanish-squat/knees-forward-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Chest tall."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Shins upright, strap tight."
+    ],
+    "other": [
+      "Sit back, not down."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "spanish-squat/start",
+      "end": "spanish-squat/end",
+      "phases": "hold"
+    },
+    "cover": {
+      "pose": "spanish-squat/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "thigh-front"
+}

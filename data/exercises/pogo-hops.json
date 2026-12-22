@@ -1,0 +1,156 @@
+{
+  "id": "pogo-hops",
+  "name": "Pogo hops",
+  "aliases": [
+    "pogo jumps",
+    "pogos",
+    "ankle hops",
+    "ankle jumps",
+    "stiff-leg hops"
+  ],
+  "family": "jump",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Small, quick hops from the ankles with almost straight knees. The calves stay tense while the Achilles tendon stretches and springs back.",
+  "steps": {
+    "beginner": [
+      "Stand tall with your feet hip-width apart and your elbows bent.",
+      "Bounce on the balls of your feet with your knees almost straight.",
+      "Push the floor away quickly and point your toes.",
+      "Land softly on the balls of your feet and hop again right away.",
+      "Start with 2 or 3 sets of 10 to 20 hops."
+    ],
+    "advanced": [
+      "The contact should be short. The tendon stores energy as you land and gives it back as you leave the floor.",
+      "Tense your calves just before you land, so the ankle does not collapse.",
+      "Hops load the Achilles tendon far more than seated calf raises. Build some calf strength first.",
+      "Quality drops quickly. Stop when the hops get slow or loud."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral",
+      "soleus"
+    ],
+    "secondary": [],
+    "stabilizers": [
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus",
+      "rectus-abdominis",
+      "tibialis-anterior"
+    ]
+  },
+  "variations": [
+    {
+      "id": "two-legs",
+      "label": "Two legs",
+      "group": "Legs",
+      "emphasis": {
+        "primary": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ],
+        "secondary": []
+      },
+      "explanation": "Both ankles share the load. Start here.",
+      "evidence": "moderate",
+      "evidenceNote": "One study of 8 adults ranked exercises by Achilles load: a seated heel raise gave the lowest peak and a single-leg hop the highest. Two-leg pogo hops share the load between both ankles.",
+      "sources": [
+        {
+          "citation": "Baxter JR, Corrigan P, Hullfish TJ, O'Rourke P, et al. (2021). Exercise progression to incrementally load the Achilles tendon. Med Sci Sports Exerc 53(1):124-130.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32658037/"
+        }
+      ],
+      "animation": {
+        "start": "pogo-hops/start",
+        "end": "pogo-hops/end"
+      }
+    },
+    {
+      "id": "one-leg",
+      "label": "One leg",
+      "group": "Legs",
+      "emphasis": {
+        "primary": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ],
+        "secondary": []
+      },
+      "shift": {
+        "more": [
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ],
+        "less": []
+      },
+      "explanation": "Much harder: one ankle takes the whole landing.",
+      "evidence": "moderate",
+      "evidenceNote": "In a study of 8 adults, a single-leg forward hop gave the highest peak load, about 7 times body weight.",
+      "sources": [
+        {
+          "citation": "Baxter JR, Corrigan P, Hullfish TJ, O'Rourke P, et al. (2021). Exercise progression to incrementally load the Achilles tendon. Med Sci Sports Exerc 53(1):124-130.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32658037/"
+        }
+      ],
+      "animation": {
+        "start": "pogo-hops/var-one-leg-start",
+        "end": "pogo-hops/var-one-leg-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "deep-knees",
+      "title": "Bending the knees deeply",
+      "joint": "knee",
+      "whyRisky": "A deep knee bend turns the hop into a small squat jump: slower, with less spring from the ankles.",
+      "fix": "Keep your knees almost straight and make the hops smaller.",
+      "figureWrong": "pogo-hops/deep-knees-wrong",
+      "figureRight": "pogo-hops/deep-knees-right"
+    },
+    {
+      "id": "heels-landing",
+      "title": "Landing on the heels",
+      "joint": "knee",
+      "whyRisky": "The calf and tendon cannot act as a spring, so the landing is hard and jarring.",
+      "fix": "Land on the balls of your feet. The heels stay just off the floor.",
+      "figureWrong": "pogo-hops/heels-landing-wrong",
+      "figureRight": "pogo-hops/heels-landing-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Stay tall."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Knees almost straight."
+    ],
+    "other": [
+      "Quick and quiet contacts."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "pogo-hops/start",
+      "end": "pogo-hops/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "pogo-hops/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "lower-leg"
+}

@@ -32,12 +32,14 @@ import {
   type Ring,
   type TempoId,
 } from '../lib/pose';
+import { TendonSwatch } from './BodyMaps';
 import { More, RoleSwatch, Switch } from './ui';
 import { roleMap } from '../data/exercises';
+import { tendonsOf } from '../data/tendons';
 import type { Role } from '../schema/constants';
 
 /** Key to the muscle colors on the 3D figure (the same code as the body maps). */
-function FigureLegend() {
+function FigureLegend({ tendons = false }: { tendons?: boolean }) {
   return (
     <ul className="legend legend-inline fig-legend" aria-label={en.legend.title}>
       {(['primary', 'secondary', 'stabilizer', 'off'] as const).map((k) => (
@@ -46,6 +48,12 @@ function FigureLegend() {
           {k === 'off' ? en.pose.otherMuscles : en.roles[k]}
         </li>
       ))}
+      {tendons && (
+        <li className="legend-key">
+          <TendonSwatch />
+          {en.tendon.tag}
+        </li>
+      )}
     </ul>
   );
 }
@@ -259,7 +267,9 @@ export function PoseFigure({
   className,
   camera,
   muscles,
+  tendons,
 }: {
+  tendons?: readonly string[];
   pose: NormalizedPose;
   bounds: Bounds;
   rings?: Ring[];
@@ -268,7 +278,7 @@ export function PoseFigure({
   camera?: Camera;
   muscles?: Readonly<Record<string, Role>>;
 }) {
-  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title, camera, muscles }), [pose, bounds, rings, title, camera, muscles]);
+  const html = useMemo(() => renderPoseSvg(pose, { bounds, rings, title, camera, muscles, tendons }), [pose, bounds, rings, title, camera, muscles, tendons]);
   return <div className={['pose', className].filter(Boolean).join(' ')} style={{ aspectRatio: cssAspect(bounds) }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
@@ -297,8 +307,11 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [tempoId, setTempoId] = useState<TempoId>('steady');
   const [showMuscles, setShowMuscles] = useSessionState('figure.muscles', true);
+  const [tendonsOn, setTendonsOn] = useSessionState('figure.tendons3d', false);
+  const trained = useMemo(() => tendonsOf(exercise.id).map((t) => t.tendon.id), [exercise.id]);
   const roles = useMemo(() => roleMap(exercise), [exercise]);
   const muscles = showMuscles ? roles : undefined;
+  const tendons = showMuscles && tendonsOn && trained.length ? trained : undefined;
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLInputElement>(null);
@@ -323,16 +336,16 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const showStatic = reduced && !playing;
 
   // The loop reads the latest camera, bounds and plan from refs, so turning the figure never restarts it.
-  const live = useRef({ camera, bounds, plan, muscles });
-  live.current = { camera, bounds, plan, muscles };
+  const live = useRef({ camera, bounds, plan, muscles, tendons });
+  live.current = { camera, bounds, plan, muscles, tendons };
 
   /** Draw the figure at the current phase, move the timeline and name the part of the repetition. */
   const draw = useCallback(() => {
     const host = svgRef.current;
-    const { camera: c, bounds: b, plan: pl, muscles: m } = live.current;
+    const { camera: c, bounds: b, plan: pl, muscles: m, tendons: td } = live.current;
     if (!host || !keyframes || !b) return;
     const at = planAt(pl, phase.current);
-    host.innerHTML = renderPoseSvg(poseAtProgress(keyframes, at.progress), { bounds: b, title, camera: c, muscles: m });
+    host.innerHTML = renderPoseSvg(poseAtProgress(keyframes, at.progress), { bounds: b, title, camera: c, muscles: m, tendons: td });
     if (sliderRef.current) sliderRef.current.value = String(Math.round(phase.current * 1000));
     setSegIndex((i) => (i === at.index ? i : at.index));
   }, [keyframes, title]);
@@ -361,7 +374,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   useEffect(() => {
     if (!keyframes || !bounds || showStatic || (playing && inView && visible)) return;
     draw();
-  }, [camera, bounds, plan, muscles]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [camera, bounds, plan, muscles, tendons]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pauseAt = (p: number) => {
     phase.current = ((p % 1) + 1) % 1;
@@ -390,11 +403,11 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
         {showStatic ? (
           <div className="pose-static">
             <figure>
-              <PoseFigure pose={keyframes.start} bounds={bounds} camera={camera} muscles={muscles} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
+              <PoseFigure pose={keyframes.start} bounds={bounds} camera={camera} muscles={muscles} tendons={tendons} title={`${exercise.name}: ${en.exercise.startPosition.toLowerCase()}`} />
               <figcaption>{en.exercise.startPosition}</figcaption>
             </figure>
             <figure>
-              <PoseFigure pose={keyframes.end} bounds={bounds} camera={camera} muscles={muscles} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
+              <PoseFigure pose={keyframes.end} bounds={bounds} camera={camera} muscles={muscles} tendons={tendons} title={`${exercise.name}: ${en.exercise.endPosition.toLowerCase()}`} />
               <figcaption>{en.exercise.endPosition}</figcaption>
             </figure>
           </div>
@@ -404,7 +417,8 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
       </Turntable>
       <div className="fig-muscles">
         <Switch checked={showMuscles} onChange={setShowMuscles} label={en.pose.musclesSwitch} />
-        {showMuscles && <FigureLegend />}
+        {showMuscles && trained.length > 0 && <Switch checked={tendonsOn} onChange={setTendonsOn} label={en.pose.tendonsSwitch} />}
+        {showMuscles && <FigureLegend tendons={Boolean(tendons)} />}
       </div>
       {!showStatic && (
         <div className="playback">

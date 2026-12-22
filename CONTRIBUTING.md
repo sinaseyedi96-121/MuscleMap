@@ -56,6 +56,10 @@ Node 22 or newer.
 - `layer`: `superficial` or `deep`. `view`: which body map(s) it appears on: `front`, `back` or `both`.
 - `function`: 1 to 2 plain sentences. `advancedNote` (optional): origin, insertion and other detail, shown in a collapsed "More detail" panel.
 
+## Tendons
+
+`data/tendons.json`, schema in `src/schema/tendon.ts`. A tendon is its own category: never give it a muscle role, a force number or a promise about injuries. Each one needs a shape in both `scripts/anatomy/tendons.ts` (body map, then `npm run anatomy:build`) and `TENDON_PATCHES` in `src/lib/pose/muscles.ts` (3D figure). `exercises` lists the exercises that load it and how: `heavy` (slow and heavy), `hold` or `spring`. If no study measured the tendon itself, say so in `evidenceNote` and use `anecdotal`.
+
 ## Exercises
 
 The schema is `src/schema/exercise.ts`. Field by field:
@@ -118,6 +122,7 @@ Structure (layer order matters: later layers are drawn on top):
     <g id="brachialis" data-muscle="brachialis"> … </g>
   </g>
   <g data-layer="deep-details"> lines for deep muscles </g>
+  <g data-layer="tendons"> body maps only: <g data-tendon="achilles"> closed shapes, left and right </g> … </g>
 </svg>
 ```
 

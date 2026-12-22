@@ -4,7 +4,7 @@ import { basisOf, project, sameCamera, type Basis, type Camera } from './camera'
 import { add, angleDelta, fmt, hullIndices, norm, perp, scale, sub, type Vec } from './geometry';
 import { normalizePose, plateRadius, resolvePoint, type NormalizedPose } from './normalize';
 import { DEPTH_SHADE_SPAN, LIMB_WIDTH as W, mixColor, POSE_COLORS as C } from './style';
-import { DEEP_MUSCLES, limbFrames, limbPatches, MUSCLE_BASE, MUSCLE_FILL, muscleDefs, torsoPatches, torsoSections, type LimbSeg, type PaintedPatch } from './muscles';
+import { DEEP_MUSCLES, limbFrames, limbPatches, MUSCLE_BASE, MUSCLE_FILL, muscleDefs, TENDON_FILL, TENDON_PATCHES, torsoPatches, torsoSections, type LimbSeg, type PaintedPatch } from './muscles';
 import { anyPerp3, cross3, dist3, dot3, len3, lerp3, madd3, mid3, mul3, norm3, reject3, sub3, type V3 } from './vec3';
 
 export interface Ring {
@@ -38,6 +38,8 @@ export interface RenderOptions {
    * stabilizer dots, others gray). Deep muscles are shown only when they have a role. Omit for the plain figure.
    */
   muscles?: Readonly<Record<string, Role>>;
+  /** Tendon ids painted over the muscles (only together with `muscles`). */
+  tendons?: readonly string[];
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -439,6 +441,9 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
           `<polygon points="${pp.pts.map(S).map(pt).join(' ')}" fill="${MUSCLE_FILL[roles?.[pp.muscle] ?? 'off']}" stroke="${MUSCLE_BASE.line}" stroke-width="0.35" stroke-linejoin="round"${pp.deep ? ' fill-opacity="0.8" stroke-dasharray="1 0.8"' : ''}/>`,
       )
       .join('');
+  const tendons = new Set(opts.tendons ?? []);
+  const tendonSvg = (list: PaintedPatch[]) =>
+    list.map((pp) => `<polygon points="${pp.pts.map(S).map(pt).join(' ')}" fill="${TENDON_FILL.fill}" stroke="${TENDON_FILL.line}" stroke-width="0.5" stroke-linejoin="round"/>`).join('');
   const darken = (ps: V3[]) => Math.min(0.45, (Math.max(0, shadeCentre - ps.reduce((s2, p) => s2 + dot3(p, shadeDir), 0) / ps.length) / DEPTH_SHADE_SPAN) * 0.45);
   /** A limb with its muscles: outline, then each segment far to near with its patches, then depth shading. */
   const muscleLimb = (segs: { a: V3; b: V3; w: number; seg?: LimbSeg }[], frames: Record<LimbSeg, ReturnType<typeof limbFrames>[LimbSeg]>, all: V3[]) => {
@@ -449,6 +454,7 @@ export function renderPoseSvg(input: Pose | NormalizedPose, opts: RenderOptions 
     for (const x of order) {
       g += line(S(x.a), S(x.b), x.w, MUSCLE_BASE.near);
       if (x.seg) g += patchSvg(limbPatches(x.seg, frames[x.seg], toCam, showMuscle));
+      if (x.seg && tendons.size) g += tendonSvg(limbPatches(x.seg, frames[x.seg], toCam, (id) => tendons.has(id), TENDON_PATCHES));
     }
     const k = darken(all);
     if (k > 0.01) for (const x of segs) g += line(S(x.a), S(x.b), x.w, '#000', ` stroke-opacity="${fmt(k)}"`);

@@ -1,0 +1,164 @@
+{
+  "id": "pike-push-up",
+  "name": "Pike push-up",
+  "aliases": [
+    "pike pushup",
+    "pike press",
+    "pike push up",
+    "shoulder push-up",
+    "elevated pike push-up"
+  ],
+  "family": "shoulder-press",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "shoulders",
+  "difficulty": 2,
+  "summary": "A push-up with your hips high, so you press at a steep angle. It trains the shoulders and triceps without weights.",
+  "steps": {
+    "beginner": [
+      "Start in a push-up position and walk your feet in until your hips are high.",
+      "Keep your arms straight and your head between them.",
+      "Bend your elbows and lower your head toward the floor, a little in front of your hands.",
+      "Stop just before your head touches.",
+      "Push back up to the start, breathing out."
+    ],
+    "advanced": [
+      "The more upright your torso, the more it feels like an overhead press.",
+      "Your head moves forward as you go down, so hands and head form a triangle.",
+      "Raising your feet puts more of your weight on your hands.",
+      "It is a good step on the way to a handstand push-up."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "deltoid-anterior",
+      "triceps-lateral-head",
+      "triceps-medial-head"
+    ],
+    "secondary": [
+      "triceps-long-head",
+      "deltoid-lateral",
+      "pectoralis-major-clavicular",
+      "serratus-anterior",
+      "trapezius-upper"
+    ],
+    "stabilizers": [
+      "trapezius-lower",
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis",
+      "rectus-abdominis"
+    ]
+  },
+  "variations": [
+    {
+      "id": "feet-floor",
+      "label": "Feet on the floor",
+      "group": "Feet",
+      "emphasis": {
+        "primary": [
+          "deltoid-anterior",
+          "triceps-lateral-head",
+          "triceps-medial-head"
+        ],
+        "secondary": [
+          "triceps-long-head",
+          "deltoid-lateral",
+          "pectoralis-major-clavicular",
+          "serratus-anterior",
+          "trapezius-upper"
+        ]
+      },
+      "explanation": "The usual version.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "pike-push-up/start",
+        "end": "pike-push-up/end"
+      }
+    },
+    {
+      "id": "feet-raised",
+      "label": "Feet raised",
+      "group": "Feet",
+      "emphasis": {
+        "primary": [
+          "deltoid-anterior",
+          "triceps-lateral-head",
+          "triceps-medial-head"
+        ],
+        "secondary": [
+          "triceps-long-head",
+          "deltoid-lateral",
+          "pectoralis-major-clavicular",
+          "serratus-anterior",
+          "trapezius-upper"
+        ]
+      },
+      "shift": {
+        "more": [
+          "deltoid-anterior",
+          "triceps-lateral-head",
+          "triceps-medial-head"
+        ],
+        "less": [
+          "pectoralis-major-clavicular"
+        ]
+      },
+      "explanation": "More weight on your hands and a steeper press, so the shoulders work harder.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "pike-push-up/var-feet-raised-start",
+        "end": "pike-push-up/var-feet-raised-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-dropping",
+      "title": "Hips dropping",
+      "joint": "back",
+      "whyRisky": "With the hips low you are back in a normal push-up, and the chest takes over.",
+      "fix": "Keep your hips high from start to finish. Walk your feet in a little.",
+      "figureWrong": "pike-push-up/hips-dropping-wrong",
+      "figureRight": "pike-push-up/hips-dropping-right"
+    },
+    {
+      "id": "elbows-flaring",
+      "title": "Elbows straight out to the sides",
+      "joint": "shoulder",
+      "whyRisky": "Many people find this position less comfortable at the shoulder and weaker for pressing.",
+      "fix": "Point your elbows back and out at an angle, about halfway.",
+      "figureWrong": "pike-push-up/elbows-flaring-wrong",
+      "figureRight": "pike-push-up/elbows-flaring-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Hips stay high."
+    ],
+    "shoulders": [
+      "Push the floor away at the top."
+    ],
+    "knees": [],
+    "other": [
+      "Head goes in front of the hands."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "pike-push-up/start",
+      "end": "pike-push-up/end",
+      "phases": "lower-first"
+    },
+    "cover": {
+      "pose": "pike-push-up/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "shoulder"
+}

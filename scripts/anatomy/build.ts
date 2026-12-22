@@ -14,6 +14,7 @@ import { loadMuscles, type EllipseDef, type Model, type MuscleInfo, type ShapeDe
 import { ATTR, LICENSE_DESC, lineD, placement } from './svg';
 import { detailSvgs } from './details';
 import { frontModel } from './front';
+import { TENDONS } from './tendons';
 import { backModel } from './back';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -75,6 +76,13 @@ export function bodyMapSvg(model: Model, muscles: Map<string, MuscleInfo>): stri
       .map(([id, paths]) => `<g id="${id}" data-muscle="${id}">\n${paths.join('\n')}\n</g>`)
       .join('\n');
 
+  const tendonXml = TENDONS[model.view]
+    .map((t) => {
+      const segs = [...t.pieces, ...t.pieces.map((p) => mapSegs(p, mir))];
+      return `<g data-tendon="${t.id}">\n${segs.map((p) => `<path d="${segsToD(p)}" ${ATTR.tendon}/>`).join('\n')}\n</g>`;
+    })
+    .join('\n');
+
   const title = model.view === 'front' ? 'MuscleMap body map, front view' : 'MuscleMap body map, back view';
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${model.height}">`,
@@ -85,6 +93,7 @@ export function bodyMapSvg(model: Model, muscles: Map<string, MuscleInfo>): stri
     `<g data-layer="details">\n${lines.details.join('\n')}\n</g>`,
     `<g data-layer="deep">\n${groupXml('deep')}\n</g>`,
     `<g data-layer="deep-details">\n${lines['deep-details'].join('\n')}\n</g>`,
+    `<g data-layer="tendons">\n${tendonXml}\n</g>`,
     `</svg>`,
     '',
   ].join('\n');

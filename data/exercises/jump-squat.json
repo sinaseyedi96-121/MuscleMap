@@ -1,0 +1,157 @@
+{
+  "id": "jump-squat",
+  "name": "Jump squat",
+  "aliases": [
+    "squat jump",
+    "jump squats",
+    "squat jumps",
+    "countermovement jump",
+    "bodyweight jump squat"
+  ],
+  "family": "jump",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Squat halfway down and jump as high as you can. It trains the legs to push fast and gives the tendons at the knee and ankle quick, springy load.",
+  "steps": {
+    "beginner": [
+      "Stand with your feet about shoulder-width apart.",
+      "Dip into a half squat and swing your arms back.",
+      "Jump up as high as you can and swing your arms up.",
+      "Land softly on the balls of your feet, then the heels, bending hips and knees.",
+      "Reset, then jump again. Do 3 to 6 good jumps per set."
+    ],
+    "advanced": [
+      "Speed is the goal. Stop the set when your jumps get lower.",
+      "The quick dip before the jump helps you jump higher.",
+      "The hips, knees and ankles straighten together at takeoff.",
+      "Build strength with squats first, and jump on a surface that is not too hard."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus"
+    ],
+    "secondary": [
+      "rectus-femoris",
+      "adductor-magnus",
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral",
+      "soleus"
+    ],
+    "stabilizers": [
+      "biceps-femoris-long-head",
+      "semitendinosus",
+      "semimembranosus",
+      "erector-spinae",
+      "rectus-abdominis",
+      "gluteus-medius"
+    ]
+  },
+  "variations": [
+    {
+      "id": "arm-swing",
+      "label": "With arm swing",
+      "group": "Arms",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "adductor-magnus",
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ]
+      },
+      "explanation": "Swinging your arms helps you jump higher.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: the rising arms add to your upward push.",
+      "animation": {
+        "start": "jump-squat/start",
+        "end": "jump-squat/end"
+      }
+    },
+    {
+      "id": "hands-on-hips",
+      "label": "Hands on the hips",
+      "group": "Arms",
+      "emphasis": {
+        "primary": [
+          "vastus-lateralis",
+          "vastus-medialis",
+          "vastus-intermedius",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "rectus-femoris",
+          "adductor-magnus",
+          "gastrocnemius-medial",
+          "gastrocnemius-lateral",
+          "soleus"
+        ]
+      },
+      "explanation": "Without the arm swing the legs do all the work. Useful for comparing jumps over time.",
+      "evidence": "strong",
+      "evidenceNote": "Basic mechanics: same leg action without the help of the arms.",
+      "animation": {
+        "start": "jump-squat/var-hands-on-hips-start",
+        "end": "jump-squat/var-hands-on-hips-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knees-caving",
+      "title": "Knees falling inward on landing",
+      "joint": "knee",
+      "whyRisky": "The knees leave the line of the feet at the moment the load is highest.",
+      "fix": "Land with your knees over your toes. Lower your jump until you can.",
+      "figureWrong": "jump-squat/knees-caving-wrong",
+      "figureRight": "jump-squat/knees-caving-right"
+    },
+    {
+      "id": "stiff-landing",
+      "title": "Landing with stiff legs",
+      "joint": "knee",
+      "whyRisky": "With almost straight legs the landing force arrives all at once.",
+      "fix": "Bend your hips and knees as you land, and try to land quietly.",
+      "figureWrong": "jump-squat/stiff-landing-wrong",
+      "figureRight": "jump-squat/stiff-landing-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Chest up on landing."
+    ],
+    "shoulders": [],
+    "knees": [
+      "Knees over the toes."
+    ],
+    "other": [
+      "Land quietly."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "jump-squat/start",
+      "end": "jump-squat/end",
+      "phases": "lift-first"
+    },
+    "cover": {
+      "pose": "jump-squat/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "thigh-front"
+}

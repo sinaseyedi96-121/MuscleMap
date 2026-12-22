@@ -3,9 +3,10 @@ import { ROLES } from '../schema/constants';
 import { usageOf, variationUsesOf } from '../data/indexes';
 import { getMuscle } from '../data/muscles';
 import { useDocumentTitle } from '../lib/hooks';
-import { compareHref } from '../lib/router';
+import { tendonsOfMuscle } from '../data/tendons';
+import { compareHref, tendonHref } from '../lib/router';
 import { fullName, muscleName } from '../lib/names';
-import { MuscleLocator } from '../components/BodyMaps';
+import { MuscleLocator, TendonSwatch } from '../components/BodyMaps';
 import { NotFoundPage } from '../components/Shell';
 import { BackLink, ExerciseCard, More, RoleSwatch } from '../components/ui';
 
@@ -15,6 +16,7 @@ export function MusclePage({ id }: { id: string }) {
   if (!muscle) return <NotFoundPage title={en.muscle.notFoundTitle} text={en.muscle.notFoundText} />;
 
   const n = muscleName(muscle);
+  const tendons = tendonsOfMuscle(muscle.id);
   const usage = usageOf(muscle.id);
   const viaVariation = variationUsesOf(muscle.id);
   const total = ROLES.reduce((s, r) => s + usage[r].length, 0);
@@ -41,6 +43,21 @@ export function MusclePage({ id }: { id: string }) {
             {en.muscle.whatItDoes}
           </h2>
           <p className="lead">{muscle.function}</p>
+          {tendons.length > 0 && (
+            <>
+              <h3 className="sub-title">{en.tendon.ofMuscle}</h3>
+              <ul className="chip-row">
+                {tendons.map((t) => (
+                  <li key={t.id}>
+                    <a className="chip chip-link" href={tendonHref(t.id)}>
+                      <TendonSwatch />
+                      {t.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {muscle.advancedNote && (
             <More summary={en.muscle.moreDetail}>
               <p>{muscle.advancedNote}</p>

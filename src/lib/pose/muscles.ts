@@ -14,7 +14,7 @@ import { LIMB_WIDTH as W } from './style';
 import { add3, cross3, dot3, len3, lerp3, madd3, mid3, mul3, norm3, reject3, sub3, anyPerp3, type V3 } from './vec3';
 
 export type LimbSeg = 'upperArm' | 'forearm' | 'thigh' | 'shank';
-export type Profile = 'spindle' | 'top' | 'bottom';
+export type Profile = 'spindle' | 'top' | 'bottom' | 'band';
 
 export interface Patch {
   /** Segment the patch is painted on. */
@@ -27,7 +27,7 @@ export interface Patch {
   angleTo?: number;
   /** Half width in degrees at the widest point. */
   half: number;
-  /** Width along the patch: spindle (narrow ends), top (widest at `from`), bottom (widest at `to`). */
+  /** Width along the patch: spindle (narrow ends), top (widest at `from`), bottom (widest at `to`), band (even). */
   profile?: Profile;
 }
 
@@ -102,6 +102,36 @@ export const MUSCLE_PATCHES: Record<string, Patch[]> = {
   'gastrocnemius-lateral': [{ on: 'shank', from: 0.02, to: 0.52, angle: 150, half: 30 }],
   'gastrocnemius-medial': [{ on: 'shank', from: 0.02, to: 0.58, angle: -150, half: 32 }],
 };
+
+/**
+ * Tendons (data/tendons.json), drawn over the muscles in ivory when the reader turns them on. They sit on the same
+ * segments as the muscles, so they move with the figure. Simplified and a little wider than life, like the map.
+ */
+export const TENDON_PATCHES: Record<string, Patch[]> = {
+  'rotator-cuff': [{ on: 'upperArm', from: 0, to: 0.13, angle: 95, half: 55, profile: 'top' }],
+  'biceps-shoulder': [{ on: 'upperArm', from: 0.04, to: 0.36, angle: 12, half: 9, profile: 'band' }],
+  pectoralis: [{ on: 'upperArm', from: 0.14, to: 0.3, angle: -25, half: 34, profile: 'band' }],
+  'biceps-elbow': [
+    { on: 'upperArm', from: 0.86, to: 1, angle: 0, half: 34, profile: 'band' },
+    { on: 'forearm', from: 0, to: 0.12, angle: 5, half: 34, profile: 'top' },
+  ],
+  triceps: [{ on: 'upperArm', from: 0.62, to: 1, angle: 180, half: 46, profile: 'bottom' }],
+  'wrist-extensor-origin': [{ on: 'forearm', from: 0, to: 0.2, angle: 115, half: 24, profile: 'band' }],
+  'wrist-flexor-origin': [{ on: 'forearm', from: 0, to: 0.2, angle: -75, half: 24, profile: 'band' }],
+  'finger-flexors': [-28, 0, 28].map((angle) => ({ on: 'forearm' as const, from: 0.72, to: 1, angle, half: 9, profile: 'band' as const })),
+  gluteal: [{ on: 'thigh', from: 0, to: 0.12, angle: 95, half: 26, profile: 'top' }],
+  adductors: [{ on: 'thigh', from: 0.02, to: 0.16, angle: -62, half: 16, profile: 'band' }],
+  'hamstring-origin': [{ on: 'thigh', from: 0, to: 0.2, angle: 180, half: 48, profile: 'band' }],
+  'hamstring-knee': [
+    { on: 'thigh', from: 0.82, to: 1, angle: 142, half: 9, profile: 'band' },
+    { on: 'thigh', from: 0.82, to: 1, angle: -142, half: 9, profile: 'band' },
+  ],
+  quadriceps: [{ on: 'thigh', from: 0.82, to: 0.95, angle: 0, half: 48, profile: 'band' }],
+  patellar: [{ on: 'shank', from: 0.03, to: 0.18, angle: 0, half: 46, profile: 'band' }],
+  'tibialis-anterior': [{ on: 'shank', from: 0.7, to: 1, angle: 12, angleTo: -15, half: 12, profile: 'band' }],
+  achilles: [{ on: 'shank', from: 0.58, to: 1, angle: 180, half: 52, profile: 'band' }],
+};
+export const TENDON_FILL = { fill: '#F6ECD2', line: '#2A2417' } as const;
 
 /** Deep muscles: drawn see-through over the surface, and only when they have a role. */
 export const DEEP_MUSCLES = new Set([
@@ -268,6 +298,8 @@ function widthAt(p: Patch, s: number): number {
   switch (p.profile ?? 'spindle') {
     case 'top':
       return Math.pow(Math.max(0, 1 - Math.pow(s, 2.2)), 0.55);
+    case 'band':
+      return 1;
     case 'bottom':
       return Math.pow(Math.max(0, 1 - Math.pow(1 - s, 2.2)), 0.55);
     default:
@@ -314,7 +346,7 @@ export interface PaintedPatch {
 }
 
 /** Visible patches on one limb segment. `toCam` points from the scene to the camera. */
-export function limbPatches(seg: LimbSeg, f: LimbFrame, toCam: V3, show: (id: string) => boolean): PaintedPatch[] {
+export function limbPatches(seg: LimbSeg, f: LimbFrame, toCam: V3, show: (id: string) => boolean, source = MUSCLE_PATCHES): PaintedPatch[] {
   const surface = (t: number, deg: number): V3 => {
     const base = lerp3(f.a, f.b, t);
     return madd3(madd3(base, f.front, f.r * Math.cos(deg * DEG)), f.lat, f.r * Math.sin(deg * DEG));
@@ -322,7 +354,7 @@ export function limbPatches(seg: LimbSeg, f: LimbFrame, toCam: V3, show: (id: st
   const fv = dot3(f.front, toCam);
   const lv = dot3(f.lat, toCam);
   const vis = Math.hypot(fv, lv) < 1e-3 ? null : Math.atan2(lv, fv) / DEG;
-  return collect(seg, surface, () => vis, show);
+  return collect(seg, surface, () => vis, show, source);
 }
 
 /** Visible patches on the torso, for one side ('R' or 'L'). */
@@ -356,10 +388,10 @@ export function torsoPatches(sections: Section[], toCam: V3, side: 'R' | 'L', sh
   return collect('torso', surface, visibleCentre, show);
 }
 
-function collect(on: Patch['on'], surface: (t: number, deg: number) => V3, visibleCentre: (t: number) => number | null, show: (id: string) => boolean): PaintedPatch[] {
+function collect(on: Patch['on'], surface: (t: number, deg: number) => V3, visibleCentre: (t: number) => number | null, show: (id: string) => boolean, source = MUSCLE_PATCHES): PaintedPatch[] {
   const out: PaintedPatch[] = [];
   const deepLast: PaintedPatch[] = [];
-  for (const [muscle, patches] of Object.entries(MUSCLE_PATCHES)) {
+  for (const [muscle, patches] of Object.entries(source)) {
     if (!show(muscle)) continue;
     const deep = DEEP_MUSCLES.has(muscle);
     for (const p of patches) {

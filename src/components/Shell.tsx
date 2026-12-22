@@ -1,6 +1,28 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { en } from '../i18n/en';
 import type { Route } from '../lib/router';
+import { setThemeChoice, THEME_CHOICES, useTheme, useThemeChoice } from '../lib/theme';
+import { Segmented } from './ui';
+
+/** One tap between light and dark (the footer also offers "Auto"). */
+function ThemeButton() {
+  const theme = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
+  return (
+    <button type="button" className="theme-btn" onClick={() => setThemeChoice(next)} aria-label={en.theme.switchTo[next]} title={en.theme.switchTo[next]}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        {next === 'light' ? (
+          <>
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+          </>
+        ) : (
+          <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" />
+        )}
+      </svg>
+    </button>
+  );
+}
 
 function Logo() {
   return (
@@ -23,8 +45,9 @@ export function Header({ route }: { route: Route }) {
             {en.appName}
           </span>
         </a>
+        <ThemeButton />
         <nav className="main-nav" aria-label={en.a11y.mainNav}>
-          <a href="#/" aria-current={top === '' || top === 'muscle' ? 'page' : undefined}>
+          <a href="#/" aria-current={top === '' || ['muscle', 'tendon', 'tendons'].includes(top) ? 'page' : undefined}>
             {en.nav.home}
           </a>
           <a href="#/exercises" aria-current={top === 'exercises' || top === 'exercise' ? 'page' : undefined}>
@@ -43,9 +66,14 @@ export function Header({ route }: { route: Route }) {
 }
 
 export function Footer() {
+  const choice = useThemeChoice();
   return (
     <footer className="site-footer">
       <p className="disclaimer">{en.footer.disclaimer}</p>
+      <div className="appearance">
+        <span aria-hidden="true">{en.theme.label}</span>
+        <Segmented label={en.theme.label} value={choice} onChange={setThemeChoice} options={THEME_CHOICES.map((c) => ({ value: c, label: en.theme[c] }))} />
+      </div>
       <a href="#/about">{en.footer.about}</a>
     </footer>
   );

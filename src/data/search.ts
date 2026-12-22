@@ -5,6 +5,8 @@ import type { Muscle } from '../schema/muscle';
 import { EXERCISES, roleOf } from './exercises';
 import { variationUsesOf } from './indexes';
 import { MUSCLES, getMuscle } from './muscles';
+import { TENDONS } from './tendons';
+import type { Tendon } from '../schema/tendon';
 
 export type Level = 1 | 2 | 3;
 export interface Filters {
@@ -297,4 +299,14 @@ export function searchMuscles(q: string, limit = 6): Muscle[] {
   const hits = find(nq);
   const fixed = hits.length ? null : correctQuery(nq);
   return (fixed ? find(fixed) : hits).slice(0, limit);
+}
+
+/** Tendons whose name matches the text ("achilles", "tennis elbow"). "tendon" alone lists them all. */
+export function searchTendons(q: string): Tendon[] {
+  const tokens = words(normalize(q)).map(stem);
+  if (!tokens.length || compact(tokens.join('')).length < 3) return [];
+  return TENDONS.filter((t) => {
+    const hay = words(normalize(`${t.name} ${t.anatomicalName} tendon`));
+    return tokens.every((k) => hay.some((w) => w.startsWith(k)));
+  });
 }

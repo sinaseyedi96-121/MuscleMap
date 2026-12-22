@@ -1,0 +1,156 @@
+{
+  "id": "hamstring-bridge-hold",
+  "name": "Hamstring bridge hold",
+  "aliases": [
+    "long-lever bridge",
+    "long lever glute bridge",
+    "hamstring bridge",
+    "heel bridge hold",
+    "isometric hamstring hold"
+  ],
+  "family": "glute-bridge",
+  "equipment": [
+    "bodyweight"
+  ],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "A bridge hold with your heels far from your hips. The long distance makes the hamstrings do most of the work, with steady tension on their tendons.",
+  "steps": {
+    "beginner": [
+      "Lie on your back with your heels on the floor, clearly further away than in a normal bridge. Lift your toes.",
+      "Dig your heels into the floor and lift your hips until shoulders, hips and knees form a line.",
+      "Keep your ribs down and breathe.",
+      "Hold for 20 to 45 seconds.",
+      "Lower your hips slowly."
+    ],
+    "advanced": [
+      "The further your heels are, the longer the lever and the harder the hamstrings work to keep the knees from sliding straight.",
+      "The hamstrings work at both ends here: they hold the hips up and the knees bent.",
+      "The hips stay fairly straight, so the upper tendon is loaded without a deep hip bend.",
+      "To progress, move your heels further, then use one leg."
+    ]
+  },
+  "muscles": {
+    "primary": [
+      "biceps-femoris-long-head",
+      "semitendinosus",
+      "semimembranosus",
+      "gluteus-maximus"
+    ],
+    "secondary": [
+      "biceps-femoris-short-head",
+      "adductor-magnus"
+    ],
+    "stabilizers": [
+      "erector-spinae",
+      "rectus-abdominis",
+      "external-oblique",
+      "gluteus-medius",
+      "gastrocnemius-medial",
+      "gastrocnemius-lateral"
+    ]
+  },
+  "variations": [
+    {
+      "id": "two-legs",
+      "label": "Two legs",
+      "group": "Legs",
+      "emphasis": {
+        "primary": [
+          "biceps-femoris-long-head",
+          "semitendinosus",
+          "semimembranosus",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "biceps-femoris-short-head",
+          "adductor-magnus"
+        ]
+      },
+      "explanation": "Both legs share the load. Start here.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "hamstring-bridge-hold/start",
+        "end": "hamstring-bridge-hold/end"
+      }
+    },
+    {
+      "id": "one-leg",
+      "label": "One leg",
+      "group": "Legs",
+      "emphasis": {
+        "primary": [
+          "biceps-femoris-long-head",
+          "semitendinosus",
+          "semimembranosus",
+          "gluteus-maximus"
+        ],
+        "secondary": [
+          "biceps-femoris-short-head",
+          "adductor-magnus"
+        ]
+      },
+      "shift": {
+        "more": [
+          "biceps-femoris-long-head",
+          "semitendinosus",
+          "semimembranosus",
+          "gluteus-maximus"
+        ],
+        "less": []
+      },
+      "explanation": "About twice the load for the working leg, and the pelvis must not tip.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup; we found no study that compared these versions directly.",
+      "animation": {
+        "start": "hamstring-bridge-hold/var-one-leg-start",
+        "end": "hamstring-bridge-hold/var-one-leg-end"
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "hips-sagging",
+      "title": "Hips sagging",
+      "joint": "back",
+      "whyRisky": "When the hips drop, the hold gets easier and the hamstrings lose tension.",
+      "fix": "Lift until shoulders, hips and knees line up. Bring your heels closer if you cannot hold it.",
+      "figureWrong": "hamstring-bridge-hold/hips-sagging-wrong",
+      "figureRight": "hamstring-bridge-hold/hips-sagging-right"
+    },
+    {
+      "id": "over-arching",
+      "title": "Pushing the belly up",
+      "joint": "back",
+      "whyRisky": "Going above the straight line comes from arching the lower back, not from the hips.",
+      "fix": "Keep your ribs down and stop when your body is straight.",
+      "figureWrong": "hamstring-bridge-hold/over-arching-wrong",
+      "figureRight": "hamstring-bridge-hold/over-arching-right"
+    }
+  ],
+  "cues": {
+    "back": [
+      "Ribs down, straight line."
+    ],
+    "shoulders": [],
+    "knees": [],
+    "other": [
+      "Dig the heels in.",
+      "Cramp? Bring your heels a little closer."
+    ]
+  },
+  "media": {
+    "photos": [],
+    "animation": {
+      "start": "hamstring-bridge-hold/start",
+      "end": "hamstring-bridge-hold/end",
+      "phases": "hold"
+    },
+    "cover": {
+      "pose": "hamstring-bridge-hold/end",
+      "view": "side"
+    }
+  },
+  "detailRegion": "thigh-back"
+}

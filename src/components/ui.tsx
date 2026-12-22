@@ -4,6 +4,7 @@ import type { EvidenceLevel, Role } from '../schema/constants';
 import type { Exercise, Photo } from '../schema/exercise';
 import type { Muscle } from '../schema/muscle';
 import { getMuscle } from '../data/muscles';
+import { getTendon } from '../data/tendons';
 import { muscleName } from '../lib/names';
 import { getExercise } from '../data/exercises';
 import { exerciseHref, goBack, href, parseHash, previousPath } from '../lib/router';
@@ -218,7 +219,7 @@ export function NumberField({
 }
 
 /** Link card for an exercise in lists (search results, muscle pages, detail cards). */
-export function ExerciseCard({ exercise, role, roleMuscle, via, compact = false }: { exercise: Exercise; role?: Role; roleMuscle?: string; via?: string; compact?: boolean }) {
+export function ExerciseCard({ exercise, role, roleMuscle, via, note, compact = false }: { exercise: Exercise; /** One line on why it is in this list. */ note?: string; role?: Role; roleMuscle?: string; via?: string; compact?: boolean }) {
   const works = joinNames(
     exercise.muscles.primary.map((id) => getMuscle(id)?.commonName).filter((n): n is string => Boolean(n)),
   );
@@ -238,6 +239,7 @@ export function ExerciseCard({ exercise, role, roleMuscle, via, compact = false 
           {en.exercises.primaryMuscles}: {works}
         </span>
       )}
+      {note && <span className="ex-card-note">{note}</span>}
       {role && rm && (
         <span className="ex-card-role">
           <RoleSwatch kind={role} />
@@ -272,6 +274,8 @@ function pageName(path: string): string {
     const m = getMuscle(id);
     return m ? muscleName(m).common : en.nav.home;
   }
+  if (section === 'tendon' && id) return getTendon(id)?.name ?? en.tendon.all;
+  if (section === 'tendons') return en.tendon.all;
   if (section === 'about') return en.nav.about;
   if (section === 'plan') return en.nav.plan;
   return en.nav.home;
