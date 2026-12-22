@@ -377,20 +377,9 @@ select {
   letter-spacing: -0.01em;
 }
 .logo {
-  width: 30px;
-  height: 30px;
-}
-.logo-bg {
-  fill: var(--surface-2);
-  stroke: var(--border);
-  stroke-width: 2;
-}
-.logo-m {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  display: block;
+  width: 34px;
+  height: 34px;
 }
 .main-nav {
   grid-area: nav;

@@ -1,6 +1,6 @@
 {
-  "name": "MuscleMap",
-  "short_name": "MuscleMap",
+  "name": "Muscle",
+  "short_name": "Muscle",
   "description": "Which muscles each exercise works, and what changes when you switch the setup.",
   "id": "/MuscleMap/",
   "start_url": "./",

@@ -2,7 +2,7 @@
   "name": "musclemap",
   "private": true,
   "version": "0.1.0",
-  "description": "MuscleMap: which muscles each gym exercise works, what changes when you switch the setup, and what to use instead.",
+  "description": "Muscle (repo MuscleMap): which muscles each gym exercise works, what changes when you switch the setup, and what to use instead.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,6 +15,7 @@
     "test": "node scripts/test.mjs run",
     "test:e2e": "playwright test",
     "figures:preview": "tsx scripts/preview-figures.ts",
+    "logo:build": "tsx scripts/logo/build.ts",
     "anatomy:build": "tsx scripts/anatomy/build.ts",
     "poses:build": "tsx scripts/media/build-poses.ts",
     "poses:preview": "tsx scripts/media/preview3d.ts"

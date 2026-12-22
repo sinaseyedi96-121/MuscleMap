@@ -18,7 +18,7 @@ import type {
 } from '../schema/constants';
 
 export const en = {
-  appName: 'MuscleMap',
+  appName: 'Muscle',
   tagline: 'See which muscles each exercise works, and what changes when you switch the setup.',
   theme: {
     label: 'Appearance',
@@ -164,7 +164,7 @@ export const en = {
   a11y: {
     skipToContent: 'Skip to content',
     mainNav: 'Main',
-    homeLink: 'MuscleMap, go to the body map',
+    homeLink: 'Muscle, go to the body map',
     /** aria-label of a muscle region that has a role in the current exercise. */
     muscleWithRole: (name: string, role: string) => `${name}: ${role}`,
     deepSuffix: 'deep muscle',
@@ -216,7 +216,7 @@ export const en = {
     all: 'Tendons',
     howTo: 'How to train tendons',
     notFoundTitle: 'Tendon not found',
-    notFoundText: 'There is no tendon with that name in MuscleMap.',
+    notFoundText: 'There is no tendon with that name in the app.',
     figureLabel: (name: string) => `Body map showing the ${name.toLowerCase()}`,
     switchOn: 'Show the tendons it trains',
     tag: 'Tendon',
@@ -248,7 +248,7 @@ export const en = {
   },
   muscle: {
     notFoundTitle: 'Muscle not found',
-    notFoundText: 'There is no muscle with that name in MuscleMap.',
+    notFoundText: 'There is no muscle with that name in the app.',
     backToMap: 'Body map',
     whatItDoes: 'What it does',
     moreDetail: 'More detail',
@@ -260,7 +260,7 @@ export const en = {
     trainedBy: 'Exercises that train it',
     viaVariation: 'More in one setup',
     viaVariationHelp: 'This muscle does more in the variation than in the exercise as shown',
-    noExercises: 'No exercise in MuscleMap trains this muscle yet.',
+    noExercises: 'No exercise in the app trains this muscle yet.',
     highlighted: 'This muscle',
     deepHighlighted: 'This muscle (deep, under the surface)',
   },
@@ -289,7 +289,7 @@ export const en = {
   },
   exercise: {
     notFoundTitle: 'Exercise not found',
-    notFoundText: 'There is no exercise with that name in MuscleMap.',
+    notFoundText: 'There is no exercise with that name in the app.',
     backToList: 'Exercises',
     alsoCalled: 'Also called',
     equipment: 'Equipment',
@@ -363,7 +363,7 @@ export const en = {
     roleInExercise: 'In this exercise',
     notUsed: 'Not a main worker in this exercise',
     otherExercises: 'Other exercises that train it',
-    noOther: 'No other exercise in MuscleMap trains it yet.',
+    noOther: 'No other exercise in the app trains it yet.',
     close: 'Close the detail view',
     closeCard: 'Close the muscle card',
     unavailable: 'The detail illustration for this region is not available yet.',
@@ -398,12 +398,12 @@ export const en = {
     backupTitle: 'Back up or move this plan',
     backupIntro: 'Your plan lives only in this browser. The Home Screen app may keep its own separate copy: copy the plan here and paste it there.',
     copy: 'Copy my plan',
-    copied: 'Copied. Paste it somewhere safe, or into MuscleMap in another browser.',
+    copied: 'Copied. Paste it somewhere safe, or into the app in another browser.',
     copyByHand: 'Copy the text below by hand.',
     pasteLabel: 'Paste a copied plan',
     importButton: 'Add these exercises',
     imported: (n: number) => (n === 0 ? 'Everything in it is already in your plan.' : n === 1 ? '1 entry added.' : `${n} entries added.`),
-    importBad: 'That is not a MuscleMap plan. Nothing was changed.',
+    importBad: 'That is not a plan from this app. Nothing was changed.',
     added: (day: string) => `Added to ${day}.`,
     viewPlan: 'See my week',
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -543,9 +543,9 @@ export const en = {
     figureRight: (title: string) => `Right: the fix for ${title.charAt(0).toLowerCase()}${title.slice(1)}. The joint is circled.`,
   },
   about: {
-    title: 'About MuscleMap',
+    title: 'About Muscle',
     intro:
-      'MuscleMap is a free, open-source guide for the gym. It shows which muscles each exercise works, how grip and stance shift the work between muscles, and which mistakes to look out for.',
+      'Muscle is a free, open-source guide for the gym. It shows which muscles each exercise works, how grip and stance shift the work between muscles, and which mistakes to look out for.',
     howTitle: 'How to use it',
     how: [
       'Tap a muscle on the body map to see what it does and which exercises train it.',
@@ -555,7 +555,7 @@ export const en = {
     ],
     rolesTitle: 'Primary, secondary and stabilizer',
     roles:
-      'MuscleMap does not use made-up percentages. Primary muscles do most of the work, secondary muscles clearly assist, and stabilizers hold a joint or the trunk still. Colors always come with a second cue (solid fill, hatching or dots) and a legend.',
+      'Muscle does not use made-up percentages. Primary muscles do most of the work, secondary muscles clearly assist, and stabilizers hold a joint or the trunk still. Colors always come with a second cue (solid fill, hatching or dots) and a legend.',
     evidenceTitle: 'Evidence levels',
     evidenceIntro: 'Every grip or stance variation gets an honest evidence label:',
     privacyTitle: 'Privacy',
@@ -563,7 +563,7 @@ export const en = {
       'No accounts, no cookies, no analytics, no tracking. Everything runs in your own browser, and your weekly plan is saved only there.',
     sourceTitle: 'Source code',
     source: 'The code, the exercise data and the figures are open. Corrections and new exercises are welcome.',
-    repoLabel: 'MuscleMap on GitHub',
+    repoLabel: 'Source code on GitHub',
     repoUrl: 'https://github.com/sinaseyedi96-121/MuscleMap',
     licensesTitle: 'Licenses',
     licenseCode: 'Code: MIT License.',
@@ -572,15 +572,15 @@ export const en = {
     mitUrl: 'https://opensource.org/license/mit',
     ccByUrl: 'https://creativecommons.org/licenses/by/4.0/',
     creditsTitle: 'Photo credits',
-    noPhotos: 'MuscleMap does not use any third-party photos yet; all figures are its own drawings.',
+    noPhotos: 'Muscle does not use any third-party photos yet; all figures are its own drawings.',
     creditFor: (exercise: string) => `For: ${exercise}`,
     disclaimerTitle: 'Disclaimer',
     disclaimer:
-      'MuscleMap is for general education. It is not medical advice and does not replace a qualified coach, physiotherapist or doctor. If an exercise hurts, stop and get advice from a professional.',
+      'Muscle is for general education. It is not medical advice and does not replace a qualified coach, physiotherapist or doctor. If an exercise hurts, stop and get advice from a professional.',
   },
   notFound: {
     title: 'Page not found',
-    text: 'That page does not exist in MuscleMap.',
+    text: 'That page does not exist in the app.',
     home: 'Go to the body map',
   },
   error: {

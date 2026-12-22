@@ -44,7 +44,7 @@ export function usePageVisible(): boolean {
   );
 }
 
-/** Sets the browser tab title: "<page> · MuscleMap". */
+/** Sets the browser tab title: "<page> · Muscle". */
 export function useDocumentTitle(title: string | null): void {
   useEffect(() => {
     document.title = title ? `${title} · ${en.appName}` : en.appName;

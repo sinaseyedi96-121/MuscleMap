@@ -1,10 +1,10 @@
-# MuscleMap
+# Muscle
 
-MuscleMap shows which muscles a gym exercise works, what changes when you switch the grip, stance or setup, and what to use instead. It covers 118 exercises and 56 muscles on an interactive body map.
+Muscle shows which muscles a gym exercise works, what changes when you switch the grip, stance or setup, and what to use instead. It covers 118 exercises and 56 muscles on an interactive body map.
 
-**Live app:** https://sinaseyedi96-121.github.io/MuscleMap/ (works after the first deploy)
+**Live app:** https://sinaseyedi96-121.github.io/MuscleMap/
 
-![MuscleMap on a phone: the body map, the muscles an exercise works, and a wrong-versus-right figure](docs/screenshot.png)
+![Muscle on a phone: the body map, the muscles an exercise works, and a wrong-versus-right figure](docs/screenshot.png)
 
 ## What it does
 

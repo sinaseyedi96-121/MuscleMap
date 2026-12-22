@@ -1,3 +1,4 @@
+import logo from '../assets/logo.svg?inline';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { en } from '../i18n/en';
 import type { Route } from '../lib/router';
@@ -25,12 +26,7 @@ function ThemeButton() {
 }
 
 function Logo() {
-  return (
-    <svg className="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="14" className="logo-bg" />
-      <path d="M14 46V18l18 16 18-16v28" className="logo-m" />
-    </svg>
-  );
+  return <img className="logo" src={logo} alt="" width={34} height={34} />;
 }
 
 export function Header({ route }: { route: Route }) {
