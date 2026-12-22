@@ -23,6 +23,7 @@ export const SourceSchema = z.strictObject({
   citation: z.string().min(20),
   url: z.url().optional(),
 });
+export type Source = z.infer<typeof SourceSchema>;
 
 export const VariationSchema = z.strictObject({
   id: SlugSchema,

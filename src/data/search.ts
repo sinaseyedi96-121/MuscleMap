@@ -5,6 +5,8 @@ import type { Muscle } from '../schema/muscle';
 import { EXERCISES, roleOf } from './exercises';
 import { variationUsesOf } from './indexes';
 import { MUSCLES, getMuscle } from './muscles';
+import { PAINS } from './pains';
+import type { Pain } from '../schema/pain';
 import { TENDONS } from './tendons';
 import type { Tendon } from '../schema/tendon';
 
@@ -309,4 +311,22 @@ export function searchTendons(q: string): Tendon[] {
     const hay = words(normalize(`${t.name} ${t.anatomicalName} tendon`));
     return tokens.every((k) => hay.some((w) => w.startsWith(k)));
   });
+}
+
+/** Pain guides for "knee pain", "tennis elbow", "shin splints". A body part alone ("knee") is an exercise search. */
+export function searchPains(q: string): Pain[] {
+  const nq = normalize(q);
+  const tokens = words(nq).map(stem);
+  if (nq === 'pain' || nq === 'pains' || nq === 'injury' || nq === 'injuries') return [...PAINS];
+  if (compact(nq).length < 4) return [];
+  return PAINS.filter((p) =>
+    [p.name, ...p.aliases].some((name) => {
+      const n = normalize(name);
+      const hay = words(n);
+      const asksPain = tokens.some((t) => /^(pain|sore|ache|hurt|stiff)/.test(t));
+      const core = tokens.filter((t) => !/^(pain|sore|ache|hurt|stiff|my|in|the)/.test(t));
+      if (asksPain) return core.length > 0 && core.every((t) => hay.some((w) => w.startsWith(t)));
+      return !/pain|sore/.test(n) && nq.length >= 5 && n.startsWith(nq);
+    }),
+  );
 }

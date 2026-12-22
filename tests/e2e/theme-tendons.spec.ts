@@ -16,7 +16,7 @@ test('light and dark: follows the device, the choice sticks, saved plan data is 
 
 test('light mode: text stays readable against its background', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  for (const path of ['', 'exercise/barbell-back-squat', 'tendon/achilles', 'tendons', 'plan', 'exercises', 'about']) {
+  for (const path of ['', 'exercise/barbell-back-squat', 'tendon/achilles', 'tendons', 'pain', 'pain/lower-back', 'plan', 'exercises', 'about']) {
     await page.goto(`./#/${path}`);
     await expect(page.locator('h1')).toBeVisible();
     const bad = await page.evaluate(() => {

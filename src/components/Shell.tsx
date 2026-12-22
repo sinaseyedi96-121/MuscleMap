@@ -43,7 +43,7 @@ export function Header({ route }: { route: Route }) {
         </a>
         <ThemeButton />
         <nav className="main-nav" aria-label={en.a11y.mainNav}>
-          <a href="#/" aria-current={top === '' || ['muscle', 'tendon', 'tendons'].includes(top) ? 'page' : undefined}>
+          <a href="#/" aria-current={top === '' || ['muscle', 'tendon', 'tendons', 'pain'].includes(top) ? 'page' : undefined}>
             {en.nav.home}
           </a>
           <a href="#/exercises" aria-current={top === 'exercises' || top === 'exercise' ? 'page' : undefined}>

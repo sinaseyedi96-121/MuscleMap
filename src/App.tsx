@@ -10,6 +10,7 @@ import { ExercisePage } from './pages/ExercisePage';
 import { ExercisesPage } from './pages/ExercisesPage';
 import { HomePage } from './pages/HomePage';
 import { MusclePage } from './pages/MusclePage';
+import { PainPage, PainsPage } from './pages/PainPages';
 import { TendonPage, TendonsPage } from './pages/TendonPages';
 
 function renderRoute(route: Route) {
@@ -20,6 +21,7 @@ function renderRoute(route: Route) {
   if (section === 'muscle' && id && !extra) return <MusclePage id={id} />;
   if (section === 'tendon' && id && !extra) return <TendonPage id={id} />;
   if (section === 'tendons' && !id) return <TendonsPage />;
+  if (section === 'pain') return id ? extra ? <NotFoundPage /> : <PainPage id={id} /> : <PainsPage />;
   if (section === 'about' && !id) return <AboutPage />;
   if (section === 'plan' && !id) return <PlanPage />;
   return <NotFoundPage />;

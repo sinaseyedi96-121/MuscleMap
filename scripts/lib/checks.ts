@@ -13,13 +13,14 @@ import { en } from '../../src/i18n/en';
 import { DETAIL_REGIONS } from '../../src/schema/constants';
 import { ExerciseSchema, PhotoSchema, type Exercise } from '../../src/schema/exercise';
 import { MusclesFileSchema, SlugSchema, type Muscle } from '../../src/schema/muscle';
+import { PainsFileSchema } from '../../src/schema/pain';
 import { TendonsFileSchema } from '../../src/schema/tendon';
 import { TENDON_PATCHES } from '../../src/lib/pose/muscles';
 import { PoseSchema } from '../../src/schema/pose';
 import { checkPose, normalizePose, renderPoseSvg, VIEW_CAMERAS } from '../../src/lib/pose';
 import { anatomyFiles, exerciseFiles, PATHS, photoFiles, poseFiles, readJson, rel, ROOT } from './files';
 
-export const AREAS = ['muscles', 'exercises', 'anatomy', 'poses', 'photos', 'tendons'] as const;
+export const AREAS = ['muscles', 'exercises', 'anatomy', 'poses', 'photos', 'tendons', 'pains'] as const;
 export type Area = (typeof AREAS)[number];
 
 export interface Issue {
@@ -326,6 +327,19 @@ export function runChecks(opts: CheckOptions = {}): CheckResult {
       const drawn = [...readFileSync(mapFile, 'utf8').matchAll(/data-tendon="([^"]+)"/g)].map((m) => m[1]).sort();
       const want = tr.data.filter((t) => t.view === 'both' || t.view === side).map((t) => t.id).sort();
       if (drawn.join() !== want.join()) err('tendons', mapFile, `tendons drawn [${drawn.join(', ')}] do not match data/tendons.json [${want.join(', ')}]`);
+    }
+  }
+
+  // ------------------------------------------------------------------ pains
+  const pj = readJson(PATHS.pains);
+  const pr = PainsFileSchema.safeParse(pj.data);
+  if (pj.error) err('pains', PATHS.pains, `not valid JSON: ${pj.error}`);
+  else if (!pr.success) zodIssues('pains', PATHS.pains, pr.error);
+  else {
+    const tendonIds = new Set(tr.success ? tr.data.map((t) => t.id) : []);
+    for (const p of pr.data) {
+      for (const id of [...p.exercises.map((e) => e.id), ...p.swaps.flatMap((s) => [s.from, s.to])]) if (!exFile.has(id)) missing('pains', PATHS.pains, `${p.id}: unknown exercise "${id}"`);
+      for (const id of p.tendons ?? []) if (!tendonIds.has(id)) err('pains', PATHS.pains, `${p.id}: unknown tendon "${id}"`);
     }
   }
 

@@ -4,6 +4,7 @@ import type { EvidenceLevel, Role } from '../schema/constants';
 import type { Exercise, Photo } from '../schema/exercise';
 import type { Muscle } from '../schema/muscle';
 import { getMuscle } from '../data/muscles';
+import { getPain } from '../data/pains';
 import { getTendon } from '../data/tendons';
 import { muscleName } from '../lib/names';
 import { getExercise } from '../data/exercises';
@@ -276,6 +277,7 @@ function pageName(path: string): string {
   }
   if (section === 'tendon' && id) return getTendon(id)?.name ?? en.tendon.all;
   if (section === 'tendons') return en.tendon.all;
+  if (section === 'pain') return (id && getPain(id)?.name) || en.pain.all;
   if (section === 'about') return en.nav.about;
   if (section === 'plan') return en.nav.plan;
   return en.nav.home;

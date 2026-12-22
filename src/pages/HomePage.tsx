@@ -4,6 +4,7 @@ import { EXERCISE_REGIONS } from '../schema/constants';
 import { EXERCISES } from '../data/exercises';
 import { countByRegion, usageCount } from '../data/indexes';
 import { musclesByRegion } from '../data/muscles';
+import { PAINS } from '../data/pains';
 import { TENDONS } from '../data/tendons';
 import { useDocumentTitle, useSessionState } from '../lib/hooks';
 import { muscleHref, navigate } from '../lib/router';
@@ -97,6 +98,12 @@ function RegionShortcuts() {
           <a className="chip chip-link" href="#/tendons">
             {en.tendon.all}
             <span className="count">{TENDONS.length}</span>
+          </a>
+        </li>
+        <li>
+          <a className="chip chip-link" href="#/pain">
+            {en.pain.all}
+            <span className="count">{PAINS.length}</span>
           </a>
         </li>
         <li>

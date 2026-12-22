@@ -60,6 +60,10 @@ Node 22 or newer.
 
 `data/tendons.json`, schema in `src/schema/tendon.ts`. A tendon is its own category: never give it a muscle role, a force number or a promise about injuries. Each one needs a shape in both `scripts/anatomy/tendons.ts` (body map, then `npm run anatomy:build`) and `TENDON_PATCHES` in `src/lib/pose/muscles.ts` (3D figure). `exercises` lists the exercises that load it and how: `heavy` (slow and heavy), `hold` or `spring`. If no study measured the tendon itself, say so in `evidenceNote` and use `anecdotal`.
 
+## Pain guide
+
+`data/pains.json`, schema in `src/schema/pain.ts`; the general rules are in `en.pain`. It is education, not a diagnosis. Always list the signs that need a professional first (`checkFirst`). Never promise a cure or that something prevents pain; say what a study found and in how many people. Name an exercise as "used in the trial" only if you checked that. Swaps are coaching experience: say so in `evidenceNote`. If no trial tested the training, say that and use `anecdotal`.
+
 ## Exercises
 
 The schema is `src/schema/exercise.ts`. Field by field:
@@ -93,7 +97,7 @@ The schema is `src/schema/exercise.ts`. Field by field:
   - `limited`: little or mixed research; a plausible idea, not a fact (e.g. "wide grip builds lat width", "toes in or out on calf raises").
   - `anecdotal`: coaching experience only.
 - Add `sources` only for papers you have actually checked (full citation; URL optional). Otherwise leave the field out.
-- Safety text follows mainstream strength-coaching and physiotherapy consensus. Describe what to do ("let your knees travel forward in line with your toes"), not fear ("never let your knees pass your toes", "this will destroy your back"). Say why something raises the load on a joint; do not predict injuries. No medical or rehab advice.
+- Safety text follows mainstream strength-coaching and physiotherapy consensus. Describe what to do ("let your knees travel forward in line with your toes"), not fear ("never let your knees pass your toes", "this will destroy your back"). Say why something raises the load on a joint; do not predict injuries. No medical or rehab advice outside the pain guide (see below).
 
 ### Writing style
 

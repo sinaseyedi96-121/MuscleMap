@@ -1,0 +1,1199 @@
+[
+  {
+    "id": "neck",
+    "name": "Neck and upper shoulder pain",
+    "aliases": [
+      "neck pain",
+      "sore neck",
+      "stiff neck",
+      "trap pain",
+      "trapezius pain"
+    ],
+    "feels": "A dull ache or tightness along the neck and the top of the shoulders, often worse after long days at a desk.",
+    "checkFirst": [
+      "Numbness, tingling or weakness in the arm or hand.",
+      "Pain after a fall, a crash or a blow to the head.",
+      "A sudden, severe headache, dizziness, trouble speaking or trouble walking: call emergency services.",
+      "Fever with a stiff neck: get urgent care."
+    ],
+    "causes": [
+      "Long hours in one position, with few breaks.",
+      "A sudden jump in shrugs, overhead work or pulling.",
+      "Poking the chin forward or craning the neck on hard reps.",
+      "Often there is no single clear cause."
+    ],
+    "prevent": [
+      "Change position often during the day.",
+      "Train the neck and shoulder muscles regularly.",
+      "Look straight ahead and keep your chin level when you lift.",
+      "Add weight and sets in small steps."
+    ],
+    "now": [
+      "Keep moving your neck gently within comfort.",
+      "Use lighter weights on shrugs and overhead lifts for a while.",
+      "Stop jutting your head forward to finish a rep."
+    ],
+    "plan": "In one trial, workers trained 3 times a week for about 20 minutes with dumbbells and added weight over time. Pain was clearly lower after 4 weeks and lowest after about 15.",
+    "exercises": [
+      {
+        "id": "dumbbell-lateral-raise",
+        "note": "Used in the trial. Start light."
+      },
+      {
+        "id": "dumbbell-rear-delt-fly",
+        "note": "Used in the trial."
+      },
+      {
+        "id": "dumbbell-front-raise",
+        "note": "Used in the trial."
+      },
+      {
+        "id": "dumbbell-shrug",
+        "note": "Used in the trial. Smooth reps, no jerking."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "barbell-overhead-press",
+        "to": "landmine-press",
+        "why": "The arms stay in front of you, so many people find it easier on the neck."
+      },
+      {
+        "from": "sit-up",
+        "to": "dead-bug",
+        "why": "Your head rests on the floor, so the neck does not have to hold it up."
+      }
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "A review of 25 reviews found that several kinds of exercise ease long-lasting neck pain in the short term, and none was clearly best. Two workplace trials found less pain with specific strength training. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Zebis MK, Andersen CH, Sundstrup E, Pedersen MT, et al. (2014). Time-wise change in neck pain in response to rehabilitation with specific resistance training: implications for exercise prescription. PLoS One 9(4):e93867.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24709874/"
+      },
+      {
+        "citation": "Andersen LL, Kjaer M, Søgaard K, Hansen L, et al. (2008). Effect of two contrasting types of physical exercise on chronic neck muscle pain. Arthritis Rheum 59(1):84-91.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18163419/"
+      },
+      {
+        "citation": "Rasmussen-Barr E, Halvorsen M, Bohman T, Boström C, et al. (2023). Summarizing the effects of different exercise types in chronic neck pain - a systematic review and meta-analysis of systematic reviews. BMC Musculoskelet Disord 24(1):806.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37828488/"
+      }
+    ]
+  },
+  {
+    "id": "shoulder",
+    "name": "Shoulder pain",
+    "aliases": [
+      "shoulder pain",
+      "rotator cuff pain",
+      "shoulder impingement",
+      "sore shoulder",
+      "front of shoulder pain",
+      "bench press shoulder pain"
+    ],
+    "feels": "Pain at the front or side of the shoulder when you press, reach overhead or lie on that side.",
+    "checkFirst": [
+      "You cannot lift the arm after a fall, a pop or a sudden pull.",
+      "The shoulder looks out of place or slips out.",
+      "Numbness, tingling or weakness in the arm or hand.",
+      "Left arm or shoulder pain with chest pressure, sweating or short breath: call emergency services."
+    ],
+    "causes": [
+      "More pressing or overhead work than the shoulder is used to.",
+      "A lot of pressing with little pulling or rotation work. Surveys of lifters point this way, but they cannot prove it.",
+      "Loose technique, such as bouncing the bar or losing shoulder position at the bottom.",
+      "Lifting often in the exact position that hurts."
+    ],
+    "prevent": [
+      "Add pressing weight and sets in small steps.",
+      "Train rows and external rotation as well as presses.",
+      "Use a grip and depth you can control without pain.",
+      "Set your shoulder blades before each press."
+    ],
+    "now": [
+      "Press less weight, or stop a little higher, where it feels fine.",
+      "Try dumbbells or a neutral grip (palms facing each other).",
+      "Swap the lift that hurts for one that does not, and keep training the rest."
+    ],
+    "plan": "Start with light rotation work and rows 2 to 3 days a week. Then bring back pressing, first with a short range and light weight. Expect weeks to months.",
+    "exercises": [
+      {
+        "id": "external-rotation-hold",
+        "note": "A calm place to start."
+      },
+      {
+        "id": "cable-external-rotation",
+        "note": "Light weight, slow reps."
+      },
+      {
+        "id": "chest-supported-dumbbell-row",
+        "note": "Pulling without overhead reach."
+      },
+      {
+        "id": "scapular-push-up",
+        "note": "Small range, body weight."
+      },
+      {
+        "id": "landmine-press",
+        "note": "A step back toward overhead pressing."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "barbell-bench-press",
+        "to": "dumbbell-bench-press",
+        "why": "You can turn your palms in and choose your own path."
+      },
+      {
+        "from": "parallel-bar-dip",
+        "to": "cable-triceps-pushdown",
+        "why": "Works the triceps without a deep shoulder stretch."
+      },
+      {
+        "from": "barbell-overhead-press",
+        "to": "landmine-press",
+        "why": "The arms stay in front of you instead of straight overhead."
+      },
+      {
+        "from": "barbell-upright-row",
+        "to": "cable-lateral-raise",
+        "why": "You can stop below the height that hurts."
+      }
+    ],
+    "tendons": [
+      "rotator-cuff",
+      "biceps-shoulder"
+    ],
+    "evidence": "limited",
+    "evidenceNote": "Results are mixed. A Danish review found large effects of strengthening on shoulder pain, but mostly in low-quality studies. In one good trial of 120 people, exercise with hands-on treatment was not clearly better than a placebo. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Liaghat B, Pedersen JR, Husted RS, Pedersen LL, et al. (2023). Diagnosis, prevention and treatment of common shoulder injuries in sport: grading the evidence - a statement paper commissioned by the Danish Society of Sports Physical Therapy (DSSF). Br J Sports Med 57(7):408-416.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36261251/"
+      },
+      {
+        "citation": "Page MJ, Green S, McBain B, Surace SJ, et al. (2016). Manual therapy and exercise for rotator cuff disease. Cochrane Database Syst Rev 2016(6):CD012224.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27283590/"
+      },
+      {
+        "citation": "Kolber MJ, Beekhuizen KS, Cheng MS, Hellman MA (2010). Shoulder injuries attributed to resistance training: a brief review. J Strength Cond Res 24(6):1696-704.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20508476/"
+      },
+      {
+        "citation": "Kolber MJ, Hanney WJ, Cheatham SW, Salamh PA, et al. (2017). Shoulder Joint and Muscle Characteristics Among Weight-Training Participants With and Without Impingement Syndrome. J Strength Cond Res 31(4):1024-1032.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27390859/"
+      }
+    ]
+  },
+  {
+    "id": "outer-elbow",
+    "name": "Outer elbow pain",
+    "aliases": [
+      "tennis elbow",
+      "lateral epicondylitis",
+      "elbow pain",
+      "outside of elbow pain",
+      "forearm pain"
+    ],
+    "feels": "Pain on the outside of the elbow when you grip, lift a bag with the palm down or shake hands. Often called tennis elbow.",
+    "checkFirst": [
+      "Numbness or tingling in the hand, or fingers that will not straighten.",
+      "You cannot bend or straighten the elbow after a fall or pull.",
+      "The elbow is hot, red or very swollen."
+    ],
+    "causes": [
+      "Repeated gripping and lifting, at work or in the gym.",
+      "Heavy tools or loads many times a day.",
+      "A quick jump in rows, pull-ups or deadlifts, which all need grip.",
+      "Bent wrists while you hold a heavy weight."
+    ],
+    "prevent": [
+      "Build up grip-heavy work in small steps.",
+      "Keep your knuckles in line with your forearm.",
+      "Train the wrist muscles a little, 2 or 3 days a week.",
+      "Share the load between both hands at work when you can."
+    ],
+    "now": [
+      "Lift with the palm facing up or in, not down.",
+      "Grip only as hard as you need, or use straps on heavy pulls for a while.",
+      "Cut back the exercise that hurts most instead of stopping everything."
+    ],
+    "plan": "Train the back of the forearm slowly with a light dumbbell, 2 to 3 days a week. Holds are an option when movement hurts. Give it 6 to 12 weeks.",
+    "exercises": [
+      {
+        "id": "eccentric-wrist-extension",
+        "note": "Slow lowering. It also has a hold version."
+      },
+      {
+        "id": "reverse-wrist-curl",
+        "note": "The next step, lifting and lowering."
+      },
+      {
+        "id": "hammer-curl",
+        "note": "Thumb up, wrist straight."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "barbell-curl",
+        "to": "hammer-curl",
+        "why": "The thumb-up grip asks less of the sore side."
+      },
+      {
+        "from": "pull-up",
+        "to": "lat-pulldown",
+        "why": "You can pick a load your grip tolerates."
+      },
+      {
+        "from": "barbell-bent-over-row",
+        "to": "machine-row",
+        "why": "Less weight hangs from your hands."
+      }
+    ],
+    "tendons": [
+      "wrist-extensor-origin"
+    ],
+    "evidence": "limited",
+    "evidenceNote": "A review of 30 trials found that exercise beat injections in most results and beat waiting in some, but the effects were small and the certainty low. The work studies show links, not proof of cause. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Karanasios S, Korakakis V, Whiteley R, Vasilogeorgis I, et al. (2021). Exercise interventions in lateral elbow tendinopathy have better outcomes than passive interventions, but the effects are small: a systematic review and meta-analysis of 2123 subjects in 30 trials. Br J Sports Med 55(9):477-485.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33148599/"
+      },
+      {
+        "citation": "Wallis JA, Bourne AM, Jessup RL, Johnston RV, et al. (2024). Manual therapy and exercise for lateral elbow pain. Cochrane Database Syst Rev 5(5):CD013042.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38802121/"
+      },
+      {
+        "citation": "van Rijn RM, Huisstede BM, Koes BW, Burdorf A (2009). Associations between work-related factors and specific disorders at the elbow: a systematic literature review. Rheumatology (Oxford) 48(5):528-36.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19224937/"
+      },
+      {
+        "citation": "Shiri R, Viikari-Juntura E, Varonen H, Heliövaara M (2006). Prevalence and determinants of lateral and medial epicondylitis: a population study. Am J Epidemiol 164(11):1065-74.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16968862/"
+      }
+    ]
+  },
+  {
+    "id": "inner-elbow",
+    "name": "Inner elbow pain",
+    "aliases": [
+      "golfer's elbow",
+      "golfers elbow",
+      "medial epicondylitis",
+      "inside of elbow pain",
+      "elbow pain",
+      "climbers elbow"
+    ],
+    "feels": "Pain on the inside of the elbow when you grip, curl or pull. Often called golfer's elbow.",
+    "checkFirst": [
+      "Numbness or tingling in the ring and little fingers.",
+      "A pop on the inside of the elbow while throwing or lifting.",
+      "The elbow is hot, red or very swollen."
+    ],
+    "causes": [
+      "Repeated, forceful gripping.",
+      "A quick jump in pull-ups, curls or climbing.",
+      "Handling heavy loads or vibrating tools many times a day.",
+      "Smoking and higher body weight were also linked to it in a Finnish study."
+    ],
+    "prevent": [
+      "Add pulling volume in small steps.",
+      "Keep your wrists straight when you curl and pull.",
+      "Train the wrist flexors a little, 2 or 3 days a week."
+    ],
+    "now": [
+      "Use a neutral grip (palms facing each other) for curls and pulls.",
+      "Drop some sets of underhand pulls and straight-bar curls.",
+      "Keep the reps smooth, with no jerk at the bottom."
+    ],
+    "plan": "Train the inside of the forearm slowly with a light weight, 2 to 3 days a week, and put extra time into the lowering. Give it 6 to 12 weeks.",
+    "exercises": [
+      {
+        "id": "barbell-wrist-curl",
+        "note": "Start very light and lower slowly."
+      },
+      {
+        "id": "hammer-curl",
+        "note": "Neutral grip, wrist straight."
+      },
+      {
+        "id": "farmers-carry",
+        "note": "Later on, to rebuild grip."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "barbell-curl",
+        "to": "hammer-curl",
+        "why": "A neutral grip often feels better on the inner elbow."
+      },
+      {
+        "from": "pull-up",
+        "to": "seated-cable-row",
+        "why": "You can use less weight and a neutral handle."
+      }
+    ],
+    "tendons": [
+      "wrist-flexor-origin"
+    ],
+    "evidence": "limited",
+    "evidenceNote": "A 2026 review found only 5 small studies with 143 people. Pain went down with slow lowering work, but the certainty is low. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "See ZH, Loo CE, Jaafar Z (2026). Eccentric exercise therapy for medial epicondylitis: A systematic review of clinical outcomes. Complement Ther Med 98:103364.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41887339/"
+      },
+      {
+        "citation": "van Rijn RM, Huisstede BM, Koes BW, Burdorf A (2009). Associations between work-related factors and specific disorders at the elbow: a systematic literature review. Rheumatology (Oxford) 48(5):528-36.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19224937/"
+      },
+      {
+        "citation": "Shiri R, Viikari-Juntura E, Varonen H, Heliövaara M (2006). Prevalence and determinants of lateral and medial epicondylitis: a population study. Am J Epidemiol 164(11):1065-74.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16968862/"
+      }
+    ]
+  },
+  {
+    "id": "wrist",
+    "name": "Wrist pain",
+    "aliases": [
+      "wrist pain",
+      "push-up wrist pain",
+      "plank wrist pain"
+    ],
+    "feels": "Pain at the back of the wrist when you lean on a bent hand, as in push-ups and planks, or when a bar bends the wrist back.",
+    "checkFirst": [
+      "Pain near the thumb side after a fall on the hand. A broken bone there is easy to miss.",
+      "Numbness or tingling in the fingers.",
+      "A new lump, clicking with weakness, or swelling.",
+      "Pain in push-ups that does not settle after a few weeks."
+    ],
+    "causes": [
+      "Leaning on a fully bent wrist for longer than it is used to.",
+      "Letting the bar roll back toward the fingers in presses.",
+      "A quick jump in push-ups, planks or front squats.",
+      "Sometimes a small cyst or a ligament problem. In one scan study of people with this pain, cysts were the most common finding."
+    ],
+    "prevent": [
+      "Hold the bar low in the palm, over the forearm bones.",
+      "Build up push-ups and planks in small steps.",
+      "Warm the wrists up with a few light sets."
+    ],
+    "now": [
+      "Do push-ups on handles, dumbbells or your fists to keep the wrist straight.",
+      "Do planks on your forearms.",
+      "Use a neutral grip for pressing."
+    ],
+    "plan": "Keep the wrist straight in your main lifts. Add light wrist work 2 or 3 days a week, then return to floor push-ups a few at a time.",
+    "exercises": [
+      {
+        "id": "reverse-wrist-curl",
+        "note": "Very light, slow reps."
+      },
+      {
+        "id": "barbell-wrist-curl",
+        "note": "Very light, slow reps."
+      },
+      {
+        "id": "farmers-carry",
+        "note": "Grip strength with a straight wrist."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "push-up",
+        "to": "dumbbell-bench-press",
+        "why": "The wrist stays straight under the weight."
+      },
+      {
+        "from": "front-squat",
+        "to": "goblet-squat",
+        "why": "No bar pushing the wrists back."
+      },
+      {
+        "from": "barbell-curl",
+        "to": "hammer-curl",
+        "why": "The wrist rests in a neutral position."
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found no trial of exercise for wrist pain in lifters. This advice comes from coaching and simple mechanics. One scan study found a visible cause in most people whose wrist hurt when leaning on it, so get lasting pain checked.",
+    "sources": [
+      {
+        "citation": "Nance EM, Byun DJ, Endo Y, Wolfe SW, Lee SK (2017). Dorsal Wrist Pain in the Extended Wrist-Loading Position: An MRI Study. J Wrist Surg 6(4):276-279.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29085728/"
+      }
+    ]
+  },
+  {
+    "id": "lower-back",
+    "name": "Lower back pain",
+    "aliases": [
+      "back pain",
+      "low back pain",
+      "lumbar pain",
+      "sore lower back",
+      "deadlift back pain"
+    ],
+    "feels": "Pain or stiffness across the lower back, sometimes into the buttock. Most cases have no serious cause and ease within weeks.",
+    "checkFirst": [
+      "Numbness around the genitals or buttocks, new trouble with bladder or bowels, or weakness in both legs: go to the emergency room now.",
+      "Pain, numbness or weakness that runs down the leg below the knee.",
+      "Pain after a serious fall or crash.",
+      "Fever, weight loss without trying, a history of cancer, or pain that never eases, even lying still."
+    ],
+    "causes": [
+      "More lifting than your back is used to, in weight, sets or a new exercise.",
+      "Going to failure on deadlifts, squats or rows when you are already tired.",
+      "Low activity in general.",
+      "Often there is no single clear cause. Rounding your back when lifting has not been shown to cause it, although the studies are weak."
+    ],
+    "prevent": [
+      "Exercise regularly. In controlled trials it lowered the risk of a new episode by about a third.",
+      "Mix strength work with stretching or aerobic exercise 2 to 3 days a week.",
+      "Add weight to deadlifts and squats in small steps, and stop a rep or two before your form breaks.",
+      "Do not rely on a back belt or insoles. In trials they did not prevent back pain."
+    ],
+    "now": [
+      "Stay active. Walk, and keep up what you can do.",
+      "Lift lighter or from a higher start, such as blocks.",
+      "Pick exercises with chest or back support for a while."
+    ],
+    "plan": "Start with easy trunk and hip exercises most days. When they feel fine, bring back hinges and squats with light weights and build up over weeks. No single type of exercise is clearly the best, so choose one you will keep doing.",
+    "exercises": [
+      {
+        "id": "bird-dog",
+        "note": "A gentle start."
+      },
+      {
+        "id": "dead-bug",
+        "note": "Your back stays supported."
+      },
+      {
+        "id": "glute-bridge",
+        "note": "Wakes up the hips without load on the back."
+      },
+      {
+        "id": "side-plank",
+        "note": "Shorten it by bending your knees."
+      },
+      {
+        "id": "back-extension-45",
+        "note": "Body weight first."
+      },
+      {
+        "id": "romanian-deadlift",
+        "note": "The way back to hinging. Start light."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "conventional-deadlift",
+        "to": "trap-bar-deadlift",
+        "why": "You can stay more upright."
+      },
+      {
+        "from": "barbell-bent-over-row",
+        "to": "chest-supported-dumbbell-row",
+        "why": "The bench holds your body up."
+      },
+      {
+        "from": "barbell-back-squat",
+        "to": "goblet-squat",
+        "why": "Less weight and a more upright body."
+      },
+      {
+        "from": "good-morning",
+        "to": "cable-pull-through",
+        "why": "The same hinge without a bar on your back."
+      },
+      {
+        "from": "sit-up",
+        "to": "dead-bug",
+        "why": "Trains the abs while the back rests on the floor."
+      }
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "A Cochrane review of 249 trials found that exercise probably eases long-lasting back pain. The gain in daily function was small. Two reviews of trials found fewer new episodes with exercise. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Hayden JA, Ellis J, Ogilvie R, Malmivaara A, van Tulder MW (2021). Exercise therapy for chronic low back pain. Cochrane Database Syst Rev 9(9):CD009790.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34580864/"
+      },
+      {
+        "citation": "Shiri R, Coggon D, Falah-Hassani K (2018). Exercise for the Prevention of Low Back Pain: Systematic Review and Meta-Analysis of Controlled Trials. Am J Epidemiol 187(5):1093-1101.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29053873/"
+      },
+      {
+        "citation": "Steffens D, Maher CG, Pereira LS, Stevens ML, et al. (2016). Prevention of Low Back Pain: A Systematic Review and Meta-analysis. JAMA Intern Med 176(2):199-208.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26752509/"
+      },
+      {
+        "citation": "Saraceni N, Kent P, Ng L, Campbell A, et al. (2020). To Flex or Not to Flex? Is There a Relationship Between Lumbar Spine Flexion During Lifting and Low Back Pain? A Systematic Review With Meta-analysis. J Orthop Sports Phys Ther 50(3):121-130.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31775556/"
+      },
+      {
+        "citation": "Finucane LM, Downie A, Mercer C, Greenhalgh SM, et al. (2020). International Framework for Red Flags for Potential Serious Spinal Pathologies. J Orthop Sports Phys Ther 50(7):350-372.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32438853/"
+      }
+    ]
+  },
+  {
+    "id": "side-hip",
+    "name": "Side hip pain",
+    "aliases": [
+      "hip pain",
+      "gluteal tendinopathy",
+      "outer hip pain",
+      "hip bursitis",
+      "trochanteric bursitis"
+    ],
+    "feels": "Pain over the bony point on the outside of the hip, often worse lying on that side, climbing stairs or standing on one leg.",
+    "checkFirst": [
+      "You cannot put weight on the leg.",
+      "Deep groin pain that gets worse with running or hopping, which can be a stress fracture.",
+      "Pain after a fall, especially if you are older.",
+      "Fever, or a hot, swollen hip."
+    ],
+    "causes": [
+      "A quick jump in walking, running, stairs or single-leg work.",
+      "Positions that press on the tendon, such as standing hung on one hip or sitting with crossed legs.",
+      "It is seen most often in middle-aged women."
+    ],
+    "prevent": [
+      "Build up hills, stairs and single-leg work in small steps.",
+      "Stand with your weight on both legs.",
+      "Train the hip muscles 2 or 3 days a week."
+    ],
+    "now": [
+      "Sleep on the other side with a pillow between your knees.",
+      "Avoid crossing your legs and long stretches of the outer hip.",
+      "Shorten your steps on hills and stairs."
+    ],
+    "plan": "In the main trial, people learned how to spare the hip and trained for 8 weeks: bridges, squats and sideways steps, from two legs toward one.",
+    "exercises": [
+      {
+        "id": "glute-bridge",
+        "note": "Two legs first. Used in the trial."
+      },
+      {
+        "id": "goblet-squat",
+        "note": "Even weight on both legs."
+      },
+      {
+        "id": "hip-abduction-machine",
+        "note": "Light and slow, with no big stretch."
+      },
+      {
+        "id": "dumbbell-step-up",
+        "note": "Later on. Low step, level hips."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "walking-lunge",
+        "to": "leg-press",
+        "why": "Both legs share the work, so the hip does not drop."
+      },
+      {
+        "from": "lateral-lunge",
+        "to": "goblet-squat",
+        "why": "Trains the legs with less side load."
+      }
+    ],
+    "tendons": [
+      "gluteal"
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "In a trial of 204 people, 8 weeks of education and exercise helped more people than an injection or waiting. After a year it was still ahead on overall improvement, but not on pain compared with the injection. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Mellor R, Bennell K, Grimaldi A, Nicolson P, et al. (2018). Education plus exercise versus corticosteroid injection use versus a wait and see approach on global outcome and pain from gluteal tendinopathy: prospective, single blinded, randomised clinical trial. BMJ 361:k1662.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29720374/"
+      },
+      {
+        "citation": "Mellor R, Grimaldi A, Wajswelner H, Hodges P, et al. (2016). Exercise and load modification versus corticosteroid injection versus 'wait and see' for persistent gluteus medius/minimus tendinopathy (the LEAP trial): a protocol for a randomised clinical trial. BMC Musculoskelet Disord 17:196.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27139495/"
+      }
+    ]
+  },
+  {
+    "id": "groin",
+    "name": "Groin pain",
+    "aliases": [
+      "groin pain",
+      "adductor pain",
+      "groin strain",
+      "inner thigh pain"
+    ],
+    "feels": "Pain high on the inner thigh when you squeeze the legs together, change direction or kick.",
+    "checkFirst": [
+      "A pop with bruising, or you cannot walk normally.",
+      "A bulge in the groin, or sudden pain in a testicle: get urgent care.",
+      "Deep pain at the front of the hip that gets worse with running, which can be a stress fracture."
+    ],
+    "causes": [
+      "An earlier groin injury.",
+      "Weak inner thigh muscles.",
+      "Too little training for your sport before the season or before hard sessions.",
+      "A quick jump in wide squats, side lunges, sprints or skating."
+    ],
+    "prevent": [
+      "Train the inner thighs all year. In 652 soccer players, a simple program led to fewer groin problems.",
+      "Build up sprints, kicks and side moves in small steps.",
+      "Finish your rehab fully after a groin strain."
+    ],
+    "now": [
+      "Narrow your stance on squats and deadlifts.",
+      "Leave out sprints and sharp turns until squeezing feels easy.",
+      "Keep training the rest of your body."
+    ],
+    "plan": "Start by squeezing against light resistance and build toward the Copenhagen plank. Train 2 to 3 days a week and expect a few months.",
+    "exercises": [
+      {
+        "id": "hip-adduction-machine",
+        "note": "Light weight and a small range first."
+      },
+      {
+        "id": "goblet-squat",
+        "note": "A narrow stance feels easiest."
+      },
+      {
+        "id": "copenhagen-plank",
+        "note": "Start with the knee on the bench. The key exercise in the soccer program."
+      },
+      {
+        "id": "lateral-lunge",
+        "note": "Last step, short range first."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "sumo-deadlift",
+        "to": "conventional-deadlift",
+        "why": "A narrower stance stretches the inner thigh less."
+      },
+      {
+        "from": "lateral-lunge",
+        "to": "reverse-lunge",
+        "why": "No wide sideways step."
+      }
+    ],
+    "tendons": [
+      "adductors"
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "In athletes with long-lasting groin pain, 23 people became pain-free with active training against 4 with passive treatment. A second trial found fewer groin problems in players who did a strength program. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Hölmich P, Uhrskou P, Ulnits L, Kanstrup IL, et al. (1999). Effectiveness of active physical training as treatment for long-standing adductor-related groin pain in athletes: randomised trial. Lancet 353(9151):439-43.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9989713/"
+      },
+      {
+        "citation": "Harøy J, Clarsen B, Wiger EG, Øyen MG, et al. (2019). The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med 53(3):150-157.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29891614/"
+      },
+      {
+        "citation": "Whittaker JL, Small C, Maffey L, Emery CA (2015). Risk factors for groin injury in sport: an updated systematic review. Br J Sports Med 49(12):803-9.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25833903/"
+      }
+    ]
+  },
+  {
+    "id": "high-hamstring",
+    "name": "High hamstring pain",
+    "aliases": [
+      "buttock pain",
+      "sit bone pain",
+      "proximal hamstring tendinopathy",
+      "hamstring tendon pain",
+      "hamstring pain"
+    ],
+    "feels": "Pain deep at the bottom of the buttock, on the sitting bone, when you sit, lunge, hinge or run fast.",
+    "checkFirst": [
+      "A pop with a large bruise at the back of the thigh.",
+      "Numbness or tingling down the leg, or pain that starts in the back.",
+      "You cannot walk normally."
+    ],
+    "causes": [
+      "A quick jump in sprints, hills, deadlifts or lunges.",
+      "Lots of deep hip bending under load.",
+      "Long, hard hamstring stretches and long sitting can keep it sore."
+    ],
+    "prevent": [
+      "Build up sprinting and hill work in small steps.",
+      "Train the hamstrings all year, with both hinges and leg curls.",
+      "Add depth and weight to hinges one at a time."
+    ],
+    "now": [
+      "Do less deep hinging, such as low deadlifts, for a while.",
+      "Skip hard hamstring stretches.",
+      "Use a soft seat and stand up often."
+    ],
+    "plan": "Begin with the hips fairly straight: bridges and leg curls. Later add hinges, first shallow and light, then deeper. Progress is often slow and can take months.",
+    "exercises": [
+      {
+        "id": "hamstring-bridge-hold",
+        "note": "A hold with the hips straight."
+      },
+      {
+        "id": "leg-curl",
+        "note": "Slow and controlled."
+      },
+      {
+        "id": "barbell-hip-thrust",
+        "note": "More load, still little stretch."
+      },
+      {
+        "id": "romanian-deadlift",
+        "note": "Later on. Short range first."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "romanian-deadlift",
+        "to": "leg-curl",
+        "why": "Trains the hamstrings without a deep hip bend."
+      },
+      {
+        "from": "walking-lunge",
+        "to": "leg-press",
+        "why": "You control how far the hip bends."
+      }
+    ],
+    "tendons": [
+      "hamstring-origin"
+    ],
+    "evidence": "limited",
+    "evidenceNote": "We found no trial of a full training program. In one 20-person study, a single session of holds or of slow reps gave the same result. The steps above come from an expert review.",
+    "sources": [
+      {
+        "citation": "Rich ALF, Ford JJ, Cook JL, Hahne AJ (2026). The Effect of Isotonic Versus Isometric Strength Exercise for Pain and Strength in Proximal Hamstring Tendinopathy: A Randomized Crossover Trial. Clin J Sport Med.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42234473/"
+      },
+      {
+        "citation": "Goom TS, Malliaras P, Reiman MP, Purdam CR (2016). Proximal Hamstring Tendinopathy: Clinical Aspects of Assessment and Management. J Orthop Sports Phys Ther 46(6):483-93.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27084841/"
+      }
+    ]
+  },
+  {
+    "id": "front-knee",
+    "name": "Pain around the kneecap",
+    "aliases": [
+      "runner's knee",
+      "runners knee",
+      "patellofemoral pain",
+      "knee pain",
+      "front of knee pain",
+      "squat knee pain"
+    ],
+    "feels": "A dull ache around or behind the kneecap when you squat, climb stairs, run or sit for long.",
+    "checkFirst": [
+      "The knee swelled up within hours of a twist or a fall.",
+      "The knee locks, or gives way.",
+      "You cannot put weight on the leg.",
+      "The knee is hot and red, or you have a fever."
+    ],
+    "causes": [
+      "More running, jumping, stairs or squatting than the knee is used to.",
+      "Weak quads. This was a risk factor in military recruits, but not proven for everyone.",
+      "Knee shape and body weight did not predict it in a review of 18 studies."
+    ],
+    "prevent": [
+      "Keep your quads and hips strong.",
+      "Raise running, jumping and squatting in small steps.",
+      "Go only as deep as you can control, then add depth over weeks."
+    ],
+    "now": [
+      "Squat a little higher, or lean forward a bit more, until it feels fine.",
+      "Cut back stairs, hills and jumps for a while instead of stopping.",
+      "Stand up and move the knee during long sitting."
+    ],
+    "plan": "Strengthen the quads, the hips or both, 2 to 3 days a week for about 12 weeks. In a trial of 200 people, quad and hip exercises worked equally well, so begin with the one that hurts less.",
+    "exercises": [
+      {
+        "id": "clamshell",
+        "note": "Hips only, no load on the knee."
+      },
+      {
+        "id": "glute-bridge",
+        "note": "Easy on the kneecap."
+      },
+      {
+        "id": "leg-press",
+        "note": "Short range first, then deeper."
+      },
+      {
+        "id": "dumbbell-step-up",
+        "note": "Low step, slow lowering."
+      },
+      {
+        "id": "goblet-squat",
+        "note": "To a depth that feels fine."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "barbell-back-squat",
+        "to": "leg-press",
+        "why": "You can set the depth and the load precisely."
+      },
+      {
+        "from": "sissy-squat",
+        "to": "wall-sit",
+        "why": "A still hold at an angle you choose."
+      },
+      {
+        "from": "walking-lunge",
+        "to": "reverse-lunge",
+        "why": "Stepping back often feels better at the front of the knee."
+      },
+      {
+        "from": "jump-squat",
+        "to": "goblet-squat",
+        "why": "No landing."
+      }
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "A guide based on 65 trials names exercise plus education as the main treatment. The average gain is modest and some people need longer. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Neal BS, Lack SD, Bartholomew C, Morrissey D (2024). Best practice guide for patellofemoral pain based on synthesis of a systematic review, the patient voice and expert clinical reasoning. Br J Sports Med 58(24):1486-1495.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39401870/"
+      },
+      {
+        "citation": "Hansen R, Brushøj C, Rathleff MS, Magnusson SP, Henriksen M (2023). Quadriceps or hip exercises for patellofemoral pain? A randomised controlled equivalence trial. Br J Sports Med 57(20):1287-1294.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37137673/"
+      },
+      {
+        "citation": "Neal BS, Lack SD, Lankhorst NE, Raye A, et al. (2019). Risk factors for patellofemoral pain: a systematic review and meta-analysis. Br J Sports Med 53(5):270-281.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30242107/"
+      }
+    ]
+  },
+  {
+    "id": "kneecap-tendon",
+    "name": "Kneecap tendon pain",
+    "aliases": [
+      "jumper's knee",
+      "jumpers knee",
+      "patellar tendinopathy",
+      "patellar tendonitis",
+      "knee pain",
+      "pain below kneecap"
+    ],
+    "feels": "Pain at one small spot just below the kneecap when you jump, land, sprint or squat. Often called jumper's knee.",
+    "checkFirst": [
+      "A pop, and you can no longer straighten the knee: get urgent care.",
+      "The knee swelled up after an injury.",
+      "You are a growing teen with a painful bump below the knee. Ask a doctor which exercises fit."
+    ],
+    "causes": [
+      "A lot of jumping, or a quick rise in jumping and training volume.",
+      "Going back to hard sessions after a break.",
+      "Higher body weight was also linked to it, but the evidence is weak."
+    ],
+    "prevent": [
+      "Raise jumps and sprints in small steps, with easy days between.",
+      "Keep heavy, slow leg training in your week all year.",
+      "Do not count on training alone to prevent it. In 209 soccer players, slow lowering and stretching did not lower the injury risk."
+    ],
+    "now": [
+      "Cut back jumps and sprints first. Heavy, slow lifting is often fine.",
+      "Avoid full rest for weeks, because the leg gets weaker.",
+      "Check how the tendon feels the next morning and adjust."
+    ],
+    "plan": "Train slowly and get heavier over about 12 weeks, around 3 days a week. Add jumps last. Heavy, slow lifting is a good first choice, and no other program is clearly better.",
+    "exercises": [
+      {
+        "id": "leg-extension-hold",
+        "note": "A hold, for when movement hurts."
+      },
+      {
+        "id": "leg-press",
+        "note": "Slow reps, heavier over time."
+      },
+      {
+        "id": "split-squat-hold",
+        "note": "No machine needed."
+      },
+      {
+        "id": "hack-squat",
+        "note": "Slow and heavy, later on."
+      },
+      {
+        "id": "single-leg-decline-squat",
+        "note": "Loads this tendon the most."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "jump-squat",
+        "to": "leg-press",
+        "why": "Slow load instead of fast landings."
+      },
+      {
+        "from": "pogo-hops",
+        "to": "wall-sit",
+        "why": "A still hold instead of hops."
+      }
+    ],
+    "tendons": [
+      "patellar"
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "In 39 men, heavy slow training and slow decline squats both helped, and the gain lasted half a year. Cortisone injections helped at first and then faded. A 2026 review of 17 trials found no program clearly better than heavy slow training. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Kongsgaard M, Kovanen V, Aagaard P, Doessing S, et al. (2009). Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports 19(6):790-802.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19793213/"
+      },
+      {
+        "citation": "Liu Y, Li C, Yang F (2026). Comparative effectiveness of exercise interventions for patellar tendinopathy: a systematic review and network meta-analysis of randomized controlled trials. BMC Sports Sci Med Rehabil 18(1).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42192475/"
+      },
+      {
+        "citation": "Sprague AL, Smith AH, Knox P, Pohlig RT, Grävare Silbernagel K (2018). Modifiable risk factors for patellar tendinopathy in athletes: a systematic review and meta-analysis. Br J Sports Med 52(24):1575-1585.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30054341/"
+      },
+      {
+        "citation": "Fredberg U, Bolvig L, Andersen NT (2008). Prophylactic training in asymptomatic soccer players with ultrasonographic abnormalities in Achilles and patellar tendons: the Danish Super League Study. Am J Sports Med 36(3):451-60.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18079558/"
+      }
+    ]
+  },
+  {
+    "id": "shin",
+    "name": "Shin pain",
+    "aliases": [
+      "shin splints",
+      "medial tibial stress syndrome",
+      "shin pain"
+    ],
+    "feels": "A diffuse ache along the inner edge of the shin during or after running and jumping. Often called shin splints.",
+    "checkFirst": [
+      "Pain at one small spot on the bone, pain with hopping, or pain at rest or at night. This can be a stress fracture, so stop running and get checked.",
+      "Tight, swelling pain with numbness in the foot while you run.",
+      "A swollen, warm, painful calf: get urgent care, because it can be a blood clot."
+    ],
+    "causes": [
+      "A quick jump in running or jumping, or a switch to hard ground.",
+      "Being new to running.",
+      "A foot that rolls in more, and higher body weight, were linked to it in a review of studies."
+    ],
+    "prevent": [
+      "Raise running in small steps. In 5,205 runners, injuries were more common when one run was over 10% longer than the longest of the past 30 days.",
+      "Mix in days without impact.",
+      "Keep your calves strong."
+    ],
+    "now": [
+      "Cut running and jumping until walking and hopping are pain-free.",
+      "Bike, swim or lift in the meantime.",
+      "Come back with short runs and walking breaks."
+    ],
+    "plan": "Strengthen the calves and shins 2 to 3 days a week while you cut down on impact. Then bring running back slowly.",
+    "exercises": [
+      {
+        "id": "seated-calf-raise",
+        "note": "Slow reps, light to start."
+      },
+      {
+        "id": "standing-calf-raise",
+        "note": "The next step."
+      },
+      {
+        "id": "tibialis-raise",
+        "note": "Trains the front of the shin."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "pogo-hops",
+        "to": "seated-calf-raise",
+        "why": "Trains the calf without impact."
+      },
+      {
+        "from": "jump-squat",
+        "to": "leg-press",
+        "why": "Leg training without landing."
+      }
+    ],
+    "evidence": "anecdotal",
+    "evidenceNote": "We found risk-factor studies but no good trial showing that calf or shin exercises cure this. Cutting down on impact is standard advice. The running study was about injuries in general, not only the shin.",
+    "sources": [
+      {
+        "citation": "Hamstra-Wright KL, Bliven KC, Bay C (2015). Risk factors for medial tibial stress syndrome in physically active individuals such as runners and military personnel: a systematic review and meta-analysis. Br J Sports Med 49(6):362-9.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25185588/"
+      },
+      {
+        "citation": "Schuster Brandt Frandsen J, Hulme A, Parner ET, Møller M, et al. (2025). How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study. Br J Sports Med 59(17):1203-1210.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40623829/"
+      }
+    ]
+  },
+  {
+    "id": "achilles-pain",
+    "name": "Achilles pain",
+    "aliases": [
+      "achilles tendinopathy",
+      "achilles tendonitis",
+      "heel cord pain",
+      "ankle pain"
+    ],
+    "feels": "Pain and morning stiffness in the cord above the heel. It often eases as you warm up and comes back later.",
+    "checkFirst": [
+      "A sudden snap or a kick-like feeling in the calf, and you cannot push off: get urgent care.",
+      "A swollen, warm, painful calf: get urgent care, because it can be a blood clot.",
+      "It started while you were taking an antibiotic such as ciprofloxacin or ofloxacin. Call your doctor."
+    ],
+    "causes": [
+      "A quick rise in running, hills or jumping.",
+      "Weak calves.",
+      "An earlier tendon problem or broken bone in the leg.",
+      "Some antibiotics (quinolones). The evidence for each of these is limited."
+    ],
+    "prevent": [
+      "Keep your calves strong all year.",
+      "Raise running, hills and jumps in small steps.",
+      "Take extra time to warm up in cold weather."
+    ],
+    "now": [
+      "Cut back the runs and jumps that make it worse the next morning.",
+      "You may not need to stop fully. In one trial, people who kept running within pain limits did as well as those who rested.",
+      "A small heel lift in your shoe may feel better for a while."
+    ],
+    "plan": "Train the calf slowly and get heavier over 12 weeks. Heel drops and slow heavy calf raises worked equally well in a trial of 58 people. Add hops last.",
+    "exercises": [
+      {
+        "id": "calf-raise-hold",
+        "note": "A still start, when movement hurts."
+      },
+      {
+        "id": "seated-calf-raise",
+        "note": "Slow and heavy. Knees bent."
+      },
+      {
+        "id": "standing-calf-raise",
+        "note": "Slow and heavy. Knees straight."
+      },
+      {
+        "id": "eccentric-heel-drop",
+        "note": "The classic program."
+      },
+      {
+        "id": "pogo-hops",
+        "note": "Last step, before you go back to running hard."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "pogo-hops",
+        "to": "standing-calf-raise",
+        "why": "Slow load instead of fast hops."
+      },
+      {
+        "from": "jump-squat",
+        "to": "leg-press",
+        "why": "No jumping while it settles."
+      }
+    ],
+    "tendons": [
+      "achilles"
+    ],
+    "evidence": "moderate",
+    "evidenceNote": "Trials support training the calf with rising loads, and no single program is best. Pain is on the cord itself here. Pain right at the heel bone may need less stretch at the bottom, so ask a physiotherapist. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Beyer R, Kongsgaard M, Hougs Kjær B, Øhlenschlæger T, et al. (2015). Heavy Slow Resistance Versus Eccentric Training as Treatment for Achilles Tendinopathy: A Randomized Controlled Trial. Am J Sports Med 43(7):1704-11.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26018970/"
+      },
+      {
+        "citation": "Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J (2007). Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med 35(6):897-906.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17307888/"
+      },
+      {
+        "citation": "van der Vlist AC, Breda SJ, Oei EHG, Verhaar JAN, de Vos RJ (2019). Clinical risk factors for Achilles tendinopathy: a systematic review. Br J Sports Med 53(21):1352-1361.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30718234/"
+      }
+    ]
+  },
+  {
+    "id": "heel",
+    "name": "Pain under the heel",
+    "aliases": [
+      "plantar fasciitis",
+      "heel pain",
+      "plantar heel pain",
+      "foot pain",
+      "arch pain"
+    ],
+    "feels": "Sharp pain under the heel with the first steps in the morning or after sitting. Often called plantar fasciitis.",
+    "checkFirst": [
+      "Pain when you squeeze the heel bone from the sides, or pain at night. This can be a stress fracture.",
+      "Numbness, tingling or burning in the foot.",
+      "A sudden pop in the arch.",
+      "You have diabetes and a wound or loss of feeling in the foot."
+    ],
+    "causes": [
+      "More standing, walking or running than your feet are used to.",
+      "Higher body weight, which studies link to it.",
+      "Often there is no single clear cause."
+    ],
+    "prevent": [
+      "Raise walking and running in small steps.",
+      "Wear shoes that feel good on long days of standing.",
+      "Keep your calves and feet strong."
+    ],
+    "now": [
+      "Stretch the arch before your first steps: pull your toes toward the shin for a few seconds, several times.",
+      "Wear a cushioned shoe instead of walking barefoot on hard floors.",
+      "Taping the foot can ease the first steps for a while."
+    ],
+    "plan": "Do slow single-leg heel raises every second day, with a rolled towel under your toes, and add weight over time. Start with two legs if one is too hard.",
+    "exercises": [
+      {
+        "id": "seated-calf-raise",
+        "note": "An easier start."
+      },
+      {
+        "id": "standing-calf-raise",
+        "note": "Put a rolled towel under your toes, as in the trial."
+      },
+      {
+        "id": "calf-raise-hold",
+        "note": "A still option on sore days."
+      }
+    ],
+    "swaps": [
+      {
+        "from": "pogo-hops",
+        "to": "seated-calf-raise",
+        "why": "Trains the calf without impact."
+      },
+      {
+        "from": "jump-squat",
+        "to": "leg-press",
+        "why": "Leg training without landing."
+      }
+    ],
+    "evidence": "limited",
+    "evidenceNote": "In 48 people who all wore shoe inserts, heavy heel raises were better than stretching after 3 months, but equal after a year. A best-practice guide puts stretching, taping and advice first. The swaps are coaching experience.",
+    "sources": [
+      {
+        "citation": "Rathleff MS, Mølgaard CM, Fredberg U, Kaalund S, et al. (2015). High-load strength training improves outcome in patients with plantar fasciitis: A randomized controlled trial with 12-month follow-up. Scand J Med Sci Sports 25(3):e292-300.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25145882/"
+      },
+      {
+        "citation": "Morrissey D, Cotchett M, Said J'Bari A, Prior T, et al. (2021). Management of plantar heel pain: a best practice guide informed by a systematic review, expert clinical reasoning and patient values. Br J Sports Med 55(19):1106-1118.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33785535/"
+      },
+      {
+        "citation": "van Leeuwen KD, Rogers J, Winzenberg T, van Middelkoop M (2016). Higher body mass index is associated with plantar fasciopathy/'plantar fasciitis': systematic review and meta-analysis of various clinical and imaging risk factors. Br J Sports Med 50(16):972-81.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26644427/"
+      }
+    ]
+  }
+]

@@ -8,6 +8,7 @@ export const DATA = join(ROOT, 'data');
 export const PATHS = {
   muscles: join(DATA, 'muscles.json'),
   tendons: join(DATA, 'tendons.json'),
+  pains: join(DATA, 'pains.json'),
   exercises: join(DATA, 'exercises'),
   poses: join(DATA, 'poses'),
   anatomy: join(DATA, 'anatomy'),

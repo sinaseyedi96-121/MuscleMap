@@ -6,7 +6,8 @@ import { getExercise } from '../data/exercises';
 import { getMuscle } from '../data/muscles';
 import { photosFor, type ShownPhoto } from '../data/photos';
 import { useDocumentTitle, useReducedMotion } from '../lib/hooks';
-import { navigate } from '../lib/router';
+import { navigate, painHref } from '../lib/router';
+import { painsWithSwapFor } from '../data/pains';
 import { scrollToSection } from '../lib/scrollTo';
 import { ExerciseMuscleMap, RoleLegend } from '../components/BodyMaps';
 import { DetailDialog } from '../components/DetailView';
@@ -201,6 +202,17 @@ function ExerciseContent({ exercise, zoom, compare }: { exercise: Exercise; zoom
 
       <Section id="injury" title={en.exercise.injuryTitle} intro={en.exercise.injuryIntro}>
         <MistakeList exercise={exercise} />
+        <p className="pain-link">
+          {en.pain.hurts}{' '}
+          {painsWithSwapFor(exercise.id).map((p) => (
+            <a key={p.id} className="chip chip-link" href={painHref(p.id)}>
+              {p.name}
+            </a>
+          ))}
+          <a className="chip chip-link" href="#/pain">
+            {en.pain.guide}
+          </a>
+        </p>
         {cues.length > 0 && (
           <div className="cues">
             <h3 className="sub-title">{en.exercise.cuesTitle}</h3>

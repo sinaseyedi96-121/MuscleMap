@@ -22,7 +22,7 @@ const GUIDE_SOURCES = [
   { citation: 'Fredberg U, Bolvig L, Andersen NT (2008). Prophylactic training in asymptomatic soccer players with ultrasonographic abnormalities in Achilles and patellar tendons: the Danish Super League Study. Am J Sports Med 36(3):451-60.', url: 'https://pubmed.ncbi.nlm.nih.gov/18079558/' },
 ];
 
-function Sources({ list }: { list: readonly { citation: string; url?: string }[] }) {
+export function Sources({ list }: { list: readonly { citation: string; url?: string }[] }) {
   return (
     <ul className="tendon-sources">
       {list.map((s) => (
@@ -87,7 +87,7 @@ export function TendonPage({ id }: { id: string }) {
           <p>{tendon.evidenceNote}</p>
           {tendon.sources && <Sources list={tendon.sources} />}
         </More>
-        <p className="tendon-pain">{en.tendon.pain}</p>
+        <p className="tendon-pain">{en.tendon.pain} <a href="#/pain">{en.pain.guide}</a></p>
         <h2 className="section-title">{en.tendon.exercises}</h2>
         {TENDON_LOADS.map((kind) => {
           const list = tendon.exercises.filter((e) => e.kind === kind && getExercise(e.id));
@@ -130,7 +130,7 @@ export function TendonsPage() {
         ))}
       </ol>
       <p className="hint">{en.tendon.guideNote}</p>
-      <p className="tendon-pain">{en.tendon.pain}</p>
+      <p className="tendon-pain">{en.tendon.pain} <a href="#/pain">{en.pain.guide}</a></p>
       <section aria-labelledby="pick-title">
         <h2 id="pick-title" className="section-title">
           {en.tendon.pick}
