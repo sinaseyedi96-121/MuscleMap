@@ -112,10 +112,22 @@ export function poseAtPhase(k: Keyframes, phase: number): NormalizedPose {
   return poseAtProgress(k, smoothstep(t));
 }
 
-/** Pose at progress t in [0, 1] from start (0) to end (1). */
+/** Half-width of the stretch around the mid keyframe where its corner is rounded off. */
+const ROUND = 0.12;
+
+/**
+ * Pose at progress t in [0, 1] from start (0) to end (1). With a mid keyframe, the two halves would meet in a sharp
+ * corner (every joint changing speed and direction at once), so the stretch around it follows a curve instead.
+ */
 export function poseAtProgress(k: Keyframes, t: number): NormalizedPose {
   if (!k.mid) return interpolatePose(k.start, k.end, t);
-  return t < 0.5 ? interpolatePose(k.start, k.mid, t * 2) : interpolatePose(k.mid, k.end, (t - 0.5) * 2);
+  const { start, mid, end } = k;
+  const before = (u: number) => interpolatePose(start, mid, u * 2);
+  const after = (u: number) => interpolatePose(mid, end, (u - 0.5) * 2);
+  if (t <= 0.5 - ROUND) return before(t);
+  if (t >= 0.5 + ROUND) return after(t);
+  const u = (t - 0.5 + ROUND) / (2 * ROUND);
+  return interpolatePose(before(0.5 - ROUND + u * ROUND), after(0.5 + u * ROUND), u);
 }
 
 /** Frames sampled along the animation, for framing (bounds) that never clips any frame. */

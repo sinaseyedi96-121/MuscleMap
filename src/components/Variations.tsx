@@ -241,7 +241,7 @@ function VariationGroup({
               frames={frames}
               pose={loaded[i]}
               keyframes={keyframes[i]}
-              camera={cam.cam ?? loaded[i]?.camera ?? cam.camera}
+              camera={cam.control.cam ?? loaded[i]?.camera ?? cam.camera}
               hands={Boolean(cam.hands?.on)}
             />
           ))}

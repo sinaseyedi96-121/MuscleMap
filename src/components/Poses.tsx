@@ -7,10 +7,14 @@ import { useInView, usePageVisible, useReducedMotion, useSessionState } from '..
 import {
   clampPitch,
   defaultFocus,
+  easeTurn,
   fitAspect,
+  flingGoal,
+  follow,
   handBounds,
   hasPalms,
   loopPlan,
+  nextView,
   planAt,
   poseAtPhase,
   poseAtProgress,
@@ -21,6 +25,7 @@ import {
   segmentStarts,
   TEMPO_IDS,
   TEMPOS,
+  turnDuration,
   unionBounds,
   VIEW_CAMERAS,
   viewOf,
@@ -66,12 +71,42 @@ const cssAspect = (b: Bounds) => `${b.maxX - b.minX + 2 * PAD} / ${b.maxY - b.mi
 const MIN_ASPECT = 0.62;
 const MAX_ASPECT = 1.7;
 
+/** Angles (degrees to each side) and weights over which the frame is averaged. */
+const FRAME_SPREAD: readonly [number, number][] = [
+  [0, 4],
+  [8, 3],
+  [16, 2],
+  [24, 1],
+];
+
 /**
- * Union of the bounds of all poses in a camera, grown to the given aspect ratio (so the frame never changes shape).
+ * Bounds of all poses in a camera, averaged over the angles around it. The exact box changes size in sudden steps as
+ * hands, feet and equipment take turns at its edge; averaged, the figure keeps a steady size and place while it turns.
+ */
+function steadyBounds(list: NormalizedPose[], cam: Camera, hands: boolean): Bounds {
+  const sum: Bounds = { minX: 0, minY: 0, maxX: 0, maxY: 0 };
+  let total = 0;
+  for (const [off, weight] of FRAME_SPREAD) {
+    for (const yaw of off ? [cam.yaw - off, cam.yaw + off] : [cam.yaw]) {
+      const c = { yaw, pitch: cam.pitch };
+      // Marks count at every angle (they are only drawn at one), so the frame does not jump when they disappear.
+      const b = unionBounds(...list.map((p) => (hands ? handBounds(p, c) : poseBounds(p, c, true))));
+      sum.minX += b.minX * weight;
+      sum.minY += b.minY * weight;
+      sum.maxX += b.maxX * weight;
+      sum.maxY += b.maxY * weight;
+      total += weight;
+    }
+  }
+  return { minX: sum.minX / total, minY: sum.minY / total, maxX: sum.maxX / total, maxY: sum.maxY / total };
+}
+
+/**
+ * Frame around all poses in a camera, grown to the given aspect ratio (so the frame never changes shape).
  * `hands`: frame only the hands and wrists (the Hands close-up).
  */
 function frameFor(list: NormalizedPose[], cam: Camera, aspect?: number, hands = false): Bounds {
-  const b = unionBounds(...list.map((p) => (hands ? handBounds(p, cam) : poseBounds(p, cam))));
+  const b = steadyBounds(list, cam, hands);
   if (!aspect) return b;
   // The renderer pads the box by PAD on every side: grow the box so that the padded frame has this aspect.
   const w = b.maxX - b.minX;
@@ -90,70 +125,192 @@ function aspectFor(list: NormalizedPose[], cam: Camera): number {
 
 // ------------------------------------------------------------------------------------ camera state
 
-/**
- * Camera shared by a set of figures. `null` = each figure set's default camera. Moving to a preset view eases over
- * ~0.35 s (instantly with reduced motion); dragging sets it directly.
- */
-export function usePoseCamera(): [Camera | null, (to: Camera | null, from: Camera, fallback: Camera) => void, (c: Camera) => void] {
+/** How closely the figure follows a finger, and how long it takes to come to rest after a swipe (ms). */
+const FOLLOW_MS = 45;
+const FLING_MS = 260;
+
+export interface PoseCamera {
+  /** `null` = each figure set's default camera. */
+  cam: Camera | null;
+  /** Ease to a view (`null` = back to the default camera). */
+  glide: (to: Camera | null, from: Camera, fallback: Camera) => void;
+  /** Follow a camera that keeps moving (a drag), or run out to one (after a swipe). Yaw may run past 180°. */
+  chase: (goal: Camera, from: Camera, tauMs?: number) => void;
+  /** Stop where the figure is now. */
+  stop: () => void;
+  /** Where the figure is heading, or `null` when it is at rest. */
+  heading: () => Camera | null;
+}
+
+/** Camera shared by a set of figures. With reduced motion every change is instant. */
+export function usePoseCamera(): PoseCamera {
   const [cam, setCam] = useState<Camera | null>(null);
   const reduced = useReducedMotion();
   const raf = useRef(0);
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const goal = useRef<Camera | null>(null);
+  /** The camera of the running chase, unwrapped. */
+  const at = useRef<Camera | null>(null);
+  const tau = useRef(FOLLOW_MS);
+  const show = useCallback((c: Camera) => setCam({ yaw: wrapYaw(c.yaw), pitch: c.pitch }), []);
+  const stop = useCallback(() => {
+    cancelAnimationFrame(raf.current);
+    goal.current = null;
+    at.current = null;
+  }, []);
+  useEffect(() => stop, [stop]);
+
   const glide = useCallback(
     (to: Camera | null, from: Camera, fallback: Camera) => {
-      cancelAnimationFrame(raf.current);
+      stop();
       const target = to ?? fallback;
       if (reduced || sameCamera(from, target)) {
         setCam(to);
         return;
       }
+      goal.current = target;
       const t0 = performance.now();
+      const ms = turnDuration(from, target);
       const dy = wrapYaw(target.yaw - from.yaw);
       const dp = target.pitch - from.pitch;
       const step = (now: number) => {
-        const t = Math.min(1, (now - t0) / 350);
-        const e = t * t * (3 - 2 * t);
-        if (t < 1) {
-          setCam({ yaw: from.yaw + dy * e, pitch: from.pitch + dp * e });
-          raf.current = requestAnimationFrame(step);
-        } else setCam(to);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        if (t >= 1) {
+          goal.current = null;
+          setCam(to);
+          return;
+        }
+        const e = easeTurn(t);
+        show({ yaw: from.yaw + dy * e, pitch: from.pitch + dp * e });
+        raf.current = requestAnimationFrame(step);
       };
       raf.current = requestAnimationFrame(step);
     },
-    [reduced],
+    [reduced, show, stop],
   );
-  const set = useCallback((c: Camera) => {
-    cancelAnimationFrame(raf.current);
-    setCam(c);
-  }, []);
-  return [cam, glide, set];
+
+  const chase = useCallback(
+    (to: Camera, from: Camera, tauMs = FOLLOW_MS) => {
+      if (reduced) {
+        stop();
+        show(to);
+        return;
+      }
+      goal.current = to;
+      tau.current = tauMs;
+      if (at.current) return; // already running: it picks up the new goal
+      cancelAnimationFrame(raf.current);
+      // Start from the turn of `from` nearest the goal, since yaw is wrapped on screen but not here.
+      at.current = { yaw: to.yaw + wrapYaw(from.yaw - to.yaw), pitch: from.pitch };
+      let last = performance.now();
+      const step = (now: number) => {
+        const g = goal.current;
+        if (!g || !at.current) return;
+        const next = follow(at.current, g, now - last, tau.current);
+        last = Math.max(last, now);
+        if (Math.abs(g.yaw - next.yaw) < 0.1 && Math.abs(g.pitch - next.pitch) < 0.1) {
+          stop();
+          show(g);
+          return;
+        }
+        at.current = next;
+        show(next);
+        raf.current = requestAnimationFrame(step);
+      };
+      raf.current = requestAnimationFrame(step);
+    },
+    [reduced, show, stop],
+  );
+  const heading = useCallback(() => goal.current, []);
+  return useMemo(() => ({ cam, glide, chase, stop, heading }), [cam, glide, chase, stop, heading]);
 }
 
-/** Pointer drag / swipe and arrow keys turn the camera. Vertical swipes on touch screens still scroll the page. */
-function useOrbit(current: Camera, onChange: (c: Camera) => void, onReset: () => void) {
-  const drag = useRef<{ id: number; x: number; y: number; cam: Camera } | null>(null);
+/** Two quick taps in the same place. Drags, swipes and scrolls do not count. */
+function useDoubleTap(onDouble: () => void) {
+  const down = useRef<{ x: number; y: number; t: number } | null>(null);
+  const tap = useRef<{ x: number; y: number; t: number } | null>(null);
+  return {
+    down: (e: PointerEvent<HTMLElement>) => {
+      down.current = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
+      if (!e.isPrimary) tap.current = null;
+    },
+    up: (e: PointerEvent<HTMLElement>) => {
+      const d = down.current;
+      down.current = null;
+      if (!d || e.timeStamp - d.t > 350 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) {
+        tap.current = null;
+        return;
+      }
+      const before = tap.current;
+      if (before && d.t - before.t < 350 && Math.hypot(d.x - before.x, d.y - before.y) < 40) {
+        tap.current = null;
+        onDouble();
+      } else tap.current = { x: d.x, y: d.y, t: e.timeStamp };
+    },
+    cancel: () => {
+      down.current = null;
+      tap.current = null;
+    },
+  };
+}
+
+/**
+ * Pointer drag / swipe and arrow keys turn the camera; a double tap goes to the next view. Vertical swipes on touch
+ * screens still scroll the page.
+ */
+function useOrbit(current: Camera, control: PoseCamera, onReset: () => void, onNext: () => void) {
+  const drag = useRef<{ id: number; x: number; y: number; from: Camera; moved: boolean; trail: { t: number; cam: Camera }[] } | null>(null);
+  const taps = useDoubleTap(onNext);
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
-    if (e.button !== 0) return;
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, cam: current };
+    taps.down(e);
+    if (e.button !== 0 || !e.isPrimary) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: current, moved: false, trail: [] };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    const dx = e.clientX - d.x;
-    const dy = e.pointerType === 'mouse' || e.pointerType === 'pen' ? e.clientY - d.y : 0;
-    onChange({ yaw: wrapYaw(d.cam.yaw - dx * 0.6), pitch: clampPitch(d.cam.pitch + dy * 0.45) });
+    const free = e.pointerType === 'mouse' || e.pointerType === 'pen';
+    if (!d.moved) {
+      // A few pixels of slack, so a tap does not nudge the figure. The turn then starts from here, without a jump.
+      if (Math.hypot(e.clientX - d.x, free ? e.clientY - d.y : 0) < 4) return;
+      control.stop();
+      d.moved = true;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      d.from = current;
+    }
+    const cam = { yaw: d.from.yaw - (e.clientX - d.x) * 0.6, pitch: clampPitch(d.from.pitch + (free ? (e.clientY - d.y) * 0.45 : 0)) };
+    d.trail.push({ t: e.timeStamp, cam });
+    while (d.trail.length > 2 && e.timeStamp - d.trail[0].t > 90) d.trail.shift();
+    control.chase(cam, current);
   };
-  const end = (e: PointerEvent<HTMLElement>) => {
-    if (drag.current?.id === e.pointerId) drag.current = null;
+  const release = (e: PointerEvent<HTMLElement>, fling: boolean) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    const first = d.trail[0];
+    const last = d.trail[d.trail.length - 1];
+    if (!d.moved || !fling || !first || last.t - first.t < 8 || e.timeStamp - last.t > 60) return;
+    const dt = last.t - first.t;
+    const goal = flingGoal(last.cam, (last.cam.yaw - first.cam.yaw) / dt, (last.cam.pitch - first.cam.pitch) / dt);
+    if (Math.abs(goal.yaw - last.cam.yaw) + Math.abs(goal.pitch - last.cam.pitch) > 4) control.chase(goal, current, FLING_MS);
+  };
+  const onPointerUp = (e: PointerEvent<HTMLElement>) => {
+    release(e, true);
+    taps.up(e);
+  };
+  const onPointerCancel = (e: PointerEvent<HTMLElement>) => {
+    release(e, false);
+    taps.cancel();
   };
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     const k = e.key;
+    const g = control.heading() ?? current;
     let next: Camera | null = null;
-    if (k === 'ArrowLeft') next = { yaw: wrapYaw(current.yaw + 15), pitch: current.pitch };
-    else if (k === 'ArrowRight') next = { yaw: wrapYaw(current.yaw - 15), pitch: current.pitch };
-    else if (k === 'ArrowUp') next = { yaw: current.yaw, pitch: clampPitch(current.pitch + 10) };
-    else if (k === 'ArrowDown') next = { yaw: current.yaw, pitch: clampPitch(current.pitch - 10) };
+    if (k === 'ArrowLeft') next = { yaw: g.yaw + 15, pitch: g.pitch };
+    else if (k === 'ArrowRight') next = { yaw: g.yaw - 15, pitch: g.pitch };
+    else if (k === 'ArrowUp') next = { yaw: g.yaw, pitch: clampPitch(g.pitch + 10) };
+    else if (k === 'ArrowDown') next = { yaw: g.yaw, pitch: clampPitch(g.pitch - 10) };
     else if (k === 'Home') {
       e.preventDefault();
       onReset();
@@ -161,15 +318,15 @@ function useOrbit(current: Camera, onChange: (c: Camera) => void, onReset: () =>
     }
     if (next) {
       e.preventDefault();
-      onChange(next);
+      control.chase(next, current, 80);
     }
   };
-  return { onPointerDown, onPointerMove, onPointerUp: end, onPointerCancel: end, onKeyDown };
+  return { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onKeyDown };
 }
 
-const SWITCH_VIEWS: PoseView[] = ['front', 'side', 'top', 'three-quarter'];
+const SWITCH_VIEWS: PoseView[] = ['front', 'side', 'back', 'top', 'three-quarter'];
 
-/** Front / Side / Top / 3/4 buttons plus Reset. */
+/** Front / Side / Back / Top / 3/4 buttons plus Reset. */
 /** The Hands close-up toggle of a figure set: `on`, and the switch. Absent when the figures show no palms. */
 export interface HandsZoom {
   on: boolean;
@@ -227,9 +384,7 @@ export function ViewSwitcher({
  */
 function Turntable({
   defaultCam,
-  cam,
-  glide,
-  set,
+  control,
   label,
   small,
   className,
@@ -238,17 +393,16 @@ function Turntable({
 }: {
   hands?: HandsZoom;
   defaultCam: Camera;
-  cam: Camera | null;
-  glide: (to: Camera | null, from: Camera, fallback: Camera) => void;
-  set: (c: Camera) => void;
+  control: PoseCamera;
   label: string;
   small?: boolean;
   className?: string;
   children: ReactNode;
 }) {
+  const { cam, glide, heading } = control;
   const current = cam ?? defaultCam;
   const reset = () => glide(null, current, defaultCam);
-  const orbit = useOrbit(current, set, reset);
+  const orbit = useOrbit(current, control, reset, () => glide(VIEW_CAMERAS[nextView(heading() ?? current)], current, defaultCam));
   return (
     <>
       <div className={['pose-stage', className].filter(Boolean).join(' ')} tabIndex={0} role="group" aria-label={en.pose.stageLabel(label)} {...orbit}>
@@ -286,7 +440,12 @@ export function PoseFigure({
 
 /** One loop: move to the end, hold, move back, hold. A calm pace. */
 const LOOP_MS = 4800;
-const FRAME_MS = 1000 / 30;
+/**
+ * Least time between two drawings, a little under 1/60 s and 1/30 s: screens tick unevenly, and waiting for the full
+ * interval would skip a tick now and then, which shows as a stutter. The small variation cards run several at a time.
+ */
+const FRAME_MS = 1000 / 60 - 4;
+const CARD_FRAME_MS = 1000 / 30 - 4;
 
 /** Playback speeds offered for the exercise animation. */
 const SPEEDS = [1, 0.5, 0.25] as const;
@@ -318,7 +477,8 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
   const phase = useRef(0);
   const inView = useInView(boxRef, '80px');
   const visible = usePageVisible();
-  const [cam, glide, setCam] = usePoseCamera();
+  const control = usePoseCamera();
+  const { cam } = control;
 
   const plan = useMemo(() => loopPlan(anim?.phases ?? 'lift-first', TEMPOS[tempoId]), [anim?.phases, tempoId]);
   const [segIndex, setSegIndex] = useState(0);
@@ -399,7 +559,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
   return (
     <div className="pose-anim" ref={boxRef}>
-      <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={title} hands={hands}>
+      <Turntable defaultCam={defaultCam} control={control} label={title} hands={hands}>
         {showStatic ? (
           <div className="pose-static">
             <figure>
@@ -415,6 +575,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
           <div className="pose pose-live" ref={svgRef} style={{ aspectRatio: cssAspect(bounds) }} />
         )}
       </Turntable>
+      <p className="hint turn-hint">{en.pose.rotateHint}</p>
       <div className="fig-muscles">
         <Switch checked={showMuscles} onChange={setShowMuscles} label={en.pose.musclesSwitch} />
         {showMuscles && trained.length > 0 && <Switch checked={tendonsOn} onChange={setTendonsOn} label={en.pose.tendonsSwitch} />}
@@ -501,10 +662,7 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
                 </select>
               </label>
             )}
-            <span className="hint">
-              {en.pose.rotateHint}
-              {hands && ` ${en.pose.palmHint}`}
-            </span>
+            {hands && <span className="hint">{en.pose.palmHint}</span>}
           </div>
         </More>
       )}
@@ -527,7 +685,8 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
 
 function MistakeItem({ mistake, index, handsFirst }: { mistake: Mistake; index: number; handsFirst?: boolean }) {
   const [wrong, right] = poses.use([mistake.figureWrong, mistake.figureRight]);
-  const [cam, glide, setCam] = usePoseCamera();
+  const control = usePoseCamera();
+  const { cam } = control;
   const both = useMemo(() => [wrong, right].filter((p): p is NormalizedPose => !!p), [wrong, right]);
   // Both figures of a pair always share one camera: the wrong figure's view unless the user turns them.
   const defaultCam = both[0]?.camera ?? VIEW_CAMERAS.side;
@@ -576,7 +735,7 @@ function MistakeItem({ mistake, index, handsFirst }: { mistake: Mistake; index: 
         </span>
       </div>
       {both.length ? (
-        <Turntable defaultCam={defaultCam} cam={cam} glide={glide} set={setCam} label={mistake.title} small className="pair-stage" hands={hands}>
+        <Turntable defaultCam={defaultCam} control={control} label={mistake.title} small className="pair-stage" hands={hands}>
           {pair}
         </Turntable>
       ) : (
@@ -614,11 +773,12 @@ export function useVariationCamera(
   handsFirst = false,
 ) {
   const list = posesInGroup.filter((p): p is NormalizedPose => !!p);
-  const [cam, glide, setCam] = usePoseCamera();
+  const control = usePoseCamera();
+  const { cam } = control;
   const hands = useHandsZoom(allPoses, handsFirst);
   const defaultCam = list[0]?.camera ?? VIEW_CAMERAS.side;
   const camera = cam ?? defaultCam;
-  return { list, cam, glide, setCam, defaultCam, camera, hands };
+  return { list, control, defaultCam, camera, hands };
 }
 
 /** One variation's still pose figure, framed on its own in the shared camera. */
@@ -668,7 +828,7 @@ export function VariationAnimation({
     let raf = 0;
     let lastDraw = 0;
     const tick = (now: number) => {
-      if (now - lastDraw >= FRAME_MS) {
+      if (now - lastDraw >= CARD_FRAME_MS) {
         lastDraw = now;
         draw(now);
       }
@@ -692,11 +852,21 @@ export function VariationTurntable({
   label: string;
   children: ReactNode;
 }) {
-  // No drag here: the row itself scrolls sideways on phones. The buttons turn every figure of the row.
+  // No drag here: the row itself scrolls sideways on phones. The buttons and a double tap turn every figure of the row.
   // The wrapper is always there, so the cards are not rebuilt when the figures finish loading.
   const current = state.camera;
+  const { glide, heading } = state.control;
+  const taps = useDoubleTap(() => glide(VIEW_CAMERAS[nextView(heading() ?? current)], current, state.defaultCam));
+  const onFigure = (e: PointerEvent<HTMLElement>) => Boolean((e.target as Element).closest('.var-pose'));
   return (
-    <div className="var-stage" role="group" aria-label={label}>
+    <div
+      className="var-stage"
+      role="group"
+      aria-label={label}
+      onPointerDown={(e) => (onFigure(e) ? taps.down(e) : taps.cancel())}
+      onPointerUp={taps.up}
+      onPointerCancel={taps.cancel}
+    >
       {children}
       {state.list.length > 0 && (
       <ViewSwitcher
@@ -704,8 +874,8 @@ export function VariationTurntable({
         defaultCam={state.defaultCam}
         small
         hands={state.hands}
-        onPick={(v) => state.glide(VIEW_CAMERAS[v], current, state.defaultCam)}
-        onReset={() => state.glide(null, current, state.defaultCam)}
+        onPick={(v) => state.control.glide(VIEW_CAMERAS[v], current, state.defaultCam)}
+        onReset={() => state.control.glide(null, current, state.defaultCam)}
       />
       )}
     </div>

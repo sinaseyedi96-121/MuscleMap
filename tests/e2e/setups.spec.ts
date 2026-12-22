@@ -62,3 +62,32 @@ test('the app opens offline after a first visit', async ({ page, context }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Barbell curl' })).toBeVisible();
   await expect(page.locator('.pose-anim svg').first()).toBeVisible();
 });
+
+test('a double tap turns the figure to the next angle, a single tap does not', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-curl');
+  const anim = page.locator('.pose-anim');
+  const stage = anim.locator('.pose-stage');
+  await expect(anim.locator('.pose-live svg')).toBeVisible();
+  const pressed = (name: string) => expect(anim.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
+  await pressed('Show from the side');
+  await stage.click();
+  await page.waitForTimeout(600);
+  await pressed('Show from the side');
+  await stage.dblclick();
+  await pressed('Show from behind');
+  await page.waitForTimeout(400);
+  await stage.dblclick();
+  await pressed('Show from the front');
+});
+
+test('a double tap turns every variation figure of a row', async ({ page }) => {
+  await page.goto('./#/exercise/barbell-curl');
+  const row = page.locator('.var-stage').first();
+  await row.scrollIntoViewIfNeeded();
+  const on = () => row.locator('.view-btn[aria-pressed="true"]:not(.view-hands)').textContent({ timeout: 500 }).catch(() => null);
+  const figure = row.locator('.var-pose svg').first();
+  await expect(figure).toBeVisible();
+  const before = await on();
+  await row.locator('.var-pose').first().dblclick();
+  await expect.poll(async () => { const now = await on(); return now !== null && now !== before; }).toBe(true);
+});

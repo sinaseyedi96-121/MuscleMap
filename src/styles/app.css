@@ -1338,6 +1338,8 @@ svg.anat {
 .var-pose {
   grid-column: 1 / -1;
   max-height: 160px;
+  /* A double tap turns the figure instead of zooming the page. */
+  touch-action: manipulation;
 }
 .var-label {
   margin: 4px 0 0;

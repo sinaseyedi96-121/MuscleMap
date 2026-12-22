@@ -58,6 +58,9 @@
   align-items: center;
   gap: 4px;
 }
+.turn-hint {
+  margin: 8px 0 0;
+}
 .view-switch.is-small {
   justify-content: center;
   margin-top: 6px;

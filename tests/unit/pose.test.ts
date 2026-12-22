@@ -123,6 +123,20 @@ describe('pose figures', () => {
     }
   });
 
+  it('passes a mid keyframe without a sudden change of speed', () => {
+    const k = { start: load('pull-up/start'), mid: load('pull-up/mid'), end: load('pull-up/end') };
+    const at = (t: number) => poseAtProgress(k, t).joints.elbowR;
+    const h = 0.002;
+    let worst = 0;
+    for (let t = 0.3; t <= 0.7; t += h) {
+      const [a, b, c] = [at(t - h), at(t), at(t + h)];
+      const step = Math.hypot(...a.map((v, i) => c[i] - 2 * b[i] + v));
+      worst = Math.max(worst, step / h);
+    }
+    // Change of velocity (cm per unit of progress) within one tiny step: a corner would show up as a large jump.
+    expect(worst).toBeLessThan(3);
+  });
+
   it('frames barbells on the body: a 2 m bar does not shrink the figure', () => {
     const b = poseBounds(start, VIEW_CAMERAS.front);
     expect(b.maxX - b.minX).toBeLessThan(130);
