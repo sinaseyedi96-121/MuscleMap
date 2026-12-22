@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Holding too high, front knee not bent enough.",
+  "joints": {
+    "head": [0, 142.8, -31.4], "neck": [0, 124.9, -33.1], "thorax": [0, 101.9, -32.9], "lumbar": [0, 85, -34.5], "pelvis": [0, 70, -35],
+    "shoulderR": [-18.8, 119.9, -32], "elbowR": [-22.2, 87.1, -31.1], "wristR": [-24.9, 61.5, -27.7], "handR": [-25.6, 54.1, -26.8],
+    "hipR": [-9, 70, -35], "kneeR": [-11.5, 49.8, 4], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 119.9, -32], "elbowL": [22.2, 87.1, -31.1], "wristL": [24.9, 61.5, -27.7], "handL": [25.6, 54.1, -26.8],
+    "hipL": [9, 70, -35], "kneeL": [10.4, 29.7, -52.7], "ankleL": [10, 17.9, -94], "toeL": [10, 2.5, -82]
+  },
+  "palms": { "R": [9.9, -1, 0.1], "L": [-9.9, -1, 0.1] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

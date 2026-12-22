@@ -33,7 +33,7 @@ interface Opt {
   head?: number;
   rot?: number;
 }
-function lifter(o: Opt): Figure {
+export function lifter(o: Opt): Figure {
   return figure({ pelvis: o.pelvis ?? [0, 87, 0], pitch: o.pitch ?? 17 })
     .spine({ flex: o.flex ?? [0, 2, 1] })
     .head({ flex: o.head ?? -14 })
@@ -44,7 +44,7 @@ function lifter(o: Opt): Figure {
     // Rope grip: palms facing each other.
     .palm('both', 'neutral');
 }
-const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [...MACHINE, ...ROPE], marks });
+export const pose = (f: Figure, view: Pose['view'], note: string, marks?: Mark[]): Pose => f.pose(view, { note, props: [...MACHINE, ...ROPE], marks });
 
 const startF = lifter({ elbow: 125 });
 const endF = lifter({ elev: 166, elbow: 4 });

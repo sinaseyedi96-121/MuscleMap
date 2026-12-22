@@ -237,9 +237,11 @@ export const en = {
     rules: [
       { title: 'Go heavy', text: 'How heavy you lift matters most. In a review of 27 studies, tendons became stiffer with training, and more so with high loads.' },
       { title: 'Lift or hold, your choice', text: 'Lifting, lowering and holding all worked. Load mattered; the type of contraction did not make a clear difference.' },
+      { title: 'Heavy holds work, but no angle is magic', text: 'Holds at about 70% effort or more made the kneecap and Achilles tendons stiffer in small studies. At the knee, a well-bent joint worked and a slightly bent one did not. For the elbow, wrist and shoulder, nobody has tested which angle is best.' },
       { title: 'Give it time under load', text: 'One research group suggests 5 sets of 4 efforts at 85 to 90% of your maximum, each with about 3 seconds of high tension.' },
       { title: 'Think in months', text: 'Programs of 12 weeks or more tended to show larger changes. Muscles get stronger sooner, so add weight in small steps.' },
       { title: 'Springy work comes last', text: 'Jump training also makes tendons stiffer, but a hop can load the Achilles tendon many times more than a seated calf raise.' },
+      { title: 'Stiffer does not mean injury-proof', text: 'We found no trial showing that heavy holds alone prevent tendon injuries. In 209 professional soccer players, slow lowering plus stretching did not lower the injury risk, and it raised it in players whose kneecap tendons already looked abnormal on a scan.' },
     ],
     guideNote: 'A stiffer tendon passes force on better. It does not mean a stiff or tight muscle. Most of this research is on the Achilles and patellar tendons of healthy adults.',
     pain: 'Does a tendon hurt, or did it start hurting suddenly? This page is for training healthy tendons. See a doctor or physiotherapist.',

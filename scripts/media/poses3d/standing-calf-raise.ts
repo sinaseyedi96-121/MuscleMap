@@ -99,7 +99,7 @@ function machine(f: Figure): Prop[] {
   return props;
 }
 
-const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => {
+export const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => {
   const f = build(s);
   return f.pose(view, { note, props: machine(f), marks });
 };

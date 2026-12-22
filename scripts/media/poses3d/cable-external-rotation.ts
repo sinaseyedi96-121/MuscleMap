@@ -29,7 +29,7 @@ const tower = (x: number, z: number, pulley: V3): Prop[] => [
 ];
 
 /** Forearm level, turned `out`° from straight ahead (− = across the stomach). `gap` moves the elbow away from the side. */
-function elbowIn(out: number, o: { gap?: number; twist?: number } = {}, view: Pose['view'], note: string, camera?: { yaw: number; pitch: number }): Pose {
+export function elbowIn(out: number, o: { gap?: number; twist?: number } = {}, view: Pose['view'], note: string, camera?: { yaw: number; pitch: number }): Pose {
   const f = freeArm(stander(o.twist));
   const sh = f.j('shoulderR');
   const gap = o.gap ?? 5;
@@ -44,7 +44,7 @@ function elbowIn(out: number, o: { gap?: number; twist?: number } = {}, view: Po
 }
 
 /** Upper arm at shoulder height, 30° in front of straight out; `up` = forearm angle above level. */
-function raised(up: number, note: string): Pose {
+export function raised(up: number, note: string): Pose {
   const f = freeArm(stander());
   f.arm('R', { elev: 88, plane: 25, elbow: 90, rot: -up });
   const fore = norm3(sub3(f.j('wristR'), f.j('elbowR')));

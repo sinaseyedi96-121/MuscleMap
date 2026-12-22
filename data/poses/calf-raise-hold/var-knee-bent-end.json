@@ -1,0 +1,24 @@
+{
+  "view": "side",
+  "note": "Seated hold: heels level with the edge, knees bent about 90°.",
+  "joints": {
+    "head": [0, 130.8, -40.4], "neck": [0, 112.9, -42.1], "thorax": [0, 89.9, -41.9], "lumbar": [0, 73, -43.5], "pelvis": [0, 58, -44],
+    "shoulderR": [-18.8, 107.9, -41], "elbowR": [-43.2, 86.7, -34.2], "wristR": [-25, 87.5, -15.6], "handR": [-25, 86, -8.2],
+    "hipR": [-9, 58, -44], "kneeR": [-11.5, 61.5, -0.2], "ankleR": [-10, 18.5, 0.1], "toeR": [-12.7, 14.5, 19],
+    "shoulderL": [18.8, 107.9, -41], "elbowL": [43.2, 86.7, -34.2], "wristL": [25, 87.5, -15.6], "handL": [25, 86, -8.2],
+    "hipL": [9, 58, -44], "kneeL": [11.5, 61.5, -0.2], "ankleL": [10, 18.5, 0.1], "toeL": [12.7, 14.5, 19]
+  },
+  "palms": { "R": [10, 0, 0], "L": [-10, 0, 0] },
+  "props": [
+    { "type": "box", "at": [0, 0, 12], "size": [64, 12, 30] },
+    { "type": "pad", "from": [0, 46, -70], "to": [0, 46, -20], "thickness": 8, "width": 40 },
+    { "type": "frame", "from": [0, 42, -46], "to": [0, 0, -46], "width": 5 },
+    { "type": "frame", "from": [0, 0, -70], "to": [0, 0, 50], "width": 5 },
+    { "type": "frame", "from": [0, 0, 46], "to": [0, 64, 46], "width": 6 },
+    { "type": "pad", "from": [0, 75.1, -5.7], "to": [0, 73.8, -21.5], "thickness": 12, "width": 46 },
+    { "type": "frame", "from": [0, 80.5, -13.6], "to": [0, 64, 46], "width": 4 },
+    { "type": "frame", "from": [-25, 78.5, -15.6], "to": [-25, 89.5, -15.6], "width": 3.5 },
+    { "type": "frame", "from": [25, 78.5, -15.6], "to": [25, 89.5, -15.6], "width": 3.5 },
+    { "type": "plates", "at": [-30, 66, 40], "plates": "medium" }
+  ]
+}

@@ -42,7 +42,7 @@ interface Opt {
   pelvis?: V3;
   palm?: PalmDir;
 }
-function lifter(o: Opt): Figure {
+export function lifter(o: Opt): Figure {
   const f = figure({ pelvis: o.pelvis ?? [0, 92, -1], pitch: o.pitch ?? 9 })
     .spine({ flex: o.flex ?? [0, 0, -1] })
     .head({ flex: o.head ?? -8 })
@@ -62,7 +62,7 @@ function lifter(o: Opt): Figure {
   f.palm('both', o.palm ?? 'pronated');
   return f;
 }
-const pose = (f: Figure, view: Pose['view'], note: string, x: { marks?: Mark[]; handle?: Prop[]; camera?: { yaw: number; pitch: number } } = {}): Pose =>
+export const pose = (f: Figure, view: Pose['view'], note: string, x: { marks?: Mark[]; handle?: Prop[]; camera?: { yaw: number; pitch: number } } = {}): Pose =>
   f.pose(view, { note, props: [...MACHINE, ...(x.handle ?? BAR)], marks: x.marks, camera: x.camera });
 
 const startF = lifter({ elbow: 95 });

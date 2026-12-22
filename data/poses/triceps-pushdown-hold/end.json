@@ -1,0 +1,21 @@
+{
+  "view": "side",
+  "note": "Hold: bar pushed part of the way down, elbows bent about 75° at the sides.",
+  "joints": {
+    "head": [0, 164.3, 8.2], "neck": [0, 146.3, 7.2], "thorax": [0, 123.4, 5], "lumbar": [0, 106.8, 1.3], "pelvis": [0, 92, -1],
+    "shoulderR": [-18.8, 141.4, 5.8], "elbowR": [-19, 108.5, 4.2], "wristR": [-14, 100.2, 28.4], "handR": [-12.6, 97.9, 35.4],
+    "hipR": [-9, 92, -1], "kneeR": [-12.2, 49.1, 8.4], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 141.4, 5.8], "elbowL": [19, 108.5, 4.2], "wristL": [14, 100.2, 28.4], "handL": [12.6, 97.9, 35.4],
+    "hipL": [9, 92, -1], "kneeL": [12.2, 49.1, 8.4], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [-0.6, -9.5, -3.1], "L": [0.6, -9.5, -3.1] },
+  "props": [
+    { "type": "stack", "at": [0, 0, 52], "h": 60 },
+    { "type": "frame", "from": [-18, 0, 52], "to": [-18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [18, 0, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [-18, 215, 52], "to": [18, 215, 52], "width": 5 },
+    { "type": "frame", "from": [0, 205, 52], "to": [0, 205, 40], "width": 3 },
+    { "type": "bar", "at": { "mid": ["wristR", "handR", "wristL", "handL"] }, "length": 50 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR", "wristL", "handL"] }, "to": [0, 205, 40], "handle": "none" }
+  ]
+}

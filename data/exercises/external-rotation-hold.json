@@ -1,0 +1,96 @@
+{
+  "id": "external-rotation-hold",
+  "name": "External rotation hold",
+  "aliases": ["isometric external rotation", "rotator cuff hold", "rotator cuff isometric", "static external rotation"],
+  "family": "external-rotation",
+  "equipment": ["cable"],
+  "region": "shoulders",
+  "difficulty": 1,
+  "summary": "Hold a cable handle still with your elbow at your side and your forearm pointing ahead. The back of the rotator cuff stops the cable from turning your arm in.",
+  "steps": {
+    "beginner": [
+      "Set a cable at elbow height and stand side-on, with the working arm away from the machine.",
+      "Bend your elbow 90 degrees and hold a rolled towel between your elbow and your ribs.",
+      "Bring the handle in front of you until your forearm points straight ahead.",
+      "Hold still for 15 to 20 seconds. Keep breathing.",
+      "Return slowly, rest about 1 minute and do 3 or 4 holds per side, 2 or 3 days a week."
+    ],
+    "advanced": [
+      "Use a light weight. The cuff muscles are small, and a heavy cable makes the trunk and the big shoulder muscles take over.",
+      "We found no study of what holds do to these tendons, so do not expect a proven tendon effect."
+    ]
+  },
+  "muscles": {
+    "primary": ["infraspinatus", "teres-minor"],
+    "secondary": ["deltoid-posterior"],
+    "stabilizers": ["supraspinatus", "subscapularis", "deltoid-lateral", "trapezius-middle", "trapezius-lower", "rhomboids", "wrist-extensors"]
+  },
+  "variations": [
+    {
+      "id": "arm-at-side",
+      "label": "Arm at your side",
+      "group": "Arm position",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor"], "secondary": ["deltoid-posterior"] },
+      "explanation": "The simplest version: your elbow stays tucked in and only the cuff resists the cable.",
+      "evidence": "limited",
+      "evidenceNote": "One study of 20 healthy adults recorded the infraspinatus with fine wires during holds like this. That is muscle activity, not tendon change.",
+      "sources": [
+        {
+          "citation": "Whittaker RL, Alenabi T, Kim SY, Dickerson CR (2022). Regional electromyography of the infraspinatus and supraspinatus muscles during standing isometric external rotation exercises. Sports Health 14(5):725-732.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34657490/"
+        }
+      ],
+      "animation": { "start": "external-rotation-hold/start", "end": "external-rotation-hold/end" }
+    },
+    {
+      "id": "arm-raised",
+      "label": "Arm raised to the side",
+      "group": "Arm position",
+      "emphasis": { "primary": ["infraspinatus", "teres-minor"], "secondary": ["deltoid-posterior"] },
+      "shift": { "more": ["supraspinatus"], "less": [] },
+      "explanation": "Upper arm level with the shoulder, forearm pointing up. The top of the cuff works harder here. Use much less weight.",
+      "evidence": "limited",
+      "evidenceNote": "In the same 20 adults, supraspinatus activity was highest with the arm raised 90 degrees to the side. That is muscle activity, not tendon change.",
+      "sources": [
+        {
+          "citation": "Whittaker RL, Alenabi T, Kim SY, Dickerson CR (2022). Regional electromyography of the infraspinatus and supraspinatus muscles during standing isometric external rotation exercises. Sports Health 14(5):725-732.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34657490/"
+        }
+      ],
+      "animation": { "start": "external-rotation-hold/var-arm-raised-start", "end": "external-rotation-hold/var-arm-raised-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "elbow-leaving-side",
+      "title": "Elbow leaving your side",
+      "joint": "shoulder",
+      "whyRisky": "The deltoid takes over from the cuff.",
+      "fix": "Keep the towel in place. Use less weight if it falls.",
+      "figureWrong": "external-rotation-hold/elbow-leaving-side-wrong",
+      "figureRight": "external-rotation-hold/elbow-leaving-side-right",
+      "focus": ["elbowR"]
+    },
+    {
+      "id": "body-turning",
+      "title": "Turning your body to help",
+      "joint": "back",
+      "whyRisky": "Your trunk holds the weight instead of your shoulder.",
+      "fix": "Keep your chest facing ahead.",
+      "figureWrong": "external-rotation-hold/body-turning-wrong",
+      "figureRight": "external-rotation-hold/body-turning-right"
+    }
+  ],
+  "cues": {
+    "back": ["Chest faces ahead."],
+    "shoulders": ["Elbow at your side.", "Shoulder down, away from your ear."],
+    "knees": [],
+    "other": ["Straight wrist."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "external-rotation-hold/start", "end": "external-rotation-hold/end", "phases": "hold" },
+    "cover": { "pose": "external-rotation-hold/end", "view": "front" }
+  },
+  "detailRegion": "shoulder"
+}

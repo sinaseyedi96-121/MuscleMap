@@ -1,0 +1,109 @@
+{
+  "id": "biceps-curl-hold",
+  "name": "Biceps curl hold",
+  "aliases": ["isometric curl", "isometric biceps curl", "static curl", "dumbbell hold", "90 degree curl hold", "iso hold curl"],
+  "family": "biceps-curl",
+  "equipment": ["dumbbell"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Hold a heavy dumbbell still with your elbow bent about 90 degrees. It trains the elbow flexors without movement. Whether holds change the biceps tendon has not been tested.",
+  "steps": {
+    "beginner": [
+      "Stand tall with a dumbbell in each hand, palms facing up.",
+      "Curl the weights until your forearms are level with the floor.",
+      "Keep your elbows at your sides and hold for 15 to 20 seconds. Keep breathing.",
+      "Lower slowly before your arms start to drop.",
+      "Rest 1 to 2 minutes. Do 4 or 5 holds, 2 or 3 days a week."
+    ],
+    "advanced": [
+      "With a level forearm the weight has its longest lever at the elbow, so the hold is hardest here.",
+      "In 40 young adults, strength was similar from 75 to 105 degrees (Chen 2026). There is no single best angle for the tendon either: nobody has tested it.",
+      "The idea that heavy holds make tendons stiffer comes from the kneecap and Achilles tendons. The seconds and sets here are borrowed from those studies.",
+      "Build up in small steps, and do not hold a very heavy weight on a nearly straight arm with the palm up."
+    ]
+  },
+  "muscles": {
+    "primary": ["biceps-long-head", "biceps-short-head", "brachialis"],
+    "secondary": ["brachioradialis"],
+    "stabilizers": ["deltoid-anterior", "trapezius-upper", "wrist-flexors", "erector-spinae"]
+  },
+  "variations": [
+    {
+      "id": "palms-up",
+      "label": "Palms up",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
+      "explanation": "The biceps pulls best with the palms up.",
+      "evidence": "moderate",
+      "evidenceNote": "Forearm anatomy and EMG studies. In one study of holds in 40 adults, biceps activity was lower with the palms down. This is about the muscle, not the tendon. The study of filmed tendon tears is the reason to keep the elbow bent.",
+      "sources": [
+        {
+          "citation": "Chen Y, Shen P, Dong G, Zou M, et al. (2026). Effects of elbow angle and forearm rotation on elbow flexion torque and elbow-flexor surface electromyographic amplitudes. Front Physiol 17:1741384.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43053970/"
+        },
+        {
+          "citation": "Jukes C, Dirckx M, Bellringer S, Chaundy W, Phadnis J (2022). Challenging the mechanism of distal biceps tendon rupture using a video analysis study. Bone Jt Open 3(10):826-831.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36243942/"
+        }
+      ],
+      "animation": { "start": "biceps-curl-hold/start", "end": "biceps-curl-hold/end" }
+    },
+    {
+      "id": "thumbs-up",
+      "label": "Thumbs up",
+      "group": "Grip",
+      "emphasis": { "primary": ["biceps-long-head", "biceps-short-head", "brachialis"], "secondary": ["brachioradialis"] },
+      "explanation": "You can usually hold a little more this way, because the brachialis and brachioradialis have good leverage.",
+      "evidence": "limited",
+      "evidenceNote": "In 40 young adults, strength was highest with the thumbs up. We found no study of what this grip does to the tendon.",
+      "sources": [
+        {
+          "citation": "Chen Y, Shen P, Dong G, Zou M, et al. (2026). Effects of elbow angle and forearm rotation on elbow flexion torque and elbow-flexor surface electromyographic amplitudes. Front Physiol 17:1741384.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43053970/"
+        }
+      ],
+      "animation": { "start": "biceps-curl-hold/var-thumbs-up-start", "end": "biceps-curl-hold/var-thumbs-up-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "arms-sinking",
+      "title": "Letting the arms sink toward straight",
+      "joint": "elbow",
+      "whyRisky": "The biceps tendon then holds the weight in a stretched position. In a study of 57 filmed biceps tendon tears, most happened with a nearly straight arm and the palm up.",
+      "fix": "End the hold when your forearms drop below level.",
+      "figureWrong": "biceps-curl-hold/arms-sinking-wrong",
+      "figureRight": "biceps-curl-hold/arms-sinking-right"
+    },
+    {
+      "id": "leaning-back",
+      "title": "Leaning back",
+      "joint": "back",
+      "whyRisky": "Your lower back arches to balance the weight.",
+      "fix": "Stand against a wall or use less weight.",
+      "figureWrong": "biceps-curl-hold/leaning-back-wrong",
+      "figureRight": "biceps-curl-hold/leaning-back-right"
+    },
+    {
+      "id": "wrists-bending",
+      "title": "Letting the wrists bend back",
+      "joint": "wrist",
+      "whyRisky": "The weight pulls the hand down, so the forearm works harder than it needs to.",
+      "fix": "Keep your knuckles in line with your forearm.",
+      "figureWrong": "biceps-curl-hold/wrists-bending-wrong",
+      "figureRight": "biceps-curl-hold/wrists-bending-right"
+    }
+  ],
+  "cues": {
+    "back": ["Ribs down, no leaning."],
+    "shoulders": ["Elbows at your sides."],
+    "knees": [],
+    "other": ["Forearms level.", "Wrists straight."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "biceps-curl-hold/start", "end": "biceps-curl-hold/end", "phases": "hold" },
+    "cover": { "pose": "biceps-curl-hold/end", "view": "side" }
+  },
+  "detailRegion": "upper-arm"
+}

@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Start: long split stance, torso tall, a dumbbell in each hand.",
+  "joints": {
+    "head": [0, 152.8, -33.4], "neck": [0, 134.9, -35.1], "thorax": [0, 111.9, -34.9], "lumbar": [0, 95, -36.5], "pelvis": [0, 80, -37],
+    "shoulderR": [-18.8, 129.9, -34], "elbowR": [-22.2, 97.1, -33.1], "wristR": [-24.9, 71.5, -29.7], "handR": [-25.6, 64.1, -28.8],
+    "hipR": [-9, 80, -37], "kneeR": [-10.7, 49.7, -5.2], "ankleR": [-10, 7, 0], "toeR": [-12, 3, 19],
+    "shoulderL": [18.8, 129.9, -34], "elbowL": [22.2, 97.1, -33.1], "wristL": [24.9, 71.5, -29.7], "handL": [25.6, 64.1, -28.8],
+    "hipL": [9, 80, -37], "kneeL": [10, 41.3, -58], "ankleL": [10, 17.9, -94], "toeL": [10, 2.5, -82]
+  },
+  "palms": { "R": [9.9, -1, 0.1], "L": [-9.9, -1, 0.1] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [0, 0, 1] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [0, 0, 1] }
+  ]
+}

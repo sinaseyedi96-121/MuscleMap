@@ -1,0 +1,100 @@
+{
+  "id": "leg-extension-hold",
+  "name": "Leg extension hold",
+  "aliases": ["isometric leg extension", "leg extension isometric", "static leg extension", "patellar tendon hold", "quad hold"],
+  "family": "leg-extension",
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Lift the pad of a leg extension machine part of the way and hold it still. In small studies, heavy holds of the straightening muscles made the kneecap tendon stiffer over about 12 weeks.",
+  "steps": {
+    "beginner": [
+      "Line your knees up with the machine's pivot and set the pad just above your ankles.",
+      "Lift the pad with both legs until your knees are bent about 60 to 90 degrees.",
+      "Hold it still for 15 to 20 seconds. Keep breathing.",
+      "Lower the pad slowly. Rest 1 to 2 minutes.",
+      "Do 4 or 5 holds, 2 or 3 days a week."
+    ],
+    "advanced": [
+      "Tendons respond to high load. A hold you could keep for minutes is too light for this goal. As a rough guide, pick a weight you could hold about 10 seconds longer.",
+      "In 9 men, holds with the knee bent 100 degrees made the tendon tissue of the quads stiffer. Holds at 50 degrees did not (Kubo 2006).",
+      "Be patient. In one study of 8 people, the tendon changed clearly only in the third month, and the change faded within 2 months of stopping (Kubo 2010).",
+      "Holding is one option. A review of 27 studies found that load matters more than whether you lift, lower or hold."
+    ]
+  },
+  "muscles": { "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": [], "stabilizers": [] },
+  "variations": [
+    {
+      "id": "knee-90",
+      "label": "Knees bent about 90 degrees",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": [] },
+      "explanation": "The kneecap tendon is stretched more here. Many machines rest at this angle, so set the arm further back if you can.",
+      "evidence": "moderate",
+      "evidenceNote": "In 9 men, only holds with the knee well bent made the tendon tissue of the quads stiffer. Another study measured the most stretch in the kneecap tendon at 90 degrees. Small studies, and none shows one best angle.",
+      "sources": [
+        {
+          "citation": "Kubo K, Ohgo K, Takeishi R, Yoshinaga K, et al. (2006). Effects of isometric training at different knee angles on the muscle-tendon complex in vivo. Scand J Med Sci Sports 16(3):159-67.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16643193/"
+        },
+        {
+          "citation": "Pearson SJ, Mohammed ASA, Hussain SR (2017). Patellar tendon in vivo regional strain with varying knee angle. J Biomech 61:45-50.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28736078/"
+        }
+      ],
+      "animation": { "start": "leg-extension-hold/var-knee-90-start", "end": "leg-extension-hold/var-knee-90-end" }
+    },
+    {
+      "id": "knee-60",
+      "label": "Knees bent about 60 degrees",
+      "group": "Knee angle",
+      "emphasis": { "primary": ["rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius"], "secondary": [] },
+      "explanation": "Easier to set up, and close to where the quads are strongest.",
+      "evidence": "limited",
+      "evidenceNote": "In a 12-week study, holds and fast pushes at about 65 degrees both made the kneecap tendon stiffer. No study shows that this angle is better or worse than 90.",
+      "sources": [
+        {
+          "citation": "Massey GJ, Balshaw TG, Maden-Wilkinson TM, Tillin NA, Folland JP (2018). Tendinous tissue adaptation to explosive- vs. sustained-contraction strength training. Front Physiol 9:1170.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30233387/"
+        },
+        {
+          "citation": "Kubo K, Ikebukuro T, Yaeshima K, Yata H, et al. (2009). Effects of static and dynamic training on the stiffness and blood volume of tendon in vivo. J Appl Physiol 106(2):412-7.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19112156/"
+        }
+      ],
+      "animation": { "start": "leg-extension-hold/var-knee-60-start", "end": "leg-extension-hold/var-knee-60-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "nearly-straight",
+      "title": "Holding with nearly straight knees",
+      "joint": "knee",
+      "whyRisky": "The tendon tissue did not get stiffer in a study that held at a small knee bend.",
+      "fix": "Lower the pad until your knees are bent at least 60 degrees.",
+      "figureWrong": "leg-extension-hold/nearly-straight-wrong",
+      "figureRight": "leg-extension-hold/nearly-straight-right"
+    },
+    {
+      "id": "hips-lifting",
+      "title": "Lifting the hips off the seat",
+      "joint": "back",
+      "whyRisky": "The lower back arches and the quads do less.",
+      "fix": "Hold the handles, keep your hips down and use less weight.",
+      "figureWrong": "leg-extension-hold/hips-lifting-wrong",
+      "figureRight": "leg-extension-hold/hips-lifting-right"
+    }
+  ],
+  "cues": {
+    "back": ["Hips down on the seat."],
+    "shoulders": [],
+    "knees": ["Knees in line with the pivot."],
+    "other": ["Hold still, keep breathing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "leg-extension-hold/start", "end": "leg-extension-hold/end", "phases": "hold" },
+    "cover": { "pose": "leg-extension-hold/end", "view": "side" }
+  },
+  "detailRegion": "thigh-front"
+}

@@ -17,6 +17,9 @@ const GUIDE_SOURCES = [
   { citation: 'Mersmann F, Bohm S, Arampatzis A (2017). Imbalances in the development of muscle and tendon as risk factor for tendinopathies in youth athletes: a review of current evidence and concepts of prevention. Front Physiol 8:987.', url: 'https://pubmed.ncbi.nlm.nih.gov/29249987/' },
   { citation: 'Ramírez-delaCruz M, Bravo-Sánchez A, Esteban-García P, Jiménez F, et al. (2022). Effects of plyometric training on lower body muscle architecture, tendon structure, stiffness and physical performance: a systematic review and meta-analysis. Sports Med Open 8(1):40.', url: 'https://pubmed.ncbi.nlm.nih.gov/35312884/' },
   { citation: "Baxter JR, Corrigan P, Hullfish TJ, O'Rourke P, et al. (2021). Exercise progression to incrementally load the Achilles tendon. Med Sci Sports Exerc 53(1):124-130.", url: 'https://pubmed.ncbi.nlm.nih.gov/32658037/' },
+  { citation: 'Oranchuk DJ, Storey AG, Nelson AR, Cronin JB (2019). Isometric training and long-term adaptations: effects of muscle length, intensity, and intent: a systematic review. Scand J Med Sci Sports 29(4):484-503.', url: 'https://pubmed.ncbi.nlm.nih.gov/30580468/' },
+  { citation: 'Kubo K, Ohgo K, Takeishi R, Yoshinaga K, et al. (2006). Effects of isometric training at different knee angles on the muscle-tendon complex in vivo. Scand J Med Sci Sports 16(3):159-67.', url: 'https://pubmed.ncbi.nlm.nih.gov/16643193/' },
+  { citation: 'Fredberg U, Bolvig L, Andersen NT (2008). Prophylactic training in asymptomatic soccer players with ultrasonographic abnormalities in Achilles and patellar tendons: the Danish Super League Study. Am J Sports Med 36(3):451-60.', url: 'https://pubmed.ncbi.nlm.nih.gov/18079558/' },
 ];
 
 function Sources({ list }: { list: readonly { citation: string; url?: string }[] }) {

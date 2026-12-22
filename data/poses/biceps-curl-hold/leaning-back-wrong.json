@@ -1,0 +1,16 @@
+{
+  "view": "side",
+  "note": "Leaning back with the lower back arched to balance the weight.",
+  "joints": {
+    "head": [0, 160.4, -19.6], "neck": [0, 142.8, -15.6], "thorax": [0, 121.9, -6.1], "lumbar": [0, 105.8, -0.6], "pelvis": [0, 91.5, 4],
+    "shoulderR": [-18.8, 137.9, -14.4], "elbowR": [-19.9, 112, 6.1], "wristR": [-19.8, 127.4, 27], "handR": [-19.8, 131.9, 33],
+    "hipR": [-9, 91.5, 4], "kneeR": [-12.6, 48.3, 11.7], "ankleR": [-11, 7, 0], "toeR": [-13.7, 3, 18.9],
+    "shoulderL": [18.8, 137.9, -14.4], "elbowL": [19.9, 112, 6.1], "wristL": [19.8, 127.4, 27], "handL": [19.8, 131.9, 33],
+    "hipL": [9, 91.5, 4], "kneeL": [12.6, 48.3, 11.7], "ankleL": [11, 7, 0], "toeL": [13.7, 3, 18.9]
+  },
+  "palms": { "R": [0.3, 8, -5.9], "L": [-0.3, 8, -5.9] },
+  "props": [
+    { "type": "dumbbell", "at": { "mid": ["wristR", "handR"] }, "axis": [1, 0, 0] },
+    { "type": "dumbbell", "at": { "mid": ["wristL", "handL"] }, "axis": [1, 0, 0] }
+  ]
+}

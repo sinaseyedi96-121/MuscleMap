@@ -14,7 +14,7 @@ const sg = (s: 'R' | 'L') => (s === 'R' ? -1 : 1);
 
 type Arms = (f: Figure) => void;
 
-function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]; pelvis?: V3; head?: number } = {}): Figure {
+export function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]; pelvis?: V3; head?: number } = {}): Figure {
   const f = figure({ pelvis: o.pelvis ?? [0, 92.8, 0], pitch: o.pitch ?? 1 })
     .spine({ flex: o.flex ?? [0, 1, 1] })
     .head({ flex: o.head ?? -4 })
@@ -27,11 +27,11 @@ function lifter(arms: Arms, o: { pitch?: number; flex?: [number, number, number]
 }
 
 /** Arms hanging, wrists `out` cm from the middle and `fwd` cm in front of the hips. */
-const hang = (out = 26, fwd = 4): Arms => (f) => {
+export const hang = (out = 26, fwd = 4): Arms => (f) => {
   for (const s of sides) f.armTo(s, [sg(s) * out, 85, fwd], { pole: [sg(s) * 0.2, 0.2, -1] });
 };
 /** Upper arm `elev` forward, elbow bent `elbow`. */
-const curl = (elev: number, elbow: number, plane = 82): Arms => (f) => {
+export const curl = (elev: number, elbow: number, plane = 82): Arms => (f) => {
   f.arm('both', { elev, plane, elbow });
 };
 
@@ -40,10 +40,10 @@ function handle(f: Figure, s: 'R' | 'L', pref: V3): V3 {
   const fore = norm3(sub3(f.j(`hand${s}`), f.j(`elbow${s}`)));
   return norm3(reject3(pref, fore));
 }
-const dumbbells = (f: Figure, pref: V3 = [1, 0, 0]): Prop[] =>
+export const dumbbells = (f: Figure, pref: V3 = [1, 0, 0]): Prop[] =>
   sides.map((s) => ({ type: 'dumbbell', at: { mid: [`wrist${s}`, `hand${s}`] }, axis: handle(f, s, pref) }) as Prop);
 
-const pose = (f: Figure, view: Pose['view'], note: string, x: { marks?: Mark[]; props?: Prop[]; pref?: V3 } = {}): Pose =>
+export const pose = (f: Figure, view: Pose['view'], note: string, x: { marks?: Mark[]; props?: Prop[]; pref?: V3 } = {}): Pose =>
   f.pose(view, { note, props: [...(x.props ?? []), ...dumbbells(f, x.pref)], marks: x.marks });
 
 const startF = lifter(hang());

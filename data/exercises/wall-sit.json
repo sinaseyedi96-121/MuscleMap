@@ -63,11 +63,15 @@
       },
       "explanation": "Knees bent about 90 degrees: the hardest two-leg version.",
       "evidence": "limited",
-      "evidenceNote": "In 9 men, 12 weeks of holds with the knee bent 100 degrees made the tendon at the knee stiffer; holds at 50 degrees did not. That study used a leg-extension machine, not a wall sit.",
+      "evidenceNote": "In 9 men, 12 weeks of one-leg holds with the knee bent 100 degrees made the tendon tissue of the quads stiffer; holds at 50 degrees did not. In 8 people who trained with two-leg pushing holds, the kneecap tendon itself did not change. Neither study used a wall sit.",
       "sources": [
         {
           "citation": "Kubo K, Ohgo K, Takeishi R, Yoshinaga K, et al. (2006). Effects of isometric training at different knee angles on the muscle-tendon complex in vivo. Scand J Med Sci Sports 16(3):159-67.",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16643193/"
+        },
+        {
+          "citation": "Kubo K, Yata H, Kanehisa H, Fukunaga T (2006). Effects of isometric squat training on the tendon stiffness and jump performance. Eur J Appl Physiol 96(3):305-14.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16328192/"
         }
       ],
       "animation": {

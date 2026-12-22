@@ -1,0 +1,106 @@
+{
+  "id": "split-squat-hold",
+  "name": "Split squat hold",
+  "aliases": ["isometric split squat", "iso lunge hold", "static lunge", "isometric lunge", "split squat isometric"],
+  "family": "single-leg",
+  "equipment": ["dumbbell", "bodyweight"],
+  "region": "legs",
+  "difficulty": 2,
+  "summary": "Lower into a split squat and hold the bottom position still. Most of your weight is on one leg, so the quads and the tendons at the knee work hard without a machine.",
+  "steps": {
+    "beginner": [
+      "Take a long step forward and stay tall, with your feet hip-width apart.",
+      "Lower straight down until your front knee is bent about 90 degrees and your back knee is just above the floor.",
+      "Hold still for 15 to 20 seconds. Keep breathing.",
+      "Push through your front foot to stand up.",
+      "Do 3 or 4 holds per side, 2 or 3 days a week. Hold dumbbells when it feels easy."
+    ],
+    "advanced": [
+      "In 34 handball players aged 12 to 14, a program of heavy, slow knee exercises went with less kneecap-tendon pain over a season (Mersmann 2021). It was not this exercise, and the tendon itself did not get stiffer.",
+      "Body weight is a start. To train the tendon you need a load you can hold for only about 30 seconds.",
+      "Hold a rail if balance stops you before your legs do."
+    ]
+  },
+  "muscles": {
+    "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+    "secondary": ["adductor-magnus", "rectus-femoris"],
+    "stabilizers": [
+      "gluteus-medius",
+      "gluteus-minimus",
+      "biceps-femoris-long-head",
+      "semitendinosus",
+      "semimembranosus",
+      "soleus",
+      "erector-spinae",
+      "wrist-flexors"
+    ]
+  },
+  "variations": [
+    {
+      "id": "upright",
+      "label": "Torso upright",
+      "group": "Torso",
+      "emphasis": {
+        "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+        "secondary": ["adductor-magnus", "rectus-femoris"]
+      },
+      "explanation": "Tall torso, front knee over the toes: the knee and its tendons take more of the load.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup. A study of 34 young handball players used slow, heavy knee exercises, not this hold.",
+      "sources": [
+        {
+          "citation": "Mersmann F, Laube G, Marzilger R, Bohm S, et al. (2021). A functional high-load exercise intervention for the patellar tendon reduces tendon pain prevalence during a competitive season in adolescent handball players. Front Physiol 12:626225.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33776790/"
+        }
+      ],
+      "animation": { "start": "split-squat-hold/start", "end": "split-squat-hold/end" }
+    },
+    {
+      "id": "leaning-forward",
+      "label": "Leaning forward",
+      "group": "Torso",
+      "emphasis": {
+        "primary": ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus"],
+        "secondary": ["adductor-magnus", "rectus-femoris"]
+      },
+      "shift": { "more": ["gluteus-maximus"], "less": [] },
+      "explanation": "Lean your chest over your front thigh: the hip takes more of the load and the knee a little less.",
+      "evidence": "limited",
+      "evidenceNote": "Follows from the mechanics of the setup. We found no study that compared these holds.",
+      "animation": { "start": "split-squat-hold/var-leaning-forward-start", "end": "split-squat-hold/var-leaning-forward-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "knee-caving",
+      "title": "Front knee falling inward",
+      "joint": "knee",
+      "whyRisky": "The knee moves out of line with the foot, so the hold gets less stable.",
+      "fix": "Point your knee over your second toe.",
+      "figureWrong": "split-squat-hold/knee-caving-wrong",
+      "figureRight": "split-squat-hold/knee-caving-right",
+      "focus": ["kneeR"]
+    },
+    {
+      "id": "too-high",
+      "title": "Holding too high",
+      "joint": "knee",
+      "whyRisky": "A small knee bend is easier and loads the tendon less.",
+      "fix": "Sink until the front knee is bent about 90 degrees, as far as feels comfortable.",
+      "figureWrong": "split-squat-hold/too-high-wrong",
+      "figureRight": "split-squat-hold/too-high-right"
+    }
+  ],
+  "cues": {
+    "back": ["Tall torso."],
+    "shoulders": [],
+    "knees": ["Front knee over the second toe."],
+    "other": ["Most weight on the front foot.", "Keep breathing."]
+  },
+  "media": {
+    "photos": [],
+    "animation": { "start": "split-squat-hold/start", "end": "split-squat-hold/end", "phases": "hold" },
+    "cover": { "pose": "split-squat-hold/end", "view": "side" }
+  },
+  "detailRegion": "thigh-front"
+}

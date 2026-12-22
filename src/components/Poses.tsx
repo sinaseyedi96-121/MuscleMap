@@ -446,6 +446,12 @@ const LOOP_MS = 4800;
  */
 const FRAME_MS = 1000 / 60 - 4;
 const CARD_FRAME_MS = 1000 / 30 - 4;
+/** Runs a drawing and returns the least wait until the next: slow devices draw less often, so taps and scrolling stay quick. */
+function paced(draw: () => void, frameMs: number): number {
+  const t0 = performance.now();
+  draw();
+  return Math.min(100, Math.max(frameMs, (performance.now() - t0) * 3));
+}
 
 /** Playback speeds offered for the exercise animation. */
 const SPEEDS = [1, 0.5, 0.25] as const;
@@ -517,12 +523,13 @@ export function PoseAnimation({ exercise }: { exercise: Exercise }) {
     let raf = 0;
     let last = performance.now();
     let lastDraw = 0;
+    let wait = FRAME_MS;
     const tick = (now: number) => {
       phase.current = (phase.current + ((now - last) / 1000) * (speed / live.current.plan.total)) % 1;
       last = now;
-      if (now - lastDraw >= FRAME_MS) {
+      if (now - lastDraw >= wait) {
         lastDraw = now;
-        draw();
+        wait = paced(draw, FRAME_MS);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -827,10 +834,11 @@ export function VariationAnimation({
     if (!inView || !visible) return;
     let raf = 0;
     let lastDraw = 0;
+    let wait = CARD_FRAME_MS;
     const tick = (now: number) => {
-      if (now - lastDraw >= CARD_FRAME_MS) {
+      if (now - lastDraw >= wait) {
         lastDraw = now;
-        draw(now);
+        wait = paced(() => draw(now), CARD_FRAME_MS);
       }
       raf = requestAnimationFrame(tick);
     };

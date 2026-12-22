@@ -68,7 +68,7 @@ function bottom(s: Setup): Figure {
 }
 
 const DBS = (['R', 'L'] as const).map((sd) => ({ type: 'dumbbell', at: { mid: [`wrist${sd}`, `hand${sd}`] }, axis: [0, 0, 1] }) as Prop);
-const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => (s.hip === 'bottom' ? bottom(s) : build(s, s.hip)).pose(view, { note, props: DBS, marks });
+export const pose = (s: Setup, view: Pose['view'], note: string, marks?: Mark[]): Pose => (s.hip === 'bottom' ? bottom(s) : build(s, s.hip)).pose(view, { note, props: DBS, marks });
 
 const LAND = { toe: [2.5, -82] as [number, number], footDeg: 52 };
 const START: Setup = { hip: [93.3, 0], pitch: 1, back: 'beside' };

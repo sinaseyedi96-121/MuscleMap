@@ -1,0 +1,78 @@
+{
+  "id": "triceps-pushdown-hold",
+  "name": "Triceps pushdown hold",
+  "aliases": ["isometric triceps hold", "isometric pushdown", "static pushdown", "triceps isometric"],
+  "family": "triceps-extension",
+  "equipment": ["cable"],
+  "region": "arms",
+  "difficulty": 1,
+  "summary": "Push a cable bar part of the way down and hold it still. It gives the triceps and its tendon steady tension without bending the elbow deeply.",
+  "steps": {
+    "beginner": [
+      "Stand facing a high cable and hold the bar with your elbows at your sides.",
+      "Push down until your elbows are bent about 60 to 90 degrees.",
+      "Hold still for 15 to 20 seconds. Keep breathing.",
+      "Let the bar rise slowly. Rest 1 to 2 minutes.",
+      "Do 4 or 5 holds, 2 or 3 days a week."
+    ],
+    "advanced": [
+      "All three heads share one tendon at the point of the elbow, so any triceps hold loads it.",
+      "We found no study that measured this tendon after training. The plan is borrowed from the kneecap and Achilles tendons, and the angle is simply practical."
+    ]
+  },
+  "muscles": {
+    "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"],
+    "secondary": [],
+    "stabilizers": ["latissimus-dorsi", "deltoid-posterior", "rectus-abdominis", "wrist-flexors", "wrist-extensors"]
+  },
+  "variations": [
+    {
+      "id": "arms-down",
+      "label": "Arms at your sides",
+      "group": "Arm position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "explanation": "Upper arms at your sides. The easiest version to set up.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: every head of the triceps straightens the elbow. This says nothing about tendon change.",
+      "animation": { "start": "triceps-pushdown-hold/start", "end": "triceps-pushdown-hold/end" }
+    },
+    {
+      "id": "arms-overhead",
+      "label": "Arms overhead",
+      "group": "Arm position",
+      "emphasis": { "primary": ["triceps-lateral-head", "triceps-medial-head", "triceps-long-head"], "secondary": [] },
+      "shift": { "more": ["triceps-long-head"], "less": [] },
+      "explanation": "Face away from the cable and hold with your arms overhead. The long head crosses the shoulder, so it works in a stretched position.",
+      "evidence": "limited",
+      "evidenceNote": "The stretch is basic anatomy. We found no study of holds in this position.",
+      "animation": { "start": "triceps-pushdown-hold/var-arms-overhead-start", "end": "triceps-pushdown-hold/var-arms-overhead-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "leaning-on-bar",
+      "title": "Leaning your body onto the bar",
+      "joint": "shoulder",
+      "whyRisky": "Your body weight pushes the bar, so the triceps does less.",
+      "fix": "Stand tall and use less weight.",
+      "figureWrong": "triceps-pushdown-hold/leaning-on-bar-wrong",
+      "figureRight": "triceps-pushdown-hold/leaning-on-bar-right"
+    },
+    {
+      "id": "elbows-drifting",
+      "title": "Elbows drifting forward",
+      "joint": "elbow",
+      "whyRisky": "The angle changes and the shoulders help.",
+      "fix": "Keep your elbows pinned to your sides.",
+      "figureWrong": "triceps-pushdown-hold/elbows-drifting-wrong",
+      "figureRight": "triceps-pushdown-hold/elbows-drifting-right"
+    }
+  ],
+  "cues": { "back": ["Stand tall, abs braced."], "shoulders": ["Shoulders down."], "knees": [], "other": ["Elbows pinned to your sides."] },
+  "media": {
+    "photos": [],
+    "animation": { "start": "triceps-pushdown-hold/start", "end": "triceps-pushdown-hold/end", "phases": "hold" },
+    "cover": { "pose": "triceps-pushdown-hold/end", "view": "side" }
+  },
+  "detailRegion": "upper-arm"
+}

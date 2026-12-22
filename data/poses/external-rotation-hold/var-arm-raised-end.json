@@ -1,0 +1,19 @@
+{
+  "view": "side",
+  "camera": { "yaw": 118, "pitch": 14 },
+  "note": "Arm raised, hold: upper arm at shoulder height, forearm pointing up.",
+  "joints": {
+    "head": [0, 165.4, 4.4], "neck": [0, 147.5, 2.8], "thorax": [0, 124.5, 2.2], "lumbar": [0, 107.6, 0.2], "pelvis": [0, 92.6, -0.5],
+    "shoulderR": [-18.8, 142.4, 3.7], "elbowR": [-48.7, 140.9, 17.6], "wristR": [-52.7, 165.9, 11.7], "handR": [-53.8, 173.1, 10],
+    "hipR": [-9, 92.6, -0.5], "kneeR": [-12.4, 49.4, 7.1], "ankleR": [-12, 7, 0], "toeR": [-14.7, 3, 18.9],
+    "shoulderL": [18.8, 142.4, 3.7], "elbowL": [23.9, 109.9, 1.9], "wristL": [27.9, 84.3, 4.2], "handL": [29, 76.9, 4.8],
+    "hipL": [9, 92.6, -0.5], "kneeL": [12.4, 49.4, 7.1], "ankleL": [12, 7, 0], "toeL": [14.7, 3, 18.9]
+  },
+  "palms": { "R": [3.9, 2.7, 8.8], "L": [-9.9, -1.5, 0.1] },
+  "props": [
+    { "type": "frame", "from": [-48.7, 0, 100], "to": [-48.7, 212, 100], "width": 7 },
+    { "type": "box", "at": [-48.7, 0, 100], "size": [30, 3, 30] },
+    { "type": "frame", "from": [-48.7, 118, 100], "to": [-48.7, 118, 92], "width": 3 },
+    { "type": "cable", "from": { "mid": ["wristR", "handR"] }, "to": [-48.7, 118, 92], "handle": "single" }
+  ]
+}

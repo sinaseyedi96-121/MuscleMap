@@ -1,0 +1,95 @@
+{
+  "id": "calf-raise-hold",
+  "name": "Heavy calf raise hold",
+  "aliases": ["isometric calf raise", "calf isometric hold", "static calf raise", "achilles hold", "isometric heel raise"],
+  "family": "calf-raise",
+  "equipment": ["machine"],
+  "region": "legs",
+  "difficulty": 1,
+  "summary": "Stand on the edge of a platform with a heavy load and hold your heels level. Hard calf holds made the Achilles tendon stiffer in several small studies.",
+  "steps": {
+    "beginner": [
+      "Stand under the pads with the balls of your feet on the edge and your knees straight but soft.",
+      "Rise up, then lower until your heels are level with the edge.",
+      "Hold still for 15 to 20 seconds. Keep breathing.",
+      "Rise slightly, then step off with control. Rest 1 to 2 minutes.",
+      "Do 4 or 5 holds, 2 or 3 days a week."
+    ],
+    "advanced": [
+      "In 11 adults, 14 weeks of hard calf work made the Achilles tendon stiffer. The same amount of work at a low load did not (Arampatzis 2007).",
+      "There is no single best hold time. In one study, repeated 3-second holds changed the Achilles more than 12-second holds (Bohm 2014).",
+      "The studies used pushes against a fixed device. We found no study of holds on a gym calf machine.",
+      "Body weight on two feet is too light for most people. Add load or use one leg."
+    ]
+  },
+  "muscles": {
+    "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"],
+    "secondary": [],
+    "stabilizers": ["erector-spinae", "rectus-abdominis"]
+  },
+  "variations": [
+    {
+      "id": "knee-straight",
+      "label": "Knees straight",
+      "group": "Knee",
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
+      "explanation": "Both calf muscles pull on the tendon. Start here.",
+      "evidence": "moderate",
+      "evidenceNote": "In a 12-week trial, men with a painful Achilles tendon who trained at about 90% effort ended up with a stiffer, thicker tendon. An earlier study of 11 adults also found that only the high load worked. Small studies.",
+      "sources": [
+        {
+          "citation": "Radovanović G, Bohm S, Peper KK, Arampatzis A, Legerlotz K (2022). Evidence-based high-loading tendon exercise for 12 weeks leads to increased tendon stiffness and cross-sectional area in Achilles tendinopathy: a controlled clinical trial. Sports Med Open 8(1):149.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36538166/"
+        },
+        {
+          "citation": "Arampatzis A, Karamanidis K, Albracht K (2007). Adaptational responses of the human Achilles tendon by modulation of the applied cyclic strain magnitude. J Exp Biol 210(Pt 15):2743-53.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17644689/"
+        },
+        {
+          "citation": "Bohm S, Mersmann F, Tettke M, Kraft M, Arampatzis A (2014). Human Achilles tendon plasticity in response to cyclic strain: effect of rate and duration. J Exp Biol 217(Pt 22):4010-7.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25267851/"
+        }
+      ],
+      "animation": { "start": "calf-raise-hold/start", "end": "calf-raise-hold/end" }
+    },
+    {
+      "id": "knee-bent",
+      "label": "Knees bent (seated)",
+      "group": "Knee",
+      "emphasis": { "primary": ["gastrocnemius-medial", "gastrocnemius-lateral", "soleus"], "secondary": [] },
+      "shift": { "more": ["soleus"], "less": ["gastrocnemius-medial", "gastrocnemius-lateral"] },
+      "explanation": "The gastrocnemius goes slack, so the soleus holds more of the load.",
+      "evidence": "strong",
+      "evidenceNote": "Basic anatomy: the gastrocnemius crosses the knee. We found no study of which version changes the tendon more.",
+      "animation": { "start": "calf-raise-hold/var-knee-bent-start", "end": "calf-raise-hold/var-knee-bent-end" }
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "holding-at-top",
+      "title": "Holding at the very top",
+      "joint": "knee",
+      "whyRisky": "The calf is short and weaker there, so you can hold less weight.",
+      "fix": "Lower until your heels are level with the edge.",
+      "figureWrong": "calf-raise-hold/holding-at-top-wrong",
+      "figureRight": "calf-raise-hold/holding-at-top-right",
+      "focus": ["ankleR", "ankleL"]
+    },
+    {
+      "id": "knees-bending",
+      "title": "Bending the knees as you tire",
+      "joint": "knee",
+      "whyRisky": "The gastrocnemius goes slack and your thighs take over.",
+      "fix": "Keep your knees straight but soft, or end the hold.",
+      "figureWrong": "calf-raise-hold/knees-bending-wrong",
+      "figureRight": "calf-raise-hold/knees-bending-right"
+    }
+  ],
+  "cues": { "back": ["Stand tall."], "shoulders": [], "knees": ["Straight but soft."], "other": ["Heels level, no bouncing."] },
+  "media": {
+    "photos": [],
+    "animation": { "start": "calf-raise-hold/start", "end": "calf-raise-hold/end", "phases": "hold" },
+    "cover": { "pose": "calf-raise-hold/end", "view": "side" }
+  },
+  "detailRegion": "lower-leg"
+}

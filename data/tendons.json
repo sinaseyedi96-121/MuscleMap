@@ -13,29 +13,23 @@
     ],
     "connects": "From the shoulder-blade muscles to the top of the upper-arm bone.",
     "function": "Four cuff tendons blend into one cap over the shoulder joint and keep the ball centered while you lift your arm. The map marks the top part, the supraspinatus tendon.",
-    "training": "Rotate the arm against light, controlled resistance and raise it in small steps. This tendon does not need very heavy weights to work hard.",
+    "training": "Rotate the arm against light, controlled resistance and raise it in small steps. The cuff muscles are small, so light weights are enough to start.",
     "exercises": [
-      {
-        "id": "cable-external-rotation",
-        "kind": "heavy",
-        "note": "Loads the back of the cuff directly."
-      },
-      {
-        "id": "face-pull",
-        "kind": "heavy"
-      },
-      {
-        "id": "dumbbell-lateral-raise",
-        "kind": "heavy",
-        "note": "The cuff helps lift the arm."
-      }
+      { "id": "cable-external-rotation", "kind": "heavy", "note": "Loads the back of the cuff directly." },
+      { "id": "face-pull", "kind": "heavy" },
+      { "id": "dumbbell-lateral-raise", "kind": "heavy", "note": "The cuff helps lift the arm." },
+      { "id": "external-rotation-hold", "kind": "hold", "note": "Light weight, elbow at your side." }
     ],
     "evidence": "limited",
-    "evidenceNote": "Resistance exercise is widely used for painful rotator cuffs, but a 2023 review found limited evidence for what it changes in the tendon itself.",
+    "evidenceNote": "Resistance exercise is widely used for painful rotator cuffs. In 47 people with a painful cuff, the tendon got thinner over 8 weeks of exercise and its inner structure did not clearly change. There was no comparison group. We found no training study of the stiffness of these tendons.",
     "sources": [
       {
         "citation": "Vila-Dieguez O, Heindel MD, Awokuse D, Kulig K, et al. (2023). Exercise for rotator cuff tendinopathy: proposed mechanisms of recovery. Shoulder Elbow 15(3):233-249.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37325389/"
+      },
+      {
+        "citation": "Vila-Dieguez O, Heindel MD, Zipser MC, Mortazavi K, et al. (2025). Relationship between tendon tissue and shoulder disability change during an 8-week exercise intervention for rotator cuff tendinopathy: an observational study. Phys Ther 105(10):pzaf107.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40879175/"
       }
     ]
   },
@@ -81,7 +75,7 @@
     ],
     "connects": "From both biceps heads to the radius, just below the elbow crease.",
     "function": "The cord you feel in the crook of your elbow. It bends the elbow and turns the palm up.",
-    "training": "Heavy, slow curls with the palm up. Lower all the way under control and avoid jerking a heavy weight off the bottom.",
+    "training": "Heavy, slow curls with the palm up, or holds with the elbow bent about 90 degrees. Lower under control. Do not jerk or hold a very heavy weight with a straight arm and the palm up: most filmed tears of this tendon happened that way.",
     "exercises": [
       {
         "id": "barbell-curl",
@@ -97,13 +91,23 @@
         "kind": "heavy"
       },
       {
-        "id": "dead-hang",
+        "id": "biceps-curl-hold",
         "kind": "hold",
-        "note": "With an underhand grip."
+        "note": "Elbow bent about 90 degrees."
       }
     ],
-    "evidence": "anecdotal",
-    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+    "evidence": "limited",
+    "evidenceNote": "One study of 201 people measured this tendon before and after 6 weeks of curls. Part of it got very slightly thicker, with light and heavy weights alike, but also in a group that only took strength tests. Stiffness was not measured. The rest is carried over from the Achilles and patellar tendons.",
+    "sources": [
+      {
+        "citation": "Hammert WB, Yamada Y, Sallberg RW, Moreno EN, et al. (2026). High- and low-load resistance training produce distinct skeletal muscle growth but similar changes in tendon morphology. Med Sci Sports Exerc, online ahead of print.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42319300/"
+      },
+      {
+        "citation": "Jukes C, Dirckx M, Bellringer S, Chaundy W, Phadnis J (2022). Challenging the mechanism of distal biceps tendon rupture using a video analysis study. Bone Jt Open 3(10):826-831.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36243942/"
+      }
+    ]
   },
   {
     "id": "pectoralis",
@@ -151,23 +155,11 @@
     "function": "A broad, flat tendon at the back of the elbow that straightens the arm.",
     "training": "Heavy, slow elbow extensions and presses. Deep elbow bends load it hard, so build up to them.",
     "exercises": [
-      {
-        "id": "cable-triceps-pushdown",
-        "kind": "heavy",
-        "note": "The easiest place to start."
-      },
-      {
-        "id": "lying-triceps-extension",
-        "kind": "heavy"
-      },
-      {
-        "id": "parallel-bar-dip",
-        "kind": "heavy"
-      },
-      {
-        "id": "barbell-bench-press",
-        "kind": "heavy"
-      }
+      { "id": "cable-triceps-pushdown", "kind": "heavy", "note": "The easiest place to start." },
+      { "id": "lying-triceps-extension", "kind": "heavy" },
+      { "id": "parallel-bar-dip", "kind": "heavy" },
+      { "id": "barbell-bench-press", "kind": "heavy" },
+      { "id": "triceps-pushdown-hold", "kind": "hold", "note": "Elbows bent 60 to 90 degrees." }
     ],
     "evidence": "anecdotal",
     "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
@@ -201,11 +193,15 @@
       }
     ],
     "evidence": "limited",
-    "evidenceNote": "In people with tennis elbow, a review of 12 studies supported slow lowering as one part of a program. The single, low-quality study that tested it alone found no extra pain relief.",
+    "evidenceNote": "In people with tennis elbow, a 2024 review of 23 trials found that exercise, manual therapy or both may slightly reduce pain for a while, with low certainty. An older review supported slow lowering as one part of a program. We found no training study that measured the stiffness of this tendon.",
     "sources": [
       {
         "citation": "Cullinane FL, Boocock MG, Trevelyan FC (2014). Is eccentric exercise an effective treatment for lateral epicondylitis? A systematic review. Clin Rehabil 28(1):3-19.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23881334/"
+      },
+      {
+        "citation": "Wallis JA, Bourne AM, Jessup RL, Johnston RV, et al. (2024). Manual therapy and exercise for lateral elbow pain. Cochrane Database Syst Rev 5(5):CD013042.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38802121/"
       }
     ]
   },
@@ -265,8 +261,14 @@
         "note": "Hold the bar without straps."
       }
     ],
-    "evidence": "anecdotal",
-    "evidenceNote": "We found no study that measured this tendon before and after training, so this is carried over from research on the Achilles and patellar tendons."
+    "evidence": "limited",
+    "evidenceNote": "We found no training study that measured these tendons. In 31 high-level climbers they got thicker over 10 years of climbing, but that does not show what a few months of hangs do. The rest is carried over from the Achilles and patellar tendons.",
+    "sources": [
+      {
+        "citation": "Fröhlich S, Schweizer A, Reissner L, Pastor T, et al. (2021). Long term evolution of soft tissue response in the fingers of high-level sport climbers: a cross-sectional 10 year follow-up study. Phys Ther Sport 52:173-179.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34547601/"
+      }
+    ]
   },
   {
     "id": "gluteal",
@@ -285,7 +287,7 @@
       {
         "id": "clamshell",
         "kind": "heavy",
-        "note": "The easiest place to start."
+        "note": "Light and simple to set up."
       },
       {
         "id": "hip-abduction-machine",
@@ -413,7 +415,7 @@
       }
     ],
     "evidence": "limited",
-    "evidenceNote": "After 10 weeks of Nordic curls, one of these tendons (the semimembranosus) grew slightly. The others did not clearly change.",
+    "evidenceNote": "After 10 weeks of Nordic curls, tendon volume of one hamstring (the semimembranosus) grew slightly more than without training. The others did not clearly change. The summary we read does not say whether this was the upper or the lower tendon.",
     "sources": [
       {
         "citation": "Lazarczuk SL, Collings TJ, Hams AH, Timmins RG, et al. (2024). Hamstring muscle-tendon geometric adaptations to resistance training using the hip extension and Nordic hamstring exercises. Scand J Med Sci Sports 34(9):e14728.",
@@ -437,29 +439,27 @@
     "function": "A thick tendon just above the kneecap that carries the whole pull of the quads.",
     "training": "Heavy, slow squats and leg extensions. The deeper the knee bend, the harder it works.",
     "exercises": [
-      {
-        "id": "leg-press",
-        "kind": "heavy"
-      },
-      {
-        "id": "barbell-back-squat",
-        "kind": "heavy"
-      },
-      {
-        "id": "leg-extension",
-        "kind": "heavy"
-      },
-      {
-        "id": "wall-sit",
-        "kind": "hold"
-      }
+      { "id": "leg-press", "kind": "heavy" },
+      { "id": "barbell-back-squat", "kind": "heavy" },
+      { "id": "leg-extension", "kind": "heavy" },
+      { "id": "wall-sit", "kind": "hold" },
+      { "id": "leg-extension-hold", "kind": "hold" },
+      { "id": "split-squat-hold", "kind": "hold" }
     ],
     "evidence": "limited",
-    "evidenceNote": "Knee-extension training is well studied for the patellar tendon just below. The quad tendon itself has rarely been measured.",
+    "evidenceNote": "The quad tendon itself has rarely been measured. In young volleyball players followed for almost 2 years it got 7 to 11% thicker, but there was no comparison group. In small studies, 12 weeks of heavy holds made the tendon tissue of the quads stiffer. Most other research is on the patellar tendon just below.",
     "sources": [
       {
         "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/27747846/"
+      },
+      {
+        "citation": "Visnes H, Tegnander A, Bahr R (2015). Ultrasound characteristics of the patellar and quadriceps tendons among young elite athletes. Scand J Med Sci Sports 25(2):205-15.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24612006/"
+      },
+      {
+        "citation": "Kubo K, Kanehisa H, Fukunaga T (2001). Effects of different duration isometric contractions on tendon elasticity in human quadriceps muscles. J Physiol 536(Pt 2):649-55.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11600697/"
       }
     ]
   },
@@ -479,35 +479,17 @@
     "function": "It passes the pull of the quads on to the shin. It works hard when you jump, land and squat.",
     "training": "Heavy, slow squats or leg extensions, or long holds with the knee well bent. Jumps come after that.",
     "exercises": [
-      {
-        "id": "spanish-squat",
-        "kind": "hold",
-        "note": "A strong quad hold with an upright body."
-      },
-      {
-        "id": "single-leg-decline-squat",
-        "kind": "heavy",
-        "note": "The highest load of 35 exercises tested."
-      },
-      {
-        "id": "leg-extension",
-        "kind": "heavy"
-      },
-      {
-        "id": "barbell-back-squat",
-        "kind": "heavy"
-      },
-      {
-        "id": "leg-press",
-        "kind": "heavy"
-      },
-      {
-        "id": "jump-squat",
-        "kind": "spring"
-      }
+      { "id": "spanish-squat", "kind": "hold", "note": "A strong quad hold with an upright body." },
+      { "id": "single-leg-decline-squat", "kind": "heavy", "note": "The highest loading score of 35 exercises tested." },
+      { "id": "leg-extension", "kind": "heavy" },
+      { "id": "barbell-back-squat", "kind": "heavy" },
+      { "id": "leg-press", "kind": "heavy" },
+      { "id": "jump-squat", "kind": "spring" },
+      { "id": "leg-extension-hold", "kind": "hold", "note": "The best-studied hold for this tendon." },
+      { "id": "split-squat-hold", "kind": "hold", "note": "No machine needed." }
     ],
     "evidence": "moderate",
-    "evidenceNote": "Reviews of training studies found stiffer tendons after high-load training. In 9 men, 12 weeks of holds stiffened the tendon with the knee well bent, but not with it only slightly bent. A 20-person study ranked how much 35 exercises load this tendon.",
+    "evidenceNote": "Reviews of training studies found stiffer tendons after high-load training. In small studies, 12 weeks of heavy knee-extension holds made this tendon stiffer, but holds with a two-leg push did not. In 9 men, the tendon tissue of the quads got stiffer with the knee well bent, but not with it only slightly bent. A 20-person study ranked how much 35 exercises load this tendon. In 39 men with a painful tendon, heavy slow training and slow decline squats both helped.",
     "sources": [
       {
         "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
@@ -528,6 +510,18 @@
       {
         "citation": "Kongsgaard M, Kovanen V, Aagaard P, Doessing S, et al. (2009). Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports 19(6):790-802.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/19793213/"
+      },
+      {
+        "citation": "Kubo K, Ikebukuro T, Yaeshima K, Yata H, et al. (2009). Effects of static and dynamic training on the stiffness and blood volume of tendon in vivo. J Appl Physiol 106(2):412-7.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19112156/"
+      },
+      {
+        "citation": "Massey GJ, Balshaw TG, Maden-Wilkinson TM, Tillin NA, Folland JP (2018). Tendinous tissue adaptation to explosive- vs. sustained-contraction strength training. Front Physiol 9:1170.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30233387/"
+      },
+      {
+        "citation": "Kubo K, Yata H, Kanehisa H, Fukunaga T (2006). Effects of isometric squat training on the tendon stiffness and jump performance. Eur J Appl Physiol 96(3):305-14.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16328192/"
       }
     ]
   },
@@ -567,28 +561,14 @@
     "function": "The thickest and strongest tendon in the body. It stores energy like a spring when you walk, run and jump.",
     "training": "Heavy, slow calf raises and slow heel drops first, with both straight and bent knees. Add hops when those feel easy.",
     "exercises": [
-      {
-        "id": "eccentric-heel-drop",
-        "kind": "heavy",
-        "note": "Slow lowering on one leg."
-      },
-      {
-        "id": "standing-calf-raise",
-        "kind": "heavy"
-      },
-      {
-        "id": "seated-calf-raise",
-        "kind": "heavy",
-        "note": "A gentle start: seated heel raises gave the lowest load in one study."
-      },
-      {
-        "id": "pogo-hops",
-        "kind": "spring",
-        "note": "Add last."
-      }
+      { "id": "eccentric-heel-drop", "kind": "heavy", "note": "Slow lowering on one leg." },
+      { "id": "standing-calf-raise", "kind": "heavy" },
+      { "id": "seated-calf-raise", "kind": "heavy", "note": "A gentle start: seated heel raises gave the lowest load in one study." },
+      { "id": "pogo-hops", "kind": "spring", "note": "Add last." },
+      { "id": "calf-raise-hold", "kind": "hold", "note": "Heels level, heavy load." }
     ],
     "evidence": "moderate",
-    "evidenceNote": "Reviews of training studies found stiffer Achilles tendons after high-load training. In 58 people with a painful Achilles, heavy slow lifting and slow heel drops worked equally well over 12 weeks and a year. One study of 8 people found that peak load ranged from 0.5 times body weight (seated heel raise) to 7.3 times (single-leg hop).",
+    "evidenceNote": "Reviews of training studies found stiffer Achilles tendons after high-load training. In 11 adults, 14 weeks of hard calf work made it stiffer; the same work at a lower load did not. In 58 people with a painful Achilles, heavy slow lifting and slow heel drops worked equally well over 12 weeks and a year. One study of 8 people found that peak load ranged from 0.5 times body weight (seated heel raise) to 7.3 times (single-leg hop).",
     "sources": [
       {
         "citation": "Bohm S, Mersmann F, Arampatzis A (2015). Human tendon adaptation in response to mechanical loading: a systematic review and meta-analysis of exercise intervention studies on healthy adults. Sports Med Open 1(1):7.",
@@ -605,6 +585,10 @@
       {
         "citation": "Baxter JR, Corrigan P, Hullfish TJ, O'Rourke P, et al. (2021). Exercise progression to incrementally load the Achilles tendon. Med Sci Sports Exerc 53(1):124-130.",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32658037/"
+      },
+      {
+        "citation": "Arampatzis A, Karamanidis K, Albracht K (2007). Adaptational responses of the human Achilles tendon by modulation of the applied cyclic strain magnitude. J Exp Biol 210(Pt 15):2743-53.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17644689/"
       }
     ]
   }
